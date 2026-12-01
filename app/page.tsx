@@ -1,6 +1,7 @@
 import GeneratorForm from "@/components/GeneratorForm";
 import MyFigures from "@/components/MyFigures";
 import { PRICE_LABEL } from "@/lib/price";
+import SiteFooter from "@/components/SiteFooter";
 
 const PRICE = PRICE_LABEL;
 
@@ -153,9 +154,7 @@ export default function Home() {
         </a>
       </section>
 
-      <footer className="border-t-4 border-ink py-6 text-center text-xs text-ink/60">
-        © PetFigure · Made with 🐾
-      </footer>
+      <SiteFooter />
 
       {/* Sticky mobile CTA */}
       <div className="fixed inset-x-0 bottom-0 z-50 border-t-4 border-ink bg-cream/95 p-3 backdrop-blur sm:hidden">
