@@ -20,6 +20,8 @@ export type AccessoryPack = {
   scene: string;
   /** Describes the outfit and accessories added to the pet figure. */
   prompt: string;
+  /** Shown only in an occasion's own tab (e.g. "In memory"), never in the normal category tabs. */
+  occasionOnly?: boolean;
 };
 
 export const PRESETS: AccessoryPack[] = [
@@ -283,6 +285,118 @@ export const PRESETS: AccessoryPack[] = [
     tagline: "Party Animal",
     scene: "a festive party room with balloons, streamers and confetti",
     prompt: "wearing a striped party hat and a colourful bow, holding a tiny birthday cake with one lit candle, with mini balloons beside it",
+  },
+
+  // Occasion packs (lib/occasions.ts). Shown first when a visitor picks that occasion.
+  {
+    id: "cake-boss",
+    label: "Cake Boss",
+    emoji: "🍰",
+    category: "seasonal",
+    tagline: "Cake Boss",
+    scene: "a bright birthday party table with cupcakes, presents and confetti",
+    prompt: "wearing a tiny chef-style party hat, with a dab of frosting on its nose, standing next to a giant slice of birthday cake with lit candles",
+    occasionOnly: true,
+  },
+  {
+    id: "balloon-ride",
+    label: "Balloon Ride",
+    emoji: "🎈",
+    category: "seasonal",
+    tagline: "Up Up & Away",
+    scene: "a sunny sky with fluffy clouds and colourful party balloons",
+    prompt: "wearing a small golden party crown, holding a big bundle of colourful balloons and floating just above the ground",
+    occasionOnly: true,
+  },
+  {
+    id: "santas-helper",
+    label: "Santa's Helper",
+    emoji: "🧝",
+    category: "seasonal",
+    tagline: "Santa's Helper",
+    scene: "Santa's cosy workshop with shelves of toys and twinkling lights",
+    prompt: "wearing a green and red elf outfit with a pointy hat and a bell, holding a tiny wrapped gift",
+    occasionOnly: true,
+  },
+  {
+    id: "reindeer",
+    label: "Reindeer",
+    emoji: "🦌",
+    category: "seasonal",
+    tagline: "Reindeer Games",
+    scene: "a snowy night sky with a full moon and twinkling stars over snowy rooftops",
+    prompt: "wearing soft reindeer antlers, a shiny red nose and a red collar with golden jingle bells",
+    occasionOnly: true,
+  },
+  {
+    id: "let-it-snow",
+    label: "Let It Snow",
+    emoji: "☃️",
+    category: "seasonal",
+    tagline: "Let It Snow",
+    scene: "a cosy cabin window with falling snow, a fireplace and a decorated tree",
+    prompt: "wearing a chunky knitted Christmas jumper and a striped scarf, holding a tiny mug of hot cocoa with marshmallows",
+    occasionOnly: true,
+  },
+  {
+    id: "cupid",
+    label: "Cupid",
+    emoji: "💘",
+    category: "seasonal",
+    tagline: "Cupid's Arrow",
+    scene: "a soft pink sky with fluffy clouds and floating hearts",
+    prompt: "wearing tiny white feathered wings, holding a small golden bow with a heart-tipped arrow",
+    occasionOnly: true,
+  },
+  {
+    id: "sealed-with-a-lick",
+    label: "Sealed With a Lick",
+    emoji: "🌹",
+    category: "seasonal",
+    tagline: "Sealed With a Lick",
+    scene: "a romantic red and pink backdrop with rose petals and hearts",
+    prompt: "wearing a red bow tie, holding a single red rose in its mouth, with a mini heart-shaped gift box beside it",
+    occasionOnly: true,
+  },
+  {
+    id: "welcome-home",
+    label: "Welcome Home",
+    emoji: "🏡",
+    category: "seasonal",
+    tagline: "Welcome Home",
+    scene: "a cheerful front porch with a welcome mat, flowers and bunting",
+    prompt: "wearing a smart little bow tie, holding a tiny house key, with a mini cosy house beside it",
+    occasionOnly: true,
+  },
+  {
+    id: "forever-loved",
+    label: "Forever Loved",
+    emoji: "👼",
+    category: "seasonal",
+    tagline: "Forever Loved",
+    scene: "a soft pastel sky at golden hour with gentle clouds and warm light",
+    prompt: "with soft white feathered angel wings and a faint glowing golden halo, sitting peacefully on a fluffy white cloud",
+    occasionOnly: true,
+  },
+  {
+    id: "rainbow-bridge",
+    label: "Rainbow Bridge",
+    emoji: "🌈",
+    category: "seasonal",
+    tagline: "Rainbow Bridge",
+    scene: "a gentle pastel rainbow arching over soft clouds and a meadow of wildflowers",
+    prompt: "sitting calmly on a soft pastel rainbow among small white clouds and wildflowers",
+    occasionOnly: true,
+  },
+  {
+    id: "always-with-us",
+    label: "Always With Us",
+    emoji: "🌼",
+    category: "seasonal",
+    tagline: "Always With Us",
+    scene: "a peaceful sunny garden with soft flowers and warm light",
+    prompt: "wearing a delicate crown of small daisies, with its favourite ball resting beside it",
+    occasionOnly: true,
   },
 ];
 
