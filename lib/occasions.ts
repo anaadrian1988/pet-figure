@@ -15,8 +15,9 @@ export const OCCASIONS: readonly Occasion[] = [
   { id: "christmas", label: "Christmas", emoji: "🎄", recipients: ["pet"] },
   { id: "valentines", label: "Valentine's", emoji: "💘", recipients: ["pet"] },
   { id: "gotcha-day", label: "Gotcha day", emoji: "🏡", recipients: ["pet"] },
-  { id: "in-memory", label: "In memory", emoji: "🌈", recipients: ["pet"] },
   { id: "just-because", label: "Just because", emoji: "🐾", recipients: ["pet"] },
+  // Last on purpose: a gentle occasion, kept apart from the happy ones.
+  { id: "in-memory", label: "In memory", emoji: "🌈", recipients: ["pet"] },
 ];
 
 export function occasionsFor(recipient: Recipient): Occasion[] {
