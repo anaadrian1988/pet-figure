@@ -8,10 +8,14 @@ export type Generation = {
   id: string;
   created_at: string;
   pet_name: string;
+  /** Art style id (lib/styles). Older figures get "pet-figure" from the column default. */
+  style: string | null;
   preset: string;
   age_label: string;
   preview_url: string;
   hd_path: string;
+  /** Private file with the plain generated image (no card layout). Null for older figures. */
+  art_path: string | null;
   ip_hash: string | null;
   is_paid: boolean;
   paid_at: string | null;

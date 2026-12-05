@@ -4,15 +4,13 @@ import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { getGeneration } from "@/lib/supabase";
-import { getPreset } from "@/lib/presets";
-import { PRICE_LABEL } from "@/lib/price";
+import { getProduct } from "@/lib/products";
+import { getStyle } from "@/lib/styles";
 import { startCheckout } from "./actions";
 import PaymentPoller from "./PaymentPoller";
 import { showWithdrawalNotice } from "@/lib/region";
 import MyFigures, { RememberFigure } from "@/components/MyFigures";
 import { markPaidFromSession, stripe } from "@/lib/stripe";
-
-const PRICE = PRICE_LABEL;
 
 export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -48,7 +46,8 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
   const gen = await getGeneration(id);
   if (!gen) notFound();
 
-  const preset = getPreset(gen.preset);
+  const preset = getStyle(gen.style)?.getOption(gen.preset);
+  const price = getProduct()?.price.label;
   const justPaid = sp.checkout === "success";
 
   // Coming back from Stripe: confirm the session directly so the unlock doesn't wait on the webhook.
@@ -128,7 +127,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                   type="submit"
                   className="cursor-paw w-full rounded-2xl border-4 border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow transition active:translate-x-1 active:translate-y-1 active:shadow-none"
                 >
-                  Unlock HD · {PRICE}
+                  Unlock HD · {price}
                 </button>
               </form>
               <p className="mt-3 text-center text-xs text-ink/60">One-time payment · Secure checkout by Stripe · Pay in your local currency</p>

@@ -2,14 +2,13 @@ import { createHash, randomUUID } from "node:crypto";
 import { fal } from "@fal-ai/client";
 import { after } from "next/server";
 import { checkCapAlerts } from "@/lib/alerts";
-import { composeCard } from "@/lib/composeCard";
-import { buildPrompt, getPreset } from "@/lib/presets";
+import { getProduct } from "@/lib/products";
 import { clientIp, releaseGeneration, reserveGeneration } from "@/lib/rateLimit";
+import { getStyle } from "@/lib/styles";
 import { HD_BUCKET, PREVIEW_BUCKET, supabaseAdmin } from "@/lib/supabase";
 
 export const maxDuration = 120;
 
-const FAL_MODEL_ID = process.env.FAL_MODEL_ID ?? "blackforestlabs/flux-3/klein/edit-image";
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
 
@@ -32,7 +31,10 @@ export async function POST(request: Request) {
 
   const photo = form.get("photo");
   const petName = String(form.get("petName") ?? "").trim().slice(0, 20);
-  const preset = getPreset(String(form.get("preset") ?? ""));
+  // The form doesn't send a style yet; every figure is a pet figure until there are more styles.
+  const style = getStyle(String(form.get("style") ?? ""));
+  const preset = style?.getOption(String(form.get("preset") ?? ""));
+  const product = getProduct();
   const ageRaw = String(form.get("age") ?? "").trim().slice(0, 6);
   const ageLabel = ageRaw ? (/^\d+$/.test(ageRaw) ? `${ageRaw}` : ageRaw) : "3+";
 
@@ -40,6 +42,7 @@ export async function POST(request: Request) {
   if (photo.size > MAX_UPLOAD_BYTES) return bad(413, "That photo is over 10 MB. Try a smaller one.");
   if (!ALLOWED_TYPES.has(photo.type)) return bad(415, "Please upload a JPG, PNG, WEBP or HEIC photo.");
   if (!petName) return bad(400, "What's your pet's name?");
+  if (!style || !product || !product.accepts.includes(style.produces)) return bad(400, "That style isn't available.");
   if (!preset) return bad(400, "Pick an accessory pack.");
 
   // 2. Rate limit: 2 generations per IP per day.
@@ -63,11 +66,11 @@ export async function POST(request: Request) {
 
     // 3. Generate with fal.
     const photoUrl = await fal.storage.upload(photo);
-    const result = await fal.subscribe(FAL_MODEL_ID, {
+    const result = await fal.subscribe(style.model, {
       input: {
-        prompt: buildPrompt(preset),
+        prompt: style.buildPrompt(preset),
         image_urls: [photoUrl],
-        image_size: { width: 896, height: 1152 },
+        image_size: style.imageSize,
         output_format: "png",
         num_images: 1,
         enable_safety_checker: true,
@@ -88,35 +91,35 @@ export async function POST(request: Request) {
     if (!res.ok) throw new Error(`Failed to download generated image: ${res.status}`);
     const raw = Buffer.from(await res.arrayBuffer());
 
-    // 4. Compose HD (clean) + preview (watermarked).
-    const cardOpts = { petName, tagline: preset.tagline, ageLabel };
-    const [hd, preview] = await Promise.all([
-      composeCard(raw, { ...cardOpts, format: "png" }),
-      composeCard(raw, { ...cardOpts, watermark: true, format: "webp" }),
-    ]);
+    // 4. Let the product build its files: the clean HD file and the watermarked preview.
+    const { full, preview } = await product.prepare({ art: raw, name: petName, option: preset, ageLabel });
 
-    // 5. Store in Supabase.
+    // 5. Store in Supabase. The plain art (before the card layout) is kept privately so other
+    //    products can be made from the same design later.
     const id = randomUUID();
     const supabase = supabaseAdmin();
-    const previewPath = `${id}.webp`;
-    const hdPath = `${id}.png`;
+    const previewPath = `${id}.${preview.ext}`;
+    const hdPath = `${id}.${full.ext}`;
+    const artPath = `${id}-art.png`;
 
-    const [pv, hdUp] = await Promise.all([
-      supabase.storage.from(PREVIEW_BUCKET).upload(previewPath, preview, { contentType: "image/webp", upsert: false }),
-      supabase.storage.from(HD_BUCKET).upload(hdPath, hd, { contentType: "image/png", upsert: false }),
+    const uploads = await Promise.all([
+      supabase.storage.from(PREVIEW_BUCKET).upload(previewPath, preview.data, { contentType: preview.contentType, upsert: false }),
+      supabase.storage.from(HD_BUCKET).upload(hdPath, full.data, { contentType: full.contentType, upsert: false }),
+      supabase.storage.from(HD_BUCKET).upload(artPath, raw, { contentType: "image/png", upsert: false }),
     ]);
-    if (pv.error) throw pv.error;
-    if (hdUp.error) throw hdUp.error;
+    for (const up of uploads) if (up.error) throw up.error;
 
     const previewUrl = supabase.storage.from(PREVIEW_BUCKET).getPublicUrl(previewPath).data.publicUrl;
 
     const { error: insertError } = await supabase.from("generations").insert({
       id,
       pet_name: petName,
+      style: style.id,
       preset: preset.id,
       age_label: ageLabel,
       preview_url: previewUrl,
       hd_path: hdPath,
+      art_path: artPath,
       ip_hash: createHash("sha256").update(`${ip}:${process.env.IP_HASH_SALT ?? ""}`).digest("hex"),
       is_paid: false,
     });

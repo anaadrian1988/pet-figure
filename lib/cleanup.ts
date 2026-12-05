@@ -10,7 +10,7 @@ export type CleanupResult = { deleted: number; filesFailed: boolean; cutoff: str
 
 /**
  * Deletes figures that were never purchased within UNPAID_RETENTION_DAYS: first the database
- * row (only if it is still unpaid at that moment), then its preview and HD files. Paid figures
+ * row (only if it is still unpaid at that moment), then its preview, HD and plain-art files. Paid figures
  * are never touched. If file deletion fails, the worst case is a leftover file, never a paid
  * figure losing its files.
  */
@@ -37,7 +37,7 @@ export async function deleteExpiredUnpaidFigures(): Promise<CleanupResult> {
       expired.map((g) => g.id),
     )
     .eq("is_paid", false)
-    .select("id, preview_url, hd_path");
+    .select("id, preview_url, hd_path, art_path");
   if (deleteError) throw deleteError;
   if (!removed?.length) return { deleted: 0, filesFailed: false, cutoff };
 
@@ -45,7 +45,8 @@ export async function deleteExpiredUnpaidFigures(): Promise<CleanupResult> {
   const previewPaths = removed
     .map((g) => decodeURIComponent(new URL(g.preview_url).pathname.split("/").pop() ?? ""))
     .filter(Boolean);
-  const hdPaths = removed.map((g) => g.hd_path).filter(Boolean);
+  // Private files: the HD file and the plain art (older figures have no art file).
+  const hdPaths = removed.flatMap((g) => [g.hd_path, g.art_path]).filter(Boolean);
 
   const [previews, hds] = await Promise.all([
     supabase.storage.from(PREVIEW_BUCKET).remove(previewPaths),
