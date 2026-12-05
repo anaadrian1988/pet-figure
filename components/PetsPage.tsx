@@ -36,7 +36,7 @@ export default function PetsPage() {
         </Link>
       </header>
 
-      <section className="mx-auto max-w-5xl px-4 pb-12 pt-2">
+      <section className="mx-auto max-w-5xl px-4 pb-12 pt-2 md:pb-20 md:pt-10">
         <h1 className="font-display text-3xl leading-[1.05] md:text-[40px]">
           Made for your <span className="text-toy-red">pet</span>
         </h1>
@@ -45,8 +45,12 @@ export default function PetsPage() {
           Birthday, Christmas, adoption day or in memory: every style has a theme for it. Pick one to start.
         </p>
 
-        <p className="mt-6 text-sm font-black">What should we make?</p>
-        <ul className="mt-2.5 grid grid-cols-2 gap-3.5 md:grid-cols-3">
+        {/* A small heading with a fine line running to the right edge. */}
+        <div className="mt-6 flex items-center gap-3 md:mt-12 md:gap-4">
+          <h2 className="font-display text-sm uppercase tracking-wide md:text-base">What should we make?</h2>
+          <span aria-hidden className="h-px flex-1 bg-ink/20" />
+        </div>
+        <ul className="mt-3 grid grid-cols-2 gap-3.5 md:mt-5 md:grid-cols-3 md:gap-6">
           {PET_STYLES.map((s) =>
             s.href ? (
               <li key={s.id}>
