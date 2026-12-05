@@ -247,7 +247,7 @@ export const PRESETS: AccessoryPack[] = [
   },
   {
     id: "santas-helper",
-    label: "Santa's Helper",
+    label: "Elf",
     emoji: "🧝",
     category: "holidays",
     occasion: "christmas",
@@ -317,7 +317,7 @@ export const PRESETS: AccessoryPack[] = [
   },
   {
     id: "balloon-ride",
-    label: "Balloon Ride",
+    label: "Balloons",
     emoji: "🎈",
     category: "celebrations",
     occasion: "birthday",
@@ -336,7 +336,7 @@ export const PRESETS: AccessoryPack[] = [
   },
   {
     id: "welcome-home",
-    label: "Welcome Home",
+    label: "New Home",
     emoji: "🏡",
     category: "celebrations",
     occasion: "adoption-day",
@@ -368,7 +368,7 @@ export const PRESETS: AccessoryPack[] = [
   },
   {
     id: "sealed-with-a-lick",
-    label: "Sealed With a Lick",
+    label: "Love Letter",
     emoji: "🌹",
     category: "love",
     occasion: "valentines",
@@ -380,7 +380,7 @@ export const PRESETS: AccessoryPack[] = [
   // In memory
   {
     id: "forever-loved",
-    label: "Forever Loved",
+    label: "Angel",
     emoji: "👼",
     category: "in-memory",
     occasion: "in-memory",
@@ -390,7 +390,7 @@ export const PRESETS: AccessoryPack[] = [
   },
   {
     id: "rainbow-bridge",
-    label: "Rainbow Bridge",
+    label: "Rainbow",
     emoji: "🌈",
     category: "in-memory",
     occasion: "in-memory",
@@ -400,7 +400,7 @@ export const PRESETS: AccessoryPack[] = [
   },
   {
     id: "always-with-us",
-    label: "Always With Us",
+    label: "Always",
     emoji: "🌼",
     category: "in-memory",
     occasion: "in-memory",
