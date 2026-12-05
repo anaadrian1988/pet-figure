@@ -68,7 +68,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-12">
+      <section id="how" className="mx-auto max-w-5xl scroll-mt-4 px-4 py-12">
         <h2 className="text-center font-display text-2xl md:text-3xl">How it works</h2>
         <ol className="mt-5 grid grid-cols-2 gap-3">
           {STEPS.map((s, i) => (
