@@ -14,8 +14,16 @@ export const digitalCard: Product = {
   afterPaymentCostCents: 0,
   price: { amount: PRICE_AMOUNT, currency: PRICE_CURRENCY, label: PRICE_LABEL },
 
-  async prepare({ art, name, option, ageLabel }) {
-    const cardOpts = { petName: name, tagline: option.tagline, ageLabel };
+  async prepare({ art, name, option, ageLabel, occasion }) {
+    const age = occasion?.card?.age;
+    const cardOpts = {
+      petName: name,
+      tagline: option.tagline,
+      ageLabel,
+      kicker: occasion?.card?.kicker,
+      // "TURNS 5" only reads right with a number; "3+" or "Puppy" keep "AGE".
+      ageTitle: age === "hidden" ? null : age === "turns" && /^\d+$/.test(ageLabel) ? "TURNS" : "AGE",
+    };
     const [full, preview] = await Promise.all([
       composeCard(art, { ...cardOpts, format: "png" }),
       composeCard(art, { ...cardOpts, watermark: true, format: "webp" }),

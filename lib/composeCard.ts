@@ -13,6 +13,10 @@ export type ComposeCardOptions = {
   tagline: string;
   /** Text for the age badge, e.g. "3+" or "4". */
   ageLabel: string;
+  /** Line above the name. Defaults to "COLLECTOR SERIES". */
+  kicker?: string;
+  /** Small word above the age: "AGE" (default), "TURNS", or null to leave the badge out. */
+  ageTitle?: string | null;
   /** Adds a diagonal repeating "PREVIEW" watermark across the card. */
   watermark?: boolean;
   /** Output format. Defaults to PNG. */
@@ -53,7 +57,7 @@ function taglineLines(tag: string): string[] {
   return best;
 }
 
-function headerSvg({ petName, tagline, ageLabel }: ComposeCardOptions): string {
+function headerSvg({ petName, tagline, ageLabel, kicker: kickerText, ageTitle = "AGE" }: ComposeCardOptions): string {
   const W = CARD_WIDTH;
   const name = drawableText(petName.toUpperCase()) || "MY PET";
   const tag = drawableText(tagline.toUpperCase());
@@ -63,7 +67,7 @@ function headerSvg({ petName, tagline, ageLabel }: ComposeCardOptions): string {
   const kickerSize = 22;
   const kickerSpacing = 5;
   const kickerBaseline = 92;
-  const kicker = "COLLECTOR SERIES";
+  const kicker = drawableText((kickerText ?? "COLLECTOR SERIES").toUpperCase());
   const kickerHalf = measureText(kicker, kickerSize, kickerSpacing) / 2;
   const kickerMid = kickerBaseline - capHeight(kickerSize) / 2;
 
@@ -143,13 +147,17 @@ function headerSvg({ petName, tagline, ageLabel }: ComposeCardOptions): string {
       .join("\n    ")}
   </g>
 
-  <!-- Age badge -->
+  ${
+    ageTitle === null
+      ? ""
+      : `<!-- Age badge -->
   <g transform="translate(46 ${CARD_HEIGHT - 150})">
     <rect width="150" height="104" rx="14" fill="#111"/>
     <rect x="6" y="6" width="138" height="92" rx="10" fill="#ffffff"/>
-    <path d="${textPathData("AGE", { x: 75, y: 30 + capHeight(18) / 2, size: 18, letterSpacing: 3 })}" fill="#c81d25"/>
+    <path d="${textPathData(drawableText(ageTitle.toUpperCase()), { x: 75, y: 30 + capHeight(18) / 2, size: 18, letterSpacing: 3 })}" fill="#c81d25"/>
     <path d="${textPathData(age, { x: 75, y: 68 + capHeight(ageSize) / 2, size: ageSize })}" fill="#111"/>
-  </g>
+  </g>`
+  }
 </svg>`;
 }
 

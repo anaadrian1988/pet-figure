@@ -1,3 +1,4 @@
+import type { Occasion } from "@/lib/occasions";
 import type { ImageKind, PreviewLevel, StyleOption } from "@/lib/styles";
 
 /** A file we store: the bytes plus how to save and serve them. */
@@ -11,6 +12,8 @@ export type PrepareInput = {
   name: string;
   option: StyleOption;
   ageLabel: string;
+  /** Optional occasion; changes texts on the product (e.g. "BIRTHDAY EDITION"). */
+  occasion?: Occasion;
 };
 
 export type Price = {

@@ -2,15 +2,20 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { getOccasion, type Occasion } from "@/lib/occasions";
 import { CATEGORIES, POPULAR_PACK_IDS, PRESETS, type PackCategory } from "@/lib/presets";
 
-type PackTab = "popular" | PackCategory;
+/** "occasion": the chosen occasion's own packs, shown as the first tab. */
+type PackTab = "occasion" | "popular" | PackCategory;
 const PACK_TABS: { id: PackTab; label: string }[] = [{ id: "popular", label: "Popular" }, ...CATEGORIES];
 
-function packsInTab(tab: PackTab) {
+const byId = (id: string) => PRESETS.find((p) => p.id === id);
+
+function packsInTab(tab: PackTab, occasion?: Occasion) {
+  if (tab === "occasion") return (occasion?.packIds ?? []).map(byId).filter((p) => p !== undefined);
   return tab === "popular"
-    ? POPULAR_PACK_IDS.map((id) => PRESETS.find((p) => p.id === id)!).filter(Boolean)
-    : PRESETS.filter((p) => p.category === tab);
+    ? POPULAR_PACK_IDS.map(byId).filter((p) => p !== undefined)
+    : PRESETS.filter((p) => p.category === tab && !p.occasionOnly);
 }
 
 /** Tiles in the biggest tab, rounded up to full rows: every tab reserves this many slots,
@@ -45,6 +50,19 @@ export default function GeneratorForm() {
   /** Chosen pack id; "" means none (switching category clears it). Starts on the first pack. */
   const [preset, setPreset] = useState<string>(PRESETS[0].id);
   const [tab, setTab] = useState<PackTab>("popular");
+  /** Occasion picked on the pets page (?occasion=birthday): its packs come first, its texts go on the card. */
+  const [occasion, setOccasion] = useState<Occasion | undefined>(undefined);
+  useEffect(() => {
+    const found = getOccasion(new URLSearchParams(window.location.search).get("occasion"), "pet");
+    if (!found?.packIds?.length) return;
+    // Read after load (not during render) so the page can stay prerendered.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOccasion(found);
+    setTab("occasion");
+    setPreset(found.packIds[0]);
+  }, []);
+  const tabs: { id: PackTab; label: string }[] =
+    occasion?.packIds?.length ? [{ id: "occasion", label: `${occasion.emoji} ${occasion.tabLabel ?? occasion.label}` }, ...PACK_TABS] : PACK_TABS;
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -138,6 +156,7 @@ export default function GeneratorForm() {
     body.set("photo", photo);
     body.set("petName", petName.trim());
     body.set("preset", preset);
+    if (occasion) body.set("occasion", occasion.id);
     if (age.trim()) body.set("age", age.trim());
 
     setStep(0);
@@ -294,7 +313,7 @@ export default function GeneratorForm() {
 
         {/* Category tabs keep the list short: only one group of packs shows at a time. */}
         <div className="mb-3 grid grid-cols-3 gap-1.5" role="tablist" aria-label="Pack categories">
-          {PACK_TABS.map((t) => (
+          {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -316,7 +335,7 @@ export default function GeneratorForm() {
         </div>
 
         <div className="grid grid-cols-3 gap-2" role="tabpanel">
-          {packsInTab(tab).map((p) => (
+          {packsInTab(tab, occasion).map((p) => (
             <label
               key={p.id}
               className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-4 px-1 py-3 text-center text-xs font-bold transition ${
@@ -341,7 +360,7 @@ export default function GeneratorForm() {
             </label>
           ))}
           {/* Invisible placeholders keep smaller tabs as tall as the biggest one. */}
-          {Array.from({ length: PACK_SLOTS - packsInTab(tab).length }, (_, i) => (
+          {Array.from({ length: Math.max(0, PACK_SLOTS - packsInTab(tab, occasion).length) }, (_, i) => (
             <div key={`slot-${i}`} aria-hidden className="invisible flex flex-col items-center gap-1 rounded-xl border-4 px-1 py-3 text-xs font-bold">
               <span className="text-2xl">·</span>
               ·
