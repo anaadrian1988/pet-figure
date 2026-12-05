@@ -15,17 +15,28 @@ const STEPS = [
 ];
 
 /**
- * A glass glare across the hero, like light on a toy box window: a wide and a thin band that come
- * in from the left, cross the first letters of the headline and fade out at the shelf.
+ * Light coming in from the top left, like sunlight through a window: a wide beam and a thin one,
+ * narrow where they enter and wider as they fall, with soft edges. They cross the first letters of
+ * the headline and fade out towards the shelf.
+ *
+ * Every size is in fixed pixels and the beams hang off the first word, whose size is the same on
+ * every screen, so the light looks the same at any width.
  */
+const BEAM_FADE =
+  "[mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] bg-[linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.6)_28%,rgba(255,255,255,.4)_70%,rgba(255,255,255,0))]";
+
 function LightRay() {
   return (
     <span
-      className="pointer-events-none absolute left-[-6px] top-[-24px] md:left-[-30px] z-20 flex h-[380px] w-[clamp(90px,15vw,160px)] origin-top-left rotate-[25deg] justify-center gap-[9%] md:h-[470px]"
+      className="pointer-events-none absolute left-[2px] top-[-170px] z-20 block h-[640px] w-[260px] origin-top-left rotate-[25deg]"
       aria-hidden
     >
-      <span className="block w-[58%] rounded-full bg-[linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.6)_25%,rgba(255,255,255,.55)_70%,rgba(255,255,255,0))]" />
-      <span className="block w-[16%] rounded-full bg-[linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.6)_30%,rgba(255,255,255,.5)_75%,rgba(255,255,255,0))]" />
+      <span
+        className={`absolute left-0 top-0 block h-full w-[180px] [clip-path:polygon(40%_0,60%_0,100%_100%,0_100%)] ${BEAM_FADE}`}
+      />
+      <span
+        className={`absolute left-[196px] top-0 block h-full w-[48px] [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)] ${BEAM_FADE}`}
+      />
     </span>
   );
 }
