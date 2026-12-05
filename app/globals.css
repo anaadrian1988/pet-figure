@@ -18,6 +18,11 @@
   --font-display: var(--font-bungee);
 }
 
+/* Keep room for the scrollbar on every page, so short pages do not shift the header sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--cream);
   color: var(--ink);
