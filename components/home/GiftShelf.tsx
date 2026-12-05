@@ -156,27 +156,46 @@ function FramedPrint() {
   );
 }
 
-const ITEMS: { label: string; tilt: number; item: React.ReactNode }[] = [
-  { label: "Figure", tilt: -6, item: <FigureBox /> },
-  { label: "Storybook", tilt: 4, item: <Storybook /> },
-  { label: "Mug", tilt: -3, item: <Mug /> },
-  { label: "T-shirt", tilt: 5, item: <TShirt /> },
-  { label: "Keychain", tilt: -4, item: <Keychain /> },
-  { label: "Print", tilt: 3, item: <FramedPrint /> },
+/** A small sign at the end of the phone shelf, standing in for the items phones leave out. */
+function AndMore() {
+  return (
+    <div
+      style={{ width: u(58), aspectRatio: "3 / 4", border: border(), boxShadow: shadow, borderRadius: u(6), background: "#fff", transform: "rotate(3deg)", ...stack, gap: u(4) }}
+    >
+      <div style={{ width: u(26), aspectRatio: "1", borderRadius: 999, background: "var(--toy-red)", border: border(2), display: "grid", placeItems: "center" }}>
+        <Label size={14} color="#fff">+</Label>
+      </div>
+      <Label size={8}>AND<br />MORE</Label>
+    </div>
+  );
+}
+
+/**
+ * `phone`: whether the item shows on phones. Phones show four items and an "and more" sign, so the
+ * items are about half as big again; tablets and wider screens show all six.
+ */
+const ITEMS: { label: string; tilt: number; item: React.ReactNode; phone: "both" | "only" | "never" }[] = [
+  { label: "Figure", tilt: -6, item: <FigureBox />, phone: "both" },
+  { label: "Storybook", tilt: 4, item: <Storybook />, phone: "both" },
+  { label: "Mug", tilt: -3, item: <Mug />, phone: "both" },
+  { label: "T-shirt", tilt: 5, item: <TShirt />, phone: "both" },
+  { label: "Keychain", tilt: -4, item: <Keychain />, phone: "never" },
+  { label: "Print", tilt: 3, item: <FramedPrint />, phone: "never" },
+  { label: "More", tilt: -4, item: <AndMore />, phone: "only" },
 ];
+const SHOWN = { both: "flex", only: "flex sm:hidden", never: "hidden sm:flex" };
 
 export default function GiftShelf() {
   return (
     <section className="mx-auto mt-6 max-w-5xl px-4" aria-label="Gifts we make: figure, storybook, mug, T-shirt, keychain and print">
       <div
-        className="relative pb-[46px] [container-type:inline-size]"
-        // 620 units is the width of the six items plus the gaps between them.
-        style={{ "--u": "min(1.5px, calc(100cqw / 620))" } as CSSProperties}
+        // The width of the items plus the gaps between them, in units: 490 for the phone shelf, 620 for six items.
+        className="relative pb-[46px] [--u:min(1.5px,calc(100cqw/490))] [container-type:inline-size] sm:[--u:min(1.5px,calc(100cqw/620))]"
         aria-hidden
       >
         <div className="flex items-end justify-center" style={{ gap: u(18), paddingTop: u(20) }}>
-          {ITEMS.map(({ label, tilt, item }) => (
-            <div key={label} className="relative flex flex-none items-end">
+          {ITEMS.map(({ label, tilt, item, phone }) => (
+            <div key={label} className={`relative flex-none items-end ${SHOWN[phone]}`}>
               <div className={SOFT_SHADOW}>{item}</div>
               {/* The label hangs on a string under the shelf board, centred on its item. */}
               <div
@@ -184,7 +203,7 @@ export default function GiftShelf() {
                 style={{ transform: `translateX(-50%) rotate(${tilt}deg)`, transformOrigin: "center top" }}
               >
                 <div className="h-[9px] w-[1.5px] bg-ink" />
-                <div className="whitespace-nowrap rounded-[3px_3px_6px_6px] border-2 border-ink bg-toy-yellow px-[3px] text-[7.5px] font-black shadow-[2px_2px_0_#141414] sm:px-1.5 sm:py-px sm:text-[10px]">
+                <div className="whitespace-nowrap rounded-[3px_3px_6px_6px] border-2 border-ink bg-toy-yellow px-1 text-[9px] font-black shadow-[2px_2px_0_#141414] sm:px-1.5 sm:py-px sm:text-[10px]">
                   {label}
                 </div>
               </div>
