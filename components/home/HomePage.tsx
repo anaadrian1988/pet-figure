@@ -1,6 +1,5 @@
 import Link from "next/link";
 import GiftShelf from "@/components/home/GiftShelf";
-import LampLight from "@/components/home/LampLight";
 import { HumansIcon } from "@/components/home/ToyIcons";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -18,7 +17,7 @@ const STEPS = [
 /** The Unboxd home page: the shelf of gifts, who it is for, and how it works. */
 export default function HomePage() {
   return (
-    <main className="isolate flex flex-1 flex-col overflow-x-clip *:w-full">
+    <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
       <header className="mx-auto flex h-[70px] max-w-5xl items-center justify-between px-4">
         <Link href="/" className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
@@ -31,20 +30,19 @@ export default function HomePage() {
         </a>
       </header>
 
-      {/* The hero and the shelf share the lamp light. */}
-      <div className="relative">
-        <LampLight />
-        <section className="mx-auto max-w-5xl px-4 pt-[76px] text-center">
-          <h1 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05]">
-            Gifts worth unboxing
-            <br />
-            <span className="text-toy-red">for pets and their humans</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-lg text-ink/80">
-            Figures, storybooks, mugs and more, made from your photos. See a free preview first.
-          </p>
-        </section>
+      <section className="mx-auto max-w-5xl px-4 pt-4 text-center">
+        <h1 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05]">
+          Gifts worth unboxing
+          <br />
+          <span className="text-toy-red">for pets and their humans</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-md text-lg text-ink/80">
+          Figures, storybooks, mugs and more, made from your photos. See a free preview first.
+        </p>
+      </section>
 
+      {/* A small soft shadow under the shelf and its items. */}
+      <div className="[filter:drop-shadow(0_10px_8px_rgba(70,45,20,.4))]">
         <GiftShelf />
       </div>
 
