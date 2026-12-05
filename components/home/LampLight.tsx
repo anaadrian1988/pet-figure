@@ -16,9 +16,10 @@ import { useState } from "react";
  * The beam sits behind the text and items (the page's <main> is isolated), so they stay crisp;
  * the lamp and wire sit above, so the lamp can be clicked.
  */
-const GEOMETRY =
-  "mx-auto max-w-5xl px-4 [--lamp-x:34px] [--lean:10deg] [--beam-len:420px] sm:[--lamp-x:150px] sm:[--lean:15deg] sm:[--beam-len:430px] lg:[--lean:18deg] lg:[--beam-len:480px] " +
+const VARS =
+  "[--lamp-x:34px] [--lean:10deg] [--beam-len:420px] sm:[--lamp-x:150px] sm:[--lean:15deg] sm:[--beam-len:430px] lg:[--lean:18deg] lg:[--beam-len:480px] " +
   "[--mouth-x:calc(var(--lamp-x)+34px*sin(var(--lean)))] [--mouth-y:calc(22px+34px*cos(var(--lean)))]";
+const GEOMETRY = `mx-auto max-w-5xl px-4 ${VARS}`;
 
 /** The lamp's light: white, at a given strength. */
 const light = (a: number) => `rgba(255,255,255,${a})`;
@@ -44,12 +45,17 @@ export default function LampLight() {
 
   return (
     <>
-      {/* The room is a touch dimmer around the lamp, so its white light shows on the cream page.
-          It covers the header and hero and fades back to the page's cream by the shelf. */}
+      {/* The room is a touch dimmer around the lamp, so its white light shows on the cream page: a soft
+          oval around the beam, fading back to the page's cream, so the far right of wide screens stays
+          plain. It spans the full page width; its middle is the beam's, measured from the page edge
+          (the hero's content starts at the 1024px column's left edge plus 16px of padding). */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 bottom-0 top-[-70px] -z-10 transition-opacity duration-500 ${on ? "opacity-100" : "opacity-0"}`}
-        style={{ background: "linear-gradient(#f3e4c9, #f3e4c9 55%, rgba(243,228,201,0))" }}
+        className={`pointer-events-none absolute inset-x-0 bottom-0 top-[-70px] -z-10 transition-opacity duration-500 ${VARS} ${on ? "opacity-100" : "opacity-0"}`}
+        style={{
+          background:
+            "radial-gradient(ellipse 740px 400px at calc(max(0px, (100% - 1024px) / 2) + 16px + var(--mouth-x) + 110px) 200px, #f4e8d3 40%, rgba(244,232,211,0))",
+        }}
       />
 
       {/* The light: behind everything, fading out when the lamp is off. */}
