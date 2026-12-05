@@ -33,7 +33,7 @@ function LightRay() {
 /** The Unboxd home page: the shelf of gifts, who it is for, and how it works. */
 export default function HomePage() {
   return (
-    <main className="flex-1 overflow-x-clip">
+    <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <Link href="/" className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
