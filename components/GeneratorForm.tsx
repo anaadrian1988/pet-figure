@@ -17,6 +17,8 @@ function packsInTab(tab: PackTab) {
 
 /** Tiles in the biggest tab, rounded up to full rows: every tab reserves this many slots,
  * so the pack area keeps the same height and nothing below it moves when switching tabs. */
+/** The category tabs in rows of three. */
+const TAB_ROWS = Array.from({ length: Math.ceil(PACK_TABS.length / 3) }, (_, i) => PACK_TABS.slice(i * 3, i * 3 + 3));
 const PACK_SLOTS = Math.ceil(Math.max(...PACK_TABS.map((t) => packsInTab(t.id).length)) / 3) * 3;
 import PhotoFramer, { cropToFile, DEFAULT_FRAMING, type Framing } from "@/components/PhotoFramer";
 import { rememberFigure } from "@/lib/myFigures";
@@ -294,26 +296,32 @@ export default function GeneratorForm() {
       <fieldset className="mt-6">
         <legend className="mb-2 font-display text-sm">3 · Accessory pack</legend>
 
-        {/* Category tabs keep the list short: only one group of packs shows at a time. */}
-        <div className="mb-3 grid grid-cols-3 gap-1.5" role="tablist" aria-label="Pack categories">
-          {PACK_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => {
-                // Switching category clears the pick, so only a pack visible in this tab can be selected.
-                if (t.id !== tab) setPreset("");
-                setTab(t.id);
-                setError(null);
-              }}
-              className={`truncate rounded-full border-2 px-0.5 py-1 text-center text-[10px] font-bold tracking-tight transition min-[375px]:px-1 min-[375px]:text-[11px] min-[375px]:tracking-normal lg:px-2 lg:text-xs ${
-                tab === t.id ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink/60"
-              }`}
-            >
-              {t.label}
-            </button>
+        {/* Category tabs keep the list short: only one group of packs shows at a time. Three rows of
+            three, every row the full width so the edges line up; inside a row each pill grows from
+            its name's width, so long names (Music & Sport) take room from short ones (Jobs, Love). */}
+        <div className="mb-3 flex flex-col gap-1.5" role="tablist" aria-label="Pack categories">
+          {TAB_ROWS.map((row, r) => (
+            <div key={r} className="flex gap-1.5">
+              {row.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  onClick={() => {
+                    // Switching category clears the pick, so only a pack visible in this tab can be selected.
+                    if (t.id !== tab) setPreset("");
+                    setTab(t.id);
+                    setError(null);
+                  }}
+                  className={`flex-auto whitespace-nowrap rounded-full border-2 px-1 py-1 text-center text-xs font-bold transition ${
+                    tab === t.id ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink/60"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
 
