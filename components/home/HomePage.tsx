@@ -41,10 +41,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* A small soft shadow under the shelf and its items. */}
-      <div className="[filter:drop-shadow(0_10px_8px_rgba(70,45,20,.4))]">
-        <GiftShelf />
-      </div>
+      <GiftShelf />
 
       <section id="who" className="mx-auto max-w-5xl scroll-mt-4 px-4 pt-11">
         <h2 className="text-center font-display text-2xl md:text-3xl">Who is it for?</h2>

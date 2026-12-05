@@ -15,6 +15,8 @@ const INK = "#141414";
 const u = (n: number) => `calc(var(--u) * ${n})`;
 const border = (n = 3) => `${u(n)} solid ${INK}`;
 const shadow = `${u(3)} ${u(3)} 0 ${INK}`;
+/** The soft shadow the items and the board cast straight down (not the hanging labels). */
+const SOFT_SHADOW = "[filter:drop-shadow(0_10px_8px_rgba(70,45,20,.4))]";
 
 function Label({ size, color = INK, shadowed, children }: { size: number; color?: string; shadowed?: boolean; children: React.ReactNode }) {
   return (
@@ -175,7 +177,7 @@ export default function GiftShelf() {
         <div className="flex items-end justify-center" style={{ gap: u(18), paddingTop: u(20) }}>
           {ITEMS.map(({ label, tilt, item }) => (
             <div key={label} className="relative flex flex-none items-end">
-              {item}
+              <div className={SOFT_SHADOW}>{item}</div>
               {/* The label hangs on a string under the shelf board, centred on its item. */}
               <div
                 className="absolute left-1/2 top-[calc(100%+21px)] flex flex-col items-center"
@@ -192,7 +194,7 @@ export default function GiftShelf() {
 
         {/* The oak board, with a bracket under each end. */}
         <div
-          className="relative h-[18px] rounded-[3px] border-[3px] border-ink shadow-[0_5px_0_#141414]"
+          className={`relative h-[18px] rounded-[3px] border-[3px] border-ink shadow-[0_5px_0_#141414] ${SOFT_SHADOW}`}
           style={{ background: "repeating-linear-gradient(90deg,#c98a4b 0 26px,#bf7f40 26px 30px,#cf9457 30px 58px)" }}
         >
           <div className="absolute left-[10%] top-[15px] h-4 w-3.5 bg-ink [clip-path:polygon(0_0,100%_0,0_100%)]" />
