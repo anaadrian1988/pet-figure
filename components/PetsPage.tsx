@@ -29,7 +29,7 @@ function FigureThumb() {
 /** The pet page: the styles we can make. */
 export default function PetsPage() {
   return (
-    <main className="flex-1">
+    <main className="flex flex-1 flex-col *:w-full">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <Link href="/" className="font-display text-xl">
           Pet<span className="text-toy-red">Figure</span>

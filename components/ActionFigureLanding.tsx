@@ -51,7 +51,7 @@ const FAQ = [
  */
 export default function ActionFigureLanding() {
   return (
-    <main className="flex-1 pb-24 sm:pb-0">
+    <main className="flex flex-1 flex-col pb-24 *:w-full sm:pb-0">
       {/* Top bar */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <span className="font-display text-xl">

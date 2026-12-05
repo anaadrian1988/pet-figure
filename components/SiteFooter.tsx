@@ -61,52 +61,57 @@ const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 2px - ${CAT_SINK}px
  * links and the ANPC badge on the left. On phones everything stacks in the centre.
  */
 export default function SiteFooter() {
+  // The page's <main> is a flex column: the spacer keeps at least 56px above the footer, and
+  // mt-auto pushes the footer to the bottom of the screen when the page is shorter than it.
   return (
-    <footer className="relative mt-14 border-t-2 border-ink">
-      {/* Animated cat; visitors who prefer reduced motion get a still copy. */}
-      <picture>
-        <source srcSet="/cat-playing-still.svg" media="(prefers-reduced-motion: reduce)" />
-        <img
-          src="/cat-playing.svg"
-          alt=""
-          aria-hidden
-          width={195}
-          height={CAT_HEIGHT}
-          className={`pointer-events-none absolute ${CAT_POSITION} w-auto`}
-          style={CAT_STYLE}
-        />
-      </picture>
-      <CatBubble className={CAT_POSITION} style={CAT_STYLE} />
+    <>
+      <div aria-hidden className="h-14 shrink-0" />
+      <footer className="relative mt-auto border-t-2 border-ink">
+        {/* Animated cat; visitors who prefer reduced motion get a still copy. */}
+        <picture>
+          <source srcSet="/cat-playing-still.svg" media="(prefers-reduced-motion: reduce)" />
+          <img
+            src="/cat-playing.svg"
+            alt=""
+            aria-hidden
+            width={195}
+            height={CAT_HEIGHT}
+            className={`pointer-events-none absolute ${CAT_POSITION} w-auto`}
+            style={CAT_STYLE}
+          />
+        </picture>
+        <CatBubble className={CAT_POSITION} style={CAT_STYLE} />
 
-      <div className="mx-auto flex max-w-5xl flex-col-reverse items-center gap-[18px] px-4 py-[26px] text-center md:flex-row md:justify-between md:gap-4 md:text-left">
-        <div>
-          <p className="text-sm font-semibold text-ink/85">© {OWNER} · Made with 🐾</p>
-          <nav className="mt-1.5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink/60 md:justify-start">
-            <Link href="/terms" className="hover:underline">Terms</Link>
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-            <Link href="/refunds" className="hover:underline">Refunds</Link>
-            <Link href="/contact" className="hover:underline">Contact</Link>
-          </nav>
-          {/* Required for Romanian traders by ANPC (Order 449/2022): official SAL pictogram, linking to ANPC. */}
-          <a href="https://www.anpc.ro/sal" target="_blank" rel="noopener noreferrer" className="mt-3.5 inline-block">
-            <Image src="/anpc-sal.svg" alt="ANPC: Soluționarea alternativă a litigiilor" width={202} height={50} />
-          </a>
-        </div>
-
-        <div className="flex gap-2.5">
-          {SOCIAL_LINKS.map((s) => (
-            <a
-              key={s.name}
-              href={s.href || "#"}
-              {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              aria-label={s.name}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white shadow-[2px_2px_0_#141414] transition-transform hover:-translate-y-0.5"
-            >
-              {s.icon}
+        <div className="mx-auto flex max-w-5xl flex-col-reverse items-center gap-[18px] px-4 py-[26px] text-center md:flex-row md:justify-between md:gap-4 md:text-left">
+          <div>
+            <p className="text-sm font-semibold text-ink/85">© {OWNER} · Made with 🐾</p>
+            <nav className="mt-1.5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink/60 md:justify-start">
+              <Link href="/terms" className="hover:underline">Terms</Link>
+              <Link href="/privacy" className="hover:underline">Privacy</Link>
+              <Link href="/refunds" className="hover:underline">Refunds</Link>
+              <Link href="/contact" className="hover:underline">Contact</Link>
+            </nav>
+            {/* Required for Romanian traders by ANPC (Order 449/2022): official SAL pictogram, linking to ANPC. */}
+            <a href="https://www.anpc.ro/sal" target="_blank" rel="noopener noreferrer" className="mt-3.5 inline-block">
+              <Image src="/anpc-sal.svg" alt="ANPC: Soluționarea alternativă a litigiilor" width={202} height={50} />
             </a>
-          ))}
+          </div>
+
+          <div className="flex gap-2.5">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.name}
+                href={s.href || "#"}
+                {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                aria-label={s.name}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white shadow-[2px_2px_0_#141414] transition-transform hover:-translate-y-0.5"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }
