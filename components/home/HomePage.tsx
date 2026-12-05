@@ -15,36 +15,75 @@ const STEPS = [
 ];
 
 /**
- * Light coming in from the top left, like sunlight through a window: a wide beam and a thin one,
- * narrow where they enter and wider as they fall, with soft edges. They cross the first letters of
- * the headline and fade out towards the shelf.
+ * A dome pendant lamp hanging on the left, its wire tied to the "D" of the logo. It tilts towards
+ * the shelf and shines a soft cone of light down onto it, as if someone is checking the shelf.
+ * The logo has a fixed size, so the knot always sits under the "D".
  *
- * Every size is in fixed pixels and the beams hang off the first word, whose size is the same on
- * every screen, so the light looks the same at any width.
+ * `--lamp-x` is where the lamp hangs, from the left of the hero's content: tucked in on the left on
+ * phones, a little further in on wider screens. The light sits behind the text and items (the
+ * page's <main> is isolated), so they stay crisp.
  */
-const BEAM_FADE =
-  "[mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] bg-[linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.6)_28%,rgba(255,255,255,.4)_70%,rgba(255,255,255,0))]";
-
-function LightRay() {
+function LampLight() {
   return (
-    <span
-      className="pointer-events-none absolute left-[2px] top-[-170px] z-20 block h-[640px] w-[260px] origin-top-left rotate-[25deg]"
+    <div
       aria-hidden
+      className="pointer-events-none absolute inset-x-0 bottom-[60px] top-0 -z-10 mx-auto max-w-5xl px-4 [--lamp-x:34px] sm:[--lamp-x:150px]"
     >
-      <span
-        className={`absolute left-0 top-0 block h-full w-[180px] [clip-path:polygon(40%_0,60%_0,100%_100%,0_100%)] ${BEAM_FADE}`}
-      />
-      <span
-        className={`absolute left-[196px] top-0 block h-full w-[48px] [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)] ${BEAM_FADE}`}
-      />
-    </span>
+      <div className="relative h-full">
+        {/* The wire, from a knot under the "D" down to the lamp: towards the left on phones, the right on wider screens. */}
+        <svg className="absolute left-0 top-[-26px] overflow-visible sm:hidden" width="90" height="50" viewBox="0 0 90 50">
+          <path d="M82 2 C 80 34, 40 14, 34 26 V 48" fill="none" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="82" cy="2" r="3" fill="#141414" />
+        </svg>
+        <svg className="absolute left-0 top-[-26px] hidden overflow-visible sm:block" width="160" height="50" viewBox="0 0 160 50">
+          <path d="M82 2 C 92 40, 140 18, 150 24 V 48" fill="none" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="82" cy="2" r="3" fill="#141414" />
+        </svg>
+        {/* A warm glow where the light leaves the shade. */}
+        <div
+          className="absolute top-[14px] h-[90px] w-[130px] -translate-x-1/2"
+          style={{ left: "calc(var(--lamp-x) + 16px)", background: "radial-gradient(closest-side at 50% 45%, rgba(255,236,170,.95), rgba(255,243,205,.55) 55%, rgba(255,247,222,0))" }}
+        />
+        {/* The cone of light, as wide as the shade's mouth where it starts, fanning out over the whole shelf. */}
+        <div className="absolute inset-x-0 bottom-0 top-[44px] blur-[5px]">
+          <div
+            className="h-full"
+            style={{
+              clipPath: "polygon(calc(var(--lamp-x) - 2px) 0, calc(var(--lamp-x) + 34px) 0, 97% 100%, 3% 100%)",
+              background: "linear-gradient(rgba(255,240,185,1), rgba(255,252,236,.9) 18%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.2))",
+            }}
+          />
+        </div>
+        {/* The lamp, tilted towards the shelf: a socket, a red dome shade, the dark inside of its rim and the bulb. */}
+        <svg
+          className="absolute top-[22px] -translate-x-1/2 rotate-[-28deg] [transform-origin:50%_0]"
+          style={{ left: "var(--lamp-x)" }}
+          width="50"
+          height="46"
+          viewBox="0 0 60 55"
+        >
+          <rect x="25" y="1.5" width="10" height="9" rx="2" fill="#141414" />
+          <path
+            d="M6 41 C 6 22, 16 10, 30 10 C 44 10, 54 22, 54 41 Z"
+            fill="color-mix(in srgb, var(--toy-red) 72%, #fff6e5)"
+            stroke="#141414"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M15 33 C 15 24, 19 18, 25 16" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="30" cy="44" r="7" fill="#fff8d6" stroke="#141414" strokeWidth="2.5" />
+          <ellipse cx="30" cy="41" rx="24" ry="4.5" fill="#7a2c24" stroke="#141414" strokeWidth="3" />
+          <path d="M23 43.5 A 7 7 0 0 0 37 43.5" fill="#fff8d6" stroke="#141414" strokeWidth="2.5" />
+        </svg>
+      </div>
+    </div>
   );
 }
 
 /** The Unboxd home page: the shelf of gifts, who it is for, and how it works. */
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
+    <main className="isolate flex flex-1 flex-col overflow-x-clip *:w-full">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <Link href="/" className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
@@ -57,23 +96,22 @@ export default function HomePage() {
         </a>
       </header>
 
-      <section className="mx-auto max-w-5xl px-4 pt-4 text-center">
-        <h1 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05]">
-          {/* The ray hangs off the first word, so it starts at the first letters on every screen size. */}
-          <span className="relative">
-            <LightRay />
-            Gifts
-          </span>{" "}
-          worth unboxing
-          <br />
-          <span className="text-toy-red">for pets and their humans</span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-md text-lg text-ink/80">
-          Figures, storybooks, mugs and more, made from your photos. See a free preview first.
-        </p>
-      </section>
+      {/* The hero and the shelf share the lamp light. */}
+      <div className="relative">
+        <LampLight />
+        <section className="mx-auto max-w-5xl px-4 pt-[76px] text-center">
+          <h1 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05]">
+            Gifts worth unboxing
+            <br />
+            <span className="text-toy-red">for pets and their humans</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-lg text-ink/80">
+            Figures, storybooks, mugs and more, made from your photos. See a free preview first.
+          </p>
+        </section>
 
-      <GiftShelf />
+        <GiftShelf />
+      </div>
 
       <section id="who" className="mx-auto max-w-5xl scroll-mt-4 px-4 pt-11">
         <h2 className="text-center font-display text-2xl md:text-3xl">Who is it for?</h2>
