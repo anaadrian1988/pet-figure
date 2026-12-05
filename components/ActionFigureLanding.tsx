@@ -47,8 +47,7 @@ const FAQ = [
 ];
 
 /**
- * The pet action-figure landing page with the generator form. Shown at /pets/action-figure and,
- * until the new general home page is ready, also at /.
+ * The pet action-figure landing page with the generator form. Shown at /pets/action-figure.
  */
 export default function ActionFigureLanding() {
   return (

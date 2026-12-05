@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CatBubble from "@/components/CatBubble";
 import { LEGAL } from "@/lib/legal";
 
 /** Social profiles shown as icons in the footer. Paste each profile link into `href`. */
@@ -46,14 +47,17 @@ const SOCIAL_LINKS: { name: string; href: string; icon: React.ReactNode }[] = [
 ];
 
 /** Until the company is registered, the footer shows the brand name instead of a placeholder. */
-const OWNER = LEGAL.companyName.startsWith("[") ? "PetFigure" : LEGAL.companyName;
+const OWNER = LEGAL.companyName.startsWith("[") ? "Unboxd" : LEGAL.companyName;
 
 /** The playing cat (1070x456 artwork) rests on the footer line; its resting line is at y=387. */
 const CAT_HEIGHT = 83;
 const CAT_SINK = Math.round(((456 - 387) / 456) * CAT_HEIGHT);
+/** Where the cat sits: shared by the image and the button that shows her speech bubble. */
+const CAT_POSITION = "right-[max(0px,calc(50%-32rem-12px))]";
+const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 2px - ${CAT_SINK}px)` };
 
 /**
- * Site footer: a playing cat on the line above the social icons (right); the © line, the legal
+ * Site footer: a playing cat on the line above the social icons (right), with a speech bubble on hover or tap; the © line, the legal
  * links and the ANPC badge on the left. On phones everything stacks in the centre.
  */
 export default function SiteFooter() {
@@ -68,10 +72,11 @@ export default function SiteFooter() {
           aria-hidden
           width={195}
           height={CAT_HEIGHT}
-          className="pointer-events-none absolute right-[max(0px,calc(50%-32rem-12px))] w-auto"
-          style={{ height: CAT_HEIGHT, bottom: `calc(100% + 2px - ${CAT_SINK}px)` }}
+          className={`pointer-events-none absolute ${CAT_POSITION} w-auto`}
+          style={CAT_STYLE}
         />
       </picture>
+      <CatBubble className={CAT_POSITION} style={CAT_STYLE} />
 
       <div className="mx-auto flex max-w-5xl flex-col-reverse items-center gap-[18px] px-4 py-[26px] text-center md:flex-row md:justify-between md:gap-4 md:text-left">
         <div>
