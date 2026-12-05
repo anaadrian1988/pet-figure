@@ -174,16 +174,35 @@ function AndMore() {
  * `phone`: whether the item shows on phones. Phones show four items and an "and more" sign, so the
  * items are about half as big again; tablets and wider screens show all six.
  */
-const ITEMS: { label: string; tilt: number; item: React.ReactNode; phone: "both" | "only" | "never" }[] = [
-  { label: "Figure", tilt: -6, item: <FigureBox />, phone: "both" },
+const ITEMS: { label: string; tilt: number; item: React.ReactNode; phone: "both" | "only" | "never"; bracket?: "after" | "before" }[] = [
+  { label: "Figure", tilt: -6, item: <FigureBox />, phone: "both", bracket: "after" },
   { label: "Storybook", tilt: 4, item: <Storybook />, phone: "both" },
   { label: "Mug", tilt: -3, item: <Mug />, phone: "both" },
   { label: "T-shirt", tilt: 5, item: <TShirt />, phone: "both" },
   { label: "Keychain", tilt: -4, item: <Keychain />, phone: "never" },
-  { label: "Print", tilt: 3, item: <FramedPrint />, phone: "never" },
-  { label: "More", tilt: -4, item: <AndMore />, phone: "only" },
+  { label: "Print", tilt: 3, item: <FramedPrint />, phone: "never", bracket: "before" },
+  { label: "More", tilt: -4, item: <AndMore />, phone: "only", bracket: "before" },
 ];
 const SHOWN = { both: "flex", only: "flex sm:hidden", never: "hidden sm:flex" };
+
+/**
+ * A bracket under the shelf board, in the middle of the gap between the first two items (`after`
+ * the first) or the last two (`before` the last), so it always falls between two labels at any
+ * screen size. The same black wedge as before, flat against the board.
+ */
+function Bracket({ side }: { side: "after" | "before" }) {
+  const gapMiddle = `calc(100% + ${u(9)} - 5px)`;
+  return (
+    <div
+      className="absolute top-[calc(100%+18px)] h-3 w-2.5 bg-ink"
+      style={
+        side === "after"
+          ? { left: gapMiddle, clipPath: "polygon(0 0, 100% 0, 0 100%)" }
+          : { right: gapMiddle, clipPath: "polygon(0 0, 100% 0, 100% 100%)" }
+      }
+    />
+  );
+}
 
 export default function GiftShelf() {
   return (
@@ -194,12 +213,13 @@ export default function GiftShelf() {
         aria-hidden
       >
         <div className="flex items-end justify-center" style={{ gap: u(18), paddingTop: u(20) }}>
-          {ITEMS.map(({ label, tilt, item, phone }) => (
+          {ITEMS.map(({ label, tilt, item, phone, bracket }) => (
             <div key={label} className={`relative flex-none items-end ${SHOWN[phone]}`}>
               <div className={SOFT_SHADOW}>{item}</div>
+              {bracket && <Bracket side={bracket} />}
               {/* The label hangs on a string under the shelf board, centred on its item. */}
               <div
-                className="absolute left-1/2 top-[calc(100%+21px)] flex flex-col items-center"
+                className="absolute left-1/2 top-[calc(100%+24px)] flex flex-col items-center"
                 style={{ transform: `translateX(-50%) rotate(${tilt}deg)`, transformOrigin: "center top" }}
               >
                 <div className="h-[9px] w-[1.5px] bg-ink" />
@@ -211,14 +231,11 @@ export default function GiftShelf() {
           ))}
         </div>
 
-        {/* The oak board, with a bracket under each end. */}
+        {/* The oak board (its brackets hang from the items above, see Bracket). */}
         <div
           className={`relative h-[18px] rounded-[3px] border-[3px] border-ink shadow-[0_5px_0_#141414] ${SOFT_SHADOW}`}
           style={{ background: "repeating-linear-gradient(90deg,#c98a4b 0 26px,#bf7f40 26px 30px,#cf9457 30px 58px)" }}
-        >
-          <div className="absolute left-[10%] top-[15px] h-4 w-3.5 bg-ink [clip-path:polygon(0_0,100%_0,0_100%)]" />
-          <div className="absolute right-[10%] top-[15px] h-4 w-3.5 bg-ink [clip-path:polygon(0_0,100%_0,100%_100%)]" />
-        </div>
+        />
       </div>
     </section>
   );
