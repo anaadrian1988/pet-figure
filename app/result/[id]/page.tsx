@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/result/[id]">): P
 export default function ResultPage(props: PageProps<"/result/[id]">) {
   return (
     <main className="flex-1">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <header className="mx-auto flex h-[70px] max-w-5xl items-center justify-between px-4">
         <Link href="/" className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
         </Link>

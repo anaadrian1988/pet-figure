@@ -84,7 +84,7 @@ function LampLight() {
 export default function HomePage() {
   return (
     <main className="isolate flex flex-1 flex-col overflow-x-clip *:w-full">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <header className="mx-auto flex h-[70px] max-w-5xl items-center justify-between px-4">
         <Link href="/" className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
         </Link>

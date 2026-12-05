@@ -53,7 +53,7 @@ export default function ActionFigureLanding() {
   return (
     <main className="flex flex-1 flex-col pb-24 *:w-full sm:pb-0">
       {/* Top bar */}
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <header className="mx-auto flex h-[70px] max-w-5xl items-center justify-between px-4">
         <span className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
         </span>
