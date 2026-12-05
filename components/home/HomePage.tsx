@@ -4,13 +4,13 @@ import { HumansIcon } from "@/components/home/ToyIcons";
 import SiteFooter from "@/components/SiteFooter";
 
 const STEPS = [
-  { emoji: "📸", title: "Add your photos", body: "One clear photo, or a few for before-and-after and family gifts." },
+  { emoji: "📸", title: "Add your photos", body: "Any photo works, as long as nobody is mid-zoomies." },
   { emoji: "🎨", title: "Pick a style", body: "Action figure, storybook, portrait and more." },
   { emoji: "🎁", title: "See a free preview", body: "Your design in about 30 seconds. No sign-up, nothing to pay." },
   {
     emoji: "🚚",
     title: "Digital or printed",
-    body: "Download it instantly, or get it printed on a mug, T-shirt, keychain, book or frame and delivered to your door.",
+    body: "Download it instantly, or have it printed on a gift and delivered to your door.",
   },
 ];
 
