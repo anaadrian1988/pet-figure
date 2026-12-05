@@ -9,6 +9,9 @@ export const digitalCard: Product = {
   label: "HD figure (PNG)",
   kind: "digital",
   accepts: ["card"],
+  // The card layout is drawn with sharp on the style's image: no extra API cost.
+  previewLevel: 2,
+  afterPaymentCostCents: 0,
   price: { amount: PRICE_AMOUNT, currency: PRICE_CURRENCY, label: PRICE_LABEL },
 
   async prepare({ art, name, option, ageLabel }) {

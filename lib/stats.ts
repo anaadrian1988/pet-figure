@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { Redis } from "@upstash/redis";
+import { readSpend, type FeatureSpend } from "@/lib/guard";
 import { PRICE_AMOUNT, PRICE_CURRENCY } from "@/lib/price";
 import { supabaseAdmin } from "@/lib/supabase";
 
@@ -17,6 +18,8 @@ export type DayStats = {
   conversion: string;
   /** Busiest visitors (by IP) that day, most previews first. */
   sources: SourceStats[];
+  /** Estimated API spend per feature that day (from the guard). */
+  spend: FeatureSpend[];
 };
 
 /** Shortens an IP for display: 86.124.122.25 → 86.124.122.x. */
@@ -56,10 +59,14 @@ export async function getDayStats(day: string): Promise<DayStats> {
   const end = new Date(Date.parse(start) + 24 * 60 * 60 * 1000).toISOString();
   const supabase = supabaseAdmin();
 
-  const [made, sold, labels] = await Promise.all([
+  const [made, sold, labels, spend] = await Promise.all([
     supabase.from("generations").select("ip_hash, is_paid").gte("created_at", start).lt("created_at", end),
     supabase.from("generations").select("id", { count: "exact", head: true }).gte("paid_at", start).lt("paid_at", end),
     labelsForDay(day),
+    readSpend(day).catch((err) => {
+      console.error("[stats] could not read API spend", err);
+      return [] as FeatureSpend[];
+    }),
   ]);
   if (made.error) throw made.error;
   if (sold.error) throw sold.error;
@@ -84,5 +91,6 @@ export async function getDayStats(day: string): Promise<DayStats> {
     revenue: money.format((sales * PRICE_AMOUNT) / 100),
     conversion: previews ? `${((sales / previews) * 100).toFixed(1)}%` : "n/a",
     sources: [...bySource.values()].sort((a, b) => b.previews - a.previews).slice(0, 10),
+    spend,
   };
 }

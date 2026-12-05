@@ -8,6 +8,10 @@ export const petFigure: Style<AccessoryPack> = {
   recipients: ["pet"],
   inputs: ["photo", "name", "age"],
   produces: "card",
+  // One personal preview per try; fal charges about 0.9 cents per 896x1152 image.
+  previewLevel: 1,
+  costCents: 1,
+  freeTries: 1,
   model: process.env.FAL_MODEL_ID ?? "blackforestlabs/flux-3/klein/edit-image",
   imageSize: { width: 896, height: 1152 },
   options: PRESETS,

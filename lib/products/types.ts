@@ -1,4 +1,4 @@
-import type { ImageKind, StyleOption } from "@/lib/styles";
+import type { ImageKind, PreviewLevel, StyleOption } from "@/lib/styles";
 
 /** A file we store: the bytes plus how to save and serve them. */
 export type PreparedFile = { data: Buffer; contentType: string; ext: string };
@@ -30,6 +30,10 @@ export type Product = {
   kind: "digital" | "printed";
   /** Image kinds this product can be made from. */
   accepts: readonly ImageKind[];
+  /** How the product is shown before purchase (see PreviewLevel); 0 or 2 cost nothing. */
+  previewLevel: PreviewLevel;
+  /** Estimated paid-API cost in cents to make the product after payment (0 if sharp only). */
+  afterPaymentCostCents: number;
   price: Price;
   /** Builds the clean file the buyer gets and the watermarked preview shown before buying. */
   prepare(input: PrepareInput): Promise<{ full: PreparedFile; preview: PreparedFile }>;

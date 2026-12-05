@@ -1,7 +1,7 @@
 import { petFigure } from "./petFigure";
 import type { Style } from "./types";
 
-export type { ImageKind, OptionGroup, Recipient, Style, StyleInput, StyleOption } from "./types";
+export type { ImageKind, OptionGroup, PreviewLevel, Recipient, Style, StyleInput, StyleOption } from "./types";
 
 /** Every art style on the site. To add one, create a file next to petFigure.ts and list it here. */
 export const STYLES: readonly Style[] = [petFigure];
