@@ -364,7 +364,7 @@ export const PRESETS: AccessoryPack[] = [
     emoji: "🏡",
     category: "seasonal",
     tagline: "Welcome Home",
-    scene: "a cheerful front porch with a welcome mat, flowers and bunting",
+    scene: "a cheerful front porch with potted flowers and bunting",
     prompt: "wearing a smart little bow tie, holding a tiny house key, with a mini cosy house beside it",
     occasionOnly: true,
   },
