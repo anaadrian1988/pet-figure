@@ -1,9 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { fal } from "@fal-ai/client";
-import { after } from "next/server";
-import { checkCapAlerts } from "@/lib/alerts";
+import { clientIp, FREE_TRIES_PER_DAY, guardedCall } from "@/lib/guard";
 import { getProduct } from "@/lib/products";
-import { clientIp, releaseGeneration, reserveGeneration } from "@/lib/rateLimit";
 import { getStyle } from "@/lib/styles";
 import { HD_BUCKET, PREVIEW_BUCKET, supabaseAdmin } from "@/lib/supabase";
 
@@ -11,10 +8,6 @@ export const maxDuration = 120;
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
-
-fal.config({ credentials: process.env.FAL_KEY });
-
-type FalImageOutput = { images: { url: string }[]; has_nsfw_concepts?: boolean[] };
 
 function bad(status: number, error: string, extra?: Record<string, unknown>) {
   return Response.json({ error, ...extra }, { status });
@@ -45,51 +38,27 @@ export async function POST(request: Request) {
   if (!style || !product || !product.accepts.includes(style.produces)) return bad(400, "That style isn't available.");
   if (!preset) return bad(400, "Pick an accessory pack.");
 
-  // 2. Rate limit: 2 generations per IP per day.
+  // 2 + 3. Generate through the guard: free tries per visitor, today's free budget (grows with
+  //        sales), the hard daily ceiling, alerts, and the fal safety checker.
   const ip = clientIp(request.headers);
-  let reserved = false;
+  let refundTry: (() => Promise<void>) | null = null;
   try {
-    const rl = await reserveGeneration(ip);
-    if (!rl.allowed) {
-      if (rl.reason === "global") {
-        console.warn("[generate] site-wide daily cap reached");
-        const { cap, salesToday } = rl;
-        after(() => checkCapAlerts(cap, cap, salesToday, true));
-        return bad(503, "We're very busy today and have paused new previews. Please try again tomorrow!");
+    const generated = await guardedCall(
+      { kind: "free", feature: style.id, ip, costCents: style.costCents, tries: style.freeTries },
+      (p) => p.fal.editImage({ model: style.model, prompt: style.buildPrompt(preset), photo, imageSize: style.imageSize }),
+    );
+    if (!generated.ok) {
+      switch (generated.reason) {
+        case "tries":
+          return bad(429, `You've used your ${FREE_TRIES_PER_DAY} free figures for today. Come back tomorrow!`, { remaining: 0 });
+        case "unsafe":
+          return bad(422, "We couldn't use that photo. Try a different one of your pet.");
+        default:
+          return bad(503, "We're very busy today and have paused new previews. Please try again tomorrow!");
       }
-      return bad(429, "You've used your 2 free figures for today. Come back tomorrow!", { remaining: 0 });
     }
-    reserved = true;
-    // Email the owner at 80% / 100% of the daily cap (once per level per day), after responding.
-    const { globalUsed, cap, salesToday } = rl;
-    after(() => checkCapAlerts(globalUsed, cap, salesToday, false));
-
-    // 3. Generate with fal.
-    const photoUrl = await fal.storage.upload(photo);
-    const result = await fal.subscribe(style.model, {
-      input: {
-        prompt: style.buildPrompt(preset),
-        image_urls: [photoUrl],
-        image_size: style.imageSize,
-        output_format: "png",
-        num_images: 1,
-        enable_safety_checker: true,
-        // Use our prompt as written; fal would otherwise rewrite it.
-        enable_prompt_expansion: false,
-      },
-    });
-    const output = result.data as FalImageOutput;
-    const imageUrl = output.images?.[0]?.url;
-    if (!imageUrl) throw new Error("fal returned no image");
-    if (output.has_nsfw_concepts?.[0]) {
-      await releaseGeneration(ip);
-      reserved = false;
-      return bad(422, "We couldn't use that photo. Try a different one of your pet.");
-    }
-
-    const res = await fetch(imageUrl);
-    if (!res.ok) throw new Error(`Failed to download generated image: ${res.status}`);
-    const raw = Buffer.from(await res.arrayBuffer());
+    refundTry = generated.refundTry;
+    const raw = generated.value;
 
     // 4. Let the product build its files: the clean HD file and the watermarked preview.
     const { full, preview } = await product.prepare({ art: raw, name: petName, option: preset, ageLabel });
@@ -128,7 +97,8 @@ export async function POST(request: Request) {
     return Response.json({ id, previewUrl });
   } catch (err) {
     console.error("[generate] failed", err);
-    if (reserved) await releaseGeneration(ip).catch(() => {});
+    // The visitor gets their try back; money already spent stays counted in today's budget.
+    if (refundTry) await refundTry();
     return bad(500, "Something went wrong making your figure. Your free try wasn't used. Please try again.");
   }
 }

@@ -2,7 +2,9 @@ import "server-only";
 import Stripe from "stripe";
 import { supabaseAdmin } from "@/lib/supabase";
 import { sendFigureUnlockedEmail } from "@/lib/email";
-import { recordSale } from "@/lib/rateLimit";
+import { recordSale } from "@/lib/guard";
+import { getProduct } from "@/lib/products";
+import { PRICE_AMOUNT } from "@/lib/price";
 
 let client: Stripe | null = null;
 
@@ -36,8 +38,9 @@ export async function markPaidFromSession(session: Stripe.Checkout.Session): Pro
   const updated = data?.[0];
   if (!updated) return false;
 
-  // Only the call that actually unlocked the figure counts the sale (raises today's preview cap).
-  await recordSale();
+  // Only the call that actually unlocked the figure counts the sale; its revenue raises today's
+  // free budget. Counted at our list price (not the converted amount Stripe shows abroad).
+  await recordSale(getProduct()?.price.amount ?? PRICE_AMOUNT);
 
   const email = session.customer_details?.email ?? session.customer_email;
   if (email) {

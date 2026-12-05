@@ -11,6 +11,17 @@ export type Recipient = "pet" | "person" | "couple" | "kid" | "family";
  */
 export type ImageKind = "card" | "full" | "cutout" | "pattern";
 
+/**
+ * How a style or product is previewed before purchase (the same levels for every product):
+ * 0 template: ready-made examples, the visitor's name/text placed on top with sharp ($0);
+ * 1 personal: ONE watermarked image from the visitor's photo, through the guard's free budget;
+ * 2 mockup: a level 0/1 image placed on product photos with sharp ($0, no AI);
+ * 3 after payment: anything costlier (upscaling, extra images, pages, video, 3D) runs only
+ *   after a confirmed payment, once per order. Video is ALWAYS level 3, never a free preview.
+ * One personal image per free try is reused on every product; never one generation per product.
+ */
+export type PreviewLevel = 0 | 1 | 2 | 3;
+
 /** Fields the generator form asks for. */
 export type StyleInput = "photo" | "name" | "age";
 
@@ -35,6 +46,11 @@ export type Style<O extends StyleOption = StyleOption> = {
   recipients: Recipient[];
   inputs: StyleInput[];
   produces: ImageKind;
+  previewLevel: PreviewLevel;
+  /** Estimated cost of one generation in cents (round up). Counted against the guard's budget. */
+  costCents: number;
+  /** Free tries one preview uses (out of the visitor's daily free tries, shared by all features). */
+  freeTries: number;
   /** fal model and output size. */
   model: string;
   imageSize: { width: number; height: number };
