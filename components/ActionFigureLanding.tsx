@@ -55,7 +55,7 @@ export default function ActionFigureLanding() {
       {/* Top bar */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <span className="font-display text-xl">
-          Pet<span className="text-toy-red">Figure</span>
+          Un<span className="text-toy-red">boxd</span>
         </span>
         <a href="#make" className="rounded-full border-2 border-ink bg-white px-4 py-1.5 text-sm font-bold toy-shadow">
           Try free

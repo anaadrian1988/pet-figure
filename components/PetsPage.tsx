@@ -32,7 +32,7 @@ export default function PetsPage() {
     <main className="flex flex-1 flex-col *:w-full">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <Link href="/" className="font-display text-xl">
-          Pet<span className="text-toy-red">Figure</span>
+          Un<span className="text-toy-red">boxd</span>
         </Link>
       </header>
 
