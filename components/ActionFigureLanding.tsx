@@ -1,3 +1,4 @@
+import Link from "next/link";
 import GeneratorForm from "@/components/GeneratorForm";
 import MyFigures from "@/components/MyFigures";
 import { PRICE_LABEL } from "@/lib/price";
@@ -54,9 +55,9 @@ export default function ActionFigureLanding() {
     <main className="flex flex-1 flex-col pb-24 *:w-full sm:pb-0">
       {/* Top bar */}
       <header className="mx-auto flex h-[70px] max-w-5xl items-center justify-between px-4">
-        <span className="font-display text-xl">
+        <Link href="/" className="font-display text-xl">
           Un<span className="text-toy-red">boxd</span>
-        </span>
+        </Link>
         <a href="#make" className="rounded-full border-2 border-ink bg-white px-4 py-1.5 text-sm font-bold toy-shadow">
           Try free
         </a>
