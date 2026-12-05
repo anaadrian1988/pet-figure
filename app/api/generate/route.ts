@@ -29,8 +29,8 @@ export async function POST(request: Request) {
   const style = getStyle(String(form.get("style") ?? ""));
   const preset = style?.getOption(String(form.get("preset") ?? ""));
   const product = getProduct();
-  // Optional; an unknown occasion is simply ignored.
-  const occasion = getOccasion(String(form.get("occasion") ?? ""), "pet");
+  // The pack's occasion (if any) sets the card texts.
+  const occasion = getOccasion(preset?.occasion);
   const ageRaw = String(form.get("age") ?? "").trim().slice(0, 6);
   const ageLabel = ageRaw ? (/^\d+$/.test(ageRaw) ? `${ageRaw}` : ageRaw) : "3+";
 

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
-import { occasionsFor, type Occasion } from "@/lib/occasions";
 
 /** Style tiles on /pets. Only styles with an `href` are live; the rest show "Coming soon". */
 const PET_STYLES: { id: string; label: string; emoji: string; blurb?: string; href?: string }[] = [
@@ -27,12 +26,8 @@ function FigureThumb() {
   );
 }
 
-const chip = "shrink-0 rounded-full border-2 border-ink px-3.5 py-1.5 text-sm font-extrabold transition";
-
-/** The pet page: optional occasion chips and the styles we can make. */
-export default function PetsPage({ occasion }: { occasion?: Occasion }) {
-  const query = occasion ? `?occasion=${occasion.id}` : "";
-
+/** The pet page: the styles we can make. */
+export default function PetsPage() {
   return (
     <main className="flex-1">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
@@ -46,27 +41,9 @@ export default function PetsPage({ occasion }: { occasion?: Occasion }) {
           Made for your <span className="text-toy-red">pet</span>
         </h1>
 
-        <p className="mt-6 text-sm font-black">
-          Occasion <span className="font-semibold text-ink/60">(optional)</span>
+        <p className="mt-4 max-w-md text-lg text-ink/80">
+          Birthday, Christmas, adoption day or in memory: every style has a theme for it. Pick one to start.
         </p>
-        <nav aria-label="Occasion" className="mt-2 flex gap-2 overflow-x-auto pb-1">
-          <Link href="/pets" aria-current={!occasion ? "page" : undefined} className={`${chip} ${!occasion ? "bg-ink text-white" : "bg-white hover:bg-toy-yellow"}`}>
-            All
-          </Link>
-          {occasionsFor("pet").map((o) => {
-            const active = occasion?.id === o.id;
-            return (
-              <Link
-                key={o.id}
-                href={`/pets/${o.id}`}
-                aria-current={active ? "page" : undefined}
-                className={`${chip} ${active ? "bg-ink text-white" : "bg-white hover:bg-toy-yellow"}`}
-              >
-                {o.emoji} {o.label}
-              </Link>
-            );
-          })}
-        </nav>
 
         <p className="mt-6 text-sm font-black">What should we make?</p>
         <ul className="mt-2.5 grid grid-cols-2 gap-3.5 md:grid-cols-3">
@@ -74,7 +51,7 @@ export default function PetsPage({ occasion }: { occasion?: Occasion }) {
             s.href ? (
               <li key={s.id}>
                 <Link
-                  href={`${s.href}${query}`}
+                  href={s.href}
                   className="block h-full rounded-2xl border-4 border-ink bg-white px-3 py-4 text-center toy-shadow transition-transform hover:-translate-y-0.5"
                 >
                   <FigureThumb />
