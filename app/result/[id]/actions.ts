@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type Stripe from "stripe";
 import { getGeneration } from "@/lib/supabase";
 import { stripe } from "@/lib/stripe";
-import { PRICE_AMOUNT, PRICE_CURRENCY } from "@/lib/price";
+import { getProduct } from "@/lib/products";
 import { showWithdrawalNotice } from "@/lib/region";
 
 /** Creates a Stripe Checkout Session tied to this generation and redirects to it. */
@@ -14,6 +14,8 @@ export async function startCheckout(formData: FormData) {
   const gen = await getGeneration(id);
   if (!gen) throw new Error("Figure not found");
   if (gen.is_paid) redirect(`/result/${id}`);
+  const product = getProduct();
+  if (!product) throw new Error("Product not found");
 
   // Same rule as the notice under the Unlock button, so the people who saw it also get the
   // written confirmation in their unlock email.
@@ -24,11 +26,10 @@ export async function startCheckout(formData: FormData) {
   const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = {
     quantity: 1,
     price_data: {
-      currency: PRICE_CURRENCY,
-      unit_amount: PRICE_AMOUNT,
+      currency: product.price.currency,
+      unit_amount: product.price.amount,
       product_data: {
-        name: `${gen.pet_name} Action Figure (HD)`,
-        description: "Full-resolution 896×1152 PNG, no watermark",
+        ...product.checkout(gen.pet_name),
         images: [gen.preview_url],
       },
     },
