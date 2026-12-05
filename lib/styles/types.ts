@@ -33,6 +33,9 @@ export type StyleOption = {
   emoji: string;
   /** Short line shown on the finished image (the card's starburst). */
   tagline: string;
+  /** Occasion this option is for (lib/occasions.ts id). It sets texts on the product, e.g. "BIRTHDAY EDITION".
+   * Every style tags its own themes this way; there is no separate occasion step. */
+  occasion?: string;
 };
 
 /** A group of options shown as a tab in the picker. */
