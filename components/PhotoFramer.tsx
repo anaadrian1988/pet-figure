@@ -151,7 +151,7 @@ export default function PhotoFramer({ src, framing, onChange, onLoad, error }: P
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
-          alt="Your pet"
+          alt="Your photo"
           draggable={false}
           className="absolute"
           style={imgStyle}
@@ -191,7 +191,7 @@ export default function PhotoFramer({ src, framing, onChange, onLoad, error }: P
           </p>
         ) : (
           <p className="pointer-events-none absolute bottom-7 left-1/2 w-max max-w-[80%] -translate-x-1/2 rounded-full bg-black/55 px-2.5 py-1 text-center text-xs font-bold text-white">
-            Drag &amp; zoom to fit your pet
+            Drag and zoom to frame your photo
           </p>
         )}
       </div>

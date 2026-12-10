@@ -34,10 +34,10 @@ export async function POST(request: Request) {
   const ageRaw = String(form.get("age") ?? "").trim().slice(0, 6);
   const ageLabel = ageRaw ? (/^\d+$/.test(ageRaw) ? `${ageRaw}` : ageRaw) : "3+";
 
-  if (!(photo instanceof File) || photo.size === 0) return bad(400, "Please upload a photo of your pet.");
+  if (!(photo instanceof File) || photo.size === 0) return bad(400, "Please upload a photo.");
   if (photo.size > MAX_UPLOAD_BYTES) return bad(413, "That photo is over 10 MB. Try a smaller one.");
   if (!ALLOWED_TYPES.has(photo.type)) return bad(415, "Please upload a JPG, PNG, WEBP or HEIC photo.");
-  if (!petName) return bad(400, "What's your pet's name?");
+  if (!petName) return bad(400, "Add a name for the box.");
   if (!style || !product || !product.accepts.includes(style.produces)) return bad(400, "That style isn't available.");
   if (!preset) return bad(400, "Pick an accessory pack.");
 
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
         case "tries":
           return bad(429, `You've used your ${FREE_TRIES_PER_DAY} free figures for today. Come back tomorrow!`, { remaining: 0 });
         case "unsafe":
-          return bad(422, "We couldn't use that photo. Try a different one of your pet.");
+          return bad(422, "We couldn't use that photo. Try a different one.");
         default:
           return bad(503, "We're very busy today and have paused new previews. Please try again tomorrow!");
       }
