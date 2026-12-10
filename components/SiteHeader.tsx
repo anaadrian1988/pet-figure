@@ -37,12 +37,13 @@ function CartIcon() {
 /** Little retro toy-box mark next to the Unboxd wordmark. */
 export function BrandMark() {
   return (
-    <span className="group inline-flex items-center gap-2">
-      {/* The logo tile, from the brand image. Browsers redraw (blur or roughen) an image they rotate, so the
-          3-degree lean is a second image made once from the original (public/brand/logo-tilted.webp)
-          and the hover only swaps them, instantly, so no in-between frame mixes the two. Both include the 2px shadow; the 44px canvas has 4px of room
-          around the 36px tile so the tilted corners and shadow are never cut, hence the -m-1. */}
-      <span aria-hidden className="relative -m-1 block h-11 w-11 shrink-0">
+    <span className="inline-flex items-center gap-2">
+      {/* The logo tile, from the brand images: a closed box that opens when the box itself is hovered,
+          not the name (public/brand/logo.webp and logo-open.webp, same tile, border and 2px shadow).
+          The open box fades in on top of the closed one, which stays put so the tile never looks
+          faded. Only opacity changes: neither image is resized or rotated, so both stay sharp. The
+          44px canvas has 4px of room around the 36px tile, hence the -m-1. */}
+      <span aria-hidden className="group/box relative -m-1 block h-11 w-11 shrink-0">
         <Image
           src="/brand/logo.webp"
           alt=""
@@ -50,16 +51,16 @@ export function BrandMark() {
           height={44}
           priority
           unoptimized
-          className="absolute inset-0 h-11 w-11 group-hover:opacity-0"
+          className="absolute inset-0 h-11 w-11"
         />
         <Image
-          src="/brand/logo-tilted.webp"
+          src="/brand/logo-open.webp"
           alt=""
           width={44}
           height={44}
           priority
           unoptimized
-          className="absolute inset-0 h-11 w-11 opacity-0 group-hover:opacity-100"
+          className="absolute inset-0 h-11 w-11 opacity-0 transition-opacity duration-200 ease-out group-hover/box:opacity-100"
         />
       </span>
       <span className="font-display text-xl tracking-tight sm:text-[22px]">
