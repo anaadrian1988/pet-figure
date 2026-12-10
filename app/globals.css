@@ -2,25 +2,43 @@
 
 :root {
   --cream: #fff6e5;
+  --cream-deep: #f8e8c8;
   --ink: #141414;
   --toy-red: #e5262e;
   --toy-yellow: #ffd60a;
   --toy-blue: #2563eb;
+  --toy-sky: #bfe3ff;
+  --toy-peach: #f9bfb6;
+  --toy-lavender: #dcd0f7;
+  --toy-mint: #c6ebd4;
+  --toy-cardboard: #d9a066;
 }
 
 @theme inline {
   --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
   --color-ink: var(--ink);
   --color-toy-red: var(--toy-red);
   --color-toy-yellow: var(--toy-yellow);
   --color-toy-blue: var(--toy-blue);
-  --font-sans: var(--font-inter);
+  --color-toy-sky: var(--toy-sky);
+  --color-toy-peach: var(--toy-peach);
+  --color-toy-lavender: var(--toy-lavender);
+  --color-toy-mint: var(--toy-mint);
+  --color-toy-cardboard: var(--toy-cardboard);
+  --font-sans: var(--font-jakarta);
   --font-display: var(--font-bungee);
 }
 
 /* Keep room for the scrollbar on every page, so short pages do not shift the header sideways. */
 html {
   scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -35,19 +53,83 @@ body {
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--toy-blue);
+    outline-offset: 2px;
+  }
 }
 
-/* Chunky "toy" box shadow used on cards and buttons */
+/* Chunky "toy" box shadows used on cards and buttons */
+.toy-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
 .toy-shadow {
   box-shadow: 4px 4px 0 0 var(--ink);
 }
 .toy-shadow-lg {
-  box-shadow: 8px 8px 0 0 var(--ink);
+  box-shadow: 7px 7px 0 0 var(--ink);
 }
 
+/* Tactile press physics for chunky retro buttons (skip hover lift when paired with .cursor-paw) */
+.toy-btn {
+  box-shadow: 3px 3px 0 0 var(--ink);
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.toy-btn:hover:not(:disabled):not(.cursor-paw) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+.toy-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--ink);
+}
+
+/* Interactive lift for clickable retro cards */
+.toy-card-interactive {
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 160ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.toy-card-interactive:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 7px 0 0 var(--ink);
+}
+.toy-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+/* Retro print halftone dot patterns */
 .halftone {
-  background-image: radial-gradient(rgba(20, 20, 20, 0.09) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1.5px, transparent 1.6px);
   background-size: 14px 14px;
+}
+
+.halftone-soft {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.055) 1.25px, transparent 1.35px);
+  background-size: 16px 16px;
+}
+
+/* Subtle blister-pack plastic diagonal highlight */
+.blister-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 255, 255, 0.34) 36%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0) 56%
+  );
+}
+
+/* Vintage paper-grain accent strip (subtle diagonal barber/toy-shop stripes) */
+.toy-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(20, 20, 20, 0.04) 0 10px,
+    transparent 10px 20px
+  );
 }
 
 @keyframes wiggle {
@@ -57,8 +139,36 @@ body {
 .animate-wiggle {
   animation: wiggle 1.2s ease-in-out infinite;
 }
+
+@keyframes box-pop {
+  0% { opacity: 0; transform: scale(0.4) rotate(8deg); }
+  60% { opacity: 1; transform: scale(1.04) rotate(-1.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.animate-box-pop {
+  animation: box-pop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform-origin: top right;
+}
+
+@keyframes card-reveal {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96) rotate(-2deg); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.01) rotate(0.5deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.animate-card-reveal {
+  animation: card-reveal 0.48s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-wiggle { animation: none; }
+  .animate-wiggle,
+  .animate-box-pop,
+  .animate-card-reveal {
+    animation: none;
+  }
+  .toy-btn,
+  .toy-card-interactive {
+    transition: none;
+  }
 }
 
 /* Paw cursor for the main actions (generate, pay). Falls back to the normal hand. */
