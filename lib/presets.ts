@@ -37,7 +37,7 @@ export const PRESETS: AccessoryPack[] = [
     id: "superhero",
     label: "Superhero",
     emoji: "🦸",
-    category: "heroes",
+    category: "fantasy",
     tagline: "Super Hero Edition",
     scene: "a comic-book city skyline at sunset with bold rooftops",
     wears: "a flowing red superhero cape and a lightning-bolt chest emblem",
@@ -449,6 +449,14 @@ export const PRESETS: AccessoryPack[] = [
     props: "a tiny teapot and a mini armchair",
   },
 ];
+
+/** Most packs a tab may hold: two rows of three, so every tab is the same height and the button
+ * below the packs never moves. Adding a 7th pack to a tab fails the build instead of shifting the form. */
+export const MAX_PACKS_PER_TAB = 6;
+for (const c of CATEGORIES) {
+  const n = PRESETS.filter((p) => p.category === c.id).length;
+  if (n > MAX_PACKS_PER_TAB) throw new Error(`Pack tab "${c.label}" has ${n} packs; the most is ${MAX_PACKS_PER_TAB}.`);
+}
 
 /** Shown as tiles in the form; the rest are in the "See all packs" picker. */
 export const POPULAR_PACK_IDS = ["superhero", "astronaut", "wizard", "knight", "rockstar", "chef"];
