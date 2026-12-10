@@ -15,9 +15,9 @@ import { markPaidFromSession, stripe } from "@/lib/stripe";
 export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {
   const { id } = await params;
   const gen = await getGeneration(id);
-  if (!gen) return { title: "Figure not found · PetFigure" };
+  if (!gen) return { title: "Figure not found · Unboxd" };
   return {
-    title: `${gen.pet_name} the Action Figure · PetFigure`,
+    title: `${gen.pet_name} the Action Figure · Unboxd`,
     openGraph: { images: [gen.preview_url] },
     robots: { index: false },
   };
