@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSavedFigures } from "@/lib/myFigures";
@@ -37,16 +38,29 @@ function CartIcon() {
 export function BrandMark() {
   return (
     <span className="group inline-flex items-center gap-2">
-      <span
-        aria-hidden
-        className="grid h-9 w-9 place-items-center rounded-xl border-[3px] border-ink bg-toy-yellow shadow-[2px_2px_0_#141414] transition-transform duration-150 group-hover:-rotate-6"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3.5 9.5L12 5l8.5 4.5v9L12 22l-8.5-3.5v-9z" fill="#fff6e5" />
-          <path d="M12 5v17" />
-          <path d="M3.5 9.5L12 13.5l8.5-4" />
-          <path d="M7.5 7.2L16 11.4" stroke="#e5262e" strokeWidth="2.6" />
-        </svg>
+      {/* The logo tile, from the brand image. Browsers redraw (blur or roughen) an image they rotate, so the
+          3-degree lean is a second image made once from the original (public/brand/logo-tilted.webp)
+          and the hover only swaps them, instantly, so no in-between frame mixes the two. Both include the 2px shadow; the 44px canvas has 4px of room
+          around the 36px tile so the tilted corners and shadow are never cut, hence the -m-1. */}
+      <span aria-hidden className="relative -m-1 block h-11 w-11 shrink-0">
+        <Image
+          src="/brand/logo.webp"
+          alt=""
+          width={44}
+          height={44}
+          priority
+          unoptimized
+          className="absolute inset-0 h-11 w-11 group-hover:opacity-0"
+        />
+        <Image
+          src="/brand/logo-tilted.webp"
+          alt=""
+          width={44}
+          height={44}
+          priority
+          unoptimized
+          className="absolute inset-0 h-11 w-11 opacity-0 group-hover:opacity-100"
+        />
       </span>
       <span className="font-display text-xl tracking-tight sm:text-[22px]">
         Un<span className="text-toy-red">boxd</span>
