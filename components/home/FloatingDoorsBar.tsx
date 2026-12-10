@@ -1,0 +1,75 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+/** The "Create your gift" button, used both in the hero and in the floating bottom bar. */
+export function DoorsCtaControl({ floating = false, tabIndex = 0 }: { floating?: boolean; tabIndex?: number }) {
+  const shadow = floating
+    ? "shadow-[3px_3px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"
+    : "shadow-[3px_3px_0_#141414]";
+  return (
+    <div className="flex w-full justify-center sm:w-auto">
+      <a
+        href="#themes"
+        tabIndex={tabIndex}
+        className={`inline-flex w-full items-center justify-center rounded-2xl border-[3px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white sm:w-auto sm:px-11 sm:text-lg ${shadow}`}
+      >
+        Create your gift →
+      </a>
+    </div>
+  );
+}
+
+/** Shows the "Create your gift" button pinned to the bottom once the hero has scrolled away, until the footer. */
+export default function FloatingDoorsBar() {
+  const [heroScrolledPast, setHeroScrolledPast] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    const heroEl = document.getElementById("hero-doors");
+    const footerEl = document.querySelector("footer");
+    if (!heroEl) return;
+
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        setHeroScrolledPast(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 },
+    );
+    heroObserver.observe(heroEl);
+
+    let footerObserver: IntersectionObserver | null = null;
+    if (footerEl) {
+      footerObserver = new IntersectionObserver(
+        ([entry]) => {
+          setFooterVisible(entry.isIntersecting);
+        },
+        { rootMargin: "0px 0px 70px 0px", threshold: 0 },
+      );
+      footerObserver.observe(footerEl);
+    }
+
+    return () => {
+      heroObserver.disconnect();
+      footerObserver?.disconnect();
+    };
+  }, []);
+
+  const show = heroScrolledPast && !footerVisible;
+
+  return (
+    <>
+      <div
+        aria-hidden={!show}
+        className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-2 transition-opacity duration-150 ${
+          show ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <div className={`w-full sm:w-auto ${show ? "pointer-events-auto" : "pointer-events-none"}`}>
+          <DoorsCtaControl floating tabIndex={show ? 0 : -1} />
+        </div>
+      </div>
+
+    </>
+  );
+}

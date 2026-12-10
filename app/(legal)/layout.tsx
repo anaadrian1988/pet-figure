@@ -1,16 +1,12 @@
-import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { LEGAL } from "@/lib/legal";
 
-/** Shared frame for the legal pages: logo, a readable text column, and links between them. */
+/** Shared frame for the legal pages: shared header, a readable text column, and footer. */
 export default function LegalLayout({ children }: LayoutProps<"/">) {
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <header className="mx-auto flex h-[70px] max-w-5xl items-center justify-between px-4">
-        <Link href="/" className="font-display text-xl">
-          Un<span className="text-toy-red">boxd</span>
-        </Link>
-      </header>
+      <SiteHeader />
 
       <article className="mx-auto max-w-2xl px-4 pb-16 pt-5 text-[15px] leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_h1]:font-display [&_h1]:text-3xl [&_h1]:leading-tight [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-lg [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
         {children}

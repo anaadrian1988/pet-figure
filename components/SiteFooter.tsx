@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import CatBubble from "@/components/CatBubble";
+import { BrandMark } from "@/components/SiteHeader";
 import { LEGAL } from "@/lib/legal";
+import { CATEGORIES } from "@/lib/themes";
 
 /** Social profiles shown as icons in the footer. Paste each profile link into `href`. */
 const SOCIAL_LINKS: { name: string; href: string; icon: React.ReactNode }[] = [
@@ -48,19 +50,19 @@ const SOCIAL_LINKS: { name: string; href: string; icon: React.ReactNode }[] = [
 
 /** The footer's link columns: only pages that exist; `soon` shows a muted "soon" tag instead of a link. */
 const COLUMNS: { title: string; links: { label: string; href?: string; soon?: boolean }[] }[] = [
-  {
-    title: "Shop",
+  ...CATEGORIES.map((c) => ({
+    title: c.label,
     links: [
-      { label: "Pet", href: "/pets" },
-      { label: "Humans", soon: true },
+      ...c.themes.slice(0, 3).map((t) => ({ label: t.label, href: t.href, soon: !t.href })),
+      { label: `All ${c.label.toLowerCase()} themes`, href: `/#${c.id}` },
     ],
-  },
+  })),
   {
     title: "Help",
     links: [
       { label: "How it works", href: "/#how" },
       { label: "Refunds", href: "/refunds" },
-      { label: "Contact", href: "/contact" },
+      { label: "Support", href: "/contact" },
     ],
   },
   {
@@ -78,23 +80,21 @@ const OWNER = LEGAL.companyName.startsWith("[") ? "Unboxd" : LEGAL.companyName;
 /** The playing cat (1070x456 artwork) rests on the footer line; its resting line is at y=387. */
 const CAT_HEIGHT = 83;
 const CAT_SINK = Math.round(((456 - 387) / 456) * CAT_HEIGHT);
-/** Where the cat sits: shared by the image and the button that shows her speech bubble. */
-const CAT_POSITION = "right-[max(0px,calc(50%-32rem-12px))]";
-const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 2px - ${CAT_SINK}px)` };
+/** Aligned to the right side of the max-w-6xl (72rem -> 36rem half-width) container. */
+const CAT_POSITION = "right-[max(8px,calc(50%-36rem+12px))]";
+const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 3px - ${CAT_SINK}px)` };
 
 /**
- * Site footer: a playing cat on the line, with a speech bubble on hover or tap. Under it, the brand
- * and a one-line promise (left), link columns for shopping, help and legal pages (middle) and the
- * social icons (right, or first under the cat on phones); then a thin bottom bar with the © line and the ANPC badge. On phones the
- * brand, columns and icons stack in the centre and the columns sit side by side.
+ * Full-width adaptive footer (inspired by evertiles.io's 6-column structure):
+ * - Mobile: full width with comfortable `px-5` edge padding (never crammed in the middle),
+ *   brand + tagline + social buttons spanning across the top, followed by an equal 2x2 link grid.
+ * - Desktop (`md+`): 6-column layout across `max-w-6xl` (2 cols brand/socials + 4 link columns).
  */
 export default function SiteFooter() {
-  // The page's <main> is a flex column: the spacer keeps at least 56px above the footer, and
-  // mt-auto pushes the footer to the bottom of the screen when the page is shorter than it.
   return (
     <>
-      <div aria-hidden className="h-14 shrink-0" />
-      <footer className="relative mt-auto border-t-2 border-ink">
+      <div aria-hidden className="h-16 shrink-0" />
+      <footer className="relative mt-auto border-t-[3px] border-ink bg-cream-deep px-4 sm:px-6">
         {/* Animated cat; visitors who prefer reduced motion get a still copy. */}
         <picture>
           <source srcSet="/cat-playing-still.svg" media="(prefers-reduced-motion: reduce)" />
@@ -110,60 +110,62 @@ export default function SiteFooter() {
         </picture>
         <CatBubble className={CAT_POSITION} style={CAT_STYLE} />
 
-        <div className="mx-auto max-w-5xl px-4">
-          <div className="flex flex-col items-center gap-7 pb-7 pt-9 text-center lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:text-left">
-            {/* The brand and its promise. */}
-            <div className="lg:max-w-[220px]">
-              <Link href="/" className="font-display text-xl">
-                Un<span className="text-toy-red">boxd</span>
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-10 pt-11 md:grid-cols-6 lg:gap-x-10">
+            {/* Brand, promise, and social icons (full width on mobile, 2 cols on desktop). */}
+            <div className="col-span-2">
+              <Link href="/" aria-label="Unboxd home" className="inline-block">
+                <BrandMark />
               </Link>
-              <p className="mt-2 text-sm text-ink/70">Gifts worth unboxing, made from your photos.</p>
+              <p className="mt-3 max-w-xs text-sm font-medium leading-relaxed text-ink/75">
+                Gifts worth unboxing, made from your favourite photos — for pets and their humans.
+              </p>
+
+              {/* Social profiles */}
+              <div className="mt-5 flex items-center gap-2.5">
+                {SOCIAL_LINKS.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href || "#"}
+                    {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    aria-label={s.name}
+                    className="toy-btn inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white"
+                  >
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* Shop, help and legal links. */}
-            <nav aria-label="Footer" className="grid grid-cols-3 gap-x-8 gap-y-2 text-left sm:gap-x-14">
-              {COLUMNS.map((col) => (
-                <div key={col.title}>
-                  <p className="font-display text-xs uppercase tracking-wide">{col.title}</p>
-                  <ul className="mt-2.5 space-y-1.5 text-sm text-ink/70">
-                    {col.links.map((l) => (
-                      <li key={l.label}>
-                        {l.href ? (
-                          <Link href={l.href} className="hover:text-ink hover:underline">
-                            {l.label}
-                          </Link>
-                        ) : (
-                          <span className="whitespace-nowrap text-ink/45">
-                            {l.label}{" "}
-                            <span className="rounded-full border border-ink/30 px-1.5 text-[10px] font-bold uppercase">soon</span>
+            {/* 4 Link columns: clean equal-width 2x2 grid on phones, 4 columns on desktop. */}
+            {COLUMNS.map((col) => (
+              <div key={col.title} className="min-w-0">
+                <p className="font-display text-xs uppercase tracking-wider text-ink">{col.title}</p>
+                <ul className="mt-3 space-y-2 text-sm font-medium text-ink/75">
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      {l.href ? (
+                        <Link href={l.href} className="hover:text-ink hover:underline">
+                          {l.label}
+                        </Link>
+                      ) : (
+                        <span className="inline-flex flex-wrap items-center gap-1.5 text-ink/55">
+                          <span>{l.label}</span>
+                          <span className="rounded-full border border-ink/30 bg-cream px-1.5 text-[10px] font-bold uppercase leading-tight">
+                            soon
                           </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-
-            {/* Social profiles: first on phones and tablets, right under the cat; on the right on wider screens. */}
-            <div className="order-first flex gap-2.5 lg:order-none">
-              {SOCIAL_LINKS.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href || "#"}
-                  {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  aria-label={s.name}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white shadow-[2px_2px_0_#141414] transition-transform hover:-translate-y-0.5"
-                >
-                  {s.icon}
-                </a>
-              ))}
-            </div>
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          {/* The bottom bar: © line, and the ANPC badge. */}
-          <div className="flex flex-col items-center gap-4 border-t border-ink/15 py-5 lg:flex-row lg:justify-between">
-            <p className="text-xs font-semibold text-ink/60">© {OWNER} · Made with 🐾</p>
+          {/* Bottom bar: full width across max-w-6xl */}
+          <div className="flex flex-col items-center justify-between gap-4 border-t border-ink/15 py-6 sm:flex-row">
+            <p className="text-xs font-semibold text-ink/65">© {OWNER} · Made with 🐾</p>
             {/* Required for Romanian traders by ANPC (Order 449/2022): official SAL pictogram, linking to ANPC. */}
             <a href="https://www.anpc.ro/sal" target="_blank" rel="noopener noreferrer" className="block">
               <Image src="/anpc-sal.svg" alt="ANPC: Soluționarea alternativă a litigiilor" width={202} height={50} />

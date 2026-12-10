@@ -15,10 +15,10 @@ function packsInTab(tab: PackTab) {
     : PRESETS.filter((p) => p.category === tab);
 }
 
-/** Tiles in the biggest tab, rounded up to full rows: every tab reserves this many slots,
- * so the pack area keeps the same height and nothing below it moves when switching tabs. */
 /** The category tabs in rows of three. */
 const TAB_ROWS = Array.from({ length: Math.ceil(PACK_TABS.length / 3) }, (_, i) => PACK_TABS.slice(i * 3, i * 3 + 3));
+/** Tiles in the biggest tab, rounded up to full rows: every tab reserves this many slots,
+ * so the pack area keeps the same height and nothing below it moves when switching tabs. */
 const PACK_SLOTS = Math.ceil(Math.max(...PACK_TABS.map((t) => packsInTab(t.id).length)) / 3) * 3;
 import PhotoFramer, { cropToFile, DEFAULT_FRAMING, type Framing } from "@/components/PhotoFramer";
 import { rememberFigure } from "@/lib/myFigures";
@@ -46,12 +46,14 @@ export default function GeneratorForm() {
   const [photoSize, setPhotoSize] = useState<{ w: number; h: number } | "unsupported" | null>(null);
   const [petName, setPetName] = useState("");
   const [age, setAge] = useState("");
-  /** Chosen pack id; "" means none (switching category clears it). Starts on the first pack. */
+  /** Chosen pack id. Starts on the first pack and stays selected while browsing other tabs. */
   const [preset, setPreset] = useState<string>(PRESETS[0].id);
   const [tab, setTab] = useState<PackTab>("popular");
+  const [isDragging, setIsDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const selectedPreset = byId(preset);
 
   // In-memory URL for showing the picked photo. It's released only when a different photo is
   // picked, not in an effect cleanup: Next.js runs cleanups when it hides this page during
@@ -163,28 +165,28 @@ export default function GeneratorForm() {
     return (
       <div
         ref={progressRef}
-        className="scroll-mt-4 rounded-3xl border-4 border-ink bg-white p-8 text-center toy-shadow-lg"
+        className="scroll-mt-4 rounded-3xl border-[3px] border-ink bg-white p-8 text-center toy-shadow-lg"
         role="status"
         aria-live="polite"
       >
-        <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-2xl border-4 border-ink bg-toy-yellow text-5xl animate-wiggle">
-          {PRESETS.find((p) => p.id === preset)?.emoji ?? "🐾"}
+        <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-2xl border-[3px] border-ink bg-toy-yellow text-5xl toy-shadow-sm animate-wiggle">
+          {selectedPreset?.emoji ?? "🐾"}
         </div>
         <p className="font-display text-xl">Building {petName || "your pet"}…</p>
-        <p className="mt-2 text-sm text-ink/70">{LOADING_STEPS[step]}</p>
-        <div className="mt-6 h-3 overflow-hidden rounded-full border-2 border-ink bg-cream">
+        <p className="mt-2 text-sm font-medium text-ink/75">{LOADING_STEPS[step]}</p>
+        <div className="mt-6 h-3.5 overflow-hidden rounded-full border-2 border-ink bg-cream">
           <div
             className="h-full bg-toy-red transition-all duration-[5000ms] ease-linear"
             style={{ width: `${Math.round(((step + 1) / LOADING_STEPS.length) * 92)}%` }}
           />
         </div>
-        <p className="mt-4 text-xs text-ink/60">Usually takes 20–40 seconds. Don&apos;t close this tab.</p>
+        <p className="mt-4 text-xs font-medium text-ink/60">Usually takes 20–40 seconds. Don&apos;t close this tab.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border-4 border-ink bg-white p-5 toy-shadow-lg sm:p-7">
+    <form onSubmit={onSubmit} className="w-full min-w-0 overflow-hidden rounded-3xl border-[3px] border-ink bg-white p-5 toy-shadow-lg sm:p-7">
       {/* Step 1: photo */}
       <div ref={photoAreaRef}>
       <label className="mb-2 block font-display text-sm">1 · Upload your pet</label>
@@ -206,7 +208,7 @@ export default function GeneratorForm() {
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="mt-3 w-full rounded-xl border-2 border-ink bg-white py-2 text-sm font-bold"
+            className="toy-btn mt-3 w-full rounded-xl border-2 border-ink bg-white py-2 text-sm font-bold"
           >
             Choose a different photo
           </button>
@@ -215,18 +217,35 @@ export default function GeneratorForm() {
         <button
           type="button"
           onClick={() => fileInput.current?.click()}
-          onDragOver={(e) => e.preventDefault()}
+          onDragEnter={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragOver={(e) => {
+            e.preventDefault();
+            if (!isDragging) setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
           onDrop={(e) => {
             e.preventDefault();
+            setIsDragging(false);
             pickFile(e.dataTransfer.files?.[0]);
           }}
-          className={`relative flex aspect-[4/3] w-full items-center md:aspect-auto md:h-[150px] justify-center overflow-hidden rounded-2xl border-4 border-dashed bg-cream halftone transition hover:border-ink ${
-            photoError ? "border-toy-red" : "border-ink/40"
+          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border-[3px] border-dashed halftone transition md:aspect-auto md:h-[150px] ${
+            isDragging
+              ? "scale-[1.01] border-ink bg-toy-yellow/40"
+              : photoError
+                ? "border-toy-red bg-cream"
+                : "border-ink/40 bg-cream hover:border-ink hover:bg-toy-yellow/15"
           }`}
         >
           <span className="flex flex-col items-center gap-2 px-6 text-center">
-            <span className="text-4xl">📸</span>
-            <span className="font-semibold">Tap to add a photo</span>
+            <span className="text-4xl" aria-hidden>
+              {isDragging ? "✨" : "📸"}
+            </span>
+            <span className="font-extrabold">
+              {isDragging ? "Drop your pet photo!" : "Tap or drop a photo"}
+            </span>
             {/* A photo error takes the hint line's place (never drawn over it). */}
             {photoError ? (
               <span
@@ -237,7 +256,9 @@ export default function GeneratorForm() {
               </span>
             ) : (
               // Same height as the error pill, so swapping them doesn't shift the text above.
-              <span className="flex h-6 items-center text-xs text-ink/60">Then drag &amp; zoom to fit your pet</span>
+              <span className="flex h-6 items-center text-xs font-medium text-ink/65">
+                Then drag &amp; zoom to fit your pet
+              </span>
             )}
           </span>
         </button>
@@ -255,9 +276,9 @@ export default function GeneratorForm() {
       />
 
       {/* Step 2: name + age */}
-      <div className="mt-6 grid grid-cols-[1fr_6.5rem] gap-3">
+      <div className="mt-5 grid grid-cols-[1fr_6.5rem] gap-3">
         <div>
-          <label htmlFor="petName" className="mb-2 block font-display text-sm">
+          <label htmlFor="petName" className="mb-1.5 block font-display text-sm">
             2 · Name
           </label>
           <input
@@ -270,11 +291,11 @@ export default function GeneratorForm() {
             maxLength={20}
             placeholder="Biscuit"
             autoComplete="off"
-            className="w-full rounded-xl border-4 border-ink bg-white px-4 py-3 text-lg font-semibold outline-none focus:bg-toy-yellow/20"
+            className="w-full rounded-xl border-[3px] border-ink bg-white px-4 py-2.5 text-lg font-bold outline-none focus:bg-toy-yellow/20"
           />
         </div>
         <div>
-          <label htmlFor="age" className="mb-2 block font-display text-sm">
+          <label htmlFor="age" className="mb-1.5 block font-display text-sm">
             Age
           </label>
           <input
@@ -287,13 +308,13 @@ export default function GeneratorForm() {
             maxLength={6}
             inputMode="numeric"
             placeholder="3"
-            className="w-full rounded-xl border-4 border-ink bg-white px-4 py-3 text-lg font-semibold outline-none focus:bg-toy-yellow/20"
+            className="w-full rounded-xl border-[3px] border-ink bg-white px-4 py-2.5 text-lg font-bold outline-none focus:bg-toy-yellow/20"
           />
         </div>
       </div>
 
       {/* Step 3: preset */}
-      <fieldset className="mt-6">
+      <fieldset className="mt-6 min-w-0">
         <legend className="mb-2 font-display text-sm">3 · Accessory pack</legend>
 
         {/* Category tabs keep the list short: only one group of packs shows at a time. Three rows of
@@ -329,7 +350,7 @@ export default function GeneratorForm() {
           {packsInTab(tab).map((p) => (
             <label
               key={p.id}
-              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-4 px-1 py-3 text-center text-xs font-bold transition ${
+              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-[3px] px-1 py-3 text-center text-xs font-bold transition ${
                 preset === p.id ? "border-ink bg-toy-yellow toy-shadow" : "border-ink/20 bg-white hover:border-ink/60"
               }`}
             >
@@ -344,7 +365,7 @@ export default function GeneratorForm() {
                 }}
                 className="sr-only"
               />
-              <span className="text-2xl" aria-hidden>
+              <span className="text-[26px] leading-none" aria-hidden>
                 {p.emoji}
               </span>
               {p.label}
@@ -352,8 +373,8 @@ export default function GeneratorForm() {
           ))}
           {/* Invisible placeholders keep smaller tabs as tall as the biggest one. */}
           {Array.from({ length: Math.max(0, PACK_SLOTS - packsInTab(tab).length) }, (_, i) => (
-            <div key={`slot-${i}`} aria-hidden className="invisible flex flex-col items-center gap-1 rounded-xl border-4 px-1 py-3 text-xs font-bold">
-              <span className="text-2xl">·</span>
+            <div key={`slot-${i}`} aria-hidden className="invisible flex flex-col items-center gap-1 rounded-xl border-[3px] px-1 py-3 text-xs font-bold">
+              <span className="text-[26px] leading-none">·</span>
               ·
             </div>
           ))}
@@ -372,12 +393,12 @@ export default function GeneratorForm() {
         )}
         <button
           type="submit"
-          className="cursor-paw w-full rounded-2xl border-4 border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow transition active:translate-x-1 active:translate-y-1 active:shadow-none"
+          className="cursor-paw w-full rounded-2xl border-[3px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow"
         >
           Make my figure, free →
         </button>
       </div>
-      <p className="mt-3 text-center text-xs text-ink/60">Free preview · No sign-up · 2 free tries per day</p>
+      <p className="mt-3 text-center text-xs font-medium text-ink/65">Free preview · No sign-up · 2 free tries per day</p>
     </form>
   );
 }
