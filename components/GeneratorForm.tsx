@@ -23,6 +23,8 @@ const PACK_SLOTS = Math.ceil(Math.max(...PACK_TABS.map((t) => packsInTab(t.id).l
 import PhotoFramer, { cropToFile, DEFAULT_FRAMING, type Framing } from "@/components/PhotoFramer";
 import { rememberFigure } from "@/lib/myFigures";
 import NotoEmoji from "@/components/NotoEmoji";
+import Image from "next/image";
+import { SUBJECTS, type Subject } from "@/lib/subject";
 
 /** Originals can be large because we crop and shrink them in the browser before upload. */
 const MAX_ORIGINAL_BYTES = 25 * 1024 * 1024;
@@ -55,6 +57,34 @@ export default function GeneratorForm() {
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const selectedPreset = byId(preset);
+
+  // Who is in the photo. Guessed in the browser when a photo is picked (lib/detectSubject.ts),
+  // shown as a chip the visitor can change; every prompt is built for it.
+  const [subject, setSubject] = useState<Subject | null>(null);
+  const [checkingSubject, setCheckingSubject] = useState(false);
+  const [choosingSubject, setChoosingSubject] = useState(false);
+  /** Bumped for each new photo, so a late guess for an old photo is ignored. */
+  const detectRun = useRef(0);
+  /** Set when the visitor picks a chip, so a guess arriving later never replaces their choice. */
+  const pickedSubject = useRef(false);
+
+  function checkSubject(src: string) {
+    const run = ++detectRun.current;
+    pickedSubject.current = false;
+    setSubject(null);
+    setChoosingSubject(false);
+    setCheckingSubject(true);
+    import("@/lib/detectSubject")
+      .then(({ detectSubject }) => detectSubject(src))
+      .catch(() => null)
+      .then((guess) => {
+        if (run !== detectRun.current) return;
+        setCheckingSubject(false);
+        if (pickedSubject.current) return;
+        setSubject(guess);
+        if (!guess) setChoosingSubject(true);
+      });
+  }
 
   // In-memory URL for showing the picked photo. It's released only when a different photo is
   // picked, not in an effect cleanup: Next.js runs cleanups when it hides this page during
@@ -120,16 +150,22 @@ export default function GeneratorForm() {
     setFraming(DEFAULT_FRAMING);
     setPhotoSize(null);
     setFile(f);
+    const src = URL.createObjectURL(f);
     setPreviewSrc((old) => {
       if (old) URL.revokeObjectURL(old);
-      return URL.createObjectURL(f);
+      return src;
     });
+    checkSubject(src);
   }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     if (!file) return fail("Add a photo first.", "photo");
+    if (!subject) {
+      setChoosingSubject(true);
+      return fail("Tell us who's in the photo.", "photo");
+    }
     if (!petName.trim()) return fail("Add a name for the box.");
     if (!preset) return fail("Pick an accessory pack.");
     if (!photoSize || !previewSrc) return fail("Your photo is still loading. Try again in a second.", "photo");
@@ -145,6 +181,7 @@ export default function GeneratorForm() {
     body.set("photo", photo);
     body.set("petName", petName.trim());
     body.set("preset", preset);
+    body.set("subject", subject);
     if (age.trim()) body.set("age", age.trim());
 
     setStep(0);
@@ -201,6 +238,50 @@ export default function GeneratorForm() {
             onLoad={(size) => setPhotoSize(size ?? "unsupported")}
             error={photoError}
           />
+          <div className="mt-3 rounded-xl border-2 border-ink/15 bg-cream/60 px-3 py-2 text-sm font-bold">
+            {choosingSubject || (!checkingSubject && !subject) ? (
+              <div>
+                <p className="mb-1.5 text-xs">Who&apos;s in the photo?</p>
+                <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Who's in the photo">
+                  {SUBJECTS.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={subject === s.id}
+                      onClick={() => {
+                        pickedSubject.current = true;
+                        setSubject(s.id);
+                        setChoosingSubject(false);
+                        setError(null);
+                      }}
+                      className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 px-1 py-1 text-xs font-bold transition ${
+                        subject === s.id ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink/60"
+                      }`}
+                    >
+                      <Image src={s.icon} alt="" width={16} height={16} className="h-4 w-4" />
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : checkingSubject ? (
+              <p className="text-ink/60">Checking who&apos;s in the photo…</p>
+            ) : (
+              subject && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="font-medium text-ink/65">In the photo:</span>
+                    <Image src={SUBJECTS.find((s) => s.id === subject)!.icon} alt="" width={20} height={20} className="h-5 w-5" />
+                    {SUBJECTS.find((s) => s.id === subject)!.label}
+                  </span>
+                  <button type="button" onClick={() => setChoosingSubject(true)} className="text-xs underline underline-offset-2">
+                    Change
+                  </button>
+                </div>
+              )
+            )}
+          </div>
           {photoSize === "unsupported" && (
             <p className="mt-2 text-xs text-ink/70">
               Your browser can&apos;t show this photo format, so it will be used as-is. For best results, centre the face.

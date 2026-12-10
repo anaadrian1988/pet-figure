@@ -3,6 +3,7 @@ import { clientIp, FREE_TRIES_PER_DAY, guardedCall } from "@/lib/guard";
 import { getOccasion } from "@/lib/occasions";
 import { getProduct } from "@/lib/products";
 import { getStyle } from "@/lib/styles";
+import { parseSubject } from "@/lib/subject";
 import { HD_BUCKET, PREVIEW_BUCKET, supabaseAdmin } from "@/lib/supabase";
 
 export const maxDuration = 120;
@@ -31,6 +32,8 @@ export async function POST(request: Request) {
   const product = getProduct();
   // The pack's occasion (if any) sets the card texts.
   const occasion = getOccasion(preset?.occasion);
+  // Who is in the photo (checked in the browser, confirmed by the visitor); every prompt is built for it.
+  const subject = parseSubject(form.get("subject"));
   const ageRaw = String(form.get("age") ?? "").trim().slice(0, 6);
   const ageLabel = ageRaw ? (/^\d+$/.test(ageRaw) ? `${ageRaw}` : ageRaw) : "3+";
 
@@ -40,6 +43,7 @@ export async function POST(request: Request) {
   if (!petName) return bad(400, "Add a name for the box.");
   if (!style || !product || !product.accepts.includes(style.produces)) return bad(400, "That style isn't available.");
   if (!preset) return bad(400, "Pick an accessory pack.");
+  if (!subject) return bad(400, "Tell us who's in the photo.");
 
   // 2 + 3. Generate through the guard: free tries per visitor, today's free budget (grows with
   //        sales), the hard daily ceiling, alerts, and the fal safety checker.
@@ -48,7 +52,7 @@ export async function POST(request: Request) {
   try {
     const generated = await guardedCall(
       { kind: "free", feature: style.id, ip, costCents: style.costCents, tries: style.freeTries },
-      (p) => p.fal.editImage({ model: style.model, prompt: style.buildPrompt(preset), photo, imageSize: style.imageSize }),
+      (p) => p.fal.editImage({ model: style.model, prompt: style.buildPrompt(preset, subject), photo, imageSize: style.imageSize }),
     );
     if (!generated.ok) {
       switch (generated.reason) {

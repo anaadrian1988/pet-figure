@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local Claude Code settings
 /.claude/
+
+# MediaPipe runtime, copied from node_modules on install (scripts/copy-mediapipe.mjs)
+/public/mediapipe/wasm/

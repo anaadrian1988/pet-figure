@@ -1,3 +1,5 @@
+import type { Subject } from "@/lib/subject";
+
 /** Who a style (and later a page) is made for. */
 export type Recipient = "pet" | "person" | "couple" | "kid" | "family";
 
@@ -60,5 +62,6 @@ export type Style<O extends StyleOption = StyleOption> = {
   options: readonly O[];
   optionGroups: readonly OptionGroup[];
   getOption(id: string): O | undefined;
-  buildPrompt(option: O): string;
+  /** Every prompt is built for who is in the photo (lib/subject.ts), whatever the theme. */
+  buildPrompt(option: O, subject: Subject): string;
 };
