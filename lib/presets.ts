@@ -40,7 +40,7 @@ export const PRESETS: AccessoryPack[] = [
     category: "heroes",
     tagline: "Super Hero Edition",
     scene: "a comic-book city skyline at sunset with bold rooftops",
-    wears: "a flowing red superhero cape, a small eye mask and a lightning-bolt chest emblem",
+    wears: "a flowing red superhero cape and a lightning-bolt chest emblem",
   },
   {
     id: "astronaut",
@@ -69,7 +69,7 @@ export const PRESETS: AccessoryPack[] = [
     category: "heroes",
     tagline: "Captain of the Seas",
     scene: "a tropical sea with a pirate ship and a treasure island",
-    wears: "a pirate captain's coat, a tricorn hat and an eye patch",
+    wears: "a pirate captain's coat and a tricorn hat",
     props: "a tiny cutlass and a mini treasure chest",
   },
   {
@@ -79,7 +79,7 @@ export const PRESETS: AccessoryPack[] = [
     category: "heroes",
     tagline: "Shadow Warrior",
     scene: "a moonlit Japanese temple roof with cherry blossoms",
-    wears: "a black ninja outfit, a red headband and a mini katana strapped across the back",
+    wears: "a black ninja outfit with the face uncovered, a red headband and a mini katana strapped across the back",
     props: "tiny throwing stars",
   },
   {
@@ -445,7 +445,7 @@ export const PRESETS: AccessoryPack[] = [
     category: "family",
     tagline: "Best Grandparent",
     scene: "a cosy living room with a fireplace, a rug and a bookshelf",
-    wears: "a cosy knitted cardigan and reading glasses",
+    wears: "a cosy knitted cardigan and reading glasses on a cord around the neck",
     props: "a tiny teapot and a mini armchair",
   },
 ];
@@ -466,6 +466,8 @@ export function buildPrompt(preset: AccessoryPack, subject: Subject): string {
     who.likeness,
     who.body,
     `Costume: ${preset.wears}.`,
+    // Nothing may hide the face, or the figure stops looking like the photo.
+    "Keep the face and eyes fully visible: helmets are open-faced or clear, and goggles or sunglasses are pushed up on the head.",
     preset.props ? `Props: ${preset.props}.` : "",
     "Glossy injection-moulded plastic look, visible joint articulation, studio product photography, soft shadows.",
     "The figure is centred in a clear moulded plastic bubble on a bright illustrated cardboard backing card.",
