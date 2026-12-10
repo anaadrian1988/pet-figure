@@ -2,31 +2,41 @@
 
 import { useEffect, useState } from "react";
 
-/** The "Create your gift" button, used both in the hero and in the floating bottom bar. */
-export function DoorsCtaControl({ floating = false, tabIndex = 0 }: { floating?: boolean; tabIndex?: number }) {
+type Cta = { label?: string; href?: string };
+
+/** The main red button ("Create your gift" by default), used both in the hero and in the floating bottom bar. */
+export function DoorsCtaControl({
+  floating = false,
+  tabIndex = 0,
+  label = "Create your gift →",
+  href = "#themes",
+}: Cta & { floating?: boolean; tabIndex?: number }) {
   const shadow = floating
     ? "shadow-[3px_3px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"
     : "shadow-[3px_3px_0_#141414]";
   return (
     <div className="flex w-full justify-center sm:w-auto">
       <a
-        href="#themes"
+        href={href}
         tabIndex={tabIndex}
         className={`inline-flex w-full items-center justify-center rounded-2xl border-[3px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white sm:w-auto sm:px-11 sm:text-lg ${shadow}`}
       >
-        Create your gift →
+        {label}
       </a>
     </div>
   );
 }
 
-/** Shows the "Create your gift" button pinned to the bottom once the hero has scrolled away, until the footer. */
-export default function FloatingDoorsBar() {
+/**
+ * Shows the main button pinned to the bottom once the element `watchId` has scrolled away, until
+ * the footer. The home page watches its hero button; product pages pass their own.
+ */
+export default function FloatingDoorsBar({ watchId = "hero-doors", ...cta }: Cta & { watchId?: string }) {
   const [heroScrolledPast, setHeroScrolledPast] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
-    const heroEl = document.getElementById("hero-doors");
+    const heroEl = document.getElementById(watchId);
     const footerEl = document.querySelector("footer");
     if (!heroEl) return;
 
@@ -53,7 +63,7 @@ export default function FloatingDoorsBar() {
       heroObserver.disconnect();
       footerObserver?.disconnect();
     };
-  }, []);
+  }, [watchId]);
 
   const show = heroScrolledPast && !footerVisible;
 
@@ -66,10 +76,9 @@ export default function FloatingDoorsBar() {
         }`}
       >
         <div className={`w-full sm:w-auto ${show ? "pointer-events-auto" : "pointer-events-none"}`}>
-          <DoorsCtaControl floating tabIndex={show ? 0 : -1} />
+          <DoorsCtaControl {...cta} floating tabIndex={show ? 0 : -1} />
         </div>
       </div>
-
     </>
   );
 }

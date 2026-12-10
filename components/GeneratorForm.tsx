@@ -29,7 +29,7 @@ const MAX_ORIGINAL_BYTES = 25 * 1024 * 1024;
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 const LOADING_STEPS = [
-  "Sniffing out your pet's best side…",
+  "Sniffing out the best side…",
   "Melting the plastic…",
   "Painting every whisker…",
   "Snapping on the accessories…",
@@ -128,8 +128,8 @@ export default function GeneratorForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!file) return fail("Add a photo of your pet first.", "photo");
-    if (!petName.trim()) return fail("What's your pet's name?");
+    if (!file) return fail("Add a photo first.", "photo");
+    if (!petName.trim()) return fail("Add a name for the box.");
     if (!preset) return fail("Pick an accessory pack.");
     if (!photoSize || !previewSrc) return fail("Your photo is still loading. Try again in a second.", "photo");
 
@@ -172,7 +172,7 @@ export default function GeneratorForm() {
         <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-2xl border-[3px] border-ink bg-toy-yellow text-5xl toy-shadow-sm animate-wiggle">
           {selectedPreset?.emoji ?? "🐾"}
         </div>
-        <p className="font-display text-xl">Building {petName || "your pet"}…</p>
+        <p className="font-display text-xl">Building {petName || "your figure"}…</p>
         <p className="mt-2 text-sm font-medium text-ink/75">{LOADING_STEPS[step]}</p>
         <div className="mt-6 h-3.5 overflow-hidden rounded-full border-2 border-ink bg-cream">
           <div
@@ -189,7 +189,7 @@ export default function GeneratorForm() {
     <form onSubmit={onSubmit} className="w-full min-w-0 overflow-hidden rounded-3xl border-[3px] border-ink bg-white p-5 toy-shadow-lg sm:p-7">
       {/* Step 1: photo */}
       <div ref={photoAreaRef}>
-      <label className="mb-2 block font-display text-sm">1 · Upload your pet</label>
+      <label className="mb-2 block font-display text-sm">1 · Photo</label>
       {previewSrc ? (
         <div>
           <PhotoFramer
@@ -202,7 +202,7 @@ export default function GeneratorForm() {
           />
           {photoSize === "unsupported" && (
             <p className="mt-2 text-xs text-ink/70">
-              Your browser can&apos;t show this photo format, so it will be used as-is. For best results, centre your pet&apos;s face.
+              Your browser can&apos;t show this photo format, so it will be used as-is. For best results, centre the face.
             </p>
           )}
           <button
@@ -244,7 +244,7 @@ export default function GeneratorForm() {
               {isDragging ? "✨" : "📸"}
             </span>
             <span className="font-extrabold">
-              {isDragging ? "Drop your pet photo!" : "Tap or drop a photo"}
+              {isDragging ? "Drop the photo!" : "Tap or drop a photo"}
             </span>
             {/* A photo error takes the hint line's place (never drawn over it). */}
             {photoError ? (
@@ -257,7 +257,7 @@ export default function GeneratorForm() {
             ) : (
               // Same height as the error pill, so swapping them doesn't shift the text above.
               <span className="flex h-6 items-center text-xs font-medium text-ink/65">
-                Then drag &amp; zoom to fit your pet
+                A clear, bright photo works best
               </span>
             )}
           </span>

@@ -21,7 +21,7 @@ export type AccessoryPack = {
   tagline: string;
   /** Themed backdrop on the backing card behind the figure (details still vary per figure). */
   scene: string;
-  /** Describes the outfit and accessories added to the pet figure. */
+  /** Describes the outfit and accessories added to the figure (person or pet). */
   prompt: string;
   /** Occasion this pack is for (lib/occasions.ts id); it sets the card text, e.g. "BIRTHDAY EDITION". */
   occasion?: string;
@@ -420,8 +420,8 @@ export function getPreset(id: string): AccessoryPack | undefined {
 
 export function buildPrompt(preset: AccessoryPack): string {
   return [
-    "Turn the pet in this photo into a collectible plastic action figure displayed inside a retro toy blister package.",
-    "Keep the pet's exact breed, fur colours, markings and face so it is clearly recognisable.",
+    "Turn the person or pet in this photo into a collectible plastic action figure displayed inside a retro toy blister package.",
+    "Keep them clearly recognisable: for a pet, its exact breed, fur colours, markings and face; for a person, their face shape, skin tone, hairstyle, hair colour and glasses if any.",
     `The figure is ${preset.prompt}.`,
     "Glossy injection-moulded plastic look, visible joint articulation, studio product photography, soft shadows.",
     "The figure stands centred in a clear moulded plastic bubble on a bright illustrated cardboard backing card.",
