@@ -46,6 +46,14 @@ const FAQ = [
     q: "What can I order?",
     a: "Your figure as a digital download with no watermark, or printed on a sticker or a card. You'll see your figure on each product before you pay.",
   },
+  {
+    q: "Can I try a different pack?",
+    a: "Yes. You get 2 free previews a day, and each one can use a different pack.",
+  },
+  {
+    q: "Can more than one be in the box?",
+    a: "One per photo for now: one pet or one person per figure.",
+  },
 ];
 
 /**
