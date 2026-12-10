@@ -62,7 +62,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">
-            Retro action figures, storybooks, mugs and more — custom made from your favourite photos.
+            Portraits, pillows, mugs, T-shirts, storybooks and more — custom made from your favourite photos.
           </p>
 
           <div id="hero-doors" className="mt-6 flex justify-center sm:mt-7">
