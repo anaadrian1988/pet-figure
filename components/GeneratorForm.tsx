@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CATEGORIES, POPULAR_PACK_IDS, PRESETS, type PackCategory } from "@/lib/presets";
+import { CATEGORIES, MAX_PACKS_PER_TAB, POPULAR_PACK_IDS, PRESETS, type PackCategory } from "@/lib/presets";
 
 type PackTab = "popular" | PackCategory;
 const PACK_TABS: { id: PackTab; label: string }[] = [{ id: "popular", label: "Popular" }, ...CATEGORIES];
@@ -17,9 +17,9 @@ function packsInTab(tab: PackTab) {
 
 /** The category tabs in rows of three. */
 const TAB_ROWS = Array.from({ length: Math.ceil(PACK_TABS.length / 3) }, (_, i) => PACK_TABS.slice(i * 3, i * 3 + 3));
-/** Tiles in the biggest tab, rounded up to full rows: every tab reserves this many slots,
- * so the pack area keeps the same height and nothing below it moves when switching tabs. */
-const PACK_SLOTS = Math.ceil(Math.max(...PACK_TABS.map((t) => packsInTab(t.id).length)) / 3) * 3;
+/** Every tab reserves this many tile slots, so the pack area keeps the same height and the
+ * button below never moves when switching tabs. */
+const PACK_SLOTS = MAX_PACKS_PER_TAB;
 import PhotoFramer, { cropToFile, DEFAULT_FRAMING, type Framing } from "@/components/PhotoFramer";
 import { rememberFigure } from "@/lib/myFigures";
 import NotoEmoji from "@/components/NotoEmoji";
@@ -454,7 +454,7 @@ export default function GeneratorForm() {
           {/* Invisible placeholders keep smaller tabs as tall as the biggest one. */}
           {Array.from({ length: Math.max(0, PACK_SLOTS - packsInTab(tab).length) }, (_, i) => (
             <div key={`slot-${i}`} aria-hidden className="invisible flex flex-col items-center gap-1 rounded-xl border-[3px] px-1 py-3 text-xs font-bold">
-              <span className="text-[26px] leading-none">·</span>
+              <span className="h-7 w-7" />
               ·
             </div>
           ))}
