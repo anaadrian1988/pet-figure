@@ -16,7 +16,7 @@ function MockCard({ name, emoji, tag, rotate, className = "" }: { name: string; 
         <p className="text-[8px] font-bold tracking-[0.2em] text-toy-yellow">★ COLLECTOR SERIES ★</p>
         <p className="font-display text-xl leading-tight text-white [text-shadow:2px_2px_0_#141414]">{name}</p>
       </div>
-      <div className="mx-4 mt-3 grid aspect-square place-items-center rounded-[40%] border-2 border-white/70 bg-white/25 text-6xl shadow-[inset_0_4px_10px_rgba(255,255,255,0.4)]">
+      <div className="mx-5 mt-3 grid aspect-square place-items-center rounded-[40%] border-2 border-white/70 bg-white/25 text-6xl shadow-[inset_0_4px_10px_rgba(255,255,255,0.4)]">
         {emoji}
       </div>
       <div className="absolute right-1 top-[34%] grid h-14 w-14 rotate-12 place-items-center rounded-full border-2 border-ink bg-toy-yellow p-1 text-center text-[7px] font-black leading-tight shadow-[2px_2px_0_#141414]">
