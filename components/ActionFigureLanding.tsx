@@ -8,7 +8,7 @@ import FloatingDoorsBar from "@/components/home/FloatingDoorsBar";
 function MockCard({ name, emoji, tag, rotate, className = "" }: { name: string; emoji: string; tag: string; rotate: string; className?: string }) {
   return (
     <div
-      className={`relative aspect-[896/1152] w-40 shrink-0 overflow-hidden rounded-2xl border-[3px] border-ink bg-toy-blue toy-shadow sm:w-48 md:w-[min(12rem,calc((100cqw+5.75rem)/3))] ${rotate} ${className}`}
+      className={`relative aspect-[896/1152] w-40 shrink-0 overflow-hidden rounded-2xl border-[3px] border-ink bg-toy-blue toy-shadow sm:w-48 md:w-[min(15rem,calc((100cqw+2rem)/2))] ${rotate} ${className}`}
       aria-hidden
     >
       <div className="bg-toy-red px-2 pb-3 pt-2 text-center [clip-path:polygon(0_0,100%_0,100%_80%,50%_100%,0_80%)]">
@@ -39,6 +39,7 @@ const WELCOME: [string, string][] = [
   ["parrot", "Birds"],
   ["human", "Humans, if they behave"],
 ];
+const ANIMALS = WELCOME.slice(0, 4);
 
 /** Only figure-specific questions here; the general ones live in the home page FAQ. */
 const FAQ = [
@@ -78,7 +79,8 @@ export default function ActionFigureLanding() {
               Upload a photo of you, your human or any friend, and we&apos;ll box them up with their name, age and accessories. The gift nobody saw coming.
             </p>
 
-            <p className="mt-5 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-2xl border-2 border-ink/20 bg-white/80 px-3.5 py-1.5 text-xs font-bold sm:text-sm">
+            {/* Phones and small screens: one wrapping line. */}
+            <p className="mt-5 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-2xl border-2 border-ink/20 bg-white/80 px-3.5 py-1.5 text-xs font-bold sm:text-sm md:hidden">
               {WELCOME.map(([icon, label], i) => (
                 <span key={icon} className="inline-flex items-center gap-1">
                   <Image src={`/icons/noto/${icon}.svg`} alt="" width={20} height={20} className="h-5 w-5" />
@@ -87,13 +89,29 @@ export default function ActionFigureLanding() {
                 </span>
               ))}
             </p>
+            {/* Two-column layout: two set rows (the animals, then humans) so the box fits its text and no dot hangs at a line end. */}
+            <div className="mt-5 hidden flex-col gap-1 rounded-2xl border-2 border-ink/20 bg-white/80 px-3.5 py-1.5 text-sm font-bold md:inline-flex">
+              <span className="flex items-center gap-x-1.5 whitespace-nowrap">
+                {ANIMALS.map(([icon, label], i) => (
+                  <span key={icon} className="inline-flex items-center gap-1">
+                    <Image src={`/icons/noto/${icon}.svg`} alt="" width={20} height={20} className="h-5 w-5" />
+                    {label}
+                    {i < ANIMALS.length - 1 && <span className="ml-0.5 text-ink/40">·</span>}
+                  </span>
+                ))}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Image src={`/icons/noto/${WELCOME[4][0]}.svg`} alt="" width={20} height={20} className="h-5 w-5" />
+                {WELCOME[4][1]}
+              </span>
+            </div>
 
             {/* Card fan */}
-            {/* @container: in the two-column layout the cards size themselves to this column so they never overlap the form. */}
-            <div className="@container relative mt-8 flex justify-center md:justify-start">
+            {/* @container: in the two-column layout the two cards size themselves to fill this column, lined up
+                with the text above and never overlapping the form (px-3 leaves room for the tilted corners). */}
+            <div className="@container relative mt-8 flex justify-center md:justify-start md:px-3">
               <MockCard name="BISCUIT" emoji="🐶" tag="SUPER HERO EDITION" rotate="-rotate-6" className="z-10" />
               <MockCard name="LUNA" emoji="🐱" tag="SPACE EXPLORER" rotate="rotate-3 -ml-8 mt-6" />
-              <MockCard name="WAFFLES" emoji="🐰" tag="MAGIC MASTER" rotate="-rotate-2 -ml-8 hidden sm:block" />
             </div>
           </div>
 
