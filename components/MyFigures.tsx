@@ -51,11 +51,11 @@ export default function MyFigures({ excludeId, title }: Props) {
           <li key={f.id} className="relative w-28 shrink-0 snap-start transition hover:-translate-y-0.5 sm:w-32">
             <Link
               href={`/result/${f.id}`}
-              className="block overflow-hidden rounded-xl border-4 border-ink bg-white toy-shadow"
+              className="toy-card-interactive block overflow-hidden rounded-xl border-[3px] border-ink bg-white"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.previewUrl} alt={`${f.petName} figure`} width={896} height={1152} loading="lazy" className="aspect-[896/1152] w-full object-cover" />
-              <div className="border-t-4 border-ink px-2 py-1.5">
+              <div className="border-t-[3px] border-ink px-2 py-1.5">
                 <p className="truncate text-xs font-bold">{f.petName}</p>
                 <p className={`text-[10px] font-black uppercase ${f.isPaid ? "text-green-700" : "text-toy-red"}`}>
                   {f.isPaid ? "Unlocked ✓" : "Preview"}
