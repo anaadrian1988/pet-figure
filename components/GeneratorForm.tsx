@@ -22,6 +22,7 @@ const TAB_ROWS = Array.from({ length: Math.ceil(PACK_TABS.length / 3) }, (_, i) 
 const PACK_SLOTS = Math.ceil(Math.max(...PACK_TABS.map((t) => packsInTab(t.id).length)) / 3) * 3;
 import PhotoFramer, { cropToFile, DEFAULT_FRAMING, type Framing } from "@/components/PhotoFramer";
 import { rememberFigure } from "@/lib/myFigures";
+import NotoEmoji from "@/components/NotoEmoji";
 
 /** Originals can be large because we crop and shrink them in the browser before upload. */
 const MAX_ORIGINAL_BYTES = 25 * 1024 * 1024;
@@ -170,7 +171,7 @@ export default function GeneratorForm() {
         aria-live="polite"
       >
         <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-2xl border-[3px] border-ink bg-toy-yellow text-5xl toy-shadow-sm animate-wiggle">
-          {selectedPreset?.emoji ?? "🐾"}
+          <NotoEmoji emoji={selectedPreset?.emoji ?? "🐾"} size={56} />
         </div>
         <p className="font-display text-xl">Building {petName || "your figure"}…</p>
         <p className="mt-2 text-sm font-medium text-ink/75">{LOADING_STEPS[step]}</p>
@@ -365,9 +366,7 @@ export default function GeneratorForm() {
                 }}
                 className="sr-only"
               />
-              <span className="text-[26px] leading-none" aria-hidden>
-                {p.emoji}
-              </span>
+              <NotoEmoji emoji={p.emoji} size={28} />
               {p.label}
             </label>
           ))}
