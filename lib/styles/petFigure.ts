@@ -1,11 +1,11 @@
 import { buildPrompt, CATEGORIES, getPreset, PRESETS, type AccessoryPack } from "@/lib/presets";
 import type { Style } from "./types";
 
-/** The pet action figure in a toy box. Its options are the accessory packs in lib/presets.ts. */
+/** The action figure in a toy box, for pets and people. Its options are the accessory packs in lib/presets.ts. */
 export const petFigure: Style<AccessoryPack> = {
   id: "pet-figure",
   label: "Action figure",
-  recipients: ["pet"],
+  recipients: ["pet", "person"],
   inputs: ["photo", "name", "age"],
   produces: "card",
   // One personal preview per try; fal charges about 0.9 cents per 896x1152 image.

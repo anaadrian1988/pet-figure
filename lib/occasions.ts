@@ -12,7 +12,9 @@ export const OCCASIONS: readonly Occasion[] = [
   { id: "christmas", label: "Christmas", card: { kicker: "HOLIDAY EDITION" } },
   { id: "valentines", label: "Valentine's", card: { kicker: "LOVE EDITION" } },
   { id: "adoption-day", label: "Adoption day", card: { kicker: "ADOPTION DAY EDITION" } },
-  { id: "in-memory", label: "In memory", card: { kicker: "FOREVER IN OUR HEARTS", age: "hidden" } },
+  { id: "new-home", label: "New home", card: { kicker: "NEW HOME EDITION" } },
+  { id: "mothers-day", label: "Mother's Day", card: { kicker: "MOTHER'S DAY EDITION" } },
+  { id: "fathers-day", label: "Father's Day", card: { kicker: "FATHER'S DAY EDITION" } },
 ];
 
 export function getOccasion(id: string | null | undefined): Occasion | undefined {
