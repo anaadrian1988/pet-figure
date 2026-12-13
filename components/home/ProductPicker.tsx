@@ -3,9 +3,9 @@ import Link from "next/link";
 import Reveal from "@/components/home/Reveal";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 
-/** A fine, even outline: the toy shadow used elsewhere is too heavy around these pictures. */
+/** A hairline outline, like the questions, so the pictures and the Create button stand out. */
 const CARD =
-  "group flex h-full cursor-pointer gap-4 rounded-2xl border-[1.5px] border-ink bg-white p-3 transition duration-300 ease-out hover:shadow-[0_12px_28px_rgba(20,20,20,0.13)] motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.985] sm:flex-col";
+  "group flex h-full cursor-pointer gap-4 rounded-2xl border-[0.5px] border-ink bg-white p-3 transition duration-300 ease-out hover:shadow-[0_12px_28px_rgba(20,20,20,0.13)] motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.985] sm:flex-col";
 
 /** One product: its picture (public/home/product-<id>.webp), what it is, and what a finished design can be bought as. */
 function ProductCard({ product }: { product: ShopProduct }) {
@@ -26,9 +26,7 @@ function ProductCard({ product }: { product: ShopProduct }) {
         <p className="mt-1 text-sm font-medium leading-snug text-ink/75">{product.blurb}</p>
         <p className="mt-2 text-xs font-bold leading-relaxed text-ink/65">{product.makes.map((m) => m.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join("\u00a0· ")}</p>
         <span className="mt-auto pt-3">
-          <span className="btn-tint inline-block rounded-lg border-[1.5px] border-ink bg-create-yellow px-3 py-1 font-display text-sm">
-            Create →
-          </span>
+          <span className="btn-tint inline-block rounded-lg bg-create-yellow px-4 py-1.5 text-sm font-bold shadow-[0_1px_2px_rgba(90,60,10,0.18),0_2px_6px_rgba(90,60,10,0.14)]">Create</span>
         </span>
       </div>
     </>
