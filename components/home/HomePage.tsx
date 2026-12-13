@@ -4,6 +4,7 @@ import { VectorStepIcon } from "@/components/home/RetroIcons";
 import SiteHeader from "@/components/SiteHeader";
 import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
+import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 
 const STEPS = [
   { icon: "palette" as const, title: "Sniff out a gift", body: "Royal, superhero or astronaut? Dozens of themes for portraits, storybooks and action figures." },
@@ -16,30 +17,35 @@ const STEPS = [
   },
 ];
 
+/** Light where nothing is at stake; plain and exact about orders, photos and refunds (see app/(legal)). */
 const HOME_FAQ = [
   {
-    q: "Can I preview my design for free?",
-    a: "Yes! Uploading a photo and seeing your personalised preview is 100% free, with no sign-up or card required. You only pay if you love the result.",
-  },
-  {
-    q: "Can I make gifts for both pets and humans?",
-    a: "Yes. Add a photo of a pet or a person and we check who is in it, so your design is made to fit.",
-  },
-  {
-    q: "What products can I put my design on?",
-    a: "Every design comes as a digital download. Portraits can also come as a print for your wall or on a mug, T-shirt, hoodie, pillow or card, storybooks as a real book, and action figures on a sticker or a card.",
+    q: "Who can be in the picture?",
+    a: "Pets, people, or the whole family in one portrait. Action figures are one to a box, so nobody has to share.",
   },
   {
     q: "What kind of photo works best?",
-    a: "Any bright, in-focus photo where faces are clearly visible. Everyday phone photos work great.",
+    a: "Bright, close and in focus, with the whole face showing. A phone photo is perfect. The back of a head, less so.",
   },
   {
-    q: "How long does the free preview take?",
-    a: "Most previews are ready right in your browser in about 30 seconds.",
+    q: "Is the preview really free?",
+    a: "Really. It takes about 30 seconds, with no sign-up and no card. You get two a day and only pay if you love one.",
   },
   {
-    q: "What happens to my uploaded photo?",
-    a: "Your photo is only used to create your personalised design. We never sell your photos or use them for anything else.",
+    q: "What can I get it on?",
+    a: "Everything comes as a download. Portraits also go on walls, mugs, T\u2011shirts, hoodies, pillows and cards. Storybooks become real books, and action figures become stickers and cards.",
+  },
+  {
+    q: "How do I get my order?",
+    a: "Downloads are ready as soon as you pay, and we email you a copy. Prints are sent to your door.",
+  },
+  {
+    q: "What happens to my photo?",
+    a: `We use it to make your design with AI, and we don't keep the photo. Designs you don't buy are deleted after ${UNPAID_RETENTION_DAYS} days. We never sell your data.`,
+  },
+  {
+    q: "What if I don't love it?",
+    a: "You see it before you pay, so you only buy what you love. If something's wrong with your order, tell us within 14 days and we'll fix it or refund you.",
   },
 ];
 
@@ -123,9 +129,9 @@ export default function HomePage() {
       <section id="faq" className="scroll-mt-6 border-t border-ink/15">
         <div className="mx-auto max-w-3xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
           <div className="text-center">
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Questions, answered</h2>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Still sniffing around?</h2>
             <p className="mx-auto mt-2 max-w-md text-sm font-medium text-ink/75 sm:text-base">
-              Everything you need to know before you try your free preview.
+              Here are the straight answers.
             </p>
           </div>
 
