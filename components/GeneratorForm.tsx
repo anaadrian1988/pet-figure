@@ -473,7 +473,7 @@ export default function GeneratorForm() {
         )}
         <button
           type="submit"
-          className="cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow-sm"
+          className="cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-3 py-4 font-display text-base text-white toy-shadow-sm sm:text-lg"
         >
           Make my figure, free →
         </button>

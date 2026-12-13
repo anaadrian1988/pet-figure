@@ -84,9 +84,10 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
       {/* Figure */}
       <div className="animate-card-reveal relative mx-auto w-full max-w-md md:w-auto md:max-w-none">
         <div className="relative overflow-hidden rounded-3xl border-[1.5px] border-ink bg-white transition-transform duration-200 hover:-rotate-1">
+          {/* Once paid, the clean picture; the download route checks the payment itself. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={gen.preview_url}
+            src={gen.is_paid ? `/api/download/${gen.id}` : gen.preview_url}
             alt={`${gen.pet_name} as a ${preset?.label ?? ""} action figure`}
             width={896}
             height={1152}
@@ -138,7 +139,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                   "Digital download (PNG, 896×1152)",
                   "No watermark",
                   "Ready instantly, yours forever",
-                  "Perfect for prints, mugs & gifts",
+                  "Ready to print, frame or share",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <RetroCheck />
