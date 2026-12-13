@@ -58,13 +58,13 @@ export function statsEmail(stats: DayStats, heading: string, intro: string): { h
     )
     .join("");
   const cell = (label: string, value: string) =>
-    `<td style="padding:12px;border:3px solid #141414;border-radius:10px;text-align:center;width:25%">` +
+    `<td style="padding:12px;border:1px solid #141414;border-radius:10px;text-align:center;width:25%">` +
     `<div style="font-size:22px;font-weight:900">${esc(value)}</div><div style="font-size:12px;color:#555">${label}</div></td>`;
 
-  const html = `<!doctype html><html><body style="margin:0;background:#fff6e5;font-family:Arial,Helvetica,sans-serif;color:#141414">
+  const html = `<!doctype html><html><body style="margin:0;background:#fffaf0;font-family:Arial,Helvetica,sans-serif;color:#141414">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:4px solid #141414;border-radius:16px">
-<tr><td style="background:#e5262e;border-radius:12px 12px 0 0;padding:16px 20px;color:#fff;font-size:20px;font-weight:900">${esc(heading)}</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:1px solid #141414;border-radius:16px">
+<tr><td style="background:#e5262e;border-radius:15px 15px 0 0;padding:16px 20px;color:#fff;font-size:20px;font-weight:900">${esc(heading)}</td></tr>
 <tr><td style="padding:20px">
 <p style="margin:0 0 16px;font-size:15px;line-height:1.5">${esc(intro)}</p>
 <table role="presentation" width="100%" cellspacing="6" cellpadding="0"><tr>
