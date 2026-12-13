@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #fff6e5;
-  --cream-deep: #f8e8c8;
+  --cream: #fffaf0;
+  /* The footer: a pale version of the logo yellow */
+  --cream-deep: #ffefc2;
   --ink: #141414;
   --toy-red: #e5262e;
   --toy-yellow: #ffd60a;
