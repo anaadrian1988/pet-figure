@@ -71,7 +71,7 @@ export function BrandMark() {
 }
 
 const ICON_BUTTON =
-  "toy-btn grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white sm:h-10 sm:w-10";
+  "toy-btn btn-no-tint grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white sm:h-10 sm:w-10";
 
 /**
  * The menu, opened from ☰: a toy box that pops out of the top-right corner, with a cardboard lid,

@@ -19,7 +19,7 @@ export function DoorsCtaControl({
       <a
         href={href}
         tabIndex={tabIndex}
-        className={`inline-flex w-full items-center justify-center rounded-2xl border-[1.5px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white sm:w-auto sm:px-11 sm:text-lg ${shadow}`}
+        className={`btn-tint inline-flex w-full items-center justify-center rounded-2xl border-[1.5px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white md:w-auto md:px-11 md:text-lg ${shadow}`}
       >
         {label}
       </a>

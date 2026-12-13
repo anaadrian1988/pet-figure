@@ -152,7 +152,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                 <input type="hidden" name="id" value={gen.id} />
                 <button
                   type="submit"
-                  className="cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow-sm transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                  className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow-sm transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
                 >
                   Download · {price}
                 </button>
