@@ -213,13 +213,14 @@ body {
   animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--hero-order, 0) * 100ms) backwards;
 }
 
-/* Fade up once when scrolled into view (components/home/Reveal.tsx): the same quick move for every section. */
+/* Fade up once when scrolled into view (components/home/Reveal.tsx): the same quick move for every section,
+   a little slower for the questions, which arrive as one tall block. */
 [data-reveal="wait"] {
   opacity: 0;
   transform: translateY(20px);
 }
 [data-reveal="in"] {
-  transition: opacity 300ms ease, transform 300ms ease;
+  transition: opacity var(--reveal-time, 300ms) ease, transform var(--reveal-time, 300ms) ease;
 }
 /* Side by side from 640px, so they arrive one after another; stacked cards each arrive on their own. */
 @media (min-width: 640px) {

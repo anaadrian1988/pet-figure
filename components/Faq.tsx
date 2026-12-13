@@ -10,14 +10,14 @@ const closeOnLeave = (el: HTMLDetailsElement) => () => {
 /**
  * The question list (home page and action figure page). The padding sits on the <summary>, so a click anywhere
  * in a closed item opens it. The question and its arrow go orange on hover. Open items stay white: the arrow
- * turns up, a hairline in the same orange replaces the outline (drawn as an outline, so the text doesn't shift) and there is a faint shadow.
+ * turns up, the hairline border goes the same orange and there is a faint shadow.
  * The whole list fades up together.
  */
 export default function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Reveal className="space-y-3">
+    <Reveal className="space-y-3 [--reveal-time:600ms]">
       {items.map((f) => (
-        <details key={f.q} ref={closeOnLeave} className="group rounded-2xl border border-ink/12 bg-white transition duration-200 open:border-transparent open:outline-[0.5px] open:-outline-offset-[0.5px] open:outline-cat-orange open:shadow-[0_2px_8px_rgba(90,60,10,0.08)] motion-reduce:transition-none">
+        <details key={f.q} ref={closeOnLeave} className="group rounded-2xl border-[0.5px] border-ink/20 bg-white transition duration-200 open:border-cat-orange open:shadow-[0_2px_8px_rgba(90,60,10,0.08)] motion-reduce:transition-none">
           <summary className="group/q flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-4 font-bold transition-colors duration-200 hover:text-cat-orange group-open:pb-2.5 sm:px-6 sm:text-[17px]">
             {f.q}
             <svg
