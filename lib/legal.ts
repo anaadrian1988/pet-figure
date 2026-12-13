@@ -8,5 +8,5 @@ export const LEGAL = {
   registrationNumber: "[TRADE REGISTER NO.]",
   taxId: "[CUI]",
   email: "[CONTACT EMAIL]",
-  lastUpdated: "1 December 2026",
+  lastUpdated: "13 December 2026",
 };
