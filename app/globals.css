@@ -71,9 +71,9 @@ body {
   }
 }
 
-/* Line style for the whole site: a fine 1.5px ink outline (border-[1.5px] border-ink), the same on
-   every side. The thick black edge below is reserved for the top bar, its menu and the social icons;
-   every other button is flat (.btn-tint). */
+/* Line style for the whole site: a hairline ink outline (border-[0.5px] border-ink), the same on every side.
+   The 1.5px outline with the thick black edge below is reserved for the top bar, its menu and the social icons;
+   every other button is flat (.btn-tint). Drawings (the toy boxes, the cat) and dashed lines keep 1.5px. */
 
 /* The black edge with its press physics (skip hover lift when paired with .cursor-paw) */
 .toy-btn {

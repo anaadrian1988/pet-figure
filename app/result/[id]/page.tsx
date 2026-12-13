@@ -30,7 +30,7 @@ function RetroCheck() {
   return (
     <span
       aria-hidden
-      className="grid h-5 w-5 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-toy-yellow"
+      className="grid h-5 w-5 shrink-0 place-items-center rounded-full border-[0.5px] border-ink bg-toy-yellow"
     >
       <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#141414" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M2.2 6.3L4.8 8.9L9.8 3.4" />
@@ -84,7 +84,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
     <section className="mx-auto grid max-w-5xl gap-8 px-4 pb-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
       {/* Figure */}
       <div className="animate-card-reveal relative mx-auto w-full max-w-md md:w-auto md:max-w-none">
-        <div className="relative overflow-hidden rounded-3xl border-[1.5px] border-ink bg-white transition-transform duration-200 hover:-rotate-1">
+        <div className="relative overflow-hidden rounded-3xl border-[0.5px] border-ink bg-white transition-transform duration-200 hover:-rotate-1">
           {/* Once paid, the clean picture; the download route checks the payment itself. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -97,11 +97,11 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
           <div className="blister-sheen pointer-events-none absolute inset-0" />
         </div>
         {!gen.is_paid ? (
-          <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-[1.5px] border-ink bg-toy-yellow px-3 py-1 text-xs font-black uppercase">
+          <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-[0.5px] border-ink bg-toy-yellow px-3 py-1 text-xs font-black uppercase">
             Preview
           </span>
         ) : (
-          <span className="absolute -right-2 -top-3 -rotate-3 rounded-full border-[1.5px] border-ink bg-toy-mint px-3 py-1 text-xs font-black uppercase">
+          <span className="absolute -right-2 -top-3 -rotate-3 rounded-full border-[0.5px] border-ink bg-toy-mint px-3 py-1 text-xs font-black uppercase">
             ★ Unlocked
           </span>
         )}
@@ -110,13 +110,13 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
       {/* Offer */}
       <div className="md:max-w-md">
         {gen.is_paid ? (
-          <div className="rounded-3xl border-[1.5px] border-ink bg-white p-6">
+          <div className="rounded-3xl border-[0.5px] border-ink bg-white p-6">
             <p className="font-display text-sm text-toy-red">Unlocked 🎉</p>
             <h1 className="mt-1 font-display text-3xl leading-tight">{gen.pet_name} is ready!</h1>
             <p className="mt-2 font-medium text-ink/75">Your digital download has no watermark and is ready to print, frame or share.</p>
             <a
               href={`/api/download/${gen.id}`}
-              className="btn-tint mt-6 block rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 text-center font-display text-lg text-white"
+              className="btn-tint mt-6 block rounded-2xl border-[0.5px] border-ink bg-toy-red px-6 py-4 text-center font-display text-lg text-white"
             >
               Download your figure ↓
             </a>
@@ -128,7 +128,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
         ) : (
           <div className="space-y-4">
             {justPaid && <PaymentPoller />}
-            <div className="rounded-3xl border-[1.5px] border-ink bg-white p-6">
+            <div className="rounded-3xl border-[0.5px] border-ink bg-white p-6">
               <p className="font-display text-sm text-toy-red">Meet your figure</p>
               <h1 className="mt-1 font-display text-3xl leading-tight">
                 {gen.pet_name}, {preset?.tagline ?? "Collector Edition"}
@@ -153,7 +153,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                 <input type="hidden" name="id" value={gen.id} />
                 <button
                   type="submit"
-                  className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white"
+                  className="btn-tint cursor-paw w-full rounded-2xl border-[0.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white"
                 >
                   Download · {price}
                 </button>
@@ -185,8 +185,8 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
 function ResultSkeleton() {
   return (
     <section className="mx-auto grid max-w-5xl gap-8 px-4 pb-16 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
-      <div className="mx-auto aspect-[896/1152] w-full max-w-md animate-pulse rounded-3xl border-[1.5px] border-ink/20 bg-white md:h-[min(calc(100svh-8rem),40rem)] md:w-auto" />
-      <div className="h-80 animate-pulse rounded-3xl border-[1.5px] border-ink/20 bg-white md:max-w-md" />
+      <div className="mx-auto aspect-[896/1152] w-full max-w-md animate-pulse rounded-3xl border-[0.5px] border-ink/20 bg-white md:h-[min(calc(100svh-8rem),40rem)] md:w-auto" />
+      <div className="h-80 animate-pulse rounded-3xl border-[0.5px] border-ink/20 bg-white md:max-w-md" />
     </section>
   );
 }
