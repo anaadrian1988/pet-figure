@@ -20,7 +20,7 @@ export default function CopyLinkButton() {
     <button
       type="button"
       onClick={copy}
-      className="btn-tint mt-3 w-full rounded-2xl border-[1.5px] border-ink bg-toy-yellow px-5 py-3 text-center font-display text-sm"
+      className="btn-tint mt-3 w-full rounded-2xl border-[0.5px] border-ink bg-toy-yellow px-5 py-3 text-center font-display text-sm"
     >
       {copied ? "✓ Link copied!" : "Share figure link"}
     </button>

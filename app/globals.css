@@ -11,8 +11,6 @@
   --logo-yellow: #fed000;
   /* The product cards' Create buttons; they turn logo yellow on hover */
   --create-yellow: #ffdc2e;
-  /* The cat's orange: the questions on hover and their outline while open */
-  --cat-orange: #ffa618;
   /* Buttons under the mouse: one small step brighter, close to the normal colour */
   --toy-red-hover: #ef383f;
   --toy-yellow-hover: #ffdc2e;
@@ -31,7 +29,6 @@
   --color-toy-red: var(--toy-red);
   --color-toy-yellow: var(--toy-yellow);
   --color-toy-blue: var(--toy-blue);
-  --color-cat-orange: var(--cat-orange);
   --color-create-yellow: var(--create-yellow);
   --color-toy-sky: var(--toy-sky);
   --color-toy-peach: var(--toy-peach);
@@ -74,9 +71,9 @@ body {
   }
 }
 
-/* Line style for the whole site: a fine 1.5px ink outline (border-[1.5px] border-ink), the same on
-   every side. The thick black edge below is reserved for the top bar, its menu and the social icons;
-   every other button is flat (.btn-tint). */
+/* Line style for the whole site: a hairline ink outline (border-[0.5px] border-ink), the same on every side.
+   The 1.5px outline with the thick black edge below is reserved for the top bar, its menu and the social icons;
+   every other button is flat (.btn-tint). Drawings (the toy boxes, the cat) and dashed lines keep 1.5px. */
 
 /* The black edge with its press physics (skip hover lift when paired with .cursor-paw) */
 .toy-btn {

@@ -61,7 +61,7 @@ export default function HomePage() {
 
         <section className="mx-auto max-w-5xl px-4 pt-5 text-center md:px-6 md:pt-8">
           <div className="hero-rise">
-            <p className="inline-block -rotate-1 rounded-full border-[1.5px] border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider">
+            <p className="inline-block -rotate-1 rounded-full border-[0.5px] border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider">
               ★ Free preview · Ready in ~30s · No sign-up
             </p>
           </div>
@@ -114,8 +114,8 @@ export default function HomePage() {
                     aria-hidden
                     className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden md:hidden"
                   />
-                  <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[1.5px] border-ink bg-white">
-                    <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
+                  <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[0.5px] border-ink bg-white">
+                    <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[0.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
                       {i + 1}
                     </span>
                     <VectorStepIcon kind={s.icon} />

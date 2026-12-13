@@ -74,7 +74,7 @@ export default function ActionFigureLanding() {
 
         <section className="mx-auto grid max-w-5xl gap-10 px-4 pb-12 pt-4 md:grid-cols-2 md:items-start md:pt-8">
           <div className="min-w-0">
-            <p className="inline-block -rotate-1 whitespace-nowrap rounded-full border-[1.5px] border-ink bg-toy-yellow px-3 py-1 text-[11px] font-black uppercase tracking-wide sm:px-3.5 sm:text-xs sm:tracking-wider">
+            <p className="inline-block -rotate-1 whitespace-nowrap rounded-full border-[0.5px] border-ink bg-toy-yellow px-3 py-1 text-[11px] font-black uppercase tracking-wide sm:px-3.5 sm:text-xs sm:tracking-wider">
               ★ Free preview · Ready in ~30s · No sign-up
             </p>
             <h1 className="mt-4 font-display text-4xl leading-[1.04] sm:text-5xl">
@@ -85,7 +85,7 @@ export default function ActionFigureLanding() {
             </p>
 
             {/* Phones and small screens: one wrapping line. */}
-            <p className="mt-5 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-2xl border-[1.5px] border-ink/20 bg-white/80 px-3.5 py-1.5 text-xs font-bold sm:text-sm md:hidden">
+            <p className="mt-5 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-2xl border-[0.5px] border-ink/20 bg-white/80 px-3.5 py-1.5 text-xs font-bold sm:text-sm md:hidden">
               {WELCOME.map(([icon, label], i) => (
                 <span key={icon} className="inline-flex items-center gap-1">
                   <Image src={`/icons/noto/${icon}.svg`} alt="" width={20} height={20} className="h-5 w-5" />
@@ -95,7 +95,7 @@ export default function ActionFigureLanding() {
               ))}
             </p>
             {/* Two-column layout: two set rows (the animals, then humans) so the box fits its text and no dot hangs at a line end. */}
-            <div className="mt-5 hidden flex-col gap-1 rounded-2xl border-[1.5px] border-ink/20 bg-white/80 px-3.5 py-1.5 text-sm font-bold md:inline-flex">
+            <div className="mt-5 hidden flex-col gap-1 rounded-2xl border-[0.5px] border-ink/20 bg-white/80 px-3.5 py-1.5 text-sm font-bold md:inline-flex">
               <span className="flex items-center gap-x-1.5 whitespace-nowrap">
                 {ANIMALS.map(([icon, label], i) => (
                   <span key={icon} className="inline-flex items-center gap-1">

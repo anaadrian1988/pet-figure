@@ -144,7 +144,7 @@ export default function PhotoFramer({ src, size = null, framing, onChange, onLoa
     <div>
       <div
         ref={frameRef}
-        className="relative aspect-[4/5] w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl border-[1.5px] border-ink bg-ink active:cursor-grabbing"
+        className="relative aspect-[4/5] w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl border-[0.5px] border-ink bg-ink active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

@@ -18,7 +18,7 @@ export default function PaymentPoller() {
   }, [tries, router]);
 
   return (
-    <div className="rounded-2xl border-[1.5px] border-ink bg-toy-yellow p-4 text-center font-semibold" role="status" aria-live="polite">
+    <div className="rounded-2xl border-[0.5px] border-ink bg-toy-yellow p-4 text-center font-semibold" role="status" aria-live="polite">
       {tries < 20 ? (
         <>⏳ Payment received! Unlocking your digital download…</>
       ) : (

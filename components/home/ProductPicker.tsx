@@ -26,7 +26,7 @@ function ProductCard({ product }: { product: ShopProduct }) {
         <p className="mt-1 text-sm font-medium leading-snug text-ink/75">{product.blurb}</p>
         <p className="mt-2 text-xs font-bold leading-relaxed text-ink/65">{product.makes.map((m) => m.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join("\u00a0· ")}</p>
         <span className="mt-auto pt-3">
-          <span className="btn-tint inline-block rounded-lg bg-create-yellow px-4 py-1.5 text-sm font-bold shadow-[0_1px_2px_rgba(90,60,10,0.18),0_2px_6px_rgba(90,60,10,0.14)]">Create</span>
+          <span className="btn-tint inline-block rounded-lg bg-create-yellow px-4 py-1.5 font-display text-xs/5 tracking-[0.4px] shadow-[0_1px_2px_rgba(90,60,10,0.18),0_2px_6px_rgba(90,60,10,0.14)]">Create <span aria-hidden>→</span></span>
         </span>
       </div>
     </>
