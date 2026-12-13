@@ -50,7 +50,7 @@ const SOCIAL_LINKS: { name: string; href: string; icon: React.ReactNode }[] = [
 
 /** The footer's link columns: the products first, then help and legal pages. */
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
-  { title: "Products", links: SHOP_PRODUCTS.map((p) => ({ label: p.label, href: productHref(p) })) },
+  { title: "Gifts", links: SHOP_PRODUCTS.map((p) => ({ label: p.label, href: productHref(p) })) },
   {
     title: "Help",
     links: [
@@ -81,7 +81,7 @@ const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 3px - ${CAT_SINK}px
 /**
  * Full-width adaptive footer (inspired by evertiles.io's 6-column structure):
  * - Mobile: full width with comfortable `px-5` edge padding (never crammed in the middle),
- *   brand + tagline + social buttons spanning across the top, followed by a two-column link grid.
+ *   brand + tagline + social buttons spanning across the top, followed by the three link columns in one row.
  * - Desktop (`md+`): 5-column layout across `max-w-6xl` (2 cols brand/socials + 3 link columns).
  */
 export default function SiteFooter() {
@@ -105,9 +105,9 @@ export default function SiteFooter() {
         <CatBubble className={CAT_POSITION} style={CAT_STYLE} />
 
         <div className="mx-auto w-full max-w-6xl">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-10 pt-11 md:grid-cols-5 lg:gap-x-10">
+          <div className="grid grid-cols-3 gap-x-3 gap-y-9 pb-10 pt-11 md:grid-cols-5 md:gap-x-6 lg:gap-x-10">
             {/* Brand, promise, and social icons (full width on mobile, 2 cols on desktop). */}
-            <div className="col-span-2">
+            <div className="col-span-3 md:col-span-2">
               <Link href="/" aria-label="Unboxd home" className="inline-block">
                 <BrandMark />
               </Link>
@@ -131,7 +131,7 @@ export default function SiteFooter() {
               </div>
             </div>
 
-            {/* 3 link columns: two across on phones, one row on desktop. */}
+            {/* 3 link columns, in one row on every screen. */}
             {COLUMNS.map((col) => (
               <div key={col.title} className="min-w-0">
                 <p className="font-display text-xs uppercase tracking-wider text-ink">{col.title}</p>
