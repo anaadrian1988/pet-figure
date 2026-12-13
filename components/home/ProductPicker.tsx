@@ -88,7 +88,7 @@ function ProductCard({ product }: { product: ShopProduct }) {
   );
 }
 
-/** The home page's product picker: action figure, portrait and storybook. */
+/** The home page's product picker, in the order of lib/shop.ts. */
 export default function ProductPicker() {
   return (
     <section id="products" className="mx-auto max-w-5xl scroll-mt-6 px-4 py-14 sm:px-6 sm:py-16">

@@ -6,7 +6,7 @@ import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
 
 const STEPS = [
-  { icon: "palette" as const, title: "Pick a product", body: "An action figure, a portrait or a storybook, each with its own themes." },
+  { icon: "palette" as const, title: "Pick a product", body: "A portrait, a storybook or an action figure, each with its own themes." },
   { icon: "camera" as const, title: "Add your photo", body: "Any clear photo works — as long as nobody is mid-zoomies." },
   { icon: "gift" as const, title: "Preview for free", body: "See your personalised design in ~30 seconds with no sign-up." },
   {
