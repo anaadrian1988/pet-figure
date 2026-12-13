@@ -119,14 +119,14 @@ export default function ActionFigureLanding() {
             </div>
           </div>
 
-          <div id="make" className="min-w-0 scroll-mt-4">
+          <div id="make" className="min-w-0 scroll-mt-20">
             <GeneratorForm />
           </div>
         </section>
       </div>
 
       {/* Figures made earlier in this browser (renders nothing for first-time visitors) */}
-      <div id="my-figures" className="scroll-mt-6 pb-8">
+      <div id="my-figures" className="scroll-mt-20 pb-8">
         <MyFigures title="Your figures" />
       </div>
 
