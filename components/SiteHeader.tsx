@@ -14,6 +14,13 @@ const MENU_LINKS: { label: string; href: string }[] = [
   { label: "Support", href: "/contact" },
 ];
 
+/** Beside the logo on desktop (3px up, level with its name), in the order of the home page. Phones and tablets have them in the ☰ menu. */
+const BAR_LINKS: { label: string; href: string }[] = [
+  { label: "Gifts", href: "/#products" },
+  { label: "How it works", href: "/#how" },
+  { label: "FAQ", href: "/#faq" },
+];
+
 function CartIcon() {
   return (
     <svg
@@ -221,7 +228,7 @@ function useBarPosition() {
 }
 
 /**
- * Shared site header: Unboxd sticker logo on the left, then Cart, Sign in, and ☰ menu on the right.
+ * Shared site header: Unboxd sticker logo on the left with the page links beside it on desktop, then Cart, Sign in, and ☰ menu on the right.
  * It slides out of the way on the way down and back in on the way up. The outer box keeps its space on
  * the page, and the menu stays outside the moving bar so it does not move with it.
  */
@@ -241,6 +248,18 @@ export default function SiteHeader() {
           <Link href="/" aria-label="Unboxd home" className="shrink-0">
             <BrandMark />
           </Link>
+
+          <nav aria-label="Home page sections" className="relative -top-[3px] ml-3.5 mr-auto hidden items-center gap-6 lg:flex">
+            {BAR_LINKS.map((l) => (
+              <Link
+                key={l.label}
+                href={l.href}
+                className="py-2 text-[15px] font-bold text-ink/70 transition-colors duration-200 hover:text-ink"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
 
           <nav aria-label="Main" className="flex items-center gap-2">
             <button type="button" aria-label="Cart" className={ICON_BUTTON}>
