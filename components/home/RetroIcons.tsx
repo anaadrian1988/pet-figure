@@ -1,51 +1,5 @@
 const INK = "#141414";
 
-/** Unmistakable double stepping paw-prints (🐾) in crisp retro vector style. */
-export function RetroPawsIcon({
-  fill = "#141414",
-  padStroke = "none",
-  size = 20,
-  className = "inline-block -mt-0.5 mr-1.5",
-}: {
-  fill?: string;
-  padStroke?: string;
-  size?: number;
-  className?: string;
-}) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 26" fill="none" aria-hidden className={className}>
-      <g transform="translate(8.5, 17.5) rotate(-18)" fill={fill} stroke={padStroke} strokeWidth={padStroke === "none" ? 0 : 1.4}>
-        <path d="M0 -1.5 C-3.2 -1.5 -5 1.2 -5 3.3 C-5 4.8 -3.7 5.6 -2.2 5.6 C-1.1 5.6 -0.6 5 0 5 C0.6 5 1.1 5.6 2.2 5.6 C3.7 5.6 5 4.8 5 3.3 C5 1.2 3.2 -1.5 0 -1.5 Z" />
-        <ellipse cx="-4.6" cy="-2.5" rx="1.6" ry="2.2" transform="rotate(-22 -4.6 -2.5)" />
-        <ellipse cx="-1.6" cy="-4.8" rx="1.65" ry="2.3" transform="rotate(-6 -1.6 -4.8)" />
-        <ellipse cx="1.6" cy="-4.8" rx="1.65" ry="2.3" transform="rotate(6 1.6 -4.8)" />
-        <ellipse cx="4.6" cy="-2.5" rx="1.6" ry="2.2" transform="rotate(22 4.6 -2.5)" />
-      </g>
-      <g transform="translate(19.8, 9.5) rotate(16) scale(0.92)" fill={fill} stroke={padStroke} strokeWidth={padStroke === "none" ? 0 : 1.4}>
-        <path d="M0 -1.5 C-3.2 -1.5 -5 1.2 -5 3.3 C-5 4.8 -3.7 5.6 -2.2 5.6 C-1.1 5.6 -0.6 5 0 5 C0.6 5 1.1 5.6 2.2 5.6 C3.7 5.6 5 4.8 5 3.3 C5 1.2 3.2 -1.5 0 -1.5 Z" />
-        <ellipse cx="-4.6" cy="-2.5" rx="1.6" ry="2.2" transform="rotate(-22 -4.6 -2.5)" />
-        <ellipse cx="-1.6" cy="-4.8" rx="1.65" ry="2.3" transform="rotate(-6 -1.6 -4.8)" />
-        <ellipse cx="1.6" cy="-4.8" rx="1.65" ry="2.3" transform="rotate(6 1.6 -4.8)" />
-        <ellipse cx="4.6" cy="-2.5" rx="1.6" ry="2.2" transform="rotate(22 4.6 -2.5)" />
-      </g>
-    </svg>
-  );
-}
-
-export function MiniDoorIcon({ kind, onDark = false }: { kind: "paw" | "humans"; onDark?: boolean }) {
-  if (kind === "paw") {
-    return onDark ? <RetroPawsIcon fill="#ffd60a" padStroke={INK} size={22} /> : <RetroPawsIcon fill={INK} size={20} />;
-  }
-  return (
-    <svg width="21" height="19" viewBox="0 0 26 24" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="inline-block -mt-0.5 mr-1.5" aria-hidden>
-      <circle cx="9" cy="8" r="3.8" fill="#ffd60a" />
-      <path d="M3 20 C3 15.8 15 15.8 15 20 Z" fill="#bfe3ff" />
-      <circle cx="17.5" cy="9" r="3.3" fill="#f9bfb6" />
-      <path d="M12.5 20 C12.5 16.3 23 16.3 23 20 Z" fill={onDark ? "#fff" : "#e5262e"} />
-    </svg>
-  );
-}
-
 export function VectorStepIcon({ kind }: { kind: "palette" | "camera" | "gift" | "truck" }) {
   return (
     <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -89,7 +43,7 @@ export function VectorStepIcon({ kind }: { kind: "palette" | "camera" | "gift" |
   );
 }
 
-/** Crisp toy-style SVG replacement for OS emojis inside ThemeAisles cards. */
+/** Crisp toy-style SVG replacement for OS emojis on the home page. */
 export function RetroEmojiSvg({ emoji, size = 34 }: { emoji: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" fill="none" stroke={INK} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

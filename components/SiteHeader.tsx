@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSavedFigures } from "@/lib/myFigures";
+import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 
-const MENU_LINKS: { label: string; href?: string; soon?: boolean }[] = [
+const MENU_LINKS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
-  { label: "Pet themes", href: "/#pets" },
-  { label: "Human themes", href: "/#humans" },
+  ...SHOP_PRODUCTS.map((p) => ({ label: p.label, href: productHref(p) })),
   { label: "How it works", href: "/#how" },
   { label: "FAQ", href: "/#faq" },
   { label: "Support", href: "/contact" },
@@ -75,7 +75,7 @@ const ICON_BUTTON =
 
 /**
  * The menu, opened from ☰: a toy box that pops out of the top-right corner, with a cardboard lid,
- * the links as hanging tags, and the two "make one" buttons + Sign in at the bottom.
+ * the links as hanging tags, and the main button + Sign in at the bottom.
  */
 function MenuBox({
   savedCount,
@@ -141,26 +141,14 @@ function MenuBox({
               );
               return (
                 <li key={l.label}>
-                  {l.href ? (
-                    <Link
-                      href={l.href}
-                      onClick={onClose}
-                      className={`toy-btn inline-flex items-center gap-2 rounded-[4px_12px_12px_4px] border-[3px] border-ink bg-toy-yellow py-1.5 pl-2.5 pr-4 font-display text-[15px] ${tilt}`}
-                    >
-                      {hole}
-                      {l.label}
-                    </Link>
-                  ) : (
-                    <span
-                      className={`inline-flex items-center gap-2 rounded-[4px_12px_12px_4px] border-[3px] border-ink/60 bg-white py-1.5 pl-2.5 pr-4 font-display text-[15px] text-ink/50 shadow-[2px_2px_0_rgba(20,20,20,0.45)] ${tilt}`}
-                    >
-                      {hole}
-                      {l.label}
-                      <span className="rounded-full border border-ink/30 bg-cream px-1.5 font-sans text-[10px] font-bold uppercase">
-                        soon
-                      </span>
-                    </span>
-                  )}
+                  <Link
+                    href={l.href}
+                    onClick={onClose}
+                    className={`toy-btn inline-flex items-center gap-2 rounded-[4px_12px_12px_4px] border-[3px] border-ink bg-toy-yellow py-1.5 pl-2.5 pr-4 font-display text-[15px] ${tilt}`}
+                  >
+                    {hole}
+                    {l.label}
+                  </Link>
                 </li>
               );
             })}
@@ -168,7 +156,7 @@ function MenuBox({
 
           {savedCount > 0 ? (
             <Link
-              href="/pets/action-figure#my-figures"
+              href="/action-figure#my-figures"
               onClick={onClose}
               className="toy-btn mt-6 flex w-full items-center justify-between rounded-xl border-[3px] border-ink bg-white px-3.5 py-2.5 font-display text-sm"
             >
@@ -189,18 +177,11 @@ function MenuBox({
 
         <div className="space-y-2.5 border-t-[3px] border-ink bg-white px-5 py-4">
           <Link
-            href="/#pets"
-            onClick={onClose}
-            className="toy-btn block rounded-xl border-[3px] border-ink bg-toy-yellow py-2.5 text-center font-display text-[15px]"
-          >
-            🐾 Make one for a pet
-          </Link>
-          <Link
-            href="/#humans"
+            href="/#products"
             onClick={onClose}
             className="toy-btn block rounded-xl border-[3px] border-ink bg-toy-red py-2.5 text-center font-display text-[15px] text-white"
           >
-            👫 Make one for humans
+            Create your gift →
           </Link>
           <button
             type="button"

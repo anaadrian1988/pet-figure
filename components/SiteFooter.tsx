@@ -3,7 +3,7 @@ import Link from "next/link";
 import CatBubble from "@/components/CatBubble";
 import { BrandMark } from "@/components/SiteHeader";
 import { LEGAL } from "@/lib/legal";
-import { CATEGORIES } from "@/lib/themes";
+import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 
 /** Social profiles shown as icons in the footer. Paste each profile link into `href`. */
 const SOCIAL_LINKS: { name: string; href: string; icon: React.ReactNode }[] = [
@@ -48,15 +48,9 @@ const SOCIAL_LINKS: { name: string; href: string; icon: React.ReactNode }[] = [
   },
 ];
 
-/** The footer's link columns: only pages that exist; `soon` shows a muted "soon" tag instead of a link. */
-const COLUMNS: { title: string; links: { label: string; href?: string; soon?: boolean }[] }[] = [
-  ...CATEGORIES.map((c) => ({
-    title: c.label,
-    links: [
-      ...c.themes.slice(0, 3).map((t) => ({ label: t.label, href: t.href, soon: !t.href })),
-      { label: `All ${c.label.toLowerCase()} themes`, href: `/#${c.id}` },
-    ],
-  })),
+/** The footer's link columns: the products first, then help and legal pages. */
+const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: "Products", links: SHOP_PRODUCTS.map((p) => ({ label: p.label, href: productHref(p) })) },
   {
     title: "Help",
     links: [
@@ -87,8 +81,8 @@ const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 3px - ${CAT_SINK}px
 /**
  * Full-width adaptive footer (inspired by evertiles.io's 6-column structure):
  * - Mobile: full width with comfortable `px-5` edge padding (never crammed in the middle),
- *   brand + tagline + social buttons spanning across the top, followed by an equal 2x2 link grid.
- * - Desktop (`md+`): 6-column layout across `max-w-6xl` (2 cols brand/socials + 4 link columns).
+ *   brand + tagline + social buttons spanning across the top, followed by a two-column link grid.
+ * - Desktop (`md+`): 5-column layout across `max-w-6xl` (2 cols brand/socials + 3 link columns).
  */
 export default function SiteFooter() {
   return (
@@ -111,7 +105,7 @@ export default function SiteFooter() {
         <CatBubble className={CAT_POSITION} style={CAT_STYLE} />
 
         <div className="mx-auto w-full max-w-6xl">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-10 pt-11 md:grid-cols-6 lg:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-10 pt-11 md:grid-cols-5 lg:gap-x-10">
             {/* Brand, promise, and social icons (full width on mobile, 2 cols on desktop). */}
             <div className="col-span-2">
               <Link href="/" aria-label="Unboxd home" className="inline-block">
@@ -137,25 +131,16 @@ export default function SiteFooter() {
               </div>
             </div>
 
-            {/* 4 Link columns: clean equal-width 2x2 grid on phones, 4 columns on desktop. */}
+            {/* 3 link columns: two across on phones, one row on desktop. */}
             {COLUMNS.map((col) => (
               <div key={col.title} className="min-w-0">
                 <p className="font-display text-xs uppercase tracking-wider text-ink">{col.title}</p>
                 <ul className="mt-3 space-y-2 text-sm font-medium text-ink/75">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      {l.href ? (
-                        <Link href={l.href} className="hover:text-ink hover:underline">
-                          {l.label}
-                        </Link>
-                      ) : (
-                        <span className="inline-flex flex-wrap items-center gap-1.5 text-ink/55">
-                          <span>{l.label}</span>
-                          <span className="rounded-full border border-ink/30 bg-cream px-1.5 text-[10px] font-bold uppercase leading-tight">
-                            soon
-                          </span>
-                        </span>
-                      )}
+                      <Link href={l.href} className="hover:text-ink hover:underline">
+                        {l.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>

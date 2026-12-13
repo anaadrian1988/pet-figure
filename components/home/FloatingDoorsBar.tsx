@@ -9,7 +9,7 @@ export function DoorsCtaControl({
   floating = false,
   tabIndex = 0,
   label = "Create your gift →",
-  href = "#themes",
+  href = "#products",
 }: Cta & { floating?: boolean; tabIndex?: number }) {
   const shadow = floating
     ? "shadow-[3px_3px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"

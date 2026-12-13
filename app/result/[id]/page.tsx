@@ -119,7 +119,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               Download HD PNG ↓
             </a>
             <CopyLinkButton />
-            <Link href="/pets/action-figure#make" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
+            <Link href="/action-figure#make" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
               Make another figure
             </Link>
           </div>
@@ -167,7 +167,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               )}
             </div>
 
-            <Link href="/pets/action-figure#make" className="block text-center text-sm font-bold underline underline-offset-4">
+            <Link href="/action-figure#make" className="block text-center text-sm font-bold underline underline-offset-4">
               Try a different accessory pack
             </Link>
           </div>

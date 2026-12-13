@@ -68,20 +68,3 @@ export function HouseIcon({ size }: { size: string }) {
     </Svg>
   );
 }
-
-/** Two grown-ups and a kid, no faces: the "Humans" tile. */
-export function HumansIcon({ size }: { size: string }) {
-  return (
-    <Svg size={size} viewBox="0 0 64 40">
-      <path d="M2 38 v-3 a11 9.5 0 0 1 22 0 v3 Z" fill="#5bbf73" />
-      <circle cx="13" cy="15" r="7" fill="#c68e7a" />
-      <path d="M6.2 14 a7 7 0 0 1 13.6 0 q-3.4 -2.6 -6.8 -1.3 q-3.4 -1.3 -6.8 1.3 Z" fill="#2c1b18" />
-      <path d="M40 38 v-3 a11 9.5 0 0 1 22 0 v3 Z" fill="#e63946" />
-      <circle cx="51" cy="15" r="7" fill="#ffd9b8" />
-      <path d="M44 15 a7 7.5 0 0 1 14 0 l1 8 q-2 -1 -3 -3 v-6 q-4 -2.5 -9 0 v6 q-1 2 -3 3 Z" fill="#d6b370" />
-      <path d="M22 38 v-2.5 a10 8 0 0 1 20 0 v2.5 Z" fill="#3a86ff" />
-      <circle cx="32" cy="21" r="6" fill="#f1c3a5" />
-      <path d="M26.2 20 a6 6 0 0 1 11.6 0 q-2.9 -2.2 -5.8 -1.1 q-2.9 -1.1 -5.8 1.1 Z" fill="#a55728" />
-    </Svg>
-  );
-}
