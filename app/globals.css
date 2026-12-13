@@ -99,6 +99,12 @@ body {
 .btn-tint {
   transition: background-color 180ms ease-out, transform 140ms ease-out, box-shadow 140ms ease-out;
 }
+/* Pressing one shrinks it a touch. Not the Create labels on the product cards: there the whole card does it. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button).btn-tint:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
 @media (hover: hover) {
   :is(.toy-btn, .btn-tint).bg-toy-red:hover:not(:disabled):not(.btn-no-tint) {
     background-color: var(--toy-red-hover);
