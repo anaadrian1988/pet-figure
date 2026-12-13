@@ -8,16 +8,16 @@ export default function RefundsPage() {
     <>
       <h1>Refund policy</h1>
       <p>
-        You can see a free preview of your figure before you buy, so you know exactly what you&apos;re getting: the HD version
-        is the same image, in full quality and without the watermark.
+        You can see a free preview of your figure before you buy, so you know exactly what you&apos;re getting: the digital
+        download is the same image, in full quality and without the watermark.
       </p>
 
       <h2>When we refund</h2>
       <p>Write to us within 14 days of your purchase and we&apos;ll fix it or refund you in full if:</p>
       <ul>
         <li>you paid but your figure didn&apos;t unlock, and you didn&apos;t get it by email;</li>
-        <li>the HD file is broken or won&apos;t open;</li>
-        <li>the HD file is different from the preview you saw;</li>
+        <li>the file is broken or won&apos;t open;</li>
+        <li>the file is different from the preview you saw;</li>
         <li>you were charged more than once for the same figure.</li>
       </ul>
 

@@ -20,7 +20,7 @@ export default function PaymentPoller() {
   return (
     <div className="rounded-2xl border-4 border-ink bg-toy-yellow p-4 text-center font-semibold" role="status" aria-live="polite">
       {tries < 20 ? (
-        <>⏳ Payment received! Unlocking your HD figure…</>
+        <>⏳ Payment received! Unlocking your digital download…</>
       ) : (
         <>Still confirming your payment. Refresh in a minute, or check your receipt email for the link.</>
       )}

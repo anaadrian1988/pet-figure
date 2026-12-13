@@ -23,7 +23,7 @@ export default function TermsPage() {
       </p>
       <p>
         The figures are made by an AI image model, so every result is unique and may not look exactly like your pet. Look at the
-        free preview before you buy: the HD version is the same image, in full quality and without the watermark.
+        free preview before you buy: the digital download is the same image, in full quality and without the watermark.
       </p>
 
       <h2>Your photo</h2>

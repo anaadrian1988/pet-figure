@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           figure.
         </li>
         <li>
-          <strong>Your figures:</strong> the watermarked preview and the HD version.
+          <strong>Your figures:</strong> the watermarked preview and the digital download.
         </li>
         <li>
           <strong>Your IP address,</strong> used only to limit free previews and stop abuse. We keep it for about a day in our
@@ -76,8 +76,8 @@ export default function PrivacyPage() {
 
       <h2>Your figure&apos;s page</h2>
       <p>
-        Each figure has its own page with a long, random link. Anyone you share that link with can see the preview (the HD file
-        stays locked until it is bought). Figures you made are also remembered in your own browser so you can find them again;
+        Each figure has its own page with a long, random link. Anyone you share that link with can see the preview (the digital
+        download stays locked until it is bought). Figures you made are also remembered in your own browser so you can find them again;
         that list stays on your device and you can remove figures from it any time.
       </p>
 

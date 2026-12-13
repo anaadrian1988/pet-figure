@@ -63,7 +63,7 @@ export async function sendFigureUnlockedEmail({
           </td></tr>
           <tr><td style="padding:24px">
             <p style="margin:0 0 16px;font-size:16px;line-height:1.5">
-              Thanks for your order! Your HD action figure of <strong>${name}</strong> is attached to this email: no watermark, ready to print, frame or share.
+              Thanks for your order! Your digital download of <strong>${name}</strong> as an action figure is attached to this email: no watermark, ready to print, frame or share.
             </p>
             <p style="margin:0 0 16px">
               <a href="${pageUrl}" style="display:inline-block;background:#e5262e;color:#ffffff;text-decoration:none;font-weight:900;padding:14px 22px;border:3px solid #141414;border-radius:12px">
@@ -90,7 +90,7 @@ export async function sendFigureUnlockedEmail({
 
   const text = `${petName} is ready!
 
-Thanks for your order! Your HD action figure of ${petName} is attached to this email.
+Thanks for your order! Your digital download of ${petName} as an action figure is attached to this email.
 
 View your figure: ${pageUrl}
 You can download it again from that page any time, on any device.${withdrawalNotice ? `\n\n${withdrawalLine}` : ""}`;
@@ -102,7 +102,7 @@ You can download it again from that page any time, on any device.${withdrawalNot
       {
         from,
         to,
-        subject: `${petName} is ready! Your HD action figure 🎉`,
+        subject: `${petName} is ready! Your action figure download 🎉`,
         html,
         text,
         ...(attachment ? { attachments: [attachment] } : {}),
