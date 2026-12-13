@@ -43,24 +43,24 @@ export function BrandMark() {
           The open box fades in on top of the closed one, which stays put so the tile never looks
           faded. Only opacity changes: neither image is resized or rotated, so both stay sharp. The
           44px canvas has 4px of room around the 36px tile, hence the -m-1. */}
-      <span aria-hidden className="group/box relative -m-1 block h-11 w-11 shrink-0">
+      <span
+        className="group/box relative inline-block h-11 w-11 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95"
+      >
         <Image
-          src="/brand/logo.webp"
-          alt=""
+          src="/brand/logo.svg"
+          alt="Unboxd"
           width={44}
           height={44}
           priority
-          unoptimized
-          className="absolute inset-0 h-11 w-11"
+          className="absolute inset-0 h-11 w-11 group-hover/box:opacity-0 group-active/box:opacity-0"
         />
         <Image
-          src="/brand/logo-open.webp"
+          src="/brand/logo-open.svg"
           alt=""
           width={44}
           height={44}
           priority
-          unoptimized
-          className="absolute inset-0 h-11 w-11 opacity-0 transition-opacity duration-200 ease-out group-hover/box:opacity-100"
+          className="absolute inset-0 h-11 w-11 opacity-0 group-hover/box:opacity-100 group-active/box:opacity-100"
         />
       </span>
       <span className="font-display text-xl tracking-tight sm:text-[22px]">
@@ -77,7 +77,13 @@ const ICON_BUTTON =
  * The menu, opened from ☰: a toy box that pops out of the top-right corner, with a cardboard lid,
  * the links as hanging tags, and the two "make one" buttons + Sign in at the bottom.
  */
-function MenuBox({ savedCount, onClose }: { savedCount: number; onClose: () => void }) {
+function MenuBox({
+  savedCount,
+  onClose,
+}: {
+  savedCount: number;
+  onClose: () => void;
+}) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     const prevOverflow = document.body.style.overflow;
@@ -90,7 +96,12 @@ function MenuBox({ savedCount, onClose }: { savedCount: number; onClose: () => v
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Menu">
+    <div
+      className="fixed inset-0 z-50"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+    >
       <button
         type="button"
         aria-label="Close menu"
@@ -100,18 +111,34 @@ function MenuBox({ savedCount, onClose }: { savedCount: number; onClose: () => v
       <div className="animate-box-pop absolute right-3 top-3 flex max-h-[calc(100dvh-24px)] w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border-[3px] border-ink bg-cream toy-shadow-lg">
         {/* The cardboard lid, taped shut down the middle. */}
         <div className="relative flex items-center justify-between border-b-[3px] border-ink bg-toy-cardboard px-4 py-3">
-          <span aria-hidden className="absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[#f3d9a8]/75" />
+          <span
+            aria-hidden
+            className="absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[#f3d9a8]/75"
+          />
           <span className="relative font-display text-lg">Menu</span>
-          <button type="button" onClick={onClose} aria-label="Close menu" className={`relative ${ICON_BUTTON} h-9 w-9 font-display`}>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className={`relative ${ICON_BUTTON} h-9 w-9 font-display`}
+          >
             ✕
           </button>
         </div>
 
-        <nav aria-label="Menu" className="halftone-soft flex-1 overflow-y-auto px-5 py-5">
+        <nav
+          aria-label="Menu"
+          className="halftone-soft flex-1 overflow-y-auto px-5 py-5"
+        >
           <ul className="space-y-3">
             {MENU_LINKS.map((l, i) => {
               const tilt = i % 2 ? "rotate-1" : "-rotate-1";
-              const hole = <span aria-hidden className="h-2 w-2 rounded-full border-2 border-ink bg-white" />;
+              const hole = (
+                <span
+                  aria-hidden
+                  className="h-2 w-2 rounded-full border-2 border-ink bg-white"
+                />
+              );
               return (
                 <li key={l.label}>
                   {l.href ? (
@@ -175,7 +202,10 @@ function MenuBox({ savedCount, onClose }: { savedCount: number; onClose: () => v
           >
             👫 Make one for humans
           </Link>
-          <button type="button" className="block w-full py-1.5 text-center font-display text-sm underline-offset-4 hover:underline">
+          <button
+            type="button"
+            className="block w-full py-1.5 text-center font-display text-sm underline-offset-4 hover:underline"
+          >
             Sign in
           </button>
         </div>
@@ -214,13 +244,24 @@ export default function SiteHeader() {
           onClick={() => setOpen(true)}
           className={ICON_BUTTON}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            aria-hidden
+          >
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </nav>
 
-      {open && <MenuBox savedCount={saved.length} onClose={() => setOpen(false)} />}
+      {open && (
+        <MenuBox savedCount={saved.length} onClose={() => setOpen(false)} />
+      )}
     </header>
   );
 }
