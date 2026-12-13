@@ -51,7 +51,7 @@ export default function HomePage() {
         <SiteHeader />
 
         <section className="mx-auto max-w-5xl px-4 pt-5 text-center sm:px-6 sm:pt-8">
-          <p className="inline-block -rotate-1 rounded-full border-2 border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider shadow-[2px_2px_0_#141414]">
+          <p className="inline-block -rotate-1 rounded-full border-[1.5px] border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider">
             ★ Free preview · Ready in ~30s · No sign-up
           </p>
 
@@ -88,7 +88,7 @@ export default function HomePage() {
           <ol className="relative mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4 lg:gap-8">
             <div
               aria-hidden
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-2 border-dashed border-ink/20 lg:block"
+              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-[1.5px] border-dashed border-ink/20 lg:block"
             />
 
             {STEPS.map((s, i) => (
@@ -99,10 +99,10 @@ export default function HomePage() {
                 {/* Phones: icon beside the text, with a dashed line down to the next step. */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-2 border-dashed border-ink/20 group-last:hidden sm:hidden"
+                  className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden sm:hidden"
                 />
-                <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[3px] border-ink bg-white shadow-[3px_3px_0_#141414]">
-                  <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-2 border-ink bg-toy-yellow font-display text-xs text-ink shadow-[1.5px_1.5px_0_#141414]">
+                <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[1.5px] border-ink bg-white">
+                  <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
                     {i + 1}
                   </span>
                   <VectorStepIcon kind={s.icon} />
@@ -133,11 +133,11 @@ export default function HomePage() {
             {HOME_FAQ.map((f) => (
               <details
                 key={f.q}
-                className="group rounded-2xl border-[3px] border-ink bg-white px-4 py-4 open:bg-toy-yellow/15 open:toy-shadow sm:px-6"
+                className="group rounded-2xl border-[1.5px] border-ink bg-white px-4 py-4 open:bg-toy-yellow/15 sm:px-6"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold sm:text-[17px]">
                   <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-cream group-open:bg-toy-yellow">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-cream group-open:bg-toy-yellow">
                     <svg
                       width="12"
                       height="12"

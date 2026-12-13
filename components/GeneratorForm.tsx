@@ -203,16 +203,16 @@ export default function GeneratorForm() {
     return (
       <div
         ref={progressRef}
-        className="scroll-mt-4 rounded-3xl border-[3px] border-ink bg-white p-8 text-center toy-shadow-lg"
+        className="scroll-mt-4 rounded-3xl border-[1.5px] border-ink bg-white p-8 text-center"
         role="status"
         aria-live="polite"
       >
-        <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-2xl border-[3px] border-ink bg-toy-yellow text-5xl toy-shadow-sm animate-wiggle">
+        <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-2xl border-[1.5px] border-ink bg-toy-yellow text-5xl animate-wiggle">
           <NotoEmoji emoji={selectedPreset?.emoji ?? "🐾"} size={56} />
         </div>
         <p className="font-display text-xl">Building {petName || "your figure"}…</p>
         <p className="mt-2 text-sm font-medium text-ink/75">{LOADING_STEPS[step]}</p>
-        <div className="mt-6 h-3.5 overflow-hidden rounded-full border-2 border-ink bg-cream">
+        <div className="mt-6 h-3.5 overflow-hidden rounded-full border-[1.5px] border-ink bg-cream">
           <div
             className="h-full bg-toy-red transition-all duration-[5000ms] ease-linear"
             style={{ width: `${Math.round(((step + 1) / LOADING_STEPS.length) * 92)}%` }}
@@ -224,7 +224,7 @@ export default function GeneratorForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="w-full min-w-0 overflow-hidden rounded-3xl border-[3px] border-ink bg-white p-5 toy-shadow-lg sm:p-7">
+    <form onSubmit={onSubmit} className="w-full min-w-0 overflow-hidden rounded-3xl border-[1.5px] border-ink bg-white p-5 sm:p-7">
       {/* Step 1: photo */}
       <div ref={photoAreaRef}>
       <label className="mb-2 block font-display text-sm">1 · Photo</label>
@@ -238,7 +238,7 @@ export default function GeneratorForm() {
             onLoad={(size) => setPhotoSize(size ?? "unsupported")}
             error={photoError}
           />
-          <div className="mt-3 rounded-xl border-2 border-ink/15 bg-cream/60 px-3 py-2 text-sm font-bold">
+          <div className="mt-3 rounded-xl border-[1.5px] border-ink/15 bg-cream/60 px-3 py-2 text-sm font-bold">
             {choosingSubject || (!checkingSubject && !subject) ? (
               <div>
                 <p className="mb-1.5 text-xs">Who&apos;s in the photo?</p>
@@ -255,8 +255,8 @@ export default function GeneratorForm() {
                         setChoosingSubject(false);
                         setError(null);
                       }}
-                      className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 px-1 py-1 text-xs font-bold transition ${
-                        subject === s.id ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink/60"
+                      className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-full border-[1.5px] px-1 py-1 text-xs font-bold transition ${
+                        subject === s.id ? "border-ink bg-ink text-white" : "border-ink/30 bg-white hover:border-ink/60"
                       }`}
                     >
                       <Image src={s.icon} alt="" width={16} height={16} className="h-4 w-4" />
@@ -290,7 +290,7 @@ export default function GeneratorForm() {
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="toy-btn mt-3 w-full rounded-xl border-2 border-ink bg-white py-2 text-sm font-bold"
+            className="toy-btn mt-3 w-full rounded-xl border-[1.5px] border-ink bg-white py-2 text-sm font-bold"
           >
             Choose a different photo
           </button>
@@ -313,7 +313,7 @@ export default function GeneratorForm() {
             setIsDragging(false);
             pickFile(e.dataTransfer.files?.[0]);
           }}
-          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border-[3px] border-dashed halftone transition md:aspect-auto md:h-[150px] ${
+          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border-[1.5px] border-dashed halftone transition md:aspect-auto md:h-[150px] ${
             isDragging
               ? "scale-[1.01] border-ink bg-toy-yellow/40"
               : photoError
@@ -332,7 +332,7 @@ export default function GeneratorForm() {
             {photoError ? (
               <span
                 role="alert"
-                className="flex h-6 items-center rounded-full bg-toy-red px-3 text-xs font-bold text-white shadow-[2px_2px_0_#141414]"
+                className="flex h-6 items-center rounded-full bg-toy-red px-3 text-xs font-bold text-white"
               >
                 {photoError}
               </span>
@@ -373,7 +373,7 @@ export default function GeneratorForm() {
             maxLength={20}
             placeholder="Biscuit"
             autoComplete="off"
-            className="w-full rounded-xl border-[3px] border-ink bg-white px-4 py-2.5 text-lg font-bold outline-none focus:bg-toy-yellow/20"
+            className="w-full rounded-xl border-[1.5px] border-ink bg-white px-4 py-2.5 text-lg font-bold outline-none focus:bg-toy-yellow/20"
           />
         </div>
         <div>
@@ -390,7 +390,7 @@ export default function GeneratorForm() {
             maxLength={6}
             inputMode="numeric"
             placeholder="3"
-            className="w-full rounded-xl border-[3px] border-ink bg-white px-4 py-2.5 text-lg font-bold outline-none focus:bg-toy-yellow/20"
+            className="w-full rounded-xl border-[1.5px] border-ink bg-white px-4 py-2.5 text-lg font-bold outline-none focus:bg-toy-yellow/20"
           />
         </div>
       </div>
@@ -417,8 +417,8 @@ export default function GeneratorForm() {
                     setTab(t.id);
                     setError(null);
                   }}
-                  className={`flex-auto whitespace-nowrap rounded-full border-2 px-1 py-1 text-center text-xs font-bold transition ${
-                    tab === t.id ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink/60"
+                  className={`flex-auto whitespace-nowrap rounded-full border-[1.5px] px-1 py-1 text-center text-xs font-bold transition ${
+                    tab === t.id ? "border-ink bg-ink text-white" : "border-ink/30 bg-white hover:border-ink/60"
                   }`}
                 >
                   {t.label}
@@ -432,8 +432,8 @@ export default function GeneratorForm() {
           {packsInTab(tab).map((p) => (
             <label
               key={p.id}
-              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-[3px] px-1 py-3 text-center text-xs font-bold transition ${
-                preset === p.id ? "border-ink bg-toy-yellow toy-shadow" : "border-ink/20 bg-white hover:border-ink/60"
+              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-[1.5px] px-1 py-3 text-center text-xs font-bold transition ${
+                preset === p.id ? "border-ink bg-toy-yellow" : "border-ink/30 bg-white hover:border-ink/60"
               }`}
             >
               <input
@@ -453,7 +453,7 @@ export default function GeneratorForm() {
           ))}
           {/* Invisible placeholders keep smaller tabs as tall as the biggest one. */}
           {Array.from({ length: Math.max(0, PACK_SLOTS - packsInTab(tab).length) }, (_, i) => (
-            <div key={`slot-${i}`} aria-hidden className="invisible flex flex-col items-center gap-1 rounded-xl border-[3px] px-1 py-3 text-xs font-bold">
+            <div key={`slot-${i}`} aria-hidden className="invisible flex flex-col items-center gap-1 rounded-xl border-[1.5px] px-1 py-3 text-xs font-bold">
               <span className="h-7 w-7" />
               ·
             </div>
@@ -466,14 +466,14 @@ export default function GeneratorForm() {
           <p
             ref={buttonErrorRef}
             role="alert"
-            className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-max max-w-[92%] -translate-x-1/2 rounded-full bg-toy-red px-3 py-1.5 text-center text-xs font-bold text-white shadow-[2px_2px_0_#141414]"
+            className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-max max-w-[92%] -translate-x-1/2 rounded-full bg-toy-red px-3 py-1.5 text-center text-xs font-bold text-white"
           >
             {error}
           </p>
         )}
         <button
           type="submit"
-          className="cursor-paw w-full rounded-2xl border-[3px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow"
+          className="cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow-sm"
         >
           Make my figure, free →
         </button>

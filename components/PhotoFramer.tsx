@@ -142,7 +142,7 @@ export default function PhotoFramer({ src, framing, onChange, onLoad, error }: P
     <div>
       <div
         ref={frameRef}
-        className="relative aspect-[4/5] w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl border-4 border-ink bg-ink active:cursor-grabbing"
+        className="relative aspect-[4/5] w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl border-[1.5px] border-ink bg-ink active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -185,7 +185,7 @@ export default function PhotoFramer({ src, framing, onChange, onLoad, error }: P
         {error ? (
           <p
             role="alert"
-            className="pointer-events-none absolute bottom-7 left-1/2 w-max max-w-[80%] -translate-x-1/2 rounded-full bg-toy-red px-3 py-1 text-center text-xs font-bold text-white shadow-[2px_2px_0_#141414]"
+            className="pointer-events-none absolute bottom-7 left-1/2 w-max max-w-[80%] -translate-x-1/2 rounded-full bg-toy-red px-3 py-1 text-center text-xs font-bold text-white"
           >
             {error}
           </p>
