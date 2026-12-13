@@ -1,71 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { RetroEmojiSvg } from "@/components/home/RetroIcons";
-import { PawIcon } from "@/components/home/ToyIcons";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 
-/** A small blister-pack collector card. */
-function FigureArt() {
-  return (
-    <div className="relative aspect-[896/1152] w-24 -rotate-3 overflow-hidden rounded-xl border-[3px] border-ink bg-toy-blue shadow-[3px_3px_0_#141414] sm:w-32">
-      <div className="bg-toy-red px-0.5 pb-2 pt-1 text-center [clip-path:polygon(0_0,100%_0,100%_80%,50%_100%,0_80%)]">
-        <p className="font-display text-[11px] text-white [text-shadow:1px_1px_0_#141414] sm:text-sm">BISCUIT</p>
-      </div>
-      <div className="mx-auto mt-1.5 grid aspect-square w-[68%] place-items-center rounded-[40%] border-2 border-white/70 bg-white/25">
-        <PawIcon size="55%" />
-      </div>
-      <div className="blister-sheen pointer-events-none absolute inset-0" />
-    </div>
-  );
-}
+/** A fine, even outline: the toy shadow used elsewhere is too heavy around these pictures. */
+const CARD =
+  "flex h-full cursor-pointer gap-4 rounded-2xl border-[1.5px] border-ink bg-white p-3 transition duration-150 hover:shadow-[0_8px_20px_rgba(20,20,20,0.12)] motion-safe:hover:-translate-y-1 sm:flex-col";
 
-/** A gold-framed royal portrait. */
-function PortraitArt() {
-  return (
-    <div className="aspect-[4/5] w-24 rotate-2 rounded-lg border-[3px] border-ink bg-toy-yellow p-2 shadow-[3px_3px_0_#141414] sm:w-32 sm:p-2.5">
-      <div className="flex h-full flex-col items-center justify-center rounded border-2 border-ink bg-cream">
-        <div className="relative z-10 -mb-5 sm:hidden"><RetroEmojiSvg emoji="👑" size={34} /></div>
-        <div className="sm:hidden"><RetroEmojiSvg emoji="🐶" size={50} /></div>
-        <div className="relative z-10 -mb-7 hidden sm:block"><RetroEmojiSvg emoji="👑" size={46} /></div>
-        <div className="hidden sm:block"><RetroEmojiSvg emoji="🐶" size={68} /></div>
-      </div>
-    </div>
-  );
-}
-
-/** A closed storybook: red spine, page edge and a title on the cover. */
-function StorybookArt() {
-  return (
-    <div className="relative aspect-[4/5] w-24 -rotate-2 sm:w-32">
-      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-lg border-[3px] border-ink bg-white" />
-      <div className="relative flex h-full overflow-hidden rounded-lg border-[3px] border-ink bg-toy-blue">
-        <div className="w-3 shrink-0 border-r-[3px] border-ink bg-toy-red sm:w-4" />
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-2 p-1.5 text-center">
-          <p className="font-display text-[9px] leading-tight text-white sm:text-xs">
-            The big
-            <br />
-            adventure
-          </p>
-          <RetroEmojiSvg emoji="⭐" size={34} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const ART = { "action-figure": FigureArt, portrait: PortraitArt, storybook: StorybookArt };
-
-const CARD = "toy-card-interactive flex h-full gap-4 rounded-2xl border-[3px] border-ink bg-white p-3 sm:flex-col";
-
-/** One product: its art, what it is, and what a finished design can be bought as. */
+/** One product: its picture (public/home/product-<id>.webp), what it is, and what a finished design can be bought as. */
 function ProductCard({ product }: { product: ShopProduct }) {
-  const Art = ART[product.id];
   const body = (
     <>
-      <div
-        aria-hidden
-        className={`halftone-soft grid w-[124px] shrink-0 place-items-center rounded-xl border-[3px] border-ink py-4 sm:h-56 sm:w-full sm:py-0 ${product.tint}`}
-      >
-        <Art />
+      {/* Beside the text on phones (sides cropped), the whole square picture above it from `sm`. */}
+      <div className={`relative w-[124px] shrink-0 overflow-hidden rounded-xl sm:aspect-square sm:w-full ${product.tint}`}>
+        <Image
+          src={`/home/product-${product.id}.webp`}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 240px"
+          className="object-cover"
+        />
       </div>
       <div className="flex min-w-0 flex-1 flex-col items-start py-1 sm:px-1">
         <h3 className="font-display text-lg leading-tight sm:text-xl">{product.label}</h3>
