@@ -116,7 +116,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
             <p className="mt-2 font-medium text-ink/75">Your digital download has no watermark and is ready to print, frame or share.</p>
             <a
               href={`/api/download/${gen.id}`}
-              className="toy-btn mt-6 block rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 text-center font-display text-lg text-white"
+              className="btn-tint mt-6 block rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 text-center font-display text-lg text-white"
             >
               Download your figure ↓
             </a>
@@ -153,7 +153,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                 <input type="hidden" name="id" value={gen.id} />
                 <button
                   type="submit"
-                  className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow-sm transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                  className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white"
                 >
                   Download · {price}
                 </button>

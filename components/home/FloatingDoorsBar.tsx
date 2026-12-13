@@ -11,9 +11,8 @@ export function DoorsCtaControl({
   label = "Create your gift →",
   href = "#products",
 }: Cta & { floating?: boolean; tabIndex?: number }) {
-  const shadow = floating
-    ? "shadow-[2px_2px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"
-    : "shadow-[2px_2px_0_#141414]";
+  // Soft shadow only while it floats over the page. The thick black edge is for the top bar and social icons.
+  const shadow = floating ? "shadow-[0_10px_24px_rgba(20,20,20,0.22)]" : "";
   return (
     <div className="mx-auto flex w-full max-w-[480px] justify-center md:w-auto md:max-w-none">
       <a
