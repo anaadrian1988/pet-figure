@@ -1,3 +1,4 @@
+import Faq from "@/components/Faq";
 import FloatingDoorsBar, { DoorsCtaControl } from "@/components/home/FloatingDoorsBar";
 import GiftShelf from "@/components/home/GiftShelf";
 import Reveal from "@/components/home/Reveal";
@@ -142,33 +143,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 sm:mt-10">
-            {HOME_FAQ.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border-[1.5px] border-ink bg-white px-4 py-4 open:bg-toy-yellow/15 sm:px-6"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold sm:text-[17px]">
-                  <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-cream group-open:bg-toy-yellow">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      aria-hidden
-                      className="transition-transform duration-150 group-open:rotate-45"
-                    >
-                      <path d="M6 1.5v9M1.5 6h9" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-2.5 text-sm font-medium leading-relaxed text-ink/80 sm:text-[15px]">{f.a}</p>
-              </details>
-            ))}
+          <div className="mt-8 sm:mt-10">
+            <Faq items={HOME_FAQ} />
           </div>
         </div>
       </section>
