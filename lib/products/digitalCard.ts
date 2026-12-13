@@ -6,7 +6,7 @@ import type { Product } from "./types";
 /** Today's product: the boxed figure card as an HD PNG download. */
 export const digitalCard: Product = {
   id: "digital-card",
-  label: "HD figure (PNG)",
+  label: "Digital download (PNG)",
   kind: "digital",
   accepts: ["card"],
   // The card layout is drawn with sharp on the style's image: no extra API cost.
@@ -36,7 +36,7 @@ export const digitalCard: Product = {
 
   checkout(name) {
     return {
-      name: `${name} Action Figure (HD)`,
+      name: `${name} Action Figure (digital download)`,
       description: `Full-resolution ${CARD_WIDTH}×${CARD_HEIGHT} PNG, no watermark`,
     };
   },

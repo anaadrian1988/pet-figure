@@ -100,7 +100,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
           </span>
         ) : (
           <span className="absolute -right-2 -top-3 -rotate-3 rounded-full border-2 border-ink bg-toy-mint px-3 py-1 text-xs font-black uppercase shadow-[2px_2px_0_#141414]">
-            ★ HD Unlocked
+            ★ Unlocked
           </span>
         )}
       </div>
@@ -111,12 +111,12 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
           <div className="rounded-3xl border-[3px] border-ink bg-white p-6 toy-shadow-lg">
             <p className="font-display text-sm text-toy-red">Unlocked 🎉</p>
             <h1 className="mt-1 font-display text-3xl leading-tight">{gen.pet_name} is ready!</h1>
-            <p className="mt-2 font-medium text-ink/75">Your HD figure has no watermark and is ready to print, frame or share.</p>
+            <p className="mt-2 font-medium text-ink/75">Your digital download has no watermark and is ready to print, frame or share.</p>
             <a
               href={`/api/download/${gen.id}`}
               className="toy-btn mt-6 block rounded-2xl border-[3px] border-ink bg-toy-red px-6 py-4 text-center font-display text-lg text-white"
             >
-              Download HD PNG ↓
+              Download your figure ↓
             </a>
             <CopyLinkButton />
             <Link href="/action-figure#make" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
@@ -135,9 +135,9 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
 
               <ul className="mt-5 space-y-2.5 text-sm font-bold">
                 {[
-                  "Crisp 896×1152 HD PNG",
+                  "Digital download (PNG, 896×1152)",
                   "No watermark",
-                  "Instant download, yours forever",
+                  "Ready instantly, yours forever",
                   "Perfect for prints, mugs & gifts",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
@@ -153,7 +153,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                   type="submit"
                   className="cursor-paw w-full rounded-2xl border-[3px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white toy-shadow transition active:translate-x-1 active:translate-y-1 active:shadow-none"
                 >
-                  Unlock HD · {price}
+                  Download · {price}
                 </button>
               </form>
               <p className="mt-3 text-center text-xs font-medium text-ink/60">One-time payment · Secure checkout by Stripe · Pay in your local currency</p>
