@@ -10,7 +10,7 @@ export type ShopProduct = {
   blurb: string;
   /** What a finished design can be bought as. */
   makes: readonly string[];
-  /** Background of the card's art (a toy colour). */
+  /** Shown behind the card's picture while it loads (a toy colour). */
   tint: string;
   /** The product's own page, once it exists. */
   href?: string;
