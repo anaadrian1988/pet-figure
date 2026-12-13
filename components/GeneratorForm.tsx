@@ -233,6 +233,7 @@ export default function GeneratorForm() {
           <PhotoFramer
             key={previewSrc}
             src={previewSrc}
+            size={photoSize === "unsupported" ? null : photoSize}
             framing={framing}
             onChange={setFraming}
             onLoad={(size) => setPhotoSize(size ?? "unsupported")}
