@@ -8,8 +8,8 @@ export default function ContactPage() {
     <>
       <h1>Contact</h1>
       <p>
-        Questions about your figure, a problem with a payment, or a privacy request? Email us at{" "}
-        <strong>{LEGAL.email}</strong>. If it&apos;s about a figure you made, include the link to its page. We usually reply
+        Questions about your gift, a problem with an order, or a privacy request? Email us at{" "}
+        <strong>{LEGAL.email}</strong>. If it&apos;s about a design you made, include the link to its page. We usually reply
         within 2 working days.
       </p>
 
