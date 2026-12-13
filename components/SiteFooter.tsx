@@ -140,10 +140,10 @@ export default function SiteFooter() {
             {COLUMNS.map((col) => (
               <div key={col.title} className="min-w-0">
                 <p className="font-display text-xs uppercase tracking-wider text-ink">{col.title}</p>
-                <ul className="mt-3 space-y-2 text-sm font-medium text-ink/75">
+                <ul className="mt-3 space-y-2 text-sm font-medium text-ink/65">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="hover:text-ink hover:underline">
+                      <Link href={l.href} className="transition-colors duration-200 hover:text-ink">
                         {l.label}
                       </Link>
                     </li>
