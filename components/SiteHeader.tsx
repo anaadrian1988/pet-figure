@@ -71,7 +71,7 @@ export function BrandMark() {
 }
 
 const ICON_BUTTON =
-  "toy-btn grid h-9 w-9 place-items-center rounded-xl border-[3px] border-ink bg-white sm:h-10 sm:w-10";
+  "toy-btn grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white sm:h-10 sm:w-10";
 
 /**
  * The menu, opened from ☰: a toy box that pops out of the top-right corner, with a cardboard lid,
@@ -108,9 +108,9 @@ function MenuBox({
         onClick={onClose}
         className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
       />
-      <div className="animate-box-pop absolute right-3 top-3 flex max-h-[calc(100dvh-24px)] w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border-[3px] border-ink bg-cream toy-shadow-lg">
+      <div className="animate-box-pop absolute right-3 top-3 flex max-h-[calc(100dvh-24px)] w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border-[1.5px] border-ink bg-cream">
         {/* The cardboard lid, taped shut down the middle. */}
-        <div className="relative flex items-center justify-between border-b-[3px] border-ink bg-toy-cardboard px-4 py-3">
+        <div className="relative flex items-center justify-between border-b-[1.5px] border-ink bg-toy-cardboard px-4 py-3">
           <span
             aria-hidden
             className="absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[#f3d9a8]/75"
@@ -136,7 +136,7 @@ function MenuBox({
               const hole = (
                 <span
                   aria-hidden
-                  className="h-2 w-2 rounded-full border-2 border-ink bg-white"
+                  className="h-2 w-2 rounded-full border-[1.5px] border-ink bg-white"
                 />
               );
               return (
@@ -144,7 +144,7 @@ function MenuBox({
                   <Link
                     href={l.href}
                     onClick={onClose}
-                    className={`toy-btn inline-flex items-center gap-2 rounded-[4px_12px_12px_4px] border-[3px] border-ink bg-toy-yellow py-1.5 pl-2.5 pr-4 font-display text-[15px] ${tilt}`}
+                    className={`toy-btn inline-flex items-center gap-2 rounded-[4px_12px_12px_4px] border-[1.5px] border-ink bg-toy-yellow py-1.5 pl-2.5 pr-4 font-display text-[15px] ${tilt}`}
                   >
                     {hole}
                     {l.label}
@@ -158,28 +158,28 @@ function MenuBox({
             <Link
               href="/action-figure#my-figures"
               onClick={onClose}
-              className="toy-btn mt-6 flex w-full items-center justify-between rounded-xl border-[3px] border-ink bg-white px-3.5 py-2.5 font-display text-sm"
+              className="toy-btn mt-6 flex w-full items-center justify-between rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 font-display text-sm"
             >
               <span>🖼️ My designs</span>
-              <span className="rounded-full border-2 border-ink bg-toy-yellow px-2 py-0.5 font-sans text-xs font-black">
+              <span className="rounded-full border-[1.5px] border-ink bg-toy-yellow px-2 py-0.5 font-sans text-xs font-black">
                 {savedCount}
               </span>
             </Link>
           ) : (
             <button
               type="button"
-              className="mt-6 w-full rounded-xl border-[3px] border-dashed border-ink/50 bg-white/65 py-2 font-display text-sm text-ink/60"
+              className="mt-6 w-full rounded-xl border-[1.5px] border-dashed border-ink/50 bg-white/65 py-2 font-display text-sm text-ink/60"
             >
               🖼️ My designs
             </button>
           )}
         </nav>
 
-        <div className="space-y-2.5 border-t-[3px] border-ink bg-white px-5 py-4">
+        <div className="space-y-2.5 border-t-[1.5px] border-ink bg-white px-5 py-4">
           <Link
             href="/#products"
             onClick={onClose}
-            className="toy-btn block rounded-xl border-[3px] border-ink bg-toy-red py-2.5 text-center font-display text-[15px] text-white"
+            className="toy-btn block rounded-xl border-[1.5px] border-ink bg-toy-red py-2.5 text-center font-display text-[15px] text-white"
           >
             Create your gift →
           </Link>
@@ -214,7 +214,7 @@ export default function SiteHeader() {
         </button>
         <button
           type="button"
-          className="toy-btn rounded-xl border-[3px] border-ink bg-toy-red px-3.5 py-1.5 font-display text-xs text-white sm:px-4 sm:py-2 sm:text-sm"
+          className="toy-btn rounded-xl border-[1.5px] border-ink bg-toy-red px-3.5 py-1.5 font-display text-xs text-white sm:px-4 sm:py-2 sm:text-sm"
         >
           Sign in
         </button>

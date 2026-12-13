@@ -20,13 +20,13 @@ export default function CatBubble({ className, style }: { className: string; sty
     >
       <span
         role="status"
-        className={`pointer-events-none absolute bottom-1.5 right-[calc(100%+10px)] w-[min(270px,calc(100vw-235px))] origin-right rounded-[14px] border-[3px] border-ink bg-white px-2.5 py-2 text-left text-xs font-extrabold leading-snug text-ink shadow-[3px_3px_0_#141414] transition duration-150 sm:text-[13px] ${
+        className={`pointer-events-none absolute bottom-1.5 right-[calc(100%+10px)] w-[min(270px,calc(100vw-235px))] origin-right rounded-[14px] border-[1.5px] border-ink bg-white px-2.5 py-2 text-left text-xs font-extrabold leading-snug text-ink transition duration-150 sm:text-[13px] ${
           open ? "scale-100 opacity-100" : "scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100"
         }`}
       >
         I helped build this. Mostly by sitting on the keyboard. 🐾
         {/* The bubble's tail, pointing at the cat. */}
-        <span className="absolute -right-[11px] bottom-3.5 h-4 w-4 rotate-45 border-r-[3px] border-t-[3px] border-ink bg-white" />
+        <span className="absolute -right-[9.5px] bottom-3.5 h-4 w-4 rotate-45 border-r-[1.5px] border-t-[1.5px] border-ink bg-white" />
       </span>
     </button>
   );

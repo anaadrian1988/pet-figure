@@ -12,14 +12,14 @@ export function DoorsCtaControl({
   href = "#products",
 }: Cta & { floating?: boolean; tabIndex?: number }) {
   const shadow = floating
-    ? "shadow-[3px_3px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"
-    : "shadow-[3px_3px_0_#141414]";
+    ? "shadow-[2px_2px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"
+    : "shadow-[2px_2px_0_#141414]";
   return (
     <div className="flex w-full justify-center sm:w-auto">
       <a
         href={href}
         tabIndex={tabIndex}
-        className={`inline-flex w-full items-center justify-center rounded-2xl border-[3px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white sm:w-auto sm:px-11 sm:text-lg ${shadow}`}
+        className={`inline-flex w-full items-center justify-center rounded-2xl border-[1.5px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white sm:w-auto sm:px-11 sm:text-lg ${shadow}`}
       >
         {label}
       </a>
