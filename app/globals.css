@@ -7,6 +7,16 @@
   --toy-red: #e5262e;
   --toy-yellow: #ffd60a;
   --toy-blue: #2563eb;
+  /* The exact yellow of public/brand/logo.svg */
+  --logo-yellow: #fed000;
+  /* The product cards' Create buttons; they turn logo yellow on hover */
+  --create-yellow: #ffdc2e;
+  /* The cat's orange: the questions on hover and their outline while open */
+  --cat-orange: #ffa618;
+  /* Buttons under the mouse: one small step brighter, close to the normal colour */
+  --toy-red-hover: #ef383f;
+  --toy-yellow-hover: #ffdc2e;
+  --white-hover: #fff1c2;
   --toy-sky: #bfe3ff;
   --toy-peach: #f9bfb6;
   --toy-lavender: #dcd0f7;
@@ -21,6 +31,8 @@
   --color-toy-red: var(--toy-red);
   --color-toy-yellow: var(--toy-yellow);
   --color-toy-blue: var(--toy-blue);
+  --color-cat-orange: var(--cat-orange);
+  --color-create-yellow: var(--create-yellow);
   --color-toy-sky: var(--toy-sky);
   --color-toy-peach: var(--toy-peach);
   --color-toy-lavender: var(--toy-lavender);
@@ -71,7 +83,8 @@ body {
 /* Tactile press physics for buttons (skip hover lift when paired with .cursor-paw) */
 .toy-btn {
   box-shadow: 2px 2px 0 0 var(--ink);
-  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    background-color 180ms ease-out;
 }
 .toy-btn:hover:not(:disabled):not(.cursor-paw) {
   transform: translate(-1px, -1px);
@@ -80,6 +93,43 @@ body {
 .toy-btn:active:not(:disabled) {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 0 var(--ink);
+}
+
+/* Buttons go a touch lighter under the mouse. `.btn-tint` is for buttons without the press physics above.
+   White cannot go lighter, so white buttons take a pale yellow instead.
+   `.btn-no-tint` keeps the normal colour (the top bar and the social icons). */
+.btn-tint {
+  transition: background-color 180ms ease-out, transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+@media (hover: hover) {
+  :is(.toy-btn, .btn-tint).bg-toy-red:hover:not(:disabled):not(.btn-no-tint) {
+    background-color: var(--toy-red-hover);
+  }
+  :is(.toy-btn, .btn-tint).bg-toy-yellow:hover:not(:disabled):not(.btn-no-tint) {
+    background-color: var(--toy-yellow-hover);
+  }
+  .btn-tint.bg-create-yellow:hover {
+    background-color: var(--logo-yellow);
+  }
+  :is(.toy-btn, .btn-tint).bg-white:hover:not(:disabled):not(.btn-no-tint) {
+    background-color: var(--white-hover);
+  }
+}
+
+/* Social icons: plain dark on phones and small tablets. On wide screens with a mouse they are grey
+   (outline and edge included) and take their own colour when hovered or reached with the keyboard. */
+.social-btn {
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 180ms ease-out, color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .social-btn {
+    color: var(--social-color);
+  }
+  .social-btn:not(:hover):not(:focus-visible) {
+    --ink: #b9b2a6;
+    color: var(--ink);
+  }
 }
 
 /* Clickable cards: a soft lift on hover, no black edge */
@@ -152,13 +202,56 @@ body {
   animation: card-reveal 0.48s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 }
 
+/* The home hero on arrival: the lines rise one after another, the shelf last. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.hero-rise {
+  animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--hero-order, 0) * 100ms) backwards;
+}
+
+/* Fade up once when scrolled into view (components/home/Reveal.tsx): the same quick move for every section. */
+[data-reveal="wait"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+[data-reveal="in"] {
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+/* Side by side from 640px, so they arrive one after another; stacked cards each arrive on their own. */
+@media (min-width: 640px) {
+  [data-reveal="in"] {
+    transition-delay: calc(var(--reveal-order, 0) * var(--reveal-gap, 100ms));
+  }
+}
+/* "How it works" in one row: the line draws from left to right, reaching each of the four icons as it fades in. */
+@media (min-width: 1024px) {
+  .how-steps {
+    --reveal-gap: 150ms;
+  }
+  .how-line {
+    clip-path: inset(0);
+  }
+  .how-steps:has([data-reveal="in"]) .how-line {
+    transition: clip-path 450ms linear;
+  }
+  .how-steps:has([data-reveal="wait"]) .how-line {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wiggle,
   .animate-box-pop,
-  .animate-card-reveal {
+  .animate-card-reveal,
+  .hero-rise {
     animation: none;
   }
   .toy-btn,
+  .btn-tint,
   .toy-card-interactive {
     transition: none;
   }

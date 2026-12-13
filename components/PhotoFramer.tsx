@@ -13,6 +13,8 @@ export const DEFAULT_FRAMING: Framing = { cx: 0.5, cy: 0.5, zoom: 1 };
 
 type Props = {
   src: string;
+  /** The photo's natural size if already known: coming back to the form, the image may load before we can notice. */
+  size?: { w: number; h: number } | null;
   framing: Framing;
   onChange: (f: Framing) => void;
   /** Called with the image's natural size once loaded, or null if the browser can't show it (e.g. HEIC). */
@@ -44,9 +46,9 @@ function clamp(f: Framing, nat: { w: number; h: number }): Framing {
  * Lets the user drag and zoom their photo so the pet's face sits inside the guide.
  * Mouse drag, touch drag, pinch, mouse wheel and the slider all work.
  */
-export default function PhotoFramer({ src, framing, onChange, onLoad, error }: Props) {
+export default function PhotoFramer({ src, size = null, framing, onChange, onLoad, error }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
+  const [nat, setNat] = useState<{ w: number; h: number } | null>(size);
   const [frameW, setFrameW] = useState(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinchStart = useRef<{ dist: number; zoom: number } | null>(null);

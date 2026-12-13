@@ -21,6 +21,7 @@ const TAB_ROWS = Array.from({ length: Math.ceil(PACK_TABS.length / 3) }, (_, i) 
  * button below never moves when switching tabs. */
 const PACK_SLOTS = MAX_PACKS_PER_TAB;
 import PhotoFramer, { cropToFile, DEFAULT_FRAMING, type Framing } from "@/components/PhotoFramer";
+import { takeKeepForm } from "@/lib/keepForm";
 import { rememberFigure } from "@/lib/myFigures";
 import NotoEmoji from "@/components/NotoEmoji";
 import Image from "next/image";
@@ -40,7 +41,41 @@ const LOADING_STEPS = [
   "Printing the box art…",
 ];
 
+/**
+ * Next.js keeps this page alive (hidden) after the visitor leaves, so the form starts fresh each time it is
+ * shown again. Two exceptions: a figure still being made, and "Try a different accessory pack", which brings
+ * the visitor back with the same photo, name and age (lib/keepForm.ts).
+ */
 export default function GeneratorForm() {
+  const [run, setRun] = useState(0);
+  const shownBefore = useRef(false);
+  const building = useRef(false);
+  const photoUrl = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
+    const keep = takeKeepForm();
+    if (shownBefore.current && !keep && !building.current) {
+      if (photoUrl.current) URL.revokeObjectURL(photoUrl.current);
+      photoUrl.current = null;
+      setRun((n) => n + 1);
+    }
+    shownBefore.current = true;
+  }, []);
+
+  return (
+    <Form
+      key={run}
+      onPhotoUrl={(url) => {
+        photoUrl.current = url;
+      }}
+      onBuilding={(now) => {
+        building.current = now;
+      }}
+    />
+  );
+}
+
+function Form({ onPhotoUrl, onBuilding }: { onPhotoUrl: (url: string) => void; onBuilding: (now: boolean) => void }) {
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -127,8 +162,8 @@ export default function GeneratorForm() {
 
   // Next.js keeps this page alive (hidden) after navigating to the result page, so the
   // "building" state would still be showing when the user comes back. Once a generation
-  // has succeeded, clear it as the page is hidden. The photo, framing, name and age are
-  // kept on purpose so "Try a different accessory pack" only needs a new pack.
+  // has succeeded, clear it as the page is hidden. The rest of the form is cleared or kept
+  // when the page is shown again (see GeneratorForm above).
   const resetAfterSuccess = useRef(false);
   useLayoutEffect(() => {
     return () => {
@@ -151,6 +186,7 @@ export default function GeneratorForm() {
     setPhotoSize(null);
     setFile(f);
     const src = URL.createObjectURL(f);
+    onPhotoUrl(src);
     setPreviewSrc((old) => {
       if (old) URL.revokeObjectURL(old);
       return src;
@@ -186,6 +222,7 @@ export default function GeneratorForm() {
 
     setStep(0);
     setBusy(true);
+    onBuilding(true);
     try {
       const res = await fetch("/api/generate", { method: "POST", body });
       const json = await res.json().catch(() => ({}));
@@ -196,6 +233,8 @@ export default function GeneratorForm() {
     } catch (err) {
       fail(err instanceof Error ? err.message : "Something went wrong.");
       setBusy(false);
+    } finally {
+      onBuilding(false);
     }
   }
 
@@ -233,6 +272,7 @@ export default function GeneratorForm() {
           <PhotoFramer
             key={previewSrc}
             src={previewSrc}
+            size={photoSize === "unsupported" ? null : photoSize}
             framing={framing}
             onChange={setFraming}
             onLoad={(size) => setPhotoSize(size ?? "unsupported")}
@@ -473,7 +513,7 @@ export default function GeneratorForm() {
         )}
         <button
           type="submit"
-          className="cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-3 py-4 font-display text-base text-white toy-shadow-sm sm:text-lg"
+          className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-3 py-4 font-display text-base text-white toy-shadow-sm sm:text-lg"
         >
           Make my figure, free →
         </button>

@@ -3,6 +3,7 @@ import GeneratorForm from "@/components/GeneratorForm";
 import MyFigures from "@/components/MyFigures";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import Faq from "@/components/Faq";
 import FloatingDoorsBar from "@/components/home/FloatingDoorsBar";
 
 function MockCard({ name, emoji, tag, rotate, className = "" }: { name: string; emoji: string; tag: string; rotate: string; className?: string }) {
@@ -119,14 +120,14 @@ export default function ActionFigureLanding() {
             </div>
           </div>
 
-          <div id="make" className="min-w-0 scroll-mt-4">
+          <div id="make" className="min-w-0 scroll-mt-20">
             <GeneratorForm />
           </div>
         </section>
       </div>
 
       {/* Figures made earlier in this browser (renders nothing for first-time visitors) */}
-      <div id="my-figures" className="scroll-mt-6 pb-8">
+      <div id="my-figures" className="scroll-mt-20 pb-8">
         <MyFigures title="Your figures" />
       </div>
 
@@ -134,33 +135,8 @@ export default function ActionFigureLanding() {
       <section className="border-t border-ink/15">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
           <h2 className="text-center font-display text-2xl sm:text-3xl">About your figure</h2>
-          <div className="mt-8 space-y-3">
-            {FAQ.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border-[1.5px] border-ink bg-white px-4 py-4 open:bg-toy-yellow/15 sm:px-6"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold sm:text-[17px]">
-                  <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-cream group-open:bg-toy-yellow">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      aria-hidden
-                      className="transition-transform duration-150 group-open:rotate-45"
-                    >
-                      <path d="M6 1.5v9M1.5 6h9" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-2.5 text-sm font-medium leading-relaxed text-ink/80 sm:text-[15px]">{f.a}</p>
-              </details>
-            ))}
+          <div className="mt-8">
+            <Faq items={FAQ} />
           </div>
         </div>
       </section>

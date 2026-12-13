@@ -1,5 +1,7 @@
+import Faq from "@/components/Faq";
 import FloatingDoorsBar, { DoorsCtaControl } from "@/components/home/FloatingDoorsBar";
 import GiftShelf from "@/components/home/GiftShelf";
+import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
 import SiteHeader from "@/components/SiteHeader";
 import ProductPicker from "@/components/home/ProductPicker";
@@ -53,25 +55,28 @@ export default function HomePage() {
 
   return (
     <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
-      <div className="halftone-soft border-b border-ink/15 pb-6 sm:pb-8">
+      {/* Phones and small tablets share one layout; the desktop one starts at `md`, like the shelf. */}
+      <div className="halftone-soft border-b border-ink/15 pb-6 md:pb-8">
         <SiteHeader />
 
-        <section className="mx-auto max-w-5xl px-4 pt-5 text-center sm:px-6 sm:pt-8">
-          <p className="inline-block -rotate-1 rounded-full border-[1.5px] border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider">
-            ★ Free preview · Ready in ~30s · No sign-up
-          </p>
+        <section className="mx-auto max-w-5xl px-4 pt-5 text-center md:px-6 md:pt-8">
+          <div className="hero-rise">
+            <p className="inline-block -rotate-1 rounded-full border-[1.5px] border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider">
+              ★ Free preview · Ready in ~30s · No sign-up
+            </p>
+          </div>
 
-          <h1 className="mx-auto mt-5 text-balance font-display text-[32px] leading-[1.06] sm:mt-6 sm:text-5xl md:text-[54px]">
+          <h1 className="hero-rise [--hero-order:1] mx-auto mt-5 text-balance font-display text-[32px] leading-[1.06] md:mt-6 md:text-[44px] lg:text-[54px]">
             Gifts worth unboxing{" "}
-            <br className="hidden sm:inline" />
+            <br className="hidden min-[500px]:inline" />
             <span className="text-toy-red">for pets &amp; their humans</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">
+          <p className="hero-rise [--hero-order:2] mx-auto mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-ink/80 md:mt-5 md:text-lg">
             Portraits, pillows, mugs, T-shirts, storybooks and more — custom made from your favourite photos.
           </p>
 
-          <div id="hero-doors" className="mt-6 flex justify-center sm:mt-7">
+          <div id="hero-doors" className="hero-rise [--hero-order:3] mt-6 flex justify-center md:mt-7">
             <DoorsCtaControl />
           </div>
         </section>
@@ -91,34 +96,37 @@ export default function HomePage() {
             </p>
           </div>
 
-          <ol className="relative mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4 lg:gap-8">
+          <ol className="how-steps relative mx-auto mt-8 grid w-full max-w-[480px] grid-cols-1 gap-5 md:mt-12 md:max-w-[640px] md:grid-cols-2 md:gap-x-8 md:gap-y-9 lg:max-w-none lg:grid-cols-4 lg:gap-8">
+            {/* The line behind the icons: it draws from left to right and each step arrives as it gets there. */}
             <div
               aria-hidden
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-[1.5px] border-dashed border-ink/20 lg:block"
+              className="how-line pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-[1.5px] border-dashed border-ink/20 lg:block"
             />
 
             {STEPS.map((s, i) => (
-              <li
-                key={s.title}
-                className="group relative flex items-center gap-4 pl-2.5 text-left sm:flex-col sm:gap-0 sm:pl-0 sm:text-center"
-              >
-                {/* Phones: icon beside the text, with a dashed line down to the next step. */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden sm:hidden"
-                />
-                <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[1.5px] border-ink bg-white">
-                  <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
-                    {i + 1}
-                  </span>
-                  <VectorStepIcon kind={s.icon} />
-                </div>
-                <div className="min-w-0 flex-1 sm:contents">
-                  <h3 className="font-display text-base sm:mt-4 sm:text-lg">{s.title}</h3>
-                  <p className="mt-1 w-full text-balance text-sm font-medium leading-snug text-ink/75 sm:mt-1.5 sm:leading-relaxed lg:max-w-[250px]">
-                    {s.body}
-                  </p>
-                </div>
+              <li key={s.title} className="group">
+                <Reveal
+                  order={i}
+                  className="relative flex items-center gap-4 pl-2.5 text-left md:flex-col md:gap-0 md:pl-0 md:text-center"
+                >
+                  {/* Phones and small tablets: icon beside the text, with a dashed line down to the next step. */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden md:hidden"
+                  />
+                  <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[1.5px] border-ink bg-white">
+                    <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
+                      {i + 1}
+                    </span>
+                    <VectorStepIcon kind={s.icon} />
+                  </div>
+                  <div className="min-w-0 flex-1 md:contents">
+                    <h3 className="font-display text-base md:mt-4 md:text-lg">{s.title}</h3>
+                    <p className="mt-1 w-full text-balance text-sm font-medium leading-snug text-ink/75 md:mt-1.5 md:max-w-[250px] md:leading-relaxed">
+                      {s.body}
+                    </p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -135,33 +143,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 sm:mt-10">
-            {HOME_FAQ.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border-[1.5px] border-ink bg-white px-4 py-4 open:bg-toy-yellow/15 sm:px-6"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold sm:text-[17px]">
-                  <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-cream group-open:bg-toy-yellow">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      aria-hidden
-                      className="transition-transform duration-150 group-open:rotate-45"
-                    >
-                      <path d="M6 1.5v9M1.5 6h9" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-2.5 text-sm font-medium leading-relaxed text-ink/80 sm:text-[15px]">{f.a}</p>
-              </details>
-            ))}
+          <div className="mt-8 sm:mt-10">
+            <Faq items={HOME_FAQ} />
           </div>
         </div>
       </section>

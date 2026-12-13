@@ -71,7 +71,7 @@ export function BrandMark() {
 }
 
 const ICON_BUTTON =
-  "toy-btn grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white sm:h-10 sm:w-10";
+  "toy-btn btn-no-tint grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white sm:h-10 sm:w-10";
 
 /**
  * The menu, opened from ☰: a toy box that pops out of the top-right corner, with a cardboard lid,
@@ -195,54 +195,90 @@ function MenuBox({
   );
 }
 
+/** Where the bar is: `away` once the visitor scrolls down, back as soon as they scroll up. */
+function useBarPosition() {
+  const [away, setAway] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      // Clamped, because phones bounce past both ends of the page.
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), Math.max(maxY, 0));
+      setAtTop(y <= 4);
+      if (y <= 80) setAway(false);
+      else if (Math.abs(y - lastY) < 6) return;
+      else setAway(y > lastY);
+      lastY = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return { away, atTop };
+}
+
 /**
  * Shared site header: Unboxd sticker logo on the left, then Cart, Sign in, and ☰ menu on the right.
+ * It slides out of the way on the way down and back in on the way up. The outer box keeps its space on
+ * the page, and the menu stays outside the moving bar so it does not move with it.
  */
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const saved = useSavedFigures();
+  const { away, atTop } = useBarPosition();
 
   return (
-    <header className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-6">
-      <Link href="/" aria-label="Unboxd home" className="shrink-0">
-        <BrandMark />
-      </Link>
+    <div className="h-[72px] shrink-0 sm:h-[76px]">
+      <div
+        className={`fixed inset-x-0 top-0 z-40 border-b transition duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${
+          atTop ? "border-transparent" : "border-ink/15 bg-cream"
+        } ${away && !open ? "-translate-y-full" : "translate-y-0"}`}
+      >
+        <header className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-6">
+          <Link href="/" aria-label="Unboxd home" className="shrink-0">
+            <BrandMark />
+          </Link>
 
-      <nav aria-label="Main" className="flex items-center gap-2">
-        <button type="button" aria-label="Cart" className={ICON_BUTTON}>
-          <CartIcon />
-        </button>
-        <button
-          type="button"
-          className="toy-btn rounded-xl border-[1.5px] border-ink bg-toy-red px-3.5 py-1.5 font-display text-xs text-white sm:px-4 sm:py-2 sm:text-sm"
-        >
-          Sign in
-        </button>
-        <button
-          type="button"
-          aria-label="Open menu"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-          className={ICON_BUTTON}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            aria-hidden
-          >
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </nav>
+          <nav aria-label="Main" className="flex items-center gap-2">
+            <button type="button" aria-label="Cart" className={ICON_BUTTON}>
+              <CartIcon />
+            </button>
+            <button
+              type="button"
+              className="toy-btn btn-no-tint rounded-xl border-[1.5px] border-ink bg-toy-red px-3.5 py-1.5 font-display text-xs text-white sm:px-4 sm:py-2 sm:text-sm"
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              aria-label="Open menu"
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
+              className={ICON_BUTTON}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                aria-hidden
+              >
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </nav>
+        </header>
+      </div>
 
       {open && (
         <MenuBox savedCount={saved.length} onClose={() => setOpen(false)} />
       )}
-    </header>
+    </div>
   );
 }

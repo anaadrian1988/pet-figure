@@ -15,11 +15,11 @@ export function DoorsCtaControl({
     ? "shadow-[2px_2px_0_#141414,0_10px_24px_rgba(20,20,20,0.22)]"
     : "shadow-[2px_2px_0_#141414]";
   return (
-    <div className="flex w-full justify-center sm:w-auto">
+    <div className="mx-auto flex w-full max-w-[480px] justify-center md:w-auto md:max-w-none">
       <a
         href={href}
         tabIndex={tabIndex}
-        className={`inline-flex w-full items-center justify-center rounded-2xl border-[1.5px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white sm:w-auto sm:px-11 sm:text-lg ${shadow}`}
+        className={`btn-tint inline-flex w-full items-center justify-center rounded-2xl border-[1.5px] border-ink bg-toy-red px-8 py-3.5 font-display text-base text-white md:w-auto md:px-11 md:text-lg ${shadow}`}
       >
         {label}
       </a>
@@ -75,7 +75,7 @@ export default function FloatingDoorsBar({ watchId = "hero-doors", ...cta }: Cta
           show ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className={`w-full sm:w-auto ${show ? "pointer-events-auto" : "pointer-events-none"}`}>
+        <div className={`w-full md:w-auto ${show ? "pointer-events-auto" : "pointer-events-none"}`}>
           <DoorsCtaControl {...cta} floating tabIndex={show ? 0 : -1} />
         </div>
       </div>
