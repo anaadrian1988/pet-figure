@@ -8,13 +8,32 @@ The site is organised by **product**, not by who is in the photo. The photo chec
 
 | Product | Themes | Can become |
 |---|---|---|
-| **Action figure** | The accessory packs | Digital, sticker, card |
-| **Portrait** | Pets: Bath time and other pet scenes. People: cartoon, heroes, lords, royal and so on | Digital, mug, T-shirt, hoodie, pillow, card |
+| **Portrait** | Seven, see below | Digital, **printed portrait for the wall (several sizes)**, mug, T-shirt, hoodie, pillow, card |
 | **Storybook** | To be agreed | Digital book, printed book |
+| **Action figure** | The accessory packs | Digital, sticker, card |
 
-- **Portraits of people** are either one person alone or the full picture with the whole family, with their faces drawn in the style they choose. Bath time is never offered for people.
-- **Order of steps:** product, theme, photo, preview, then what to buy it on.
+- **Portraits of people** are either one person alone or the full picture with the whole family, with their faces drawn in the style they choose. Splash Day (the bath scenes) is never offered for people.
+- **Order of steps:** product, photo, theme, preview, then what to buy it on. The photo comes before the theme so only fitting themes are shown.
+- **The printed portrait** is a main product: it is the framed picture on the home shelf, and posters and canvas were listed under Portrait on 2026-12-10. It was left out of the 2026-12-13 list by mistake.
 - The product list lives in `lib/shop.ts` and drives the home page, the menu and the footer.
+
+### Portrait themes (agreed 2026-12-13)
+
+Seven themes with six looks each. Every visitor sees six: the five shared ones plus the one for pets or for people. A Holiday theme can join as an extra in season.
+
+| Theme | Who | Looks |
+|---|---|---|
+| **Royal Court** | Everyone | King, Queen, Prince, Princess, Lord, Lady |
+| **Hero Squad** | Everyone | Storm, Fire, Ice, Forest, Galaxy, Caped hero |
+| **Toon Town** | Everyone | 3D film, comic ink, storybook watercolour, 1930s black and white, anime, paper cut-out |
+| **The Gallery** | Everyone | Oil, watercolour, pencil, pop art, stained glass, mosaic |
+| **Cover Star** | Everyone | Cereal box, comic cover, film poster, magazine, arcade game, travel poster |
+| **Splash Day** | Pets only | Bubble bath, spa day, shower singer, toothbrush time, blow-dry, rubber duck race |
+| **Big Heads** | People only | Chef, gardener, footballer, gamer, angler, the boss |
+
+**Flow:** photo, then the themes that fit who is in it, then one look, one free preview, and last what to put it on. With several people in the photo, the visitor chooses "just one person" or "the whole family". The family picture needs a test image before we promise it, because faces can lose their likeness in a group.
+
+**Names:** Mixtiles uses "Bath time" and "Your Majesty", so we don't.
 
 Everything below is the earlier draft. It is kept for the theme ideas, the evertiles study and the group-photo plan.
 
