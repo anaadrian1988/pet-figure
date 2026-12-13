@@ -29,7 +29,7 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     id: "portrait",
     label: "Portrait",
     blurb: "Royal, superhero or cartoon. Solo, or with the whole family.",
-    makes: ["Digital", "Mug", "T-shirt", "Hoodie", "Pillow", "Card"],
+    makes: ["Digital", "Wall print", "Mug", "T-shirt", "Hoodie", "Pillow", "Card"],
     tint: "bg-toy-lavender",
   },
   {
