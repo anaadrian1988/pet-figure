@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/home/Reveal";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 
 /** A fine, even outline: the toy shadow used elsewhere is too heavy around these pictures. */
@@ -52,9 +53,11 @@ export default function ProductPicker() {
         </p>
       </div>
       <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-5">
-        {SHOP_PRODUCTS.map((p) => (
-          <li key={p.id} id={p.id} className="scroll-mt-6">
-            <ProductCard product={p} />
+        {SHOP_PRODUCTS.map((p, i) => (
+          <li key={p.id} id={p.id} className="scroll-mt-24">
+            <Reveal order={i} className="h-full">
+              <ProductCard product={p} />
+            </Reveal>
           </li>
         ))}
       </ul>
