@@ -1,15 +1,15 @@
 import { getImageProps } from "next/image";
 
 /**
- * The shelf of gifts under the home hero: one wide shelf from `sm` (640px) up, two stacked shelves
+ * The shelf of gifts under the home hero: one long shelf from `sm` (640px) up, two shelves
  * on phones so every item stays large. Both are illustrations with transparent backgrounds
  * (public/home), so they sit on the hero's cream background. A <picture> makes each device
  * download only the image it shows.
  */
-const ALT = "Gifts we make from your photo: portrait, pillow, mug, T-shirt, storybook and mystery unboxing";
+const ALT = "Gifts we make from your photo: portrait, action figure, pillow, mug, T-shirt, storybook and mystery unboxing";
 
-const WIDE = { src: "/home/gift-shelf-wide.webp", width: 1888, height: 466 };
-const STACKED = { src: "/home/gift-shelf-stacked-panel.webp", width: 1806, height: 1374 };
+const WIDE = { src: "/home/gift-shelf-one-row.webp", width: 1920, height: 572 };
+const STACKED = { src: "/home/gift-shelf-two-rows.webp", width: 1400, height: 1430 };
 
 export default function GiftShelf() {
   const {
