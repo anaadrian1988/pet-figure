@@ -129,9 +129,9 @@ export default function HomePage() {
       <section id="faq" className="scroll-mt-6 border-t border-ink/15">
         <div className="mx-auto max-w-3xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
           <div className="text-center">
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Still sniffing around?</h2>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Got questions?</h2>
             <p className="mx-auto mt-2 max-w-md text-sm font-medium text-ink/75 sm:text-base">
-              Here are the straight answers.
+              Quick answers before you start.
             </p>
           </div>
 
