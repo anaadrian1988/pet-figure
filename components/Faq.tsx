@@ -15,7 +15,7 @@ const closeOnLeave = (el: HTMLDetailsElement) => () => {
  */
 export default function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Reveal className="space-y-3">
+    <Reveal className="space-y-3 [--reveal-time:600ms]">
       {items.map((f) => (
         <details key={f.q} ref={closeOnLeave} className="group rounded-2xl border-[0.5px] border-ink/20 bg-white transition duration-200 open:border-cat-orange open:shadow-[0_2px_8px_rgba(90,60,10,0.08)] motion-reduce:transition-none">
           <summary className="group/q flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-4 font-bold transition-colors duration-200 hover:text-cat-orange group-open:pb-2.5 sm:px-6 sm:text-[17px]">
