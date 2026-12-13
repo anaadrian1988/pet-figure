@@ -4,6 +4,9 @@ import { UnsafeContentError } from "../errors";
 
 fal.config({ credentials: process.env.FAL_KEY });
 
+/** fal deletes its copies of the visitor's photo and of the result after an hour; we save the result ourselves right away. */
+const FAL_COPIES = { expiresIn: "1h" } as const;
+
 type FalImageOutput = { images: { url: string }[]; has_nsfw_concepts?: boolean[] };
 
 export type EditImageInput = {
@@ -20,7 +23,7 @@ export type EditImageInput = {
 export const falProvider = {
   /** Edits a photo with an image-edit model; returns the generated PNG. */
   async editImage({ model, prompt, photo, imageSize }: EditImageInput): Promise<Buffer> {
-    const photoUrl = await fal.storage.upload(photo);
+    const photoUrl = await fal.storage.upload(photo, { lifecycle: FAL_COPIES });
     const result = await fal.subscribe(model, {
       input: {
         prompt,
@@ -32,6 +35,7 @@ export const falProvider = {
         // Use our prompt as written; fal would otherwise rewrite it.
         enable_prompt_expansion: false,
       },
+      storageSettings: FAL_COPIES,
     });
     const output = result.data as FalImageOutput;
     const imageUrl = output.images?.[0]?.url;
