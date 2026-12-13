@@ -57,8 +57,8 @@ export async function sendFigureUnlockedEmail({
   <body style="margin:0;background:#fff6e5;font-family:Arial,Helvetica,sans-serif;color:#141414">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px">
       <tr><td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:4px solid #141414;border-radius:16px">
-          <tr><td style="background:#e5262e;border-radius:12px 12px 0 0;padding:20px 24px;color:#ffffff;font-size:22px;font-weight:900">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1.5px solid #141414;border-radius:16px">
+          <tr><td style="background:#e5262e;border-radius:14px 14px 0 0;padding:20px 24px;color:#ffffff;font-size:22px;font-weight:900">
             ${name} is ready! 🎉
           </td></tr>
           <tr><td style="padding:24px">
@@ -66,7 +66,7 @@ export async function sendFigureUnlockedEmail({
               Thanks for your order! Your digital download of <strong>${name}</strong> as an action figure is attached to this email: no watermark, ready to print, frame or share.
             </p>
             <p style="margin:0 0 16px">
-              <a href="${pageUrl}" style="display:inline-block;background:#e5262e;color:#ffffff;text-decoration:none;font-weight:900;padding:14px 22px;border:3px solid #141414;border-radius:12px">
+              <a href="${pageUrl}" style="display:inline-block;background:#e5262e;color:#ffffff;text-decoration:none;font-weight:900;padding:14px 22px;border:1.5px solid #141414;border-radius:12px">
                 View your figure
               </a>
             </p>
@@ -82,7 +82,7 @@ export async function sendFigureUnlockedEmail({
             }
           </td></tr>
         </table>
-        <p style="font-size:12px;color:#666;margin:16px 0 0">PetFigure · You're receiving this because you bought a figure.</p>
+        <p style="font-size:12px;color:#666;margin:16px 0 0">Unboxd · You're receiving this because you bought a figure.</p>
       </td></tr>
     </table>
   </body>
