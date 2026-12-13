@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LEGAL } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Refunds · PetFigure" };
+export const metadata: Metadata = { title: "Refunds · Unboxd" };
 
 export default function RefundsPage() {
   return (

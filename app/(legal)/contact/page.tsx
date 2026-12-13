@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LEGAL } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Contact · PetFigure" };
+export const metadata: Metadata = { title: "Contact · Unboxd" };
 
 export default function ContactPage() {
   return (

@@ -3,14 +3,14 @@ import Link from "next/link";
 import { LEGAL } from "@/lib/legal";
 import { PRICE_LABEL } from "@/lib/price";
 
-export const metadata: Metadata = { title: "Terms · PetFigure" };
+export const metadata: Metadata = { title: "Terms · Unboxd" };
 
 export default function TermsPage() {
   return (
     <>
       <h1>Terms of service</h1>
       <p>
-        These terms apply when you use PetFigure (this website) and when you buy a figure. PetFigure is run by{" "}
+        These terms apply when you use Unboxd (this website) and when you buy a figure. Unboxd is run by{" "}
         {LEGAL.companyName}, {LEGAL.address}, trade register no. {LEGAL.registrationNumber}, tax ID {LEGAL.taxId} (&quot;we&quot;,
         &quot;us&quot;). You can reach us at {LEGAL.email}.
       </p>
@@ -66,7 +66,7 @@ export default function TermsPage() {
 
       <h2>Availability and liability</h2>
       <p>
-        We do our best to keep PetFigure running, but we can&apos;t promise it will always be available or free of errors. Our
+        We do our best to keep Unboxd running, but we can&apos;t promise it will always be available or free of errors. Our
         total liability for any purchase is limited to the amount you paid for it. Nothing in these terms limits your rights as
         a consumer under the law of the country where you live.
       </p>

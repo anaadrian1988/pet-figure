@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { LEGAL } from "@/lib/legal";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 
-export const metadata: Metadata = { title: "Privacy · PetFigure" };
+export const metadata: Metadata = { title: "Privacy · Unboxd" };
 
 export default function PrivacyPage() {
   return (
     <>
       <h1>Privacy policy</h1>
       <p>
-        This policy explains what information PetFigure collects, why, and how long we keep it. The controller of your data is{" "}
+        This policy explains what information Unboxd collects, why, and how long we keep it. The controller of your data is{" "}
         {LEGAL.companyName}, {LEGAL.address} (&quot;we&quot;). Questions or requests: {LEGAL.email}.
       </p>
 
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <li>Payment records are kept for as long as accounting law requires (in Romania, generally 5 to 10 years).</li>
       </ul>
 
-      <h2>Who helps us run PetFigure</h2>
+      <h2>Who helps us run Unboxd</h2>
       <p>We use these service providers, who process data only on our behalf:</p>
       <ul>
         <li>Vercel (website hosting and visit statistics)</li>
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        PetFigure itself doesn&apos;t set tracking or advertising cookies. When you pay, Stripe&apos;s checkout page uses its
+        Unboxd itself doesn&apos;t set tracking or advertising cookies. When you pay, Stripe&apos;s checkout page uses its
         own cookies to process the payment and prevent fraud.
       </p>
 
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Children</h2>
-      <p>PetFigure is not meant for children under 16. Purchases must be made by an adult.</p>
+      <p>Unboxd is not meant for children under 16. Purchases must be made by an adult.</p>
     </>
   );
 }
