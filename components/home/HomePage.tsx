@@ -6,7 +6,7 @@ import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
 
 const STEPS = [
-  { icon: "palette" as const, title: "Pick a product", body: "An action figure, a portrait or a storybook, each with its own themes." },
+  { icon: "palette" as const, title: "Pick a product", body: "A portrait, a storybook or an action figure, each with its own themes." },
   { icon: "camera" as const, title: "Add your photo", body: "Any clear photo works — as long as nobody is mid-zoomies." },
   { icon: "gift" as const, title: "Preview for free", body: "See your personalised design in ~30 seconds with no sign-up." },
   {
@@ -27,7 +27,7 @@ const HOME_FAQ = [
   },
   {
     q: "What products can I put my design on?",
-    a: "Every design comes as a digital download. Action figures can also be printed on a sticker or a card, portraits on a mug, T-shirt, hoodie, pillow or card, and storybooks as a real book.",
+    a: "Every design comes as a digital download. Portraits can also come as a print for your wall or on a mug, T-shirt, hoodie, pillow or card, storybooks as a real book, and action figures on a sticker or a card.",
   },
   {
     q: "What kind of photo works best?",

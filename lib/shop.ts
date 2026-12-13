@@ -18,18 +18,10 @@ export type ShopProduct = {
 
 export const SHOP_PRODUCTS: readonly ShopProduct[] = [
   {
-    id: "action-figure",
-    label: "Action figure",
-    blurb: "Boxed like a retro toy, with a name, age and accessories.",
-    makes: ["Digital", "Sticker", "Card"],
-    tint: "bg-toy-sky",
-    href: "/action-figure",
-  },
-  {
     id: "portrait",
     label: "Portrait",
     blurb: "Royal, superhero or cartoon. Solo, or with the whole family.",
-    makes: ["Digital", "Mug", "T-shirt", "Hoodie", "Pillow", "Card"],
+    makes: ["Digital", "Wall print", "Mug", "T-shirt", "Hoodie", "Pillow", "Card"],
     tint: "bg-toy-lavender",
   },
   {
@@ -38,6 +30,14 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     blurb: "An adventure with you as the hero, page after page.",
     makes: ["Digital book", "Printed book"],
     tint: "bg-toy-mint",
+  },
+  {
+    id: "action-figure",
+    label: "Action figure",
+    blurb: "Boxed like a retro toy, with a name, age and accessories.",
+    makes: ["Digital", "Sticker", "Card"],
+    tint: "bg-toy-sky",
+    href: "/action-figure",
   },
 ];
 

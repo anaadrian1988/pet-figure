@@ -70,7 +70,7 @@ function ProductCard({ product }: { product: ShopProduct }) {
       <div className="flex min-w-0 flex-1 flex-col items-start py-1 sm:px-1">
         <h3 className="font-display text-lg leading-tight sm:text-xl">{product.label}</h3>
         <p className="mt-1 text-sm font-medium leading-snug text-ink/75">{product.blurb}</p>
-        <p className="mt-2 text-xs font-bold leading-relaxed text-ink/65">{product.makes.join("\u00a0· ")}</p>
+        <p className="mt-2 text-xs font-bold leading-relaxed text-ink/65">{product.makes.map((m) => m.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join("\u00a0· ")}</p>
         <span className="mt-auto pt-3">
           <span className="inline-block rounded-lg border-2 border-ink bg-toy-yellow px-3 py-1 font-display text-sm shadow-[2px_2px_0_#141414]">
             Create →
@@ -88,7 +88,7 @@ function ProductCard({ product }: { product: ShopProduct }) {
   );
 }
 
-/** The home page's product picker: action figure, portrait and storybook. */
+/** The home page's product picker, in the order of lib/shop.ts. */
 export default function ProductPicker() {
   return (
     <section id="products" className="mx-auto max-w-5xl scroll-mt-6 px-4 py-14 sm:px-6 sm:py-16">
