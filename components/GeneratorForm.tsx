@@ -330,7 +330,7 @@ function Form({ onPhotoUrl, onBuilding }: { onPhotoUrl: (url: string) => void; o
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="toy-btn mt-3 w-full rounded-xl border-[1.5px] border-ink bg-white py-2 text-sm font-bold"
+            className="btn-tint mt-3 w-full rounded-xl border-[1.5px] border-ink bg-white py-2 text-sm font-bold"
           >
             Choose a different photo
           </button>
@@ -513,7 +513,7 @@ function Form({ onPhotoUrl, onBuilding }: { onPhotoUrl: (url: string) => void; o
         )}
         <button
           type="submit"
-          className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-3 py-4 font-display text-base text-white toy-shadow-sm sm:text-lg"
+          className="btn-tint cursor-paw w-full rounded-2xl border-[1.5px] border-ink bg-toy-red px-3 py-4 font-display text-base text-white sm:text-lg"
         >
           Make my figure, free →
         </button>
