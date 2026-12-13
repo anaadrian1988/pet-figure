@@ -44,6 +44,10 @@ const ANIMALS = WELCOME.slice(0, 4);
 /** Only figure-specific questions here; the general ones live in the home page FAQ. */
 const FAQ = [
   {
+    q: "Is it a real toy?",
+    a: "No, it's a picture of you boxed up like one. No batteries, no tiny shoes to lose.",
+  },
+  {
     q: "What can I order?",
     a: "Your figure as a digital download with no watermark, or printed on a sticker or a card. You'll see your figure on each product before you pay.",
   },
