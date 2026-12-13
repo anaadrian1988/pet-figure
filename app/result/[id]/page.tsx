@@ -139,7 +139,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
                   "Digital download (PNG, 896×1152)",
                   "No watermark",
                   "Ready instantly, yours forever",
-                  "Perfect for prints, mugs & gifts",
+                  "Ready to print, frame or share",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <RetroCheck />
