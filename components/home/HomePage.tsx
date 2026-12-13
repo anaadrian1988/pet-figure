@@ -2,11 +2,11 @@ import FloatingDoorsBar, { DoorsCtaControl } from "@/components/home/FloatingDoo
 import GiftShelf from "@/components/home/GiftShelf";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
 import SiteHeader from "@/components/SiteHeader";
-import ThemeAisles from "@/components/home/ThemeAisles";
+import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
 
 const STEPS = [
-  { icon: "palette" as const, title: "Pick a theme", body: "Action figure, bath time, royal, 3D cartoon and more." },
+  { icon: "palette" as const, title: "Pick a product", body: "An action figure, a portrait or a storybook, each with its own themes." },
   { icon: "camera" as const, title: "Add your photo", body: "Any clear photo works — as long as nobody is mid-zoomies." },
   { icon: "gift" as const, title: "Preview for free", body: "See your personalised design in ~30 seconds with no sign-up." },
   {
@@ -23,11 +23,11 @@ const HOME_FAQ = [
   },
   {
     q: "Can I make gifts for both pets and humans?",
-    a: "Yes. Pick a theme from the Pets aisle for dogs, cats and other pets, or from the Humans aisle for families, couples and friends — pets are welcome in human photos too.",
+    a: "Yes. Add a photo of a pet or a person and we check who is in it, so your design is made to fit.",
   },
   {
     q: "What products can I put my design on?",
-    a: "You pick your theme and favourite design first. From there you can download the crisp HD file right away, or have it printed on figures, mugs, T-shirts, hoodies, pillows and storybooks.",
+    a: "Every design comes as a digital download. Action figures can also be printed on a sticker or a card, portraits on a mug, T-shirt, hoodie, pillow or card, and storybooks as a real book.",
   },
   {
     q: "What kind of photo works best?",
@@ -73,7 +73,7 @@ export default function HomePage() {
         <GiftShelf />
       </div>
 
-      <ThemeAisles />
+      <ProductPicker />
 
       {/* Light, airy retro "How it works" on the regular cream background */}
       <section id="how" className="scroll-mt-6 border-t border-ink/15">

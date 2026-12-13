@@ -2,6 +2,22 @@
 
 Nothing here is built yet. We agree this first, then code it.
 
+## 0. Current structure (decided 2026-12-13, replaces the Pets / Humans split below)
+
+The site is organised by **product**, not by who is in the photo. The photo check finds out whether it is a dog, cat, bird, person and so on, and the design adapts to that (`lib/subject.ts`).
+
+| Product | Themes | Can become |
+|---|---|---|
+| **Action figure** | The accessory packs | Digital, sticker, card |
+| **Portrait** | Pets: Bath time and other pet scenes. People: cartoon, heroes, lords, royal and so on | Digital, mug, T-shirt, hoodie, pillow, card |
+| **Storybook** | To be agreed | Digital book, printed book |
+
+- **Portraits of people** are either one person alone or the full picture with the whole family, with their faces drawn in the style they choose. Bath time is never offered for people.
+- **Order of steps:** product, theme, photo, preview, then what to buy it on.
+- The product list lives in `lib/shop.ts` and drives the home page, the menu and the footer.
+
+Everything below is the earlier draft. It is kept for the theme ideas, the evertiles study and the group-photo plan.
+
 ## 1. What evertiles does (studied 2026-12-06)
 
 **Two top categories:** Pet portraits and Family portraits. They appear in the header menu, the footer, and as two "aisles" on the create page.

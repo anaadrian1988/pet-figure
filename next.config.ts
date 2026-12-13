@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     "/api/generate": ["./lib/fonts/**/*"],
   },
   partialPrefetching: true,
+  // The old addresses from when the site was split into pets and humans.
+  async redirects() {
+    return [
+      { source: "/pets/action-figure", destination: "/action-figure", permanent: true },
+      { source: "/pets", destination: "/#products", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
