@@ -12,6 +12,7 @@ import { showWithdrawalNotice } from "@/lib/region";
 import MyFigures, { RememberFigure } from "@/components/MyFigures";
 import SiteHeader from "@/components/SiteHeader";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import DifferentPackLink from "@/components/DifferentPackLink";
 import { markPaidFromSession, stripe } from "@/lib/stripe";
 
 export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {
@@ -168,9 +169,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               )}
             </div>
 
-            <Link href="/action-figure#make" className="block text-center text-sm font-bold underline underline-offset-4">
-              Try a different accessory pack
-            </Link>
+            <DifferentPackLink />
           </div>
         )}
       </div>
