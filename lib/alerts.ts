@@ -89,7 +89,9 @@ Many previews from a few addresses with no sales can mean someone is abusing the
 ${esc(BUDGET_RULE)}
 ${esc(BUDGET_HOW_TO)}
 </p>
-</td></tr></table></td></tr></table></body></html>`;
+</td></tr></table>
+<p style="font-size:12px;color:#666;margin:16px 0 0">Unboxd · Owner email: daily summary and spending alerts.</p>
+</td></tr></table></body></html>`;
 
   const text = [
     heading,
@@ -139,10 +141,10 @@ export async function checkBudgetAlerts(freeUsedCents: number, budgetCents: numb
     const share = `${Math.round(FREE_BUDGET_SHARE_OF_SALES * 100)}%`;
     const intro =
       level === 100
-        ? `PetFigure spent today's free budget (${usd(budgetCents)}) on previews with only ${salesToday} sale(s), so new free previews are paused until midnight UTC (02:00 in Romania). Each new sale adds ${share} of its price to the budget. Check the busiest visitors below for someone abusing the free tries.`
-        : `PetFigure has spent ${usd(freeUsedCents)} of today's ${usd(budgetCents)} free budget on previews, against ${salesToday} sale(s). Free previews pause at ${usd(budgetCents)} unless more sales come in (each sale adds ${share} of its price).`;
+        ? `Unboxd spent today's free budget (${usd(budgetCents)}) on previews with only ${salesToday} sale(s), so new free previews are paused until midnight UTC (02:00 in Romania). Each new sale adds ${share} of its price to the budget. Check the busiest visitors below for someone abusing the free tries.`
+        : `Unboxd has spent ${usd(freeUsedCents)} of today's ${usd(budgetCents)} free budget on previews, against ${salesToday} sale(s). Free previews pause at ${usd(budgetCents)} unless more sales come in (each sale adds ${share} of its price).`;
     const { html, text } = statsEmail(stats, heading, intro);
-    await sendAdminEmail(`PetFigure: ${heading}`, html, text);
+    await sendAdminEmail(`Unboxd: ${heading}`, html, text);
   } catch (err) {
     console.error("[alerts] budget alert failed", err);
   }
@@ -161,10 +163,10 @@ export async function checkCeilingAlerts(totalUsedCents: number, reached: boolea
     const heading = level === 100 ? "Hard spending ceiling reached: all API calls paused" : "API spend is close to the hard ceiling";
     const intro =
       level === 100
-        ? `PetFigure has spent ${usd(HARD_CEILING_CENTS)} on API calls today (free previews and paid work), so ALL new API calls are paused until midnight UTC (02:00 in Romania), including work for paying customers. This usually means a bug or a retry loop: check the spend table below.`
-        : `PetFigure has spent ${usd(totalUsedCents)} on API calls today, 80% of the ${usd(HARD_CEILING_CENTS)} hard ceiling. At the ceiling, all API calls pause until midnight UTC.`;
+        ? `Unboxd has spent ${usd(HARD_CEILING_CENTS)} on API calls today (free previews and paid work), so ALL new API calls are paused until midnight UTC (02:00 in Romania), including work for paying customers. This usually means a bug or a retry loop: check the spend table below.`
+        : `Unboxd has spent ${usd(totalUsedCents)} on API calls today, 80% of the ${usd(HARD_CEILING_CENTS)} hard ceiling. At the ceiling, all API calls pause until midnight UTC.`;
     const { html, text } = statsEmail(stats, heading, intro);
-    await sendAdminEmail(`PetFigure: ${heading}`, html, text);
+    await sendAdminEmail(`Unboxd: ${heading}`, html, text);
   } catch (err) {
     console.error("[alerts] ceiling alert failed", err);
   }

@@ -21,9 +21,9 @@ export async function GET(request: Request) {
   let summary: Record<string, unknown>;
   try {
     const stats = await getDayStats(day);
-    const { html, text } = statsEmail(stats, `Daily summary for ${day}`, `Here's how PetFigure did on ${day} (UTC).`);
+    const { html, text } = statsEmail(stats, `Daily summary for ${day}`, `Here's how Unboxd did on ${day} (UTC).`);
     const sent = await sendAdminEmail(
-      `PetFigure ${day}: ${stats.previews} previews, ${stats.sales} sales (${stats.revenue})`,
+      `Unboxd ${day}: ${stats.previews} previews, ${stats.sales} sales (${stats.revenue})`,
       html,
       text,
     );
