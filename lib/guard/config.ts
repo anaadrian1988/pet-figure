@@ -16,8 +16,8 @@ function setting(name: string, fallback: number): number {
 /** What one figure preview counted as under the old count-based cap. */
 const LEGACY_PREVIEW_CENTS = 1;
 
-/** Free tries per visitor (IP address) per day, shared by every feature. */
-export const FREE_TRIES_PER_DAY = setting("DAILY_GENERATION_LIMIT", 2);
+/** Free tries per visitor (IP address) per day, shared by every feature. Never shown on the site: it only stops one visitor or bot using up the day's free budget. */
+export const FREE_TRIES_PER_DAY = setting("DAILY_GENERATION_LIMIT", 10);
 
 /** Free spend allowed per day before any sale, in cents. */
 export const FREE_BUDGET_BASE_CENTS = setting(

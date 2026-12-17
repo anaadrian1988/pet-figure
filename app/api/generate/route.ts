@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { clientIp, FREE_TRIES_PER_DAY, guardedCall } from "@/lib/guard";
+import { clientIp, guardedCall } from "@/lib/guard";
 import { getOccasion } from "@/lib/occasions";
 import { getProduct } from "@/lib/products";
 import { getStyle } from "@/lib/styles";
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     if (!generated.ok) {
       switch (generated.reason) {
         case "tries":
-          return bad(429, `You've used your ${FREE_TRIES_PER_DAY} free figures for today. Come back tomorrow!`, { remaining: 0 });
+          return bad(429, "You've made a lot of figures today! Come back tomorrow to make more.", { remaining: 0 });
         case "unsafe":
           return bad(422, "We couldn't use that photo. Try a different one.");
         default:
