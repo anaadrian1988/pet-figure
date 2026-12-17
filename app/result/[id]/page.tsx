@@ -124,7 +124,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               Download your figure ↓
             </a>
             <CopyLinkButton />
-            <Link href="/action-figure#make" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
+            <Link href="/action-figure" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
               Make another figure
             </Link>
           </div>
@@ -174,7 +174,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               )}
             </div>
 
-            <DifferentPackLink />
+            <DifferentPackLink packId={gen.preset} />
           </div>
         )}
       </div>

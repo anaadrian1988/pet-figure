@@ -1,6 +1,6 @@
-import ActionFigureLanding from "@/components/ActionFigureLanding";
+import PackGallery from "@/components/figure/PackGallery";
 
-/** The action figure: the landing page with the generator form. */
+/** The action figure: a gallery of packs; each opens its own page with the photo uploader. */
 export default function ActionFigurePage() {
-  return <ActionFigureLanding />;
+  return <PackGallery />;
 }
