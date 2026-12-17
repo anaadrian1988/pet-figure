@@ -89,7 +89,9 @@ Many previews from a few addresses with no sales can mean someone is abusing the
 ${esc(BUDGET_RULE)}
 ${esc(BUDGET_HOW_TO)}
 </p>
-</td></tr></table></td></tr></table></body></html>`;
+</td></tr></table>
+<p style="font-size:12px;color:#666;margin:16px 0 0">Unboxd · Owner email: daily summary and spending alerts.</p>
+</td></tr></table></body></html>`;
 
   const text = [
     heading,
