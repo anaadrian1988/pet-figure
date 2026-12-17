@@ -465,6 +465,11 @@ export function getPreset(id: string): AccessoryPack | undefined {
   return PRESETS.find((p) => p.id === id);
 }
 
+/** The name on a figure: the one the visitor typed, or the pack's own name when they left it empty. */
+export function figureName(petName: string | null | undefined, presetId: string): string {
+  return petName?.trim() || getPreset(presetId)?.label || "Action figure";
+}
+
 
 /** The figure prompt for one pack, shaped for whoever is in the photo (see lib/subject.ts). */
 export function buildPrompt(preset: AccessoryPack, subject: Subject): string {

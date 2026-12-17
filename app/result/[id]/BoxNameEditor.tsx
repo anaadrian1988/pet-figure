@@ -1,0 +1,88 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+
+/**
+ * The optional name and age on the box, added after the figure is made. Saving redraws the box from the
+ * saved artwork (app/api/figures/[id]/name): free, and no free try is used. The button is always there
+ * (greyed until something changes), so nothing moves while typing.
+ */
+export default function BoxNameEditor({ id, name, age }: { id: string; name: string; age: string }) {
+  const router = useRouter();
+  const [newName, setNewName] = useState(name);
+  const [newAge, setNewAge] = useState(age);
+  const [saving, setSaving] = useState(false);
+  const [refreshing, startRefresh] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const busy = saving || refreshing;
+  const changed = newName.trim() !== name || newAge.trim() !== age;
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (!changed || busy) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/figures/${id}/name`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: newName, age: newAge }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error ?? "Something went wrong updating the box. Please try again.");
+      startRefresh(() => router.refresh());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const input =
+    "w-full min-w-0 rounded-lg border-[0.5px] border-ink/15 bg-white px-3 py-2 text-sm outline-none placeholder:text-ink/40 focus:border-ink/40";
+
+  return (
+    <form onSubmit={save} className="mt-4">
+      <p className="mb-1.5 text-xs font-semibold text-ink/55">Name and age on the box · optional</p>
+      <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_auto] gap-2">
+        <input
+          aria-label="Name on the box (optional)"
+          value={newName}
+          onChange={(e) => {
+            setNewName(e.target.value);
+            setError(null);
+          }}
+          maxLength={20}
+          placeholder="Name"
+          autoComplete="off"
+          className={input}
+        />
+        <input
+          aria-label="Age on the box (optional)"
+          value={newAge}
+          onChange={(e) => {
+            setNewAge(e.target.value);
+            setError(null);
+          }}
+          maxLength={6}
+          inputMode="numeric"
+          placeholder="Age"
+          className={input}
+        />
+        <button
+          type="submit"
+          disabled={!changed || busy}
+          className="btn-tint rounded-lg bg-ink px-3.5 text-sm font-bold text-white transition-opacity disabled:opacity-35"
+        >
+          {busy ? "Updating…" : "Update"}
+        </button>
+      </div>
+      {error && (
+        <p role="alert" className="mt-2 text-xs font-bold text-toy-red">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}

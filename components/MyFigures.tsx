@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { FigureSummary } from "@/app/api/figures/route";
 import { forgetFigures, rememberFigure, useSavedFigures } from "@/lib/myFigures";
+import { figureName } from "@/lib/presets";
 
 type Props = {
   /** Figure currently on screen; it's left out of the strip. */
@@ -54,9 +55,9 @@ export default function MyFigures({ excludeId, title }: Props) {
               className="toy-card-interactive block overflow-hidden rounded-xl border-[0.5px] border-ink bg-white"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.previewUrl} alt={`${f.petName} figure`} width={896} height={1152} loading="lazy" className="aspect-[896/1152] w-full object-cover" />
+              <img src={f.previewUrl} alt={`${figureName(f.petName, f.preset)} figure`} width={896} height={1152} loading="lazy" className="aspect-[896/1152] w-full object-cover" />
               <div className="border-t-[0.5px] border-ink px-2 py-1.5">
-                <p className="truncate text-xs font-bold">{f.petName}</p>
+                <p className="truncate text-xs font-bold">{figureName(f.petName, f.preset)}</p>
                 <p className={`text-[10px] font-black uppercase ${f.isPaid ? "text-green-700" : "text-toy-red"}`}>
                   {f.isPaid ? "Unlocked ✓" : "Preview"}
                 </p>
@@ -65,7 +66,7 @@ export default function MyFigures({ excludeId, title }: Props) {
             <button
               type="button"
               onClick={() => forgetFigures([f.id])}
-              aria-label={`Remove ${f.petName} from this list`}
+              aria-label={`Remove ${figureName(f.petName, f.preset)} from this list`}
               title="Remove from this list"
               className="absolute -right-2 -top-2 grid h-6 w-6 cursor-pointer place-items-center rounded-full border-[0.5px] border-ink bg-white text-xs font-black transition hover:bg-toy-red hover:text-white"
             >

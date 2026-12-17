@@ -5,6 +5,7 @@ import { sendFigureUnlockedEmail } from "@/lib/email";
 import { recordSale } from "@/lib/guard";
 import { getProduct } from "@/lib/products";
 import { PRICE_AMOUNT } from "@/lib/price";
+import { figureName } from "@/lib/presets";
 
 let client: Stripe | null = null;
 
@@ -32,7 +33,7 @@ export async function markPaidFromSession(session: Stripe.Checkout.Session): Pro
     .update({ is_paid: true, paid_at: new Date().toISOString(), order_id: session.id })
     .eq("id", generationId)
     .eq("is_paid", false)
-    .select("id, pet_name, hd_path");
+    .select("id, pet_name, preset, hd_path");
   if (error) throw error;
 
   const updated = data?.[0];
@@ -46,7 +47,7 @@ export async function markPaidFromSession(session: Stripe.Checkout.Session): Pro
   if (email) {
     await sendFigureUnlockedEmail({
       to: email,
-      petName: updated.pet_name,
+      petName: figureName(updated.pet_name, updated.preset),
       figureId: updated.id,
       hdPath: updated.hd_path,
       withdrawalNotice: session.metadata?.eu_notice === "1",

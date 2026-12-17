@@ -21,8 +21,8 @@ export const digitalCard: Product = {
       tagline: option.tagline,
       ageLabel,
       kicker: occasion?.card?.kicker,
-      // "TURNS 5" only reads right with a number; "3+" or "Puppy" keep "AGE".
-      ageTitle: age === "hidden" ? null : age === "turns" && /^\d+$/.test(ageLabel) ? "TURNS" : "AGE",
+      // No age given: no age badge. "TURNS 5" only reads right with a number; "3+" or "Puppy" keep "AGE".
+      ageTitle: age === "hidden" || !ageLabel.trim() ? null : age === "turns" && /^\d+$/.test(ageLabel) ? "TURNS" : "AGE",
     };
     const [full, preview] = await Promise.all([
       composeCard(art, { ...cardOpts, format: "png" }),
