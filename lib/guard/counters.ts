@@ -140,3 +140,18 @@ export async function readSpend(day: string): Promise<FeatureSpend[]> {
   }
   return [...rows.values()].sort((a, b) => b.cents - a.cents);
 }
+
+/**
+ * A plain hourly counter for free actions that cost no API money (redrawing a figure's box with a new name).
+ * True while this visitor is under the limit. Never blocks if Redis is unavailable.
+ */
+export async function underHourlyLimit(action: string, ip: string, limit: number): Promise<boolean> {
+  try {
+    const key = `hourly:${action}:${new Date().toISOString().slice(0, 13)}:${ip}`;
+    const [n] = await client().multi().incr(key).expire(key, 60 * 65).exec<[number, number]>();
+    return n <= limit;
+  } catch (err) {
+    console.error(`[guard] ${action} counter unavailable`, err);
+    return true;
+  }
+}

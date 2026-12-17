@@ -8,9 +8,10 @@ export type PreparedFile = { data: Buffer; contentType: string; ext: string };
 export type PrepareInput = {
   /** The plain image from the model, before any product layout. */
   art: Buffer;
-  /** The name the visitor typed (the pet's name). */
+  /** The name on the box: the one the visitor typed, or the pack's name (lib/presets figureName). */
   name: string;
   option: StyleOption;
+  /** The age on the box; empty for no age badge. */
   ageLabel: string;
   /** Optional occasion; changes texts on the product (e.g. "BIRTHDAY EDITION"). */
   occasion?: Occasion;

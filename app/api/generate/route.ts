@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
-import { clientIp, FREE_TRIES_PER_DAY, guardedCall } from "@/lib/guard";
+import { clientIp, guardedCall } from "@/lib/guard";
 import { getOccasion } from "@/lib/occasions";
+import { figureName } from "@/lib/presets";
 import { getProduct } from "@/lib/products";
 import { getStyle } from "@/lib/styles";
 import { parseSubject } from "@/lib/subject";
@@ -34,13 +35,13 @@ export async function POST(request: Request) {
   const occasion = getOccasion(preset?.occasion);
   // Who is in the photo (checked in the browser, confirmed by the visitor); every prompt is built for it.
   const subject = parseSubject(form.get("subject"));
-  const ageRaw = String(form.get("age") ?? "").trim().slice(0, 6);
-  const ageLabel = ageRaw ? (/^\d+$/.test(ageRaw) ? `${ageRaw}` : ageRaw) : "3+";
+  // Name and age are optional: they can be added on the result page once the figure is ready
+  // (redrawing the box is free). An empty name shows the pack's name; an empty age, no age badge.
+  const ageLabel = String(form.get("age") ?? "").trim().slice(0, 6);
 
   if (!(photo instanceof File) || photo.size === 0) return bad(400, "Please upload a photo.");
   if (photo.size > MAX_UPLOAD_BYTES) return bad(413, "That photo is over 10 MB. Try a smaller one.");
   if (!ALLOWED_TYPES.has(photo.type)) return bad(415, "Please upload a JPG, PNG, WEBP or HEIC photo.");
-  if (!petName) return bad(400, "Add a name for the box.");
   if (!style || !product || !product.accepts.includes(style.produces)) return bad(400, "That style isn't available.");
   if (!preset) return bad(400, "Pick an accessory pack.");
   if (!subject) return bad(400, "Tell us who's in the photo.");
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     if (!generated.ok) {
       switch (generated.reason) {
         case "tries":
-          return bad(429, `You've used your ${FREE_TRIES_PER_DAY} free figures for today. Come back tomorrow!`, { remaining: 0 });
+          return bad(429, "You've made a lot of figures today! Come back tomorrow to make more.", { remaining: 0 });
         case "unsafe":
           return bad(422, "We couldn't use that photo. Try a different one.");
         default:
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
     const raw = generated.value;
 
     // 4. Let the product build its files: the clean HD file and the watermarked preview.
-    const { full, preview } = await product.prepare({ art: raw, name: petName, option: preset, ageLabel, occasion });
+    const { full, preview } = await product.prepare({ art: raw, name: figureName(petName, preset.id), option: preset, ageLabel, occasion });
 
     // 5. Store in Supabase. The plain art (before the card layout) is kept privately so other
     //    products can be made from the same design later.

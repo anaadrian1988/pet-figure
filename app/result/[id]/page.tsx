@@ -14,13 +14,15 @@ import SiteHeader from "@/components/SiteHeader";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import DifferentPackLink from "@/components/DifferentPackLink";
 import { markPaidFromSession, stripe } from "@/lib/stripe";
+import { figureName } from "@/lib/presets";
+import BoxNameEditor from "./BoxNameEditor";
 
 export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {
   const { id } = await params;
   const gen = await getGeneration(id);
   if (!gen) return { title: "Figure not found · Unboxd" };
   return {
-    title: `${gen.pet_name} the Action Figure · Unboxd`,
+    title: `${figureName(gen.pet_name, gen.preset)} the Action Figure · Unboxd`,
     openGraph: { images: [gen.preview_url] },
     robots: { index: false },
   };
@@ -59,6 +61,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
   if (!gen) notFound();
 
   const preset = getStyle(gen.style)?.getOption(gen.preset);
+  const name = figureName(gen.pet_name, gen.preset);
   const price = getProduct()?.price.label;
   const justPaid = sp.checkout === "success";
 
@@ -89,7 +92,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={gen.is_paid ? `/api/download/${gen.id}` : gen.preview_url}
-            alt={`${gen.pet_name} as a ${preset?.label ?? ""} action figure`}
+            alt={`${name} as a ${preset?.label ?? ""} action figure`}
             width={896}
             height={1152}
             className="block w-full md:h-[min(calc(100svh-8.5rem),40rem)] md:w-auto"
@@ -112,7 +115,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
         {gen.is_paid ? (
           <div className="rounded-3xl border-[0.5px] border-ink bg-white p-6">
             <p className="font-display text-sm text-toy-red">Unlocked 🎉</p>
-            <h1 className="mt-1 font-display text-3xl leading-tight">{gen.pet_name} is ready!</h1>
+            <h1 className="mt-1 font-display text-3xl leading-tight">{name} is ready!</h1>
             <p className="mt-2 font-medium text-ink/75">Your digital download has no watermark and is ready to print, frame or share.</p>
             <a
               href={`/api/download/${gen.id}`}
@@ -121,7 +124,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               Download your figure ↓
             </a>
             <CopyLinkButton />
-            <Link href="/action-figure#make" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
+            <Link href="/action-figure" className="mt-4 block text-center text-sm font-bold underline underline-offset-4">
               Make another figure
             </Link>
           </div>
@@ -131,9 +134,11 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
             <div className="rounded-3xl border-[0.5px] border-ink bg-white p-6">
               <p className="font-display text-sm text-toy-red">Meet your figure</p>
               <h1 className="mt-1 font-display text-3xl leading-tight">
-                {gen.pet_name}, {preset?.tagline ?? "Collector Edition"}
+                {name}, {preset?.tagline ?? "Collector Edition"}
               </h1>
               <p className="mt-2 font-medium text-ink/75">Love it? Unlock the full-quality version without the watermark.</p>
+              {/* Figures made before the plain artwork was saved keep the name they were made with. */}
+              {gen.art_path && <BoxNameEditor key={`${gen.pet_name}|${gen.age_label}`} id={gen.id} name={gen.pet_name} age={gen.age_label} />}
 
               <ul className="mt-5 space-y-2.5 text-sm font-bold">
                 {[
@@ -169,7 +174,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               )}
             </div>
 
-            <DifferentPackLink />
+            <DifferentPackLink packId={gen.preset} />
           </div>
         )}
       </div>

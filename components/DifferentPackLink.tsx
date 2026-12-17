@@ -1,17 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { keepForm } from "@/lib/keepForm";
 
-/** Back to the form with the same photo, name and age, so only the pack needs choosing. */
-export default function DifferentPackLink() {
+/** Back to the packs. The photo stays in this tab (lib/keptPhoto.ts), so any pack can be made from it in one tap. */
+export default function DifferentPackLink({ packId }: { packId: string }) {
   return (
-    <Link
-      href="/action-figure#make"
-      onNavigate={keepForm}
-      className="block text-center text-sm font-bold underline underline-offset-4"
-    >
-      Try a different accessory pack
+    <Link href={`/action-figure/${packId}#more-packs`} className="block text-center text-sm font-bold underline underline-offset-4">
+      Try a different pack
     </Link>
   );
 }

@@ -29,7 +29,7 @@ import { falProvider } from "./providers/fal";
  */
 
 export { clientIp } from "./ip";
-export { recordSale, readSpend, type FeatureSpend } from "./counters";
+export { recordSale, readSpend, underHourlyLimit, type FeatureSpend } from "./counters";
 export { UnsafeContentError } from "./errors";
 export { FREE_TRIES_PER_DAY, FREE_BUDGET_BASE_CENTS, FREE_BUDGET_SHARE_OF_SALES, HARD_CEILING_CENTS } from "./config";
 

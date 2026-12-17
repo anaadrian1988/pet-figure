@@ -31,7 +31,7 @@ const HOME_FAQ = [
   },
   {
     q: "Is the preview really free?",
-    a: "Really. It takes about 30 seconds, with no sign-up and no card. You get two a day and only pay if you love one.",
+    a: "Really. It takes about 30 seconds, with no sign-up and no card, and you only pay if you love one.",
   },
   {
     q: "What can I get it on?",

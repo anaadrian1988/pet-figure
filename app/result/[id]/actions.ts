@@ -7,6 +7,7 @@ import { getGeneration } from "@/lib/supabase";
 import { stripe } from "@/lib/stripe";
 import { getProduct } from "@/lib/products";
 import { showWithdrawalNotice } from "@/lib/region";
+import { figureName } from "@/lib/presets";
 
 /** Creates a Stripe Checkout Session tied to this generation and redirects to it. */
 export async function startCheckout(formData: FormData) {
@@ -29,7 +30,7 @@ export async function startCheckout(formData: FormData) {
       currency: product.price.currency,
       unit_amount: product.price.amount,
       product_data: {
-        ...product.checkout(gen.pet_name),
+        ...product.checkout(figureName(gen.pet_name, gen.preset)),
         images: [gen.preview_url],
       },
     },
