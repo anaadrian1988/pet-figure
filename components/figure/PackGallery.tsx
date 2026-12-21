@@ -69,16 +69,17 @@ function PackPicker({ examples }: GalleryProps) {
 
   useEffect(() => {
     const el = row.current;
-    if (!el) return;
-    // Hide fragments of labels at the edges. Fade only toward more packs.
+    if (!el?.firstElementChild || !el.lastElementChild) return;
+    // Only the two ends affect the fades. Labels scroll with their artwork.
+    const first = el.firstElementChild;
+    const last = el.lastElementChild;
     const observer = new IntersectionObserver((entries) => {
       for (const { target, intersectionRatio } of entries) {
-        target.toggleAttribute("data-partial", intersectionRatio < 0.6);
-        if (target === el.firstElementChild) el.toggleAttribute("data-more-left", intersectionRatio < 0.98);
-        if (target === el.lastElementChild) el.toggleAttribute("data-more-right", intersectionRatio < 0.98);
+        el.toggleAttribute(target === first ? "data-more-left" : "data-more-right", intersectionRatio < 0.98);
       }
-    }, { root: el, threshold: [0.6, 0.98] });
-    for (const card of el.children) observer.observe(card);
+    }, { root: el, threshold: 0.98 });
+    observer.observe(first);
+    observer.observe(last);
     return () => observer.disconnect();
   }, [row, shelf]);
 
