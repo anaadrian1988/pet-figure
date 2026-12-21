@@ -7,6 +7,9 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-22 · Claude
 
+**Create a gift button no longer stuck in the top bar** (`components/SiteHeader.tsx`)
+- Next keeps a page's state while it is hidden, so after scroll down > menu > My designs > logo, the home page came back at the top with the button still showing. `useBarPosition` now resets it when the page is left. Don't remove that reset.
+
 **Menu flicker fixed** (`components/SiteHeader.tsx`, `components/SiteHeader.css`, commit 27012a8)
 - Opening the menu no longer sets `overflow: hidden` on the page. That removed the desktop scrollbar and left a bright strip. `useStillPage` blocks scrolling instead. Don't bring the overflow rule back.
 - On iOS the grey background (`.nav-shade`) is `position: absolute`, placed with `--page-y`. When it was `fixed` down to the bottom edge, Safari painted a solid cream strip behind its toolbar. Don't change it back to `fixed` there.
