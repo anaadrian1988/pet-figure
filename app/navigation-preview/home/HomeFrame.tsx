@@ -10,7 +10,7 @@ export default function HomeFrame({ label, width, height }: { label: string; wid
         if (!doc || !how) return;
         // Match a phone's full width before positioning the page for review.
         doc.documentElement.style.scrollbarWidth = "none";
-        how.scrollIntoView({ behavior: "instant" });
+        if (window.location.hash === "#how") how.scrollIntoView({ behavior: "instant" });
       }}
     />
   );

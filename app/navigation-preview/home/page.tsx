@@ -11,7 +11,7 @@ export default function HomePreview() {
     <main className="picker-review">
       <h1>Home<span>page</span></h1>
       <p className="mt-2 text-sm font-medium">
-        Try Create a gift in either header. Scroll up to the product cards to see the button disappear.
+        The red Create a gift button scrolls to the products. Scroll past the cards to try the yellow button in the header.
       </p>
       <div className="picker-review-pair">
         {[[1280, 900], [390, 844]].map(([width, height]) => {
