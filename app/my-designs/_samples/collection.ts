@@ -4,7 +4,7 @@ import luna from "./luna.png";
 import pip from "./pip.png";
 import mochi from "./mochi.png";
 
-// Local design review only. No generation IDs, storage, or orders.
+// Sample designs, also shown on the live site for now. No generation IDs, storage, or orders.
 export const samples = [
   { name: "Biscuit", preset: "superhero", src: biscuit.src, photo: dog.src, paid: false },
   { name: "Leo & Scout", product: "portrait", src: "/home/product-portrait.webp", paid: true },
