@@ -1,5 +1,5 @@
 import "server-only";
-import { PRICE_AMOUNT } from "@/lib/price";
+import { PRICE_AMOUNT } from "@/lib/pricing";
 
 /**
  * Settings for the guard. The newer money-based settings fall back to the older count-based

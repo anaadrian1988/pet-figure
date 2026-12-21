@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal";
-import { PRICE_LABEL } from "@/lib/price";
+import { PRICE_LABEL } from "@/lib/pricing";
 
 export const metadata: Metadata = { title: "Terms · Unboxd" };
 

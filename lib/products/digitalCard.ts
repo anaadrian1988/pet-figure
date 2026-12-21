@@ -1,6 +1,6 @@
 import "server-only";
 import { CARD_HEIGHT, CARD_WIDTH, composeCard } from "@/lib/composeCard";
-import { PRICE_AMOUNT, PRICE_CURRENCY, PRICE_LABEL } from "@/lib/price";
+import { PRICE_AMOUNT, PRICE_CURRENCY, PRICE_LABEL } from "@/lib/pricing";
 import type { Product } from "./types";
 
 /** Today's product: the boxed figure card as an HD PNG download. */

@@ -2,7 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { Redis } from "@upstash/redis";
 import { readSpend, type FeatureSpend } from "@/lib/guard";
-import { PRICE_AMOUNT, PRICE_CURRENCY } from "@/lib/price";
+import { PRICE_AMOUNT, PRICE_CURRENCY } from "@/lib/pricing";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export type SourceStats = { label: string; previews: number; paid: number };

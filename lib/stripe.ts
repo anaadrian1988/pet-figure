@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { sendFigureUnlockedEmail } from "@/lib/email";
 import { recordSale } from "@/lib/guard";
 import { getProduct } from "@/lib/products";
-import { PRICE_AMOUNT } from "@/lib/price";
+import { PRICE_AMOUNT } from "@/lib/pricing";
 import { figureName } from "@/lib/presets";
 
 let client: Stripe | null = null;
