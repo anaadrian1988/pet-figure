@@ -1,9 +1,8 @@
 import Faq from "@/components/Faq";
-import FloatingDoorsBar, { DoorsCtaControl } from "@/components/home/FloatingDoorsBar";
+import HomeHeader from "@/components/home/HomeHeader";
 import GiftShelf from "@/components/home/GiftShelf";
 import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
-import SiteHeader from "@/components/SiteHeader";
 import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
@@ -57,7 +56,7 @@ export default function HomePage() {
     <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
       {/* Phones and small tablets share one layout; the desktop one starts at `md`, like the shelf. */}
       <div className="halftone-soft border-b border-ink/15 pb-6 md:pb-8">
-        <SiteHeader />
+        <HomeHeader />
 
         <section className="mx-auto max-w-5xl px-4 pt-5 text-center md:px-6 md:pt-8">
           <div className="hero-rise">
@@ -77,7 +76,9 @@ export default function HomePage() {
           </p>
 
           <div id="hero-doors" className="hero-rise [--hero-order:3] mt-6 flex justify-center md:mt-7">
-            <DoorsCtaControl />
+            <a href="#products" className="btn-tint inline-flex w-full max-w-[480px] items-center justify-center rounded-2xl border-[0.5px] border-ink/15 bg-toy-red px-8 py-3.5 font-display text-base text-white md:w-auto md:max-w-none md:px-11 md:text-lg">
+              Create your gift →
+            </a>
           </div>
         </section>
 
@@ -87,7 +88,7 @@ export default function HomePage() {
       <ProductPicker />
 
       {/* Light, airy retro "How it works" on the regular cream background */}
-      <section id="how" className="scroll-mt-6 border-t border-ink/15">
+      <section id="how" className="scroll-mt-12 border-t border-ink/15">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-xl text-center">
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">How it works</h2>
@@ -134,7 +135,7 @@ export default function HomePage() {
       </section>
 
       {/* Home FAQ section on regular cream background */}
-      <section id="faq" className="scroll-mt-6 border-t border-ink/15">
+      <section id="faq" className="scroll-mt-12 border-t border-ink/15">
         <div className="mx-auto max-w-3xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
           <div className="text-center">
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Got questions?</h2>
@@ -148,8 +149,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <FloatingDoorsBar />
 
       <SiteFooter />
     </main>

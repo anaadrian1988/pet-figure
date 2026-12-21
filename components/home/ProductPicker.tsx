@@ -50,7 +50,7 @@ export default function ProductPicker() {
           Pick one, choose a theme and add a photo. Pets and people are both welcome.
         </p>
       </div>
-      <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-5">
+      <ul id="gift-cards" className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-5">
         {SHOP_PRODUCTS.map((p, i) => (
           <li key={p.id} id={p.id} className="scroll-mt-24">
             <Reveal order={i} className="h-full">
