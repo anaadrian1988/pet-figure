@@ -8,7 +8,15 @@ import { useState, useTransition } from "react";
  * saved artwork (app/api/figures/[id]/name): free, and no free try is used. The button is always there
  * (greyed until something changes), so nothing moves while typing.
  */
-export default function BoxNameEditor({ id, name, age }: { id: string; name: string; age: string }) {
+type Props = {
+  id: string;
+  name: string;
+  age: string;
+  onSavedAction?: (update: { name: string; age: string; previewUrl: string }) => void;
+  onDirtyAction?: (dirty: boolean) => void;
+};
+
+export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAction }: Props) {
   const router = useRouter();
   const [newName, setNewName] = useState(name);
   const [newAge, setNewAge] = useState(age);
@@ -31,7 +39,12 @@ export default function BoxNameEditor({ id, name, age }: { id: string; name: str
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error ?? "Something went wrong updating the box. Please try again.");
-      startRefresh(() => router.refresh());
+      if (onSavedAction) {
+        onSavedAction({ name: newName.trim(), age: newAge.trim(), previewUrl: json.previewUrl });
+        onDirtyAction?.(false);
+      } else {
+        startRefresh(() => router.refresh());
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -48,9 +61,11 @@ export default function BoxNameEditor({ id, name, age }: { id: string; name: str
       <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_auto] gap-2">
         <input
           aria-label="Name on the box (optional)"
+          readOnly={busy}
           value={newName}
           onChange={(e) => {
             setNewName(e.target.value);
+            onDirtyAction?.(e.target.value.trim() !== name || newAge.trim() !== age);
             setError(null);
           }}
           maxLength={20}
@@ -60,9 +75,11 @@ export default function BoxNameEditor({ id, name, age }: { id: string; name: str
         />
         <input
           aria-label="Age on the box (optional)"
+          readOnly={busy}
           value={newAge}
           onChange={(e) => {
             setNewAge(e.target.value);
+            onDirtyAction?.(newName.trim() !== name || e.target.value.trim() !== age);
             setError(null);
           }}
           maxLength={6}

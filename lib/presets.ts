@@ -458,8 +458,8 @@ for (const c of CATEGORIES) {
   if (n > MAX_PACKS_PER_TAB) throw new Error(`Pack tab "${c.label}" has ${n} packs; the most is ${MAX_PACKS_PER_TAB}.`);
 }
 
-/** Shown as tiles in the form; the rest are in the "See all packs" picker. */
-export const POPULAR_PACK_IDS = ["superhero", "astronaut", "wizard", "knight", "rockstar", "chef"];
+/** Display order on the featured shelf. */
+export const POPULAR_PACK_IDS = ["superhero", "wizard", "astronaut", "knight", "chef", "rockstar"];
 
 export function getPreset(id: string): AccessoryPack | undefined {
   return PRESETS.find((p) => p.id === id);

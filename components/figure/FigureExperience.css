@@ -1,0 +1,107 @@
+.figure-experience { margin: 8px auto 0; max-width: 1000px; }
+.experience-row {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+.experience-info { min-width: 0; }
+.experience-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--back);
+}
+.experience-info h1 {
+  margin: 7px 0 9px;
+  font: 400 clamp(23px, 6.6vw, 32px)/1.1 var(--font-bungee);
+  letter-spacing: -.02em;
+  outline: none;
+}
+.experience-info h1 span { color: var(--toy-red); }
+.experience-info > p { font-size: 14px; color: #54504a; line-height: 1.55; font-weight: 550; text-wrap: balance; }
+.experience-info > form { margin: 14px auto 0; }
+.experience-info input { font-size: 16px; height: 44px; }
+.experience-info > form button:disabled {
+  opacity: 1;
+  background: #ede9e2;
+  color: #706b63;
+}
+.experience-info > form > p:first-child { color: #514e49; font-weight: 550; font-size: 13px; margin-bottom: 8px; }
+.experience-info fieldset { font-size: 14px; margin-top: 16px; }
+.experience-info legend { font-weight: 700; margin-inline: auto; }
+.experience-info .subject-options button { background: white; }
+.experience-info .loading-line { font-weight: 400; }
+.experience-info .wait-note { font-size: 13px; font-weight: 400; text-wrap: pretty; }
+.figure-track {
+  height: 5px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  background: var(--tint);
+  margin: 20px 0 10px;
+}
+.figure-track::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 30%;
+  background: linear-gradient(90deg, transparent, var(--back), transparent);
+  width: 38%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .figure-track::after { animation: figure-loading 2.4s ease-in-out infinite; }
+}
+@keyframes figure-loading { from { transform: translateX(-190%); } to { transform: translateX(190%); } }
+
+.figure-offer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #14141424;
+  text-align: center;
+}
+.figure-offer .product-detail { font-size: 13px; font-weight: 500; color: #54504a; }
+.product-detail strong { color: var(--ink); }
+.figure-offer form, .physical-offer { margin-top: 12px; }
+.figure-offer button { font-size: clamp(14px, 3.9vw, 17px); }
+.figure-offer form button:disabled { opacity: .6; }
+.figure-offer :is(form, .physical-offer) p, .figure-offer .figure-notice {
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #54504a;
+  margin-top: 10px;
+  text-wrap: balance;
+}
+.figure-offer :is(form, .physical-offer) p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.figure-offer .figure-notice { margin-inline: auto; max-width: 50ch; }
+.figure-offer nav a { font-weight: 500; text-decoration-color: #14141445; }
+.figure-offer nav a:hover { text-decoration-color: currentColor; }
+@media (max-width: 767px) {
+  .figure-experience .preview-reveal { --scene: clamp(216px, min(72vw, 32svh), 340px); }
+  .experience-row { gap: 12px; }
+  .experience-info > form { margin-top: 9px; }
+  .experience-info h1 { margin: 4px 0 5px; }
+}
+@media (min-width: 768px) {
+  .experience-row { grid-template-columns: 49% minmax(0, 1fr); column-gap: 6%; text-align: left; }
+  .figure-experience[data-complete="true"] .experience-row { align-items: start; }
+  .experience-info h1 { font-size: clamp(36px, 4vw, 50px); margin: 18px 0 14px; }
+  .experience-info > p { font-size: 16px; max-width: 36ch; text-wrap: pretty; }
+  .experience-info legend { margin-inline: 0; }
+  .figure-experience[data-complete="true"] h1 { font-size: clamp(28px, 3.6vw, 38px); margin: 10px 0; }
+  .figure-experience .preview-reveal { --scene: clamp(468px, 56svh, 542px); }
+  .figure-experience .reveal-trading { max-width: 77%; height: auto; width: min(77%, calc(var(--scene) * .55)); }
+  .figure-offer { margin-top: 18px; padding-top: 16px; text-align: left; }
+
+  .figure-offer :is(form, .physical-offer) p, .figure-offer nav { justify-content: flex-start; }
+  .figure-offer .figure-notice { text-align: left; text-wrap: pretty; margin-inline: 0; max-width: none; }
+}

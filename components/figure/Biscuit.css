@@ -1,0 +1,22 @@
+/* The packaged hero and the original photo are both in the existing shelf art. */
+.collector-biscuit {
+  display: block;
+  width: 64%;
+  aspect-ratio: 260/354;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6% / 5%;
+  transform: rotate(5deg);
+  box-shadow: 1px 5px 6px #3922102b, 0 15px 20px -8px #39221054;
+}
+
+.collector-biscuit::before {
+  content: "";
+  position: absolute;
+  width: 192.31%;
+  aspect-ratio: 1;
+  top: -17.8%;
+  left: -46.15%;
+  background: url("/home/product-action-figure.webp") center / cover;
+  transform: rotate(3.2deg);
+}
