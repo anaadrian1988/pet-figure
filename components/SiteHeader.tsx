@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type TouchEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
@@ -117,6 +117,37 @@ function useMenuToggle(toggle: () => void) {
   };
 }
 
+/**
+ * Keep the page still while the menu is open. Hiding the page's overflow instead would remove the
+ * desktop scrollbar and leave a bright strip beside the shade.
+ */
+function useStillPage(open: boolean, panelId: string) {
+  const shade = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    // iOS places the shade by scroll position (see SiteHeader.css).
+    const place = () => shade.current?.style.setProperty("--page-y", `${window.scrollY}px`);
+    place();
+    const hold = (event: globalThis.TouchEvent | WheelEvent) => {
+      // Zooming stays available.
+      if ("touches" in event ? event.touches.length > 1 : event.ctrlKey) return;
+      const panel = document.getElementById(panelId);
+      // A panel taller than a small screen still scrolls by itself.
+      if (panel && panel.scrollHeight > panel.clientHeight && panel.contains(event.target as Node)) return;
+      if (event.cancelable) event.preventDefault();
+    };
+    document.addEventListener("touchmove", hold, { passive: false });
+    document.addEventListener("wheel", hold, { passive: false });
+    window.addEventListener("scroll", place, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", place);
+      document.removeEventListener("touchmove", hold);
+      document.removeEventListener("wheel", hold);
+    };
+  }, [open, panelId]);
+  return shade;
+}
+
 function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: GiftAction }) {
   return (
     <>
@@ -151,7 +182,7 @@ function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: Gif
 
 function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boolean }) {
   return (
-    <div id={id} className="nav-panel" hidden={!open} tabIndex={-1}>
+    <div id={id} className="nav-panel" data-open={open} tabIndex={-1}>
       <div className="nav-mobile-account"><AccountLinks {...counts} /></div>
       <p className="nav-title">Create a <span>gift</span></p>
       <div className="nav-gifts">
@@ -201,6 +232,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
   const toggle = useRef<HTMLButtonElement>(null);
   const toggleEvents = useMenuToggle(() => setOpen((value) => !value));
   const panelId = useId();
+  const shade = useStillPage(open, panelId);
   const close = () => setOpen(false);
   const hidden = away && !open && !pastGifts;
   const barEdge = giftAction
@@ -209,7 +241,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
 
   return (
     <div className="h-[72px] shrink-0 sm:h-[76px]">
-      <div className="nav-shade" data-open={open} aria-hidden onClick={close} />
+      <div ref={shade} className="nav-shade" data-open={open} aria-hidden onClick={close} />
       <div
         ref={bar}
         className={`site-bar fixed inset-x-0 top-0 z-40 transition duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${

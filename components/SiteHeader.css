@@ -75,7 +75,6 @@
 .nav-toggle[aria-expanded="false"] svg:last-child { opacity: 0; transform: rotate(-25deg) scale(.8); }
 .nav-toggle[aria-expanded="true"] svg:first-child { opacity: 0; transform: rotate(25deg) scale(.85); }
 
-html:has(.nav-panel:not([hidden])) { overflow: hidden; }
 /* Keep the blur on its own layer outside the sliding header. Only fade its opacity. */
 .nav-shade {
   position: fixed;
@@ -86,6 +85,12 @@ html:has(.nav-panel:not([hidden])) { overflow: hidden; }
   opacity: 0;
   background: #25190926;
   backdrop-filter: blur(1.5px);
+}
+/* iOS Safari paints a solid strip behind its toolbar when a pinned layer touches the bottom of the screen.
+   There the shade is part of the page instead, placed at the current scroll position (--page-y). */
+@supports (-webkit-touch-callout: none) {
+  body { position: relative; }
+  .nav-shade { position: absolute; margin-top: var(--page-y, 0px); max-height: calc(100lvh + 80px); }
 }
 .nav-shade[data-open="true"] { visibility: visible; pointer-events: auto; opacity: 1; }
 .nav-panel {
@@ -102,6 +107,7 @@ html:has(.nav-panel:not([hidden])) { overflow: hidden; }
   box-shadow: 0 16px 40px #321e0924, 0 3px 9px #24171309, 0 0 0 1px #24171310;
   transform-origin: top right;
 }
+.nav-panel[data-open="false"] { visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.98); }
 .nav-title { font: 400 19px/1.2 var(--font-bungee); letter-spacing: -.015em; margin: 0 3px 16px; }
 .nav-title span { color: var(--toy-red); }
 .nav-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -181,9 +187,12 @@ html:has(.nav-panel:not([hidden])) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }
-  .nav-shade { transition: opacity 160ms ease-out, visibility 0s linear 160ms; }
-  .nav-shade[data-open="true"] { transition-delay: 0s; }
-  .nav-toggle, .nav-toggle svg { transition: background-color 160ms, opacity 160ms, transform 180ms ease-out; }
-  .nav-panel { animation: nav-open 180ms ease-out; }
+  /* The panel, the shade behind it and the button icon share one timing, shorter on phones. */
+  .site-bar, .nav-shade { --menu-time: 120ms; }
+  @media (max-width: 1023px) {
+    .site-bar, .nav-shade { --menu-time: 80ms; }
+  }
+  .nav-shade, .nav-panel { transition: opacity var(--menu-time) ease-out, transform var(--menu-time) ease-out, visibility 0s linear var(--menu-time); }
+  .nav-shade[data-open="true"], .nav-panel[data-open="true"] { transition-delay: 0s; }
+  .nav-toggle, .nav-toggle svg { transition: background-color var(--menu-time), opacity var(--menu-time), transform var(--menu-time) ease-out; }
 }
-@keyframes nav-open { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
