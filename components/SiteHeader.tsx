@@ -97,7 +97,7 @@ function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: Gif
       {giftAction && (
         <button type="button" className="nav-create" data-visible={giftAction.visible}
           aria-haspopup="dialog" aria-label="Create a gift" onClick={giftAction.open}>
-          Create<span> a gift</span> <span aria-hidden>→</span>
+          Create a gift <span aria-hidden>→</span>
         </button>
       )}
       <button type="button" className="nav-cart" disabled
@@ -189,7 +189,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
         }}
       >
         <header className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-4 sm:h-[76px] sm:px-6">
-          <Link href="/" aria-label="Unboxd home" className="shrink-0">
+          <Link href="/" aria-label="Unboxd home" className="shrink-0 lg:flex">
             <BrandMark />
           </Link>
           <nav aria-label="Main" className="site-nav">

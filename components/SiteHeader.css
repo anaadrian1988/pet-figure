@@ -164,11 +164,17 @@ html:has(.nav-panel) { overflow: hidden; }
   .nav-shade { top: 72px; }
   .nav-panel { width: min(394px, 100vw - 32px); }
 }
+@media (max-width: 384px) {
+  .nav-create { padding: 0 8px; font-size: 12px; }
+}
 @media (max-width: 374px) {
-  .nav-create { padding: 0 9px; font-size: 12px; }
-  .nav-create span:first-child { display: none; }
+  .nav-create { padding: 0 8px; font-size: 11px; }
   .nav-gifts { gap: 8px; }
   .nav-gifts a { font-size: 11.5px; }
+}
+@media (max-width: 357px) {
+  .nav-create { padding: 0 5px; font-size: 10px; }
+  .nav-create span { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }

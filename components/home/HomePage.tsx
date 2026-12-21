@@ -77,7 +77,7 @@ export default function HomePage() {
 
           <div id="hero-doors" className="hero-rise [--hero-order:3] mt-6 flex justify-center md:mt-7">
             <a href="#products" className="btn-tint inline-flex w-full max-w-[480px] items-center justify-center rounded-2xl border-[0.5px] border-ink/15 bg-toy-red px-8 py-3.5 font-display text-base text-white md:w-auto md:max-w-none md:px-11 md:text-lg">
-              Create your gift →
+              Create a gift <span aria-hidden className="ml-1">→</span>
             </a>
           </div>
         </section>

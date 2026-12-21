@@ -23,7 +23,7 @@ The site is organised by product. Nobody has to say whether the photo is a pet o
 | Home page: hero, gift shelf, three products, How it works, questions, footer | Live |
 | Action figure: pack gallery, a page per pack, upload starts the preview | Live. No real figure has been made through the new pages yet |
 | Result page: optional name and age, redrawn for free | Live. Not yet tried on a real figure |
-| Buying the digital figure ($4.99), unlock, download, email | Works in Stripe **test mode** |
+| Buying the digital figure ($2.99), unlock, download, email | Works in Stripe **test mode** |
 | Spending limits, alerts, daily owner email, clean-up after 7 days | Live |
 | Legal pages | Live, with placeholder company details |
 | **Portrait** and **Storybook** pages | Not built: their home page cards lead nowhere yet |
@@ -93,7 +93,7 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 
 ## 5. Prices and spending limits
 
-- **The only price set is $4.99** for the digital figure. Everything else is still to be decided.
+- **Prices set** (all in `lib/pricing.ts`, US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. Sticker and card are shown but can't be bought until the cart is built. Everything else is still to be decided.
 - Free previews: a hidden limit of 10 per visitor per day, $3 of free previews per day for the whole site plus 20% of that day's sales, and a hard stop at $25 per day for all AI spending.
 - One free picture per try, shown on every product. Never a new AI picture per product before payment.
 - Video is only ever a paid extra after purchase.
