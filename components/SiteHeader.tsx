@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type TouchEvent } from "react";
 import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
@@ -79,6 +79,43 @@ function Count({ value }: { value: number }) {
 
 type Counts = { designs: number; cart: number };
 type GiftAction = { visible: boolean; open: () => void };
+
+/** A tap that stops momentum scrolling can end without a browser click. */
+function useMenuToggle(toggle: () => void) {
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const touchHandled = useRef(false);
+
+  function checkMovement(event: TouchEvent<HTMLButtonElement>) {
+    const point = event.changedTouches[0];
+    if (!start.current || !point || event.touches.length > 1 ||
+        Math.hypot(point.clientX - start.current.x, point.clientY - start.current.y) > 10) {
+      start.current = null;
+    }
+  }
+
+  return {
+    onPointerDown() { touchHandled.current = false; },
+    onTouchStart(event: TouchEvent<HTMLButtonElement>) {
+      const point = event.touches[0];
+      start.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+    },
+    onTouchMove: checkMovement,
+    onTouchCancel() { start.current = null; },
+    onTouchEnd(event: TouchEvent<HTMLButtonElement>) {
+      checkMovement(event);
+      if (!start.current || event.touches.length) return;
+      start.current = null;
+      touchHandled.current = true;
+      if (event.cancelable) event.preventDefault();
+      toggle();
+    },
+    onClick(event: React.MouseEvent<HTMLButtonElement>) {
+      // Some browsers still send a compatibility click. Keep keyboard activation.
+      if (!touchHandled.current || event.detail === 0) toggle();
+      touchHandled.current = false;
+    },
+  };
+}
 
 function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: GiftAction }) {
   return (
@@ -162,6 +199,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
   const { bar, away, atTop, pastGifts } = useBarPosition(!!onCreateGift);
   const giftAction = onCreateGift && { visible: pastGifts, open: onCreateGift };
   const toggle = useRef<HTMLButtonElement>(null);
+  const toggleEvents = useMenuToggle(() => setOpen((value) => !value));
   const panelId = useId();
   const close = () => setOpen(false);
   const hidden = away && !open && !pastGifts;
@@ -205,7 +243,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
             <div className="nav-anchor">
               <button type="button" className="nav-toggle" ref={toggle}
                 aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
-                aria-controls={panelId} onClick={() => setOpen(!open)}>
+                aria-controls={panelId} {...toggleEvents}>
                 <Menu size={22} aria-hidden />
                 <X size={19} aria-hidden />
               </button>

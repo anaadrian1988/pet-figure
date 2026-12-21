@@ -58,6 +58,7 @@
 .site-nav button:disabled { pointer-events: none; }
 .nav-anchor { position: relative; }
 .nav-toggle {
+  touch-action: manipulation;
   display: grid;
   place-items: center;
   width: 44px;
@@ -66,9 +67,11 @@
   border-radius: 50%;
   box-shadow: 0 1px 5px #2715040a, 0 0 0 1px #27150417;
 }
-.nav-toggle:hover { background: #fff5db; }
+@media (hover: hover) {
+  .nav-toggle:hover { background: #fff5db; }
+}
 .nav-toggle[aria-expanded="true"] { background: #ffedb0; box-shadow: none; }
-.nav-toggle svg { grid-area: 1 / 1; }
+.nav-toggle svg { grid-area: 1 / 1; pointer-events: none; }
 .nav-toggle[aria-expanded="false"] svg:last-child { opacity: 0; transform: rotate(-25deg) scale(.8); }
 .nav-toggle[aria-expanded="true"] svg:first-child { opacity: 0; transform: rotate(25deg) scale(.85); }
 
