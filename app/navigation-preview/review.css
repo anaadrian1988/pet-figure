@@ -1,0 +1,1 @@
+html:has(.nav-sample) { scrollbar-width: none; }
