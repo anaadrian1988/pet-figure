@@ -310,7 +310,10 @@
     display: grid;
     grid-template-columns: 53% 47%;
     align-items: center;
-    background: radial-gradient(ellipse at 28% 42%, #ffffffb3, transparent 61%), var(--tint);
+    background:
+      linear-gradient(90deg, transparent 23%, #ffffffcc 62%, #fffffff2),
+      radial-gradient(ellipse at 28% 42%, #ffffffb3, transparent 61%),
+      var(--tint);
   }
   .pack-stage { margin-left: 52px; }
   .pack-details {
@@ -328,6 +331,7 @@
     font-size: 17px;
     height: 52px;
     padding-inline: 34px;
+    box-shadow: 0 2px 6px #6c461219;
   }
   .pack-prev { left: 16px; }
   .pack-next { right: 16px; }
