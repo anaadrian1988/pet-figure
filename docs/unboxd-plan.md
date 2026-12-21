@@ -1,0 +1,112 @@
+# Unboxd: the plan so far
+
+As of 2026-12-20. Where this file disagrees with `docs/product-v1.md` or the old roadmap prompts, **this file is the current one**. Those two still describe ideas that were dropped (separate Pets / Humans pages, keychains, merchOne as the only maker, "Coming soon" labels).
+
+## 1. What Unboxd is
+
+Personalised gifts made from a photo of a pet, a person or a whole family. Retro toy-shop look. Buyers are worldwide. The company will be a Romanian SRL, planned for January 2027.
+
+The site is organised by product. Nobody has to say whether the photo is a pet or a person: the browser checks the photo, and asks only if it can't tell.
+
+| Product | Themes | Can be bought as |
+|---|---|---|
+| **Portrait** | Royal Court, Hero Squad, Toon Town, The Gallery, Cover Star (everyone); Splash Day (pets only); Big Heads (people only); Holiday in season. Six looks each. | Digital, wall print in several sizes, mug, T-shirt, hoodie, pillow, card |
+| **Storybook** | Still to be agreed (15 to 20 stories wanted) | Digital book, printed book |
+| **Action figure** | 39 packs | Digital, sticker, card |
+
+**The flow for every product:** pick a theme from a gallery of previews → the theme's own page, with only a photo uploader → the free preview starts by itself → result page → choose what to buy it on → cart → pay.
+
+## 2. What is built, and what is not
+
+| Part | Status |
+|---|---|
+| Home page: hero, gift shelf, three products, How it works, questions, footer | Live |
+| Action figure: pack gallery, a page per pack, upload starts the preview | Live. No real figure has been made through the new pages yet |
+| Result page: optional name and age, redrawn for free | Live. Not yet tried on a real figure |
+| Buying the digital figure ($4.99), unlock, download, email | Works in Stripe **test mode** |
+| Spending limits, alerts, daily owner email, clean-up after 7 days | Live |
+| Legal pages | Live, with placeholder company details |
+| **Portrait** and **Storybook** pages | Not built: their home page cards lead nowhere yet |
+| **Stickers, cards and all printed products** | Not built: shown as examples, can't be ordered |
+| My Designs · Spotlight | Guests can revisit previews and purchases saved in this browser. Account sync is planned below. |
+| **Cart** and **Sign in** | Buttons only |
+| **Pricing section with finished products** | Not built. Goes under "Got questions?" on the home page, placeholders first |
+| Photo editor (crop, zoom, frame style and colour, mug styles) | Agreed for the merch step |
+| Bot check on free previews | Agreed, not built |
+
+## 3. Tools in use today
+
+| Job | Tool |
+|---|---|
+| Website | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Hosting, daily job, visitor statistics | Vercel (Hobby plan; Pro is needed before selling) |
+| AI pictures | fal.ai, model FLUX.3 Klein image edit, about 1 cent per picture |
+| Finding who is in the photo | MediaPipe, runs in the visitor's browser, free |
+| Drawing the toy box, name, age and watermark | sharp and opentype.js, on our server, free |
+| Database and picture storage | Supabase |
+| Daily limits and spending counters | Upstash Redis |
+| Payments | Stripe Checkout (test mode) |
+| Emails to buyers and to the owner | Resend |
+| Icons and fonts | Lucide, Noto emoji; Bungee (titles), Plus Jakarta Sans (text) |
+| Code | GitHub; every push to `main` goes live through Vercel |
+
+**Agreed, not connected yet:** Cloudflare Turnstile (bot check).
+
+**Not chosen yet:** the AI that writes the storybooks, the AI upscaling provider for action figure downloads and print files, the PDF tool for books.
+
+### Optional sign-in and My Designs · planned
+
+Visitors can create and buy as guests. Offer Google and email/password sign-in without interrupting creation or checkout.
+
+- [ ] On first registration or a later sign-in, merge the visitor’s eligible guest designs from this browser into My Designs. Keep existing account designs and deduplicate by design ID. Repeated sign-ins and retries must produce the same collection.
+- [ ] Preserve paid downloads and the original expiry dates for unpaid previews. Use the server’s purchase records and creation dates. Signing in must never restart the preview period.
+- [ ] Verify ownership on the server before linking designs. The browser also remembers opened links, so a saved ID alone cannot establish ownership. On shared devices, keep other accounts’ designs separate and ask the visitor to verify any uncertain claims.
+- [ ] Keep guest references until the server confirms the merge. If syncing fails, retain access and allow a retry. On sign-out, clear account-specific data from the device and keep unclaimed guest designs separate.
+- [ ] Once sync is available, show guests “Saved on this device. Sign in to access your designs anywhere.” For signed-in customers, show “Saved to your account” after successful sync and personalise the greeting when a name is available.
+
+### Action figure PNG quality · planned
+
+The current download is 896 × 1152 px. Keep the free watermarked preview at that size. The approved download wording for the design review is **High-resolution PNG · 1792 × 2304 px · No watermark**.
+
+- [ ] After confirmed payment, use a 2× AI upscaler to improve detail and double the width and height of the original artwork. Run it once per order as a level 3 operation through `guardedCall`. Reuse the result for repeat downloads.
+- [ ] Render the box lettering, name and age at the final resolution so they stay sharp. Supply the same watermark-free PNG to digital buyers and with every sticker or greeting card purchase.
+- [ ] Verify the exported dimensions, likeness, fine detail and lettering against the preview. Once verified, use the approved wording in production and update the checkout description and terms to match the delivered file.
+
+## 4. Merch makers, for both continents
+
+**The rule:** an order is made in the buyer's own region. Europe is made in Europe, the US is made in the US, and nothing is shipped across the ocean. A product is sold only if it can be made in both.
+
+| Product | Europe | United States |
+|---|---|---|
+| Mug | Prodigi | Prodigi |
+| T-shirt | Prodigi | Prodigi |
+| Hoodie | Prodigi | Prodigi |
+| Card | Prodigi | Prodigi |
+| Printed storybook | Prodigi | Prodigi |
+| Pillow | **merchOne** | Prodigi |
+| Sticker | Prodigi | **Gooten** |
+| Wall print (poster, canvas) | Prodigi or merchOne, to be picked | Prodigi or merchOne, to be picked |
+
+- Makers were agreed on 2026-12-10. Keychains and ornaments were dropped.
+- This comes from the makers' own web pages. **No account has been opened and no test order has been placed**, so prices, sizes, delivery times and some locations are unconfirmed. The next check is a sandbox quote for one European and one US address.
+- How buyers outside Europe and the US are served is not decided.
+
+## 5. Prices and spending limits
+
+- **The only price set is $4.99** for the digital figure. Everything else is still to be decided.
+- Free previews: a hidden limit of 10 per visitor per day, $3 of free previews per day for the whole site plus 20% of that day's sales, and a hard stop at $25 per day for all AI spending.
+- One free picture per try, shown on every product. Never a new AI picture per product before payment.
+- Video is only ever a paid extra after purchase.
+
+## 6. Next steps, in order
+
+1. Design review and improvements, plus the pricing section on the home page (the Astra prompt, `docs/astra-prompt.md`).
+2. One real figure from start to finish (about 1 cent), with the name change and the check that fal.ai deletes its copies after an hour.
+3. Bot check on free previews.
+4. Portrait: gallery, theme pages, preview, digital download.
+5. Storybook: agree the stories, then the same.
+6. Merch: open the makers' accounts, get quotes, set prices; then the photo editor, cart, addresses and orders.
+7. Optional sign-in and the guest design transfer described in section 3.
+8. Going live: company, live Stripe, Vercel Pro, domain, verified email sender, real company details, test data cleared.
+
+**Only the owner can do:** the company, the domain, every account and key, prices, the final product pictures, and setting `DAILY_GENERATION_LIMIT` to 10 on Vercel if it is defined there.

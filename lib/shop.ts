@@ -1,5 +1,5 @@
 /**
- * The products visitors choose from (see docs/product-v1.md). Each has its own themes, and the photo
+ * The products visitors choose from (see docs/unboxd-plan.md). Each has its own themes, and the photo
  * check finds out who is in the picture (lib/subject.ts), so there is no split by pets or people.
  * This list drives the home page, the menu and the footer.
  */
