@@ -16,6 +16,9 @@ export type ShopProduct = {
   href?: string;
 };
 
+export const FIGURE_FORMATS = ["Digital", "Sticker", "Card"] as const;
+export type FigureFormat = (typeof FIGURE_FORMATS)[number];
+
 export const SHOP_PRODUCTS: readonly ShopProduct[] = [
   {
     id: "portrait",
@@ -35,7 +38,7 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     id: "action-figure",
     label: "Action figure",
     blurb: "Boxed like a retro toy, with a name, age and accessories.",
-    makes: ["Digital", "Sticker", "Card"],
+    makes: FIGURE_FORMATS,
     tint: "bg-toy-sky",
     href: "/action-figure",
   },
