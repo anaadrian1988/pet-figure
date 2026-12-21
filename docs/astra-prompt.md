@@ -27,8 +27,8 @@ You are the lead product designer and front-end engineer for **Unboxd**, a shop 
 **3. A pricing section on the home page, directly below "Got questions?".** It shows our finished products with their prices. I will make the product pictures with AI later, so use placeholders now:
 - Cover what we sell: digital download, wall print, mug, T-shirt, hoodie, pillow, card, sticker, digital storybook, printed storybook.
 - Find a clear, attractive way to present them. Ten equal boxes in a grid is the dull answer.
-- The digital action figure is $4.99, and that price must come from `lib/price.ts`. No other price is decided, so show `$00` for those. Don't invent prices, discounts, delivery times or reviews.
-- Keep the products, placeholder prices and picture paths together in one file, so I can change them without touching the layout.
+- Every price lives in `lib/pricing.ts` (`PRICES_CENTS`, in cents, US dollars); there is no price setting on Vercel any more. Today: digital action figure $2.99, sticker $3.99, card $4.99. Read prices from that file, never type them into a page. No other price is decided, so show `$00` for those. Don't invent prices, discounts, delivery times or reviews.
+- Keep the products, placeholder prices and picture paths together in one file, so I can change them without touching the layout. Prices that get decided go into `lib/pricing.ts`.
 - Each picture slot keeps its final shape, so nothing jumps when I add the real picture. Until then it should look tidy, not broken.
 - Give me a list of the pictures to make: file name, size in pixels, and a one-line description of the scene.
 - Add a Pricing link to the top bar, the menu and the footer.
