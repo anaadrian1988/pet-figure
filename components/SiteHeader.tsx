@@ -69,6 +69,10 @@ function useBarPosition(home: boolean) {
     };
   }, [home]);
 
+  // Next keeps a page's state while it is hidden. Start each visit without the Create a gift button;
+  // the scroll check above brings it back when the page returns to a spot past the cards.
+  useLayoutEffect(() => () => setPastGifts(false), []);
+
   return { bar, away, atTop, pastGifts };
 }
 
