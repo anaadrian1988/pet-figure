@@ -2,7 +2,7 @@
 
 import type { PackExamples } from "@/lib/packExamples";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CollectorCard, { boxes, PackArtwork } from "./CollectorCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -60,12 +60,27 @@ type GalleryProps = { examples: PackExamples };
 function PackPicker({ examples }: GalleryProps) {
   const [shelf, setShelf] = useState(SHELVES[0]);
   const [index, setIndex] = useState(0);
-  const row = useDragScroll<HTMLDivElement>({ mobileMomentum: true });
+  const row = useDragScroll<HTMLDivElement>({ previewMomentum: true });
   const swipe = useSwipe((step) => select(index + step));
   const { packs } = shelf;
   const pack = packs[index];
   const example = examples[pack.id];
   const [number, colour, description] = boxes[pack.id];
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    // Hide fragments of labels at the edges. Fade only toward more packs.
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        target.toggleAttribute("data-partial", intersectionRatio < 0.6);
+        if (target === el.firstElementChild) el.toggleAttribute("data-more-left", intersectionRatio < 0.98);
+        if (target === el.lastElementChild) el.toggleAttribute("data-more-right", intersectionRatio < 0.98);
+      }
+    }, { root: el, threshold: [0.6, 0.98] });
+    for (const card of el.children) observer.observe(card);
+    return () => observer.disconnect();
+  }, [row, shelf]);
 
   function select(next: number) {
     const position = (next + packs.length) % packs.length;
@@ -75,7 +90,11 @@ function PackPicker({ examples }: GalleryProps) {
     const card = el.children[position].getBoundingClientRect();
     const bounds = el.getBoundingClientRect();
     if (card.left < bounds.left - 1 || card.right > bounds.right + 1) {
-      el.scrollBy({ left: card.left - bounds.left });
+      const inset = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+      const left = inset > 0 && card.right > bounds.right
+        ? card.right - bounds.right + inset
+        : card.left - bounds.left - inset;
+      el.scrollBy({ left });
     }
   }
 
@@ -128,37 +147,39 @@ function PackPicker({ examples }: GalleryProps) {
         ))}
       </div>
 
-      <div
-        ref={row}
-        role="radiogroup"
-        aria-label={`${shelf.title} packs`}
-        className="pack-strip"
-        onKeyDown={(event) => {
-          const keys: Record<string, number> = {
-            ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
-            Home: 0, End: packs.length - 1,
-          };
-          const next = keys[event.key];
-          if (next === undefined) return;
-          event.preventDefault();
-          select(next);
-          row.current?.querySelectorAll("button")[(next + packs.length) % packs.length].focus({ preventScroll: true });
-        }}
-      >
-        {packs.map((item, i) => (
-          <button
-            type="button"
-            key={item.id}
-            role="radio"
-            aria-checked={index === i}
-            tabIndex={index === i ? 0 : -1}
-            className={`pack-option collector-${boxes[item.id][1]}`}
-            onClick={() => select(i)}
-          >
-            <span className="pack-thumb"><CollectorCard pack={item} src={examples[item.id]?.box} /></span>
-            <span>{item.label}</span>
-          </button>
-        ))}
+      <div className="pack-rail">
+        <div
+          ref={row}
+          role="radiogroup"
+          aria-label={`${shelf.title} packs`}
+          className="pack-strip"
+          onKeyDown={(event) => {
+            const keys: Record<string, number> = {
+              ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
+              Home: 0, End: packs.length - 1,
+            };
+            const next = keys[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            select(next);
+            row.current?.querySelectorAll("button")[(next + packs.length) % packs.length].focus({ preventScroll: true });
+          }}
+        >
+          {packs.map((item, i) => (
+            <button
+              type="button"
+              key={item.id}
+              role="radio"
+              aria-checked={index === i}
+              tabIndex={index === i ? 0 : -1}
+              className={`pack-option collector-${boxes[item.id][1]}`}
+              onClick={() => select(i)}
+            >
+              <span className="pack-thumb"><CollectorCard pack={item} src={examples[item.id]?.box} /></span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

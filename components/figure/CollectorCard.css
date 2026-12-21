@@ -304,6 +304,54 @@
   .pack-strip { grid-auto-columns: calc((100% - 30px) / 4); }
 }
 
+.pack-strip[data-dragging] { cursor: grabbing; }
+.pack-strip[data-dragging] .pack-option { pointer-events: none; }
+.pack-strip[data-dragging] .pack-thumb { filter: none; }
+
+/* Keep the edge fades stationary so the browser can scroll the artwork independently. */
+.pack-rail { position: relative; }
+.pack-rail::before, .pack-rail::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 28px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+.pack-rail::before { left: -16px; background: linear-gradient(to right, var(--cream), transparent); }
+.pack-rail::after { right: -16px; background: linear-gradient(to left, var(--cream), transparent); }
+.pack-rail:has(> [data-more-left])::before,
+.pack-rail:has(> [data-more-right])::after { opacity: 1; }
+.pack-rail .pack-strip { scroll-snap-type: x proximity; }
+.pack-picker .pack-option[data-partial] > span:last-child { opacity: 0; }
+
+/* Let touch momentum finish freely. WebKit can snap this row back to its starting card. */
+@media (pointer: coarse) {
+  .pack-rail .pack-strip { scroll-snap-type: none; }
+}
+
+@media (max-width: 767px) {
+  .pack-picker .pack-strip {
+    --visible-cards: 3;
+    --peek: 29px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    /* Share the extra space between both edges when away from the ends. */
+    scroll-padding-inline: calc(16px + var(--peek) / 2);
+    grid-auto-columns: calc((100% + 10px - var(--peek)) / var(--visible-cards) - 10px);
+  }
+}
+
+@media (max-width: 349px) {
+  .pack-picker .pack-option { font-size: 11px; }
+}
+
+@media (min-width: 500px) and (max-width: 767px) {
+  .pack-picker .pack-strip { --visible-cards: 4; }
+  .pack-picker .pack-option { font-size: min(2.65vw, 15px); }
+}
+
 @media (min-width: 768px) {
   .pack-spotlight {
     --stage-height: clamp(310px, 34vw, 375px);
@@ -336,6 +384,15 @@
   .pack-prev { left: 16px; }
   .pack-next { right: 16px; }
   .pack-strip { gap: 14px; grid-auto-columns: calc((100% - 70px) / 6); margin-top: 22px; }
+  /* Six cards fit exactly. Only longer collections need a glimpse of the next pack. */
+  .pack-rail::before, .pack-rail::after { width: 36px; }
+  .pack-picker .pack-strip:has(> :nth-child(7)) {
+    --peek: 42px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: calc(16px + var(--peek) / 2);
+    grid-auto-columns: calc((100% - 70px - var(--peek)) / 6);
+  }
   .pack-option { font-size: clamp(13px, 1.5vw, 16px); }
   .pack-groups { margin-block: 22px; }
 }
