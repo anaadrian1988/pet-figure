@@ -112,24 +112,29 @@ function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: Gif
   );
 }
 
-function MenuPanel({ id, counts }: { id: string; counts: Counts }) {
+function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boolean }) {
   return (
-    <div id={id} className="nav-panel" tabIndex={-1}>
+    <div id={id} className="nav-panel" hidden={!open} tabIndex={-1}>
       <div className="nav-mobile-account"><AccountLinks {...counts} /></div>
       <p className="nav-title">Create a <span>gift</span></p>
       <div className="nav-gifts">
-        {SHOP_PRODUCTS.map((product) => (
-          <Link key={product.id} href={productHref(product)}>
-            <span className={`nav-art ${product.tint}`}>
-              {product.id === "action-figure" ? (
-                <span className="collector-biscuit" aria-hidden />
-              ) : (
-                <Image src={`/home/product-${product.id}.webp`} alt="" fill sizes="130px" />
-              )}
-            </span>
-            {product.label}
-          </Link>
-        ))}
+        {SHOP_PRODUCTS.map((product) => {
+          // Keep the small images loaded between openings, including the cropped box.
+          const art = (
+            <Image src={`/home/product-${product.id}.webp`} alt="" width={112} height={112}
+              loading="eager" decoding="sync" />
+          );
+          return (
+            <Link key={product.id} href={productHref(product)}>
+              <span className={`nav-art ${product.tint}`}>
+                {product.id === "action-figure" ? (
+                  <span className="collector-biscuit" aria-hidden>{art}</span>
+                ) : art}
+              </span>
+              {product.label}
+            </Link>
+          );
+        })}
       </div>
       <div className="nav-help">
         {HELP_LINKS.map(({ href, label, Icon }) => (
@@ -200,11 +205,11 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
             <div className="nav-anchor">
               <button type="button" className="nav-toggle" ref={toggle}
                 aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
-                aria-controls={open ? panelId : undefined} onClick={() => setOpen(!open)}>
+                aria-controls={panelId} onClick={() => setOpen(!open)}>
                 <Menu size={22} aria-hidden />
                 <X size={19} aria-hidden />
               </button>
-              {open && <MenuPanel id={panelId} counts={counts} />}
+              <MenuPanel id={panelId} counts={counts} open={open} />
             </div>
           </nav>
         </header>
