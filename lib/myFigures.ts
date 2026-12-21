@@ -66,7 +66,7 @@ function subscribe(onChange: () => void) {
   listeners.add(onChange);
   // Keep other open tabs in sync.
   const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) onChange();
+    if (e.key === KEY || e.key === null) onChange();
   };
   window.addEventListener("storage", onStorage);
   return () => {
@@ -75,7 +75,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** This browser's saved figures, newest first. Empty during server rendering. */
-export function useSavedFigures(): SavedFigure[] {
-  return useSyncExternalStore(subscribe, read, () => EMPTY);
+/** null until hydration, so a returning visitor never flashes the empty state. */
+export function useSavedFigures(): SavedFigure[] | null {
+  return useSyncExternalStore(subscribe, read, () => null);
 }
