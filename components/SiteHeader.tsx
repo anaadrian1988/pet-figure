@@ -189,7 +189,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
         }}
       >
         <header className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-4 sm:h-[76px] sm:px-6">
-          <Link href="/" aria-label="Unboxd home" className="shrink-0">
+          <Link href="/" aria-label="Unboxd home" className="shrink-0 lg:flex">
             <BrandMark />
           </Link>
           <nav aria-label="Main" className="site-nav">
