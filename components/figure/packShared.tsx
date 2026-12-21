@@ -20,112 +20,98 @@ export function useSwipe(change: (step: number) => void) {
   return { onPointerDown, onPointerUp, onPointerCancel: () => { start.current = null; } };
 }
 
-/** Drag a row with the mouse. Only the gallery opts into flicks on touch and phone-sized previews. */
-export function useDragScroll<T extends HTMLElement>({ mobileMomentum = false } = {}) {
+/** Touch and trackpad gestures stay native. Only a left mouse drag needs help. */
+export function useDragScroll<T extends HTMLElement>({ previewMomentum = false } = {}) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     let pointer: number | null = null;
     let moved = false;
-    let momentum = false;
     let startX = 0;
-    let startY = 0;
-    let startLeft = 0;
+    let left = 0;
+    let maxLeft = 0;
     let lastX = 0;
     let lastTime = 0;
     let velocity = 0;
     let frame = 0;
     let restore: ReturnType<typeof setTimeout> | undefined;
 
-    // Let the browser handle vertical page scrolling and pinch zoom.
-    if (mobileMomentum) el.style.touchAction = "pan-y pinch-zoom";
-
-    const stopGlide = (snap = true) => {
-      cancelAnimationFrame(frame);
+    const paint = () => {
       frame = 0;
-      if (snap) el.style.scrollSnapType = "";
+      el.scrollLeft = left;
     };
-    const onDown = (e: PointerEvent) => {
-      if (!e.isPrimary || e.button !== 0 || (!mobileMomentum && e.pointerType !== "mouse")) return;
-      momentum = mobileMomentum && (e.pointerType !== "mouse" || window.innerWidth < 768);
-      pointer = e.pointerId;
-      // Catch a moving row under the finger without jumping to a snap point
-      // or treating the release as a tap on the pack passing underneath.
-      moved = frame !== 0;
-      if (moved) stopGlide(false);
-      startX = lastX = e.clientX;
-      startY = e.clientY;
-      lastTime = e.timeStamp;
-      velocity = 0;
-      startLeft = el.scrollLeft;
-    };
+
     const onMove = (e: PointerEvent) => {
       if (e.pointerId !== pointer) return;
-      const dx = e.clientX - startX;
       if (!moved) {
-        if (Math.abs(dx) <= 5 || (momentum && Math.abs(dx) < Math.abs(e.clientY - startY))) return;
+        if (Math.abs(e.clientX - startX) <= 5) return;
         moved = true;
-        if (momentum) el.setPointerCapture(e.pointerId);
         clearTimeout(restore);
+        el.setPointerCapture(e.pointerId);
+        el.dataset.dragging = "";
         el.style.scrollSnapType = "none";
-        if (e.pointerType === "mouse") {
-          document.body.style.cursor = "grabbing";
-          document.body.style.userSelect = "none";
-        }
       }
+      // Discard overshoot at either end so reversing direction responds immediately.
+      const next = Math.max(0, Math.min(maxLeft, left + lastX - e.clientX));
       const dt = e.timeStamp - lastTime;
-      if (momentum && dt > 0) {
-        const speed = (lastX - e.clientX) / dt;
-        velocity = dt > 80 ? 0 : velocity * 0.4 + speed * 0.6;
-        lastX = e.clientX;
-        lastTime = e.timeStamp;
-      }
-      el.scrollLeft = startLeft - dx;
+      if (dt > 0) velocity = dt > 80 ? 0 : velocity * 0.4 + (next - left) / dt * 0.6;
+      left = next;
+      lastX = e.clientX;
+      lastTime = e.timeStamp;
+      if (!frame) frame = requestAnimationFrame(paint);
     };
-    const onUp = (e: PointerEvent) => {
-      if (pointer !== e.pointerId) return;
+
+    const stopListening = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      window.removeEventListener("blur", finish);
+    };
+
+    const finish = (e: PointerEvent | FocusEvent) => {
+      if ("pointerId" in e && e.pointerId !== pointer) return;
       pointer = null;
-      if (e.pointerType === "mouse" && moved) {
-        document.body.style.cursor = "";
-        document.body.style.userSelect = "";
-      }
+      stopListening();
       if (!moved) return;
+      cancelAnimationFrame(frame);
+      paint();
+      delete el.dataset.dragging;
+
+      // Preserve flicks when using a mouse inside the phone preview.
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Holding still before release means the user wants to stop here.
-      if (reduced || e.type === "pointercancel" || e.timeStamp - lastTime > 80) velocity = 0;
-      const from = el.scrollLeft;
-      // Estimate 240ms of travel, capped at a screen and a half for fast flicks.
-      const travel = Math.sign(velocity) * Math.min(Math.abs(velocity) * 240, el.clientWidth * 1.5);
-      const projected = from + travel;
-      const kids = [...el.children] as HTMLElement[];
-      const base = kids[0]?.offsetLeft ?? 0;
-      const nearest = kids.reduce((best, k) => {
-        const x = k.offsetLeft - base;
+      const flick = previewMomentum && window.innerWidth < 768 && !reduced &&
+        e.type === "pointerup" && e.timeStamp - lastTime < 80;
+      const travel = flick ? Math.sign(velocity) * Math.min(Math.abs(velocity) * 240, el.clientWidth * 1.5) : 0;
+      const projected = el.scrollLeft + travel;
+      const cards = [...el.children] as HTMLElement[];
+      const style = getComputedStyle(el);
+      const inset = (parseFloat(style.scrollPaddingLeft) || 0) - parseFloat(style.paddingLeft);
+      const base = (cards[0]?.offsetLeft ?? 0) + inset;
+      const end = el.scrollWidth - el.clientWidth;
+      const target = cards.reduce((best, card) => {
+        const x = Math.min(end, Math.max(0, card.offsetLeft - base));
         return Math.abs(x - projected) < Math.abs(best - projected) ? x : best;
       }, 0);
-      const target = Math.min(nearest, el.scrollWidth - el.clientWidth);
-      if (momentum && (reduced || Math.abs(target - from) <= 1)) {
-        el.scrollLeft = target;
-        stopGlide();
-        return;
-      }
-      if (momentum) {
-        const start = performance.now();
-        const duration = Math.min(640, 180 + Math.abs(target - from) * 1.2);
-        const glide = (now: number) => {
-          const progress = Math.min(1, Math.max(0, now - start) / duration);
-          el.scrollLeft = target + (from - target) * (1 - progress) ** 3;
-          if (progress < 1) frame = requestAnimationFrame(glide);
-          else stopGlide();
-        };
-        frame = requestAnimationFrame(glide);
-        return;
-      }
       el.scrollTo({ left: target, behavior: reduced ? "instant" : "smooth" });
-      restore = setTimeout(() => (el.style.scrollSnapType = ""), 450);
+      restore = setTimeout(() => { el.style.scrollSnapType = ""; }, reduced ? 0 : 500);
     };
-    // Swallow the click that ends a drag, before links and buttons inside see it.
+
+    const onDown = (e: PointerEvent) => {
+      moved = false;
+      if (e.pointerType !== "mouse" || e.button !== 0 || !e.isPrimary) return;
+      maxLeft = el.scrollWidth - el.clientWidth;
+      if (maxLeft <= 0) return;
+      pointer = e.pointerId;
+      startX = lastX = e.clientX;
+      lastTime = e.timeStamp;
+      left = el.scrollLeft;
+      velocity = 0;
+      window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("pointerup", finish);
+      window.addEventListener("pointercancel", finish);
+      window.addEventListener("blur", finish);
+    };
     const onClick = (e: MouseEvent) => {
       if (!moved || e.detail === 0) return;
       e.preventDefault();
@@ -133,37 +119,18 @@ export function useDragScroll<T extends HTMLElement>({ mobileMomentum = false } 
       moved = false;
     };
     const noNativeDrag = (e: DragEvent) => e.preventDefault();
-    const interrupt = (event: Event) => {
-      if (!frame) return;
-      if (event.type === "pointerdown" && el.contains(event.target as Node)) return;
-      stopGlide();
-    };
 
-    if (mobileMomentum) {
-      window.addEventListener("pointerdown", interrupt, true);
-      window.addEventListener("keydown", interrupt, true);
-      el.addEventListener("wheel", interrupt, { passive: true });
-    }
-    el.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
+    el.addEventListener("pointerdown", onDown, { passive: true });
     el.addEventListener("click", onClick, true);
     el.addEventListener("dragstart", noNativeDrag);
     return () => {
       clearTimeout(restore);
-      stopGlide();
-      if (mobileMomentum) el.style.touchAction = "";
-      window.removeEventListener("pointerdown", interrupt, true);
-      window.removeEventListener("keydown", interrupt, true);
-      el.removeEventListener("wheel", interrupt);
+      cancelAnimationFrame(frame);
       el.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
       el.removeEventListener("click", onClick, true);
       el.removeEventListener("dragstart", noNativeDrag);
+      stopListening();
     };
-  }, [mobileMomentum]);
+  }, [previewMomentum]);
   return ref;
 }
