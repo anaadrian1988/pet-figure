@@ -171,37 +171,58 @@
   .site-nav { gap: 10px; }
   .nav-create { font-size: 13px; padding: 0 12px; }
   .nav-shade { top: 72px; }
-  /* On phones the menu continues the top bar: full width, no gap, round corners only at the bottom. */
+  /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
   .nav-anchor { position: static; }
+  .nav-toggle { position: relative; z-index: 3; }
   .nav-panel {
-    top: 100%;
-    left: 0;
-    width: auto;
-    max-height: calc(100dvh - 84px);
-    padding: 6px 16px 14px;
-    border-radius: 0 0 26px 26px;
-    box-shadow: 0 18px 32px -14px #321e0938;
+    top: 0;
+    z-index: 2;
+    width: max(70vw, 264px);
+    height: 100lvh;
+    max-height: none;
+    /* The last link can always scroll clear of the browser's toolbar. */
+    padding: 76px 16px calc(20px + 100lvh - 100svh);
+    border-radius: 26px 0 0;
+    box-shadow: none;
   }
-  .nav-panel[data-open="false"] { transform: translateY(-6px); }
-  /* Fills the bar while the menu is open, so its dots, edge line and the panel read as one sheet. */
-  .site-bar::before {
+  .nav-panel[data-open="false"] { opacity: 1; transform: translateX(100%); }
+  .nav-gifts { grid-template-columns: 1fr; }
+  .nav-gifts a { display: flex; align-items: center; gap: 13px; padding: 0; font-size: 14px; }
+  .nav-art { flex: none; width: 76px; margin: 0; border-radius: 14px 0 0 14px; }
+  /* Dims the bar together with the page. A tap there closes the menu. */
+  .site-bar::after {
     content: "";
     position: absolute;
-    inset: 0 0 -1px;
-    z-index: -1;
-    background: var(--cream);
+    inset: 0;
+    z-index: 1;
+    background: #25190935;
+    backdrop-filter: blur(2px);
     opacity: 0;
     pointer-events: none;
   }
-  .site-bar:has(.nav-panel[data-open="true"])::before { opacity: 1; }
+  .site-bar:has(.nav-panel[data-open="true"])::after { opacity: 1; pointer-events: auto; }
+  /* Pages with a line under the bar: cover it once, without the two dim layers overlapping. */
+  .site-bar.border-b::after { bottom: -1px; }
+  .nav-shade:has(+ .site-bar.border-b) { top: 73px; }
+  /* iOS Safari cuts the drawer off at its toolbar. This piece, inside the shade, carries it to the bottom of the screen. */
+  @supports (-webkit-touch-callout: none) {
+    .nav-shade { overflow: hidden; }
+    .nav-shade::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: max(70vw, 264px);
+      background: var(--cream);
+      transform: translateX(100%);
+    }
+    .nav-shade[data-open="true"]::after { transform: none; }
+  }
 }
 @media (max-width: 384px) {
   .nav-create { padding: 0 8px; font-size: 12px; }
 }
 @media (max-width: 374px) {
   .nav-create { padding: 0 8px; font-size: 11px; }
-  .nav-gifts { gap: 8px; }
-  .nav-gifts a { font-size: 11.5px; }
 }
 @media (max-width: 357px) {
   .nav-create { padding: 0 5px; font-size: 10px; }
@@ -209,13 +230,18 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }
-  /* The panel, the shade behind it and the button icon share one timing, shorter on phones. */
+  /* The panel, the shade behind it and the button icon share one timing, shorter on tablets. */
   .site-bar, .nav-shade { --menu-time: 120ms; }
   @media (max-width: 1023px) {
     .site-bar, .nav-shade { --menu-time: 80ms; }
   }
+  /* The phone drawer travels further, so it needs a little longer to read as a slide. */
+  @media (max-width: 639px) {
+    .site-bar, .nav-shade { --menu-time: 160ms; }
+  }
   .nav-shade, .nav-panel { transition: opacity var(--menu-time) ease-out, transform var(--menu-time) ease-out, visibility 0s linear var(--menu-time); }
   .nav-shade[data-open="true"], .nav-panel[data-open="true"] { transition-delay: 0s; }
-  .site-bar::before { transition: opacity var(--menu-time) ease-out; }
+  .site-bar::after { transition: opacity var(--menu-time) ease-out; }
+  .nav-shade::after { transition: transform var(--menu-time) ease-out; }
   .nav-toggle, .nav-toggle svg { transition: background-color var(--menu-time), opacity var(--menu-time), transform var(--menu-time) ease-out; }
 }
