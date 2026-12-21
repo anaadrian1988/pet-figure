@@ -324,7 +324,6 @@
 .pack-rail:has(> [data-more-left])::before,
 .pack-rail:has(> [data-more-right])::after { opacity: 1; }
 .pack-rail .pack-strip { scroll-snap-type: x proximity; }
-.pack-picker .pack-option[data-partial] > span:last-child { opacity: 0; }
 
 /* Let touch momentum finish freely. WebKit can snap this row back to its starting card. */
 @media (pointer: coarse) {
