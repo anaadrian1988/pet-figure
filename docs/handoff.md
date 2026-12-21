@@ -7,6 +7,9 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-22 · Claude
 
+**Phone menu is full width** (`components/SiteHeader.css`, under 640px)
+- The owner asked for it to continue the top bar: no gap, no side margins, round corners only at the bottom. `.site-bar::before` fills the bar with cream while it is open. Tablet and desktop keep the floating panel.
+
 **Create a gift button no longer stuck in the top bar** (`components/SiteHeader.tsx`)
 - Next keeps a page's state while it is hidden, so after scroll down > menu > My designs > logo, the home page came back at the top with the button still showing. `useBarPosition` now resets it when the page is left. Don't remove that reset.
 
