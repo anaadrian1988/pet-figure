@@ -34,13 +34,7 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
     let lastX = 0;
     let lastTime = 0;
     let velocity = 0;
-    let frame = 0;
     let restore: ReturnType<typeof setTimeout> | undefined;
-
-    const paint = () => {
-      frame = 0;
-      el.scrollLeft = left;
-    };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerId !== pointer) return;
@@ -56,10 +50,12 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
       const next = Math.max(0, Math.min(maxLeft, left + lastX - e.clientX));
       const dt = e.timeStamp - lastTime;
       if (dt > 0) velocity = dt > 80 ? 0 : velocity * 0.4 + (next - left) / dt * 0.6;
+      // Apply the current mouse position before the next paint without queuing
+      // a second frame. All geometry was measured at pointerdown.
+      if (next !== left) el.scrollLeft = next;
       left = next;
       lastX = e.clientX;
       lastTime = e.timeStamp;
-      if (!frame) frame = requestAnimationFrame(paint);
     };
 
     const stopListening = () => {
@@ -74,8 +70,6 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
       pointer = null;
       stopListening();
       if (!moved) return;
-      cancelAnimationFrame(frame);
-      paint();
       delete el.dataset.dragging;
 
       // Preserve flicks when using a mouse inside the phone preview.
@@ -94,7 +88,10 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
         return Math.abs(x - projected) < Math.abs(best - projected) ? x : best;
       }, 0);
       el.scrollTo({ left: target, behavior: reduced ? "instant" : "smooth" });
-      restore = setTimeout(() => { el.style.scrollSnapType = ""; }, reduced ? 0 : 500);
+      restore = setTimeout(() => {
+        el.style.scrollSnapType = "";
+        restore = undefined;
+      }, reduced ? 0 : 500);
     };
 
     const onDown = (e: PointerEvent) => {
@@ -106,6 +103,8 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
       startX = lastX = e.clientX;
       lastTime = e.timeStamp;
       left = el.scrollLeft;
+      // A quick second grab should stop the previous release animation here.
+      if (restore !== undefined) el.scrollTo({ left, behavior: "instant" });
       velocity = 0;
       window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("pointerup", finish);
@@ -125,7 +124,6 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
     el.addEventListener("dragstart", noNativeDrag);
     return () => {
       clearTimeout(restore);
-      cancelAnimationFrame(frame);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("click", onClick, true);
       el.removeEventListener("dragstart", noNativeDrag);

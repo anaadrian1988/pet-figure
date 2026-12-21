@@ -386,6 +386,8 @@
   /* Six cards fit exactly. Only longer collections need a glimpse of the next pack. */
   .pack-rail::before, .pack-rail::after { width: 36px; }
   .pack-picker .pack-strip:has(> :nth-child(7)) {
+    /* Keep desktop drag updates inside the scrolling row. */
+    contain: layout paint;
     --peek: 42px;
     margin-inline: -16px;
     padding-inline: 16px;
