@@ -22,7 +22,7 @@ export type Price = {
   amount: number;
   /** Lower-case ISO code, as Stripe expects. */
   currency: string;
-  /** Human-readable, e.g. "$4.99". */
+  /** Human-readable, e.g. "$2.99". */
   label: string;
 };
 

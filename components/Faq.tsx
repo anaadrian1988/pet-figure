@@ -13,9 +13,10 @@ const closeOnLeave = (el: HTMLDetailsElement) => () => {
  * turns up, the hairline border goes the same red and there is a faint shadow.
  * The whole list fades up together.
  */
-export default function Faq({ items }: { items: { q: string; a: string }[] }) {
+export default function Faq({ items, still = false }: { items: { q: string; a: string }[]; still?: boolean }) {
+  const Wrapper = still ? "div" : Reveal;
   return (
-    <Reveal className="space-y-3 [--reveal-time:600ms]">
+    <Wrapper className="space-y-3 [--reveal-time:600ms]">
       {items.map((f) => (
         <details key={f.q} ref={closeOnLeave} className="group rounded-2xl border-[0.5px] border-ink/10 bg-white transition duration-200 open:border-toy-red/35 open:shadow-[0_2px_8px_rgba(90,60,10,0.08)] motion-reduce:transition-none">
           <summary className="group/q flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-4 font-bold transition-colors duration-200 hover:text-toy-red group-open:pb-2.5 sm:px-6 sm:text-[17px]">
@@ -38,6 +39,6 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
           <p className="px-4 pb-4 text-sm font-medium leading-relaxed text-ink/80 sm:px-6 sm:text-[15px]">{f.a}</p>
         </details>
       ))}
-    </Reveal>
+    </Wrapper>
   );
 }

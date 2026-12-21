@@ -6,11 +6,14 @@ import type { Metadata } from "next";
 import { getGeneration } from "@/lib/supabase";
 import { getProduct } from "@/lib/products";
 import { getStyle } from "@/lib/styles";
+import { figureProducts } from "@/lib/pricing";
+import SavedFigureExperience from "@/components/figure/SavedFigureExperience";
 import { startCheckout } from "./actions";
 import PaymentPoller from "./PaymentPoller";
 import { showWithdrawalNotice } from "@/lib/region";
-import MyFigures, { RememberFigure } from "@/components/MyFigures";
+import { RememberFigure } from "@/components/MyFigures";
 import SiteHeader from "@/components/SiteHeader";
+import PurchaseInfo from "@/components/PurchaseInfo";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import DifferentPackLink from "@/components/DifferentPackLink";
 import { markPaidFromSession, stripe } from "@/lib/stripe";
@@ -60,7 +63,8 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
   const gen = await getGeneration(id);
   if (!gen) notFound();
 
-  const preset = getStyle(gen.style)?.getOption(gen.preset);
+  const style = getStyle(gen.style);
+  const preset = style?.getOption(gen.preset);
   const name = figureName(gen.pet_name, gen.preset);
   const price = getProduct()?.price.label;
   const justPaid = sp.checkout === "success";
@@ -77,6 +81,27 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
     } catch (err) {
       console.error("[result] could not confirm Stripe session", err);
     }
+  }
+
+  if (!gen.is_paid && !justPaid && style?.id === "pet-figure" && preset) {
+    return (
+      <>
+        <RememberFigure id={gen.id} />
+        <SavedFigureExperience
+          key={gen.id}
+          packId={gen.preset}
+          products={figureProducts}
+          initial={{
+            id: gen.id,
+            name: gen.pet_name,
+            age: gen.age_label,
+            previewUrl: gen.preview_url,
+            editable: !!gen.art_path,
+            withdrawalNotice,
+          }}
+        />
+      </>
+    );
   }
 
   return (
@@ -174,15 +199,12 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
               )}
             </div>
 
+            <PurchaseInfo />
             <DifferentPackLink packId={gen.preset} />
           </div>
         )}
       </div>
     </section>
-    {/* Other figures made in this browser: tap one to go back to it (and unlock it instead). */}
-    <div className="pb-16">
-      <MyFigures excludeId={gen.id} title="Your other figures" />
-    </div>
     </>
   );
 }

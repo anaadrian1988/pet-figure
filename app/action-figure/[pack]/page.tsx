@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PackPage from "@/components/figure/PackPage";
+import { getPackExamples } from "@/lib/packExamples";
+import { figureProducts } from "@/lib/pricing";
 import { getPreset, PRESETS } from "@/lib/presets";
 
 /**
@@ -27,5 +29,5 @@ export async function generateMetadata({ params }: PageProps<"/action-figure/[pa
 export default async function PackRoute({ params }: PageProps<"/action-figure/[pack]">) {
   const { pack } = await params;
   if (!getPreset(pack)) notFound();
-  return <PackPage packId={pack} />;
+  return <PackPage packId={pack} examples={getPackExamples()} products={figureProducts} />;
 }

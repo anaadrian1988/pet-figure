@@ -1,6 +1,6 @@
 import PackGallery from "@/components/figure/PackGallery";
+import { getPackExamples } from "@/lib/packExamples";
 
-/** The action figure: a gallery of packs; each opens its own page with the photo uploader. */
 export default function ActionFigurePage() {
-  return <PackGallery />;
+  return <PackGallery examples={getPackExamples()} />;
 }

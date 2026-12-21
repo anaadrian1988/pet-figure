@@ -4,15 +4,16 @@ import CatBubble from "@/components/CatBubble";
 import { BrandMark } from "@/components/SiteHeader";
 import { LEGAL } from "@/lib/legal";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
+import "./SiteFooter.css";
 
-/** Social profiles shown as icons in the footer: dark on phones, grey on desktop with their own `color` on hover. Paste each profile link into `href`. */
+/** Add the profile URLs here when the accounts are ready. */
 const SOCIAL_LINKS: { name: string; href: string; color: string; icon: React.ReactNode }[] = [
   {
     name: "Instagram",
     href: "",
-    color: "#e4405f",
+    color: "#d82a64",
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
@@ -22,9 +23,9 @@ const SOCIAL_LINKS: { name: string; href: string; color: string; icon: React.Rea
   {
     name: "YouTube",
     href: "",
-    color: "#ff0000",
+    color: "#ee1c24",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
         <rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" />
         <path d="M10 9l5 3-5 3z" fill="#fff" />
       </svg>
@@ -35,7 +36,7 @@ const SOCIAL_LINKS: { name: string; href: string; color: string; icon: React.Rea
     href: "",
     color: "#1877f2",
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
         <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" />
       </svg>
     ),
@@ -88,7 +89,7 @@ const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 1.5px - ${CAT_SINK}
  *   brand + tagline + social buttons spanning across the top, followed by the three link columns in one row.
  * - Desktop (`md+`): 5-column layout across `max-w-6xl` (2 cols brand/socials + 3 link columns).
  */
-export default function SiteFooter() {
+export default function SiteFooter({ still = false }: { still?: boolean }) {
   return (
     <>
       <div aria-hidden className="h-16 shrink-0" />
@@ -97,7 +98,7 @@ export default function SiteFooter() {
         <picture>
           <source srcSet="/cat-playing-still.svg" media="(prefers-reduced-motion: reduce)" />
           <img
-            src="/cat-playing.svg"
+            src={still ? "/cat-playing-still.svg" : "/cat-playing.svg"}
             alt=""
             aria-hidden
             width={195}
@@ -120,15 +121,16 @@ export default function SiteFooter() {
               </p>
 
               {/* Social profiles */}
-              <div className="mt-5 flex items-center gap-2.5">
+              <div className="-ml-0.5 mt-4 flex items-center gap-[3px]">
                 {SOCIAL_LINKS.map((s) => (
                   <a
                     key={s.name}
-                    href={s.href || "#"}
+                    href={s.href || undefined}
+                    aria-disabled={!s.href || undefined}
                     {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     aria-label={s.name}
                     style={{ "--social-color": s.color } as React.CSSProperties}
-                    className="social-btn toy-btn btn-no-tint inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink bg-white"
+                    className="site-social"
                   >
                     {s.icon}
                   </a>

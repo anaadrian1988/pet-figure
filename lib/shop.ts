@@ -1,5 +1,5 @@
 /**
- * The products visitors choose from (see docs/product-v1.md). Each has its own themes, and the photo
+ * The products visitors choose from (see docs/unboxd-plan.md). Each has its own themes, and the photo
  * check finds out who is in the picture (lib/subject.ts), so there is no split by pets or people.
  * This list drives the home page, the menu and the footer.
  */
@@ -15,6 +15,9 @@ export type ShopProduct = {
   /** The product's own page, once it exists. */
   href?: string;
 };
+
+export const FIGURE_FORMATS = ["Digital", "Sticker", "Card"] as const;
+export type FigureFormat = (typeof FIGURE_FORMATS)[number];
 
 export const SHOP_PRODUCTS: readonly ShopProduct[] = [
   {
@@ -35,7 +38,7 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     id: "action-figure",
     label: "Action figure",
     blurb: "Boxed like a retro toy, with a name, age and accessories.",
-    makes: ["Digital", "Sticker", "Card"],
+    makes: FIGURE_FORMATS,
     tint: "bg-toy-sky",
     href: "/action-figure",
   },

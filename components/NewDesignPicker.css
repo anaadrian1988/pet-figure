@@ -1,0 +1,172 @@
+html:has(.gift-picker[open]) { overflow: hidden; }
+/* Keep the embedded phone review free of desktop scrollbar gutters. */
+html:has(.gift-picker[data-review]) { scrollbar-width: none; }
+
+.gift-picker {
+  --line: #24171316;
+  line-height: 1.45;
+  font-weight: 500;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 848px;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 30px);
+  padding: 0;
+  border: 0;
+  border-radius: 29px;
+  background: var(--cream);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 70px #20130932, 0 2px 6px #2416120d;
+}
+.gift-picker svg { flex: none; }
+.gift-picker::backdrop { width: 100vw; background: #241c1c66; backdrop-filter: blur(3px); }
+.gift-picker-body { padding: 31px 30px 32px; }
+.gift-picker-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin-bottom: 26px;
+}
+.gift-picker-header h2 { font: 400 29px/1.18 var(--font-bungee); letter-spacing: -.03em; }
+.gift-picker-header h2 span span, .gift-picker-header h2 > span:only-child { color: var(--toy-red); }
+.gift-picker .gift-small { display: none; }
+.gift-picker-close, .gift-picker-arrow {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.gift-picker-close {
+  right: -6px;
+  top: -8px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 2px 6px #492c000a;
+}
+.gift-picker-close:hover { background: var(--cream-deep); }
+.gift-picker-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gift-picker-choice {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 4px 10px #35260009, 0 0 0 1px var(--line);
+}
+.gift-picker-choice:hover { box-shadow: 0 5px 18px #24171318, 0 0 0 2px #ffc921; }
+.gift-picker-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.15;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  display: grid;
+  place-items: center;
+}
+.gift-picker-art img { object-fit: cover; }
+.gift-picker-art:has(.collector-biscuit) {
+  background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--toy-sky);
+}
+.gift-picker-art .collector-biscuit { position: absolute; width: auto; height: 82%; transform: rotate(-5deg); }
+.gift-picker-copy {
+  position: relative;
+  padding: 21px 17px 19px;
+  color: #554e48;
+  font-size: 14px;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.gift-picker-copy strong {
+  display: block;
+  color: var(--ink);
+  font: 400 19px/1.18 var(--font-bungee);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+.gift-picker-arrow {
+  right: 15px;
+  top: -20px;
+  color: var(--ink);
+  background: var(--create-yellow);
+  box-shadow: 0 3px 8px #50230017;
+}
+.gift-picker-choice:hover .gift-picker-arrow, .gift-picker-example button:hover { background: #ffe771; }
+.gift-picker:has(.gift-picker-example) { width: 460px; }
+.gift-picker-example { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.gift-picker-example img { border-radius: 18px; width: min(100%, 38dvh); }
+.gift-picker-example button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font: 400 14px var(--font-bungee);
+  background: var(--create-yellow);
+}
+@media (max-width: 860px) {
+  .gift-picker-body { padding: 24px; }
+  .gift-picker-copy { padding: 22px 12px 15px; font-size: 13px; }
+  .gift-picker-copy strong { font-size: 17px; }
+}
+@media (max-width: 767px) {
+  .gift-picker, .gift-picker:has(.gift-picker-example) {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 95dvh;
+    margin: 0;
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -6px 40px #24171319;
+  }
+  .gift-picker::backdrop { backdrop-filter: blur(2px); }
+  .gift-picker-body { padding: 22px 15px max(24px, env(safe-area-inset-bottom)); }
+  .gift-picker-header { justify-content: space-between; margin: 0 5px 10px 9px; }
+  .gift-picker-header h2 { font-size: 23px; }
+  .gift-picker-close { position: static; }
+  .gift-picker .gift-small { display: block; }
+  .gift-picker .gift-wide { display: none; }
+  .gift-picker-choices { display: block; }
+  .gift-picker-choice {
+    position: relative;
+    width: 100%;
+    padding: 13px 9px;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    background: transparent;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+  .gift-picker-choice:hover { background: white; box-shadow: none; }
+  .gift-picker-choice + .gift-picker-choice::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 94px;
+    right: 8px;
+    border-top: 1px solid #2417131a;
+  }
+  .gift-picker-art { flex: none; width: 70px; height: 70px; border-radius: 14px; }
+  .gift-picker-art img { transform: scale(1.18); }
+  .gift-picker-copy { padding: 0; }
+  .gift-picker-copy strong { font: 800 17px var(--font-jakarta); margin-bottom: 3px; }
+  .gift-picker-choice > svg { margin-left: auto; color: #736c64; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift-picker[open] { animation: gift-picker-in 200ms cubic-bezier(.2,.8,.25,1); }
+  .gift-picker[open]::backdrop { animation: gift-picker-shade 180ms ease-out; }
+  @media (max-width: 767px) {
+    .gift-picker[open] { animation-name: gift-sheet-in; }
+  }
+}
+@keyframes gift-picker-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes gift-sheet-in { from { opacity: 0; transform: translateY(30px); } }
+@keyframes gift-picker-shade { from { opacity: 0; } }
