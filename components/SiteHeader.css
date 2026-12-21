@@ -171,7 +171,29 @@
   .site-nav { gap: 10px; }
   .nav-create { font-size: 13px; padding: 0 12px; }
   .nav-shade { top: 72px; }
-  .nav-panel { width: min(394px, 100vw - 32px); }
+  /* On phones the menu continues the top bar: full width, no gap, round corners only at the bottom. */
+  .nav-anchor { position: static; }
+  .nav-panel {
+    top: 100%;
+    left: 0;
+    width: auto;
+    max-height: calc(100dvh - 84px);
+    padding: 6px 16px 14px;
+    border-radius: 0 0 26px 26px;
+    box-shadow: 0 18px 32px -14px #321e0938;
+  }
+  .nav-panel[data-open="false"] { transform: translateY(-6px); }
+  /* Fills the bar while the menu is open, so its dots, edge line and the panel read as one sheet. */
+  .site-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1px;
+    z-index: -1;
+    background: var(--cream);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .site-bar:has(.nav-panel[data-open="true"])::before { opacity: 1; }
 }
 @media (max-width: 384px) {
   .nav-create { padding: 0 8px; font-size: 12px; }
@@ -194,5 +216,6 @@
   }
   .nav-shade, .nav-panel { transition: opacity var(--menu-time) ease-out, transform var(--menu-time) ease-out, visibility 0s linear var(--menu-time); }
   .nav-shade[data-open="true"], .nav-panel[data-open="true"] { transition-delay: 0s; }
+  .site-bar::before { transition: opacity var(--menu-time) ease-out; }
   .nav-toggle, .nav-toggle svg { transition: background-color var(--menu-time), opacity var(--menu-time), transform var(--menu-time) ease-out; }
 }
