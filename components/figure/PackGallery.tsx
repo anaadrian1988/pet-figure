@@ -60,7 +60,7 @@ type GalleryProps = { examples: PackExamples };
 function PackPicker({ examples }: GalleryProps) {
   const [shelf, setShelf] = useState(SHELVES[0]);
   const [index, setIndex] = useState(0);
-  const row = useDragScroll<HTMLDivElement>();
+  const row = useDragScroll<HTMLDivElement>({ mobileMomentum: true });
   const swipe = useSwipe((step) => select(index + step));
   const { packs } = shelf;
   const pack = packs[index];
