@@ -12,6 +12,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Two AI assistants work on this project in turns. Before anything else, read `docs/handoff.md` and run `git log --oneline -10`, then tell the owner in one or two lines what changed since your last turn. Don't undo what the notes say to keep. When you finish, add a short entry at the top of `docs/handoff.md`.
 
+## Commits: one issue, one commit
+
+This applies to every assistant and to all work, without the owner having to ask.
+
+- Each fix or feature gets its own commit. The owner often asks for several things at once: split them into a list first, then work on, check and commit them one by one.
+- When a piece is finished and checked, tell the owner where to see it and ask for their OK. Commit it before starting the next one, so work never piles up uncommitted. If the owner moves on without answering, remind them and keep the pieces separate.
+- If two issues touch the same file, commit only the lines that belong to each. Something found along the way is its own issue and its own commit.
+- The type check and lint must pass at every commit, not only the last one. Run the production build before pushing.
+- The message says what changed for the visitor, in one plain sentence. Commits carry only the owner's name, with no AI credit lines.
+- Push only after the owner's OK: `main` deploys straight to the live site.
+
 ## Money safety: every paid API call goes through the guard
 
 Any call that costs money (fal or any other image/video/3D/LLM/voice/upscaling API) must go through `guardedCall` from `@/lib/guard`. Provider SDKs live only in `lib/guard/providers/` (ESLint blocks importing them anywhere else). The guard applies the visitor's free tries, the sales-based free budget, the hard daily ceiling, owner alerts and the spend table in the daily email.
