@@ -8,6 +8,9 @@ import type { FigureFormat } from "./shop";
  */
 export const PRICE_CURRENCY = "usd";
 
+// Homepage mockup only. Never use a display placeholder as a checkout amount.
+export const GIFT_PRICE_PLACEHOLDER = "$00";
+
 export const PRICES_CENTS = {
   digital: 299,
   sticker: 399,

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
-import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, UserRound, X } from "lucide-react";
+import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, Tag, UserRound, X } from "lucide-react";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import "./figure/Biscuit.css";
@@ -11,6 +11,7 @@ import "./SiteHeader.css";
 
 const HELP_LINKS = [
   { label: "How it works", href: "/#how", Icon: CirclePlay },
+  { label: "Pricing", href: "/#pricing", Icon: Tag },
   { label: "FAQ", href: "/#faq", Icon: CircleHelp },
   { label: "Support", href: "/contact", Icon: Headphones },
 ];
@@ -274,6 +275,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
           <nav aria-label="Main" className="site-nav">
             <div className="nav-desktop">
               <Link className="nav-gifts-link" href="/#products">Gifts</Link>
+              <Link className="nav-gifts-link" href="/#pricing">Pricing</Link>
               <AccountLinks {...counts} giftAction={giftAction} />
             </div>
             <div className="nav-anchor">

@@ -1,11 +1,13 @@
 import Faq from "@/components/Faq";
 import HomeHeader from "@/components/home/HomeHeader";
 import GiftShelf from "@/components/home/GiftShelf";
+import GiftPricing from "@/components/home/GiftPricing";
 import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
 import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
+import { GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
 
 const STEPS = [
   { icon: "palette" as const, title: "Sniff out a gift", body: "Royal, superhero or astronaut? Dozens of themes for portraits, storybooks and action figures." },
@@ -132,6 +134,10 @@ export default function HomePage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section id="pricing" aria-labelledby="gift-pricing-title" className="scroll-mt-20 border-t border-ink/15">
+        <GiftPricing placeholder={GIFT_PRICE_PLACEHOLDER} />
       </section>
 
       {/* Home FAQ section on regular cream background */}

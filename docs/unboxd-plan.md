@@ -30,7 +30,7 @@ The site is organised by product. Nobody has to say whether the photo is a pet o
 | **Stickers, cards and all printed products** | Not built: shown as examples, can't be ordered |
 | My Designs · Spotlight | Guests can revisit previews and purchases saved in this browser. Account sync is planned below. |
 | **Cart** and **Sign in** | Buttons only |
-| **Pricing section with finished products** | Not built. Goes under "Got questions?" on the home page, placeholders first |
+| **Homepage pricing** | Local template above “Got questions?” with Portrait selected first. Buyers switch gift types manually. |
 | Photo editor (crop, zoom, frame style and colour, mug styles) | Agreed for the merch step |
 | Bot check on free previews | Agreed, not built |
 
@@ -97,6 +97,13 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 - Free previews: a hidden limit of 10 per visitor per day, $3 of free previews per day for the whole site plus 20% of that day's sales, and a hard stop at $25 per day for all AI spending.
 - One free picture per try, shown on every product. Never a new AI picture per product before payment.
 - Video is only ever a paid extra after purchase.
+
+### How buyers see prices
+
+1. **Homepage.** Show one indicative amount per product without “From”. Keep the $00 placeholders in the design preview until prices are confirmed. Use the lowest available price for each product once pricing is live.
+2. **Product selection.** When buyers choose what to put their design on, show “From” for products with price options, such as Apparel and Wall print. Show a single price for fixed-price products.
+3. **Configuration.** Keep “From” until the buyer has made every choice that affects the price. For wall prints, that includes choosing 1, 2, 4 or 6 portraits and a print size. Review competitor flows and supplier options before designing this step.
+4. **Final product price.** Show the exact price for the chosen configuration before adding it to the cart. Recalculate it whenever a selection changes.
 
 ## 6. Next steps, in order
 
