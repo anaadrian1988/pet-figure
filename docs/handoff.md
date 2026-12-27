@@ -5,6 +5,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Logo alignment
+
+- Below 1024px the header logo sat 3px higher than Create a gift and the menu button. Its link is now `flex` at every width, so all three share one centre line. Keep it that way.
+
 ## 2026-12-27 · Claude · Section fade from other pages
 
 - Coming from another page, a homepage section now fades from invisible to fully visible in 300ms with ease-out (`ENTRANCE_MS` in `components/SiteHeader.tsx`). This replaces the 250ms version below. Still no lift, and links clicked on the homepage itself only scroll.
