@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Social icons in the footer
+
+- The icons show the hand cursor and only the mark changes colour on hover (100ms). No lift, zoom or stronger shadow. The owner chose this over filling the circle, so please keep it.
+- The profile links are still empty in `SiteFooter.tsx`; the owner will send the addresses.
+
 ## 2026-12-27 · Claude · Create a gift button on phones
 
 - On iPhone the text in the top bar button sat 2px too low, because the arrow comes from another font with a taller line. Phones now set the line height, and the arrow no longer affects it. Tablet and web are unchanged.
