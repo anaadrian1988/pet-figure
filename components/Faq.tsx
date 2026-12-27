@@ -19,7 +19,7 @@ function Item({ q, a, box }: Question & { box: boolean }) {
   return (
     <details
       ref={closeOnLeave}
-      className={`group border-b border-ink/8 px-5 last-of-type:border-b-0 sm:px-8 ${box ? "md:rounded-[18px] md:border-b-0 md:bg-white md:px-6 lg:px-7" : ""}`}
+      className={`group border-b border-ink/8 px-5 last-of-type:border-b-0 sm:px-8 ${box ? "md:rounded-[18px] md:border-b-0 md:bg-white md:px-6 md:ring-1 md:ring-ink/10 lg:px-7" : ""}`}
     >
       <summary
         className={`flex cursor-pointer list-none items-center justify-between gap-3 py-[22px] font-bold transition-colors duration-200 group-open:pb-2 group-open:text-toy-red sm:py-7 sm:group-open:pb-2.5 hover:text-toy-red motion-reduce:transition-none sm:text-[17px] ${box ? "lg:text-lg" : ""}`}
@@ -50,13 +50,14 @@ function Item({ q, a, box }: Question & { box: boolean }) {
 }
 
 /**
- * The question list (home page and action figure page): one white card, a thin line between questions. With `columns`
+ * The question list (home page and action figure page): one white card, a thin line around it and between
+ * questions. With `columns`
  * (home page), it becomes two columns of separate boxes from tablets up, read down the left one first, and a link to
  * Support fills the last place. The whole list fades up together.
  */
 export default function Faq({ items, still = false, columns = false }: { items: Question[]; still?: boolean; columns?: boolean }) {
   const Wrapper = still ? "div" : Reveal;
-  const card = "rounded-[18px] bg-white [--reveal-time:600ms]";
+  const card = "rounded-[18px] bg-white ring-1 ring-ink/10 [--reveal-time:600ms]";
 
   if (!columns) {
     return (
@@ -70,7 +71,7 @@ export default function Faq({ items, still = false, columns = false }: { items: 
 
   const half = Math.ceil(items.length / 2);
   return (
-    <Wrapper className={`${card} md:grid md:grid-cols-2 md:items-start md:gap-4 md:rounded-none md:bg-transparent`}>
+    <Wrapper className={`${card} md:grid md:grid-cols-2 md:items-start md:gap-4 md:rounded-none md:bg-transparent md:ring-0`}>
       <div className="border-b border-ink/8 md:grid md:gap-4 md:border-b-0">
         {items.slice(0, half).map((f) => (
           <Item key={f.q} {...f} box />
@@ -82,7 +83,7 @@ export default function Faq({ items, still = false, columns = false }: { items: 
         ))}
         <Link
           href="/contact"
-          className="group hidden items-center justify-between gap-3 rounded-[18px] bg-cream-deep px-6 py-7 text-[17px] font-bold md:flex lg:px-7 lg:text-lg"
+          className="group hidden items-center justify-between gap-3 rounded-[18px] bg-cream-deep ring-1 ring-ink/10 px-6 py-7 text-[17px] font-bold md:flex lg:px-7 lg:text-lg"
         >
           Still have questions?
           <span className="shrink-0 text-toy-red underline-offset-4 group-hover:underline">Contact us</span>
