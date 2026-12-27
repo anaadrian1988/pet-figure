@@ -6,6 +6,7 @@ import {
   BookOpen, Coffee, Download, Frame, Mail, RectangleHorizontal, Shirt,
   Sticker, Tablet, type LucideIcon,
 } from "lucide-react";
+import Reveal from "@/components/home/Reveal";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 
 type Format = { name: string; icon: LucideIcon; colour: string; note?: string };
@@ -80,19 +81,22 @@ export default function GiftPricing({ placeholder }: { placeholder: string }) {
           </button>
         ))}
       </div>
-      <section aria-live="polite" aria-atomic="true"
-        className="min-h-[430px] overflow-hidden rounded-[21px] bg-white p-[9px] shadow-[0_0_0_1px_#30190018,0_8px_18px_#3e250508] min-[701px]:grid min-[701px]:grid-cols-[44%_1fr] min-[701px]:rounded-[25px] min-[701px]:p-[13px]">
-        <div className={`relative grid h-[clamp(166px,52vw,235px)] place-items-center overflow-hidden rounded-2xl min-[701px]:h-auto ${backdrops[selected.id]}`}>
-          {/* The picture fades out at its sides on phones, and at the top and bottom beside the list. */}
-          <Image src={`/home/product-${selected.id}.webp`} alt="" width={420} height={420} sizes="(max-width: 700px) 220px, 420px"
-            className="absolute h-[113%] w-auto mask-[linear-gradient(to_right,transparent,black_14%_86%,transparent)] min-[701px]:h-auto min-[701px]:w-full min-[701px]:mask-[linear-gradient(transparent,black_10%_90%,transparent)]" />
-        </div>
-        <div className="self-center px-2.5 pt-5 min-[701px]:px-[clamp(20px,3.3vw,48px)] min-[701px]:py-[30px]">
-          <h3 className="font-display text-[21px]/[1.2] tracking-[-.02em] min-[701px]:text-[27px]/[1.2]">{selected.label}</h3>
-          <p className="my-1.5 text-[13px] font-medium text-[#60584d] min-[701px]:mt-[7px] min-[701px]:mb-[21px] min-[701px]:text-[15px]">{selected.blurb}</p>
-          <Prices id={selected.id} placeholder={placeholder} />
-        </div>
-      </section>
+      {/* One tall block, so it takes as long as the questions below it. */}
+      <Reveal className="[--reveal-time:600ms]">
+        <section aria-live="polite" aria-atomic="true"
+          className="min-h-[430px] overflow-hidden rounded-[21px] bg-white p-[9px] shadow-[0_0_0_1px_#30190018,0_8px_18px_#3e250508] min-[701px]:grid min-[701px]:grid-cols-[44%_1fr] min-[701px]:rounded-[25px] min-[701px]:p-[13px]">
+          <div className={`relative grid h-[clamp(166px,52vw,235px)] place-items-center overflow-hidden rounded-2xl min-[701px]:h-auto ${backdrops[selected.id]}`}>
+            {/* The picture fades out at its sides on phones, and at the top and bottom beside the list. */}
+            <Image src={`/home/product-${selected.id}.webp`} alt="" width={420} height={420} sizes="(max-width: 700px) 220px, 420px"
+              className="absolute h-[113%] w-auto mask-[linear-gradient(to_right,transparent,black_14%_86%,transparent)] min-[701px]:h-auto min-[701px]:w-full min-[701px]:mask-[linear-gradient(transparent,black_10%_90%,transparent)]" />
+          </div>
+          <div className="self-center px-2.5 pt-5 min-[701px]:px-[clamp(20px,3.3vw,48px)] min-[701px]:py-[30px]">
+            <h3 className="font-display text-[21px]/[1.2] tracking-[-.02em] min-[701px]:text-[27px]/[1.2]">{selected.label}</h3>
+            <p className="my-1.5 text-[13px] font-medium text-[#60584d] min-[701px]:mt-[7px] min-[701px]:mb-[21px] min-[701px]:text-[15px]">{selected.blurb}</p>
+            <Prices id={selected.id} placeholder={placeholder} />
+          </div>
+        </section>
+      </Reveal>
       <p className="mt-4 text-center text-[13px] font-medium text-[#685e52]">Prices shown are placeholders.</p>
     </div>
   );
