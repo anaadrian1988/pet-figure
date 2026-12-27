@@ -1,4 +1,6 @@
-html:has(.gift-picker[open]) { overflow: hidden; }
+@media (max-width: 767px) {
+  html:has(.gift-picker[open]) { overflow: hidden; }
+}
 /* Keep the embedded phone review free of desktop scrollbar gutters. */
 html:has(.gift-picker[data-review]) { scrollbar-width: none; }
 
