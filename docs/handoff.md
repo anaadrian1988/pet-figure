@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Product wording and the shipping plan
+
+- **Digital, Sticker and Card say the same three things in the same order** on the results page: what you get, payment, delivery. Keep new products to that pattern. The pixel size is gone, also from the localhost version.
+- **Nothing moves between products on phones**, down to 320px wide (`min-h` on the details in `FigureExperience`).
+- **Shipping:** "Shipping added at checkout" stays until the cart is built. The owner then wants the country with its flag as the button, and the full total in the cart. See "How buyers see shipping" in `docs/unboxd-plan.md`.
+
 ## 2026-12-27 · Claude · Results page and the phone keyboard
 
 - **Phones: while the name or age is typed, the Download button is hidden and the page can't be dragged** (`.buy-bar` in `PackPage.css`). Safari keeps the page at full height behind the keyboard, so it could be pulled up over an empty area with the button riding along. The owner chose this; don't show the button above the keyboard.
