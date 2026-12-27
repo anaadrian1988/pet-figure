@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, Tag, UserRound, X } from "lucide-react";
 import { fadeIn } from "@/lib/fadeIn";
+import { countItems, useCart } from "@/lib/cart";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import "./figure/Biscuit.css";
@@ -250,11 +251,11 @@ function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: Gif
           Create a gift <span aria-hidden>→</span>
         </button>
       )}
-      <button type="button" className="nav-cart" disabled
+      <Link href="/cart" className="nav-cart"
         aria-label={cart ? `Cart, ${cart} ${cart === 1 ? "item" : "items"}` : "Cart"}>
         <span className="nav-icon"><ShoppingBag aria-hidden size={20} /><Count value={cart} /></span>
         <span className="nav-cart-label">Cart</span>
-      </button>
+      </Link>
       <button type="button" className="nav-sign-in" disabled>
         <UserRound aria-hidden size={18} /> Sign in
       </button>
@@ -297,10 +298,10 @@ function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boo
   );
 }
 
-/** The cart will supply its item quantity once ordering is connected. */
-export default function SiteHeader({ cartCount = 0, onCreateGift }: { cartCount?: number; onCreateGift?: () => void }) {
+export default function SiteHeader({ onCreateGift }: { onCreateGift?: () => void }) {
   const saved = useSavedFigures();
-  return <HeaderView counts={{ designs: saved?.length ?? 0, cart: cartCount }} onCreateGift={onCreateGift} />;
+  const cart = useCart();
+  return <HeaderView counts={{ designs: saved?.length ?? 0, cart: countItems(cart ?? []) }} onCreateGift={onCreateGift} />;
 }
 
 export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
