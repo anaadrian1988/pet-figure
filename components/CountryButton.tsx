@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { COUNTRIES, COUNTRY_CODES } from "@/lib/countries";
 import { chooseCountry, useCountry } from "@/lib/useCountry";
@@ -18,6 +18,22 @@ export default function CountryButton({ guess }: { guess?: string | null }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   useHoldPage(dialog);
+
+  // The phone keyboard covers the end of the list. Add that much room below it, so every match can scroll into view.
+  useEffect(() => {
+    const view = window.visualViewport;
+    const box = dialog.current;
+    if (!open || !view || !box) return;
+    const fit = () => {
+      const covered = box.getBoundingClientRect().bottom - view.offsetTop - view.height * view.scale;
+      box.style.setProperty("--covered", `${Math.max(0, Math.round(covered))}px`);
+    };
+    view.addEventListener("resize", fit);
+    return () => {
+      view.removeEventListener("resize", fit);
+      box.style.removeProperty("--covered");
+    };
+  }, [open]);
 
   const words = search.trim().toLowerCase();
   const matches = [...COUNTRY_CODES]
@@ -68,7 +84,7 @@ export default function CountryButton({ guess }: { guess?: string | null }) {
         </div>
         {/* Only the list scrolls, so its thin bar stays inside the round corners. The bar's room is kept when a search is short. */}
         <ul ref={list} data-scrolls
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-2.5 pb-[max(16px,env(safe-area-inset-bottom))] select-none [scrollbar-color:#14141480_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin] md:mr-1.5 md:mb-4 md:pr-1">
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-2.5 pb-[calc(var(--covered,0px)+max(16px,env(safe-area-inset-bottom)))] select-none [scrollbar-color:#14141480_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin] md:mr-1.5 md:mb-4 md:pr-1">
           {open && matches.map((code) => (
             <li key={code}>
               <button type="button" aria-pressed={code === country}
