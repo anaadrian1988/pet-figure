@@ -8,8 +8,9 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 ## 2026-12-27 · Claude · Picked up from Astra
 
 - Astra is out of usage, so Claude continues in `pet-figure-astra`. Checked the 500ms section entrance from Refunds (868px and 375px), same-page and repeat links, types, lint on `app`, `components` and `lib`, and the production build. All fine.
-- Nothing is committed. The homepage pricing still shows $00 placeholders, so ask before it goes live.
-- Final choice for the section entrance from other pages: 350ms (the owner found 500ms too slow with the rise). Keep the 10px rise. It now moves in whole screen pixels (`riseKeyframes` in `components/SiteHeader.tsx`), because the smooth version made the "Gift pricing" and "Portrait" titles shift when it ended. Do not swap it for a fade or a plain transform.
+- Everything is committed and live, including the homepage pricing with its $00 placeholders.
+- The git history was rewritten to split mixed commits, so commit numbers from before today no longer exist. Both folders and GitHub are already on the new history.
+- Final choice for the section entrance from other pages: a 250ms fade only (`useSectionEntrance` in `components/SiteHeader.tsx`). The owner found that lifting the whole section did not fit the rest of the design. Do not bring the 10px rise back. The card lifts on scroll stay.
 - On the homepage, scrolling (wheel, touch or keys) now stops the glide to a section, because Chrome and Safari otherwise ignore the visitor until it ends (`useInterruptibleGlide` in `components/SiteHeader.tsx`). The owner approved this.
 - The red "Create a gift" button on the homepage now uses `SiteLink`. As a plain `<a>` it changed the address without the router knowing, so the section link clicked before it stopped working. Use `SiteLink` for every link to a homepage section.
 
