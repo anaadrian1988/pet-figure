@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ImagePlus, Sparkles, Sun, Upload } from "lucide-react";
+import { ArrowLeft, ImagePlus, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -213,7 +213,7 @@ export default function PackPage({ packId, examples, products }: Props) {
 
               <div
                 ref={panel}
-                className="flex min-h-[146px] flex-col justify-center rounded-[20px] border border-dashed border-[#14141438] bg-white p-3 text-[13px] font-[550] shadow-[0_5px_16px_#3b280c08] data-[dragging=true]:border-toy-red data-[dragging=true]:bg-cream-deep md:min-h-[158px] md:p-4 md:text-[14px]"
+                className="flex flex-col justify-center rounded-[20px] border-2 border-dashed border-(--back) bg-[color-mix(in_srgb,var(--tint)_45%,white)] text-center text-[12px] text-[#494640] md:font-[550] hover:bg-[color-mix(in_srgb,var(--tint)_30%,white)] data-[dragging=true]:border-solid data-[dragging=true]:bg-(--tint) md:min-h-[152px] md:text-[14px]"
                 data-dragging={dragging}
                 onDragOver={(event) => {
                   event.preventDefault();
@@ -227,15 +227,18 @@ export default function PackPage({ packId, examples, products }: Props) {
                 }}
               >
                 {stage === "upload" && (
-                  <label className={`group grid flex-1 content-center gap-3 text-[#494640] md:max-[921px]:text-balance ${photoLabel}`}>
-                    <span className="photo-button group-hover:bg-toy-red-hover"><Upload size={20} aria-hidden />{dragging ? "Drop it here" : "Add your photo"}</span>
-                    <span><span className="hidden md:inline">Or drop it here. </span>Your free preview starts right away.</span>
+                  <label className={`grid flex-1 content-center justify-items-center gap-0.5 p-3 md:p-5 ${photoLabel}`}>
+                    <span className="mb-1 grid size-11 place-items-center rounded-full bg-(--back) text-white md:mb-2 md:size-15"><ImagePlus size={26} aria-hidden /></span>
+                    <span className="font-display text-[16px]/[1.2] font-normal text-ink md:text-[20px]/[1.2]">
+                      {dragging ? "Drop it here" : "Add your photo"}
+                    </span>
+                    <span>One pet or person, face in focus</span>
                     {input}
                   </label>
                 )}
 
                 {stage === "kept" && photo && (
-                  <div className="grid grid-cols-[min(24%,96px)_1fr] items-center gap-3.5">
+                  <div className="grid grid-cols-[min(24%,96px)_1fr] items-center gap-3.5 p-3 md:p-4">
                     {/* eslint-disable-next-line @next/next/no-img-element -- in-memory object URL */}
                     <img src={photo.src} alt="Your selected photo" className="aspect-square w-full rounded-xl object-cover" />
                     <div>
@@ -247,16 +250,11 @@ export default function PackPage({ packId, examples, products }: Props) {
                   </div>
                 )}
               </div>
-              <div className="mt-3 grid min-h-[calc(2lh+6px)] content-center gap-1.5 text-[13px] font-[550] text-[#494640] *:flex *:items-center *:justify-center *:gap-[5px] md:mt-[18px] md:text-[14px]" id="photo-tips">
-                {error ? (
-                  <p role="alert" className={errorText}>{error}</p>
-                ) : (
-                  <p><Sun size={17} aria-hidden /> One pet or person, face in focus, good light.</p>
-                )}
-                {/* This page has no footer, and visitors hand over a photo here, so Privacy sits with the photo tips. */}
-                <p>
-                  No sign-up <span className="mx-[3px]">·</span>
-                  <Link href="/privacy" className="-my-2 py-2 underline decoration-[#14141445] underline-offset-4 hover:decoration-current">Privacy</Link>
+              <div className="mt-2.5 grid gap-1 text-[12px] text-[#494640] md:mt-3.5 md:font-[550] md:text-[14px]" id="photo-tips">
+                {error && <p role="alert" className={errorText}>{error}</p>}
+                {/* This page has no footer, and visitors hand over a photo here, so Privacy sits under the upload box. */}
+                <p className={error ? "max-md:hidden" : ""}>
+                  Free preview · No sign-up · <Link href="/privacy" className="-my-2 py-2 underline decoration-[#14141445] underline-offset-4 hover:decoration-current">Privacy</Link>
                 </p>
               </div>
             </div>
