@@ -2,9 +2,10 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { LockKeyhole, Plus } from "lucide-react";
+import { LockKeyhole, Plus, ShoppingBag } from "lucide-react";
 import type { FigureSummary } from "@/app/api/figures/route";
 import CountryButton from "@/components/CountryButton";
+import NewDesignPicker from "@/components/NewDesignPicker";
 import PurchaseInfo from "@/components/PurchaseInfo";
 import QuantityControl from "@/components/QuantityControl";
 import { SiteLink } from "@/components/SiteHeader";
@@ -82,6 +83,7 @@ export default function Cart({ products, country: guess, today }: { products: Pr
   const [problem, checkout, opening] = useActionState(startOrder, null);
   const expired = useFreshDesigns(items);
   const picker = useRef<HTMLDialogElement>(null);
+  const gifts = useRef<HTMLDialogElement>(null);
   const [adding, setAdding] = useState<PrintFormat>("Sticker");
   const [picking, setPicking] = useState(false);
   const add = (format: PrintFormat) => {
@@ -110,7 +112,7 @@ export default function Cart({ products, country: guess, today }: { products: Pr
           {expired === 1 ? "A design has expired and left your cart." : `${expired} designs have expired and left your cart.`} Make it again with the same photo to order it.
         </p>
       )}
-      <div className={`mt-2.5 grid items-start gap-3 md:mt-5 md:gap-6 lg:gap-10 ${count ? "md:grid-cols-[minmax(0,1fr)_340px]" : "md:max-w-[640px]"}`}>
+      <div className="mt-2.5 grid items-start gap-3 md:mt-5 md:grid-cols-[minmax(0,1fr)_340px] md:gap-6 lg:gap-10">
         <div className="grid gap-2 md:gap-3">
           {SECTIONS.map(({ title, one, product, format, header }) => {
             const rows = inSection(format);
@@ -144,6 +146,15 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             );
           })}
         </div>
+        {/* Wider screens keep the right column when the cart is empty. Before the cart is read (null) it only holds the space. */}
+        {!count && (
+          <section aria-label="Empty cart" className={`grid justify-items-center rounded-3xl bg-white p-6 text-center shadow-[0_2px_8px_#1414140d] max-md:hidden ${items ? "" : "invisible"}`}>
+            <span className="grid size-14 place-items-center rounded-full bg-cream-deep"><ShoppingBag size={24} aria-hidden /></span>
+            <h2 className="mt-3 text-[17px] font-extrabold">Your cart is empty</h2>
+            <p className="mt-1 mb-4 text-[14px] text-balance text-[#54504a]">Add a gift to see your total, with shipping and delivery dates.</p>
+            <button type="button" aria-haspopup="dialog" className="photo-button" onClick={() => gifts.current?.showModal()}>Create a gift</button>
+          </section>
+        )}
         {count > 0 && <hr className="mx-1 my-1.5 border-[#14141426] md:hidden" />}
         {count > 0 && (
           <section aria-label="Order summary" className="rounded-3xl bg-white px-4 py-4 shadow-[0_2px_8px_#1414140d] md:sticky md:top-[92px] md:p-6">
@@ -173,6 +184,7 @@ export default function Cart({ products, country: guess, today }: { products: Pr
           </section>
         )}
       </div>
+      <NewDesignPicker dialog={gifts} />
       <AddDesign dialog={picker} open={picking} onClose={() => setPicking(false)} format={adding} one={SECTIONS.find((s) => s.format === adding)!.one} />
     </div>
   );
