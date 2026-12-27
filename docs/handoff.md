@@ -5,6 +5,16 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · New upload page
+
+The owner chose every detail here one by one, so please ask before changing the look.
+
+- **One phone screen, no scrolling**, from 320x568 up. The picture gives up height first on short phones (`.showcase` in `PackPage.css`). Check the longest names when you add text.
+- **"Try a different pack" and Download are `fixed` on phones**, not `sticky`: Safari moved a sticky one late when its toolbar came and went. Pull-to-refresh is off on these pages, because it dragged them down.
+- **Upload box** (`PackPage`): takes the pack's colour (`--tint`, `--back`), and the whole box is the button. It says "Add your photo" on web too.
+- **Title:** pack name in red and its short title, all capitals in the toy font, on one line. It uses the text printed on the box (`tagline`), or `titles` in `PackPage` where that repeats the name or is too long. On web it starts where the description starts.
+- "Collector series / No." stays, close to the picture on phones. The Digital, Sticker and Card switch is gone from this page; the results page offers the choice.
+
 ## 2026-12-27 · Claude · Results and upload pages, phones first
 
 The owner wants the important things visible straight away on phones, like Evertiles: one big picture, options as plain text, the main button held at the bottom.
