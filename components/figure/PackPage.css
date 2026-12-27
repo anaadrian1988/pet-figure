@@ -22,8 +22,8 @@
   .photo-button:hover { background: var(--color-toy-red-hover); }
 
   .figure-page .pack-strip { margin-top: 10px; }
-  .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) .pack-thumb { outline: 2px solid var(--color-toy-red); outline-offset: 1px; }
-  .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) { color: #bb1821; }
+  .figure-page .pack-option[aria-pressed="true"] .pack-thumb { outline: 2px solid var(--color-toy-red); outline-offset: 1px; }
+  .figure-page .pack-option[aria-pressed="true"] { color: #bb1821; }
 
   /* The upload page fills one phone screen: the picture gives up height first on short ones. */
   @media (max-width: 767px) {

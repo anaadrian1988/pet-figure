@@ -288,7 +288,7 @@ export default function PackPage({ packId, examples, products }: Props) {
         {!busy && (
           <>
             <PackAlternatives current={id} examples={examples} onChoose={switchTo} />
-            <PackPicker current={id} examples={examples} onChoose={switchTo} className="md:hidden" />
+            {stage !== "ready" && <PackPicker current={id} examples={examples} onChoose={switchTo} />}
           </>
         )}
       </div>

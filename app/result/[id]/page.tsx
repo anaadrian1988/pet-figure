@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { getGeneration } from "@/lib/supabase";
 import { getProduct } from "@/lib/products";
 import { getStyle } from "@/lib/styles";
-import { getPackExamples } from "@/lib/packExamples";
 import { figureProducts } from "@/lib/pricing";
 import SavedFigureExperience from "@/components/figure/SavedFigureExperience";
 import { startCheckout } from "./actions";
@@ -93,7 +92,6 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
           key={gen.id}
           packId={gen.preset}
           products={figureProducts}
-          examples={getPackExamples()}
           initial={{
             id: gen.id,
             name: gen.pet_name,

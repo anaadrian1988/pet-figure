@@ -2,18 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { PackExamples } from "@/lib/packExamples";
 import { getPreset } from "@/lib/presets";
 import type { figureProducts } from "@/lib/pricing";
 import { boxes } from "./CollectorCard";
 import FigureExperience, { type FigureResult } from "./FigureExperience";
-import PackPicker from "./PackPicker";
 import "./PackPage.css";
 
-type Props = { packId: string; initial: FigureResult; products: typeof figureProducts; examples: PackExamples };
+type Props = { packId: string; initial: FigureResult; products: typeof figureProducts };
 
 /** Reopen the same product chooser without the upload step or a second reveal. */
-export default function SavedFigureExperience({ packId, initial, products, examples }: Props) {
+export default function SavedFigureExperience({ packId, initial, products }: Props) {
   const router = useRouter();
   const [result, setResult] = useState(initial);
   const pack = getPreset(packId)!;
@@ -32,7 +30,6 @@ export default function SavedFigureExperience({ packId, initial, products, examp
           router.refresh();
         }}
       />
-      <PackPicker current={packId} examples={examples} />
     </div>
   );
 }
