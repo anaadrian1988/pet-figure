@@ -213,7 +213,7 @@ export default function PackGallery({ examples }: GalleryProps) {
         </div>
       </section>
 
-      <SiteFooter still />
+      <SiteFooter />
     </main>
   );
 }

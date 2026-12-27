@@ -11,7 +11,7 @@ export default function SamplePage() {
     <main className="nav-sample">
       <HeaderView counts={{ designs: 6, cart: 2 }} initiallyOpen />
       <ProductPicker />
-      <SiteFooter still />
+      <SiteFooter />
     </main>
   );
 }

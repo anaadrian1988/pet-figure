@@ -7,7 +7,7 @@ export default function FooterPreview() {
 
   return (
     <main className="nav-sample pt-2">
-      <SiteFooter still />
+      <SiteFooter />
     </main>
   );
 }

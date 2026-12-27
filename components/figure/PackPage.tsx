@@ -261,7 +261,7 @@ export default function PackPage({ packId, examples, products }: Props) {
 
         {!busy && <PackAlternatives current={id} examples={examples} onChoose={switchTo} />}
       </div>
-      {!phase && <SiteFooter still />}
+      {!phase && <SiteFooter />}
     </main>
   );
 }

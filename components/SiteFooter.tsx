@@ -90,16 +90,15 @@ const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 1.5px - ${CAT_SINK}
  *   brand + tagline + social buttons spanning across the top, followed by the three link columns in one row.
  * - Desktop (`md+`): 5-column layout across `max-w-6xl` (2 cols brand/socials + 3 link columns).
  */
-export default function SiteFooter({ still = false }: { still?: boolean }) {
+export default function SiteFooter() {
   return (
     <>
       <div aria-hidden className="h-16 shrink-0" />
       <footer className="relative mt-auto border-t-[1.5px] border-ink bg-cream-deep px-4 sm:px-6">
-        {/* Animated cat; visitors who prefer reduced motion get a still copy. */}
         <picture>
           <source srcSet="/cat-playing-still.svg" media="(prefers-reduced-motion: reduce)" />
           <img
-            src={still ? "/cat-playing-still.svg" : "/cat-playing.svg"}
+            src="/cat-playing.svg"
             alt=""
             aria-hidden
             width={195}
