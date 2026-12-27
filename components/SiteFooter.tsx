@@ -21,33 +21,12 @@ const SOCIAL_LINKS: { name: string; href: string; color: string; icon: React.Rea
     ),
   },
   {
-    name: "YouTube",
-    href: "",
-    color: "#ee1c24",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
-        <rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" />
-        <path d="M10 9l5 3-5 3z" fill="#fff" />
-      </svg>
-    ),
-  },
-  {
     name: "Facebook",
     href: "",
     color: "#1877f2",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
         <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" />
-      </svg>
-    ),
-  },
-  {
-    name: "X",
-    href: "",
-    color: "var(--color-ink)",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-        <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z" />
       </svg>
     ),
   },
