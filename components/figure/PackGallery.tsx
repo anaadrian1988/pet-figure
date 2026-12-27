@@ -101,7 +101,7 @@ function PackPicker({ examples }: GalleryProps) {
 
   return (
     <section aria-label="Choose a pack" className="pack-picker">
-      <div className="mx-auto my-2.5 flex items-center justify-center gap-[5px] md:my-[22px]" role="group" aria-label="Pack collections">
+      <div className="mx-auto mt-1.5 mb-2 flex items-center justify-center gap-[5px] md:my-[22px]" role="group" aria-label="Pack collections">
         {SHELVES.map((group) => (
           <button
             key={group.id}
@@ -126,15 +126,15 @@ function PackPicker({ examples }: GalleryProps) {
           <PackArtwork pack={pack} example={example} />
         </div>
 
-        <div className="rounded-b-3xl bg-white px-[17px] pt-3 pb-3 shadow-[0_2px_8px_#1414140d] md:rounded-none md:bg-transparent md:py-0 md:pr-[66px] md:pl-3 md:shadow-none">
+        <div className="rounded-b-3xl bg-white px-3.5 pt-2.5 pb-2.5 shadow-[0_2px_8px_#1414140d] md:rounded-none md:bg-transparent md:py-0 md:pr-[66px] md:pl-3 md:shadow-none">
           <div aria-live="polite" aria-atomic="true">
             <p className="text-[10px] font-extrabold tracking-[.09em] text-(--back) uppercase md:text-[13px]">Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}</p>
-            <h2 className="mt-[5px] font-display text-[clamp(22px,6.3vw,30px)]/[1.2] whitespace-nowrap md:mt-2.5 md:text-[clamp(30px,3.85vw,48px)]/[1.2]">{pack.label}</h2>
-            <p className="mt-2 min-h-[2lh] text-[14px]/[1.45] font-[550] text-pretty text-[#494640] md:max-w-[310px] md:text-[17px]/[1.45]">{description}</p>
+            <h2 className="mt-0.5 font-display text-[clamp(22px,6.3vw,30px)]/[1.2] whitespace-nowrap md:mt-2.5 md:text-[clamp(30px,3.85vw,48px)]/[1.2]">{pack.label}</h2>
+            <p className="mt-1 text-[clamp(12px,calc((100vw-60px)/24.9),14px)]/[1.45] max-[359px]:min-h-[2lh] md:mt-2 md:min-h-[2lh] font-[550] text-pretty text-[#494640] md:max-w-[310px] md:text-[17px]/[1.45]">{description}</p>
           </div>
           {/* On phones it sits beside the name, just under the picture. */}
           <Link href={`/action-figure/${pack.id}`} aria-label={`Create ${pack.label}`}
-            className="absolute top-[calc(var(--stage-height)+14px)] right-4 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-[18px] font-display text-[14px]/none shadow-[0_2px_4px_#6c461215] hover:bg-[#ffe559] md:static md:mt-[22px] md:inline-flex md:h-[52px] md:px-[34px] md:text-[17px]/none md:shadow-[0_2px_6px_#6c461219]">
+            className="absolute top-[calc(var(--stage-height)+10px)] right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-[18px] font-display text-[14px]/none shadow-[0_2px_4px_#6c461215] hover:bg-[#ffe559] md:static md:mt-[22px] md:inline-flex md:h-[52px] md:px-[34px] md:text-[17px]/none md:shadow-[0_2px_6px_#6c461219]">
             Create
           </Link>
         </div>
