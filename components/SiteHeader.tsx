@@ -19,7 +19,7 @@ const HELP_LINKS = [
 // Only an explicit link from another page should animate the destination.
 let pendingHomeSection = "";
 
-const ENTRANCE_MS = 250;
+const ENTRANCE_MS = 300;
 
 function useSectionEntrance(home: boolean) {
   useLayoutEffect(() => {
@@ -30,7 +30,8 @@ function useSectionEntrance(home: boolean) {
       pendingHomeSection = "";
       if (location.hash !== `#${id}` || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const section = document.getElementById(id);
-      section?.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: ENTRANCE_MS, easing: "cubic-bezier(.25, .6, .35, 1)" });
+      // Published guidance: fade 0 to 100% (browser view transitions, Atlassian), 200-300ms and ease-out (Nielsen Norman).
+      section?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ENTRANCE_MS, easing: "ease-out" });
     });
     return () => cancelAnimationFrame(frame);
   }, [home]);
