@@ -248,7 +248,7 @@ function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: Gif
       {giftAction && (
         <button type="button" className="nav-create" data-visible={giftAction.visible}
           aria-haspopup="dialog" aria-label="Create a gift" onClick={giftAction.open}>
-          Create a gift <span aria-hidden>→</span>
+          Create a gift
         </button>
       )}
       <Link href="/cart" className="nav-cart"
