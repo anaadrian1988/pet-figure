@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, Mail } from "lucide-react";
 import Reveal from "@/components/home/Reveal";
 
 /** Next.js keeps visited pages alive, so close the questions when the visitor leaves the page. */
@@ -83,10 +84,20 @@ export default function Faq({ items, still = false, columns = false }: { items: 
         ))}
         <Link
           href="/contact"
-          className="group hidden items-center justify-between gap-3 rounded-[18px] ring-1 ring-ink/10 px-6 py-7 text-[17px] font-bold md:flex lg:px-7 lg:text-lg"
+          className="group hidden items-center gap-2.5 rounded-[18px] px-6 py-[21px] ring-1 ring-ink/10 transition-colors duration-200 hover:bg-white motion-reduce:transition-none md:flex lg:gap-3.5 lg:px-7"
         >
-          Still have questions?
-          <span className="shrink-0 text-toy-red underline-offset-4 group-hover:underline">Contact us</span>
+          <span className="grid size-[42px] shrink-0 place-items-center rounded-full bg-cream-deep">
+            <Mail size={20} aria-hidden />
+          </span>
+          <span className="text-[17px]/[1.25] font-bold lg:text-lg/[1.25]">
+            Got a different question?
+            <span className="block text-[15px]/[1.3] font-medium text-ink/80">We&apos;re happy to help</span>
+          </span>
+          <ArrowRight
+            size={20}
+            aria-hidden
+            className="ml-auto shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+          />
         </Link>
       </div>
     </Wrapper>
