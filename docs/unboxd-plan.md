@@ -89,7 +89,7 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 
 - Makers were agreed on 2026-12-10. Keychains and ornaments were dropped.
 - This comes from the makers' own web pages. **No account has been opened and no test order has been placed**, so prices, sizes, delivery times and some locations are unconfirmed. The next check is a sandbox quote for one European and one US address.
-- How buyers outside Europe and the US are served is not decided.
+- Canada is in the country list since 2026-12-27, with example fees. How buyers in other countries are served is not decided.
 
 ## 5. Prices and spending limits
 
@@ -107,7 +107,7 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 
 ### How buyers see shipping
 
-Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:** product prices, discounts and shipping per maker and zone (Europe, UK, US) are all in `lib/pricing.ts`. While `SHIPPING_IS_EXAMPLE` is true there, printed products can only be ordered in Stripe's test mode.
+Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:** product prices, discounts and shipping per maker and zone (Europe, UK, US, Canada) are all in `lib/pricing.ts`. While `SHIPPING_IS_EXAMPLE` is true there, printed products can only be ordered in Stripe's test mode.
 
 1. **Results page, printed products only.** "Shipping to [flag] **Germany** ▾ from $X". The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
 2. **Country list.** Searchable, with a flag and the full name, and only countries we deliver to. Flags are small images, because Chrome on Windows doesn't show flag emojis.
@@ -131,7 +131,7 @@ Agreed on 2026-12-27, to be built together with the cart and shipping. Until the
 **Check first:**
 
 - [ ] In the live Stripe account: which of the four it can pay out to a Romanian company without converting, and the fee for the others. An older list shows leu, euro and US dollar, but not Canadian dollar.
-- [ ] Canada: Digital works there, but no maker has been checked for printed products. The rule is that an order is made in the buyer's own region.
+- [ ] Canada: it can be chosen, with example fees and Prodigi as the maker. Prodigi says it has partners there, but not which products they make. Get a quote for a Canadian address and confirm that stickers and cards are made in Canada, since an order is made in the buyer's own region.
 
 ### More than one: packs and several figures
 

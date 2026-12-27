@@ -41,11 +41,13 @@ const SHIPPING: Record<"sticker" | "card", Record<Zone, ShippingRate>> = {
     Europe: { maker: "Prodigi", first: 490, more: 40, days: [7, 12] },
     UK: { maker: "Prodigi", first: 390, more: 40, days: [5, 9] },
     US: { maker: "Gooten", first: 450, more: 40, days: [6, 11] },
+    Canada: { maker: "Prodigi", first: 490, more: 40, days: [7, 12] },
   },
   card: {
     Europe: { maker: "Prodigi", first: 490, more: 60, days: [7, 12] },
     UK: { maker: "Prodigi", first: 390, more: 60, days: [5, 9] },
     US: { maker: "Prodigi", first: 490, more: 60, days: [7, 12] },
+    Canada: { maker: "Prodigi", first: 490, more: 60, days: [7, 12] },
   },
 };
 
