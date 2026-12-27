@@ -5,6 +5,14 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Results page redesign
+
+- **"Try a different pack" is gone from the results**, at every size. The owner didn't want "All packs" added there instead. The upload page keeps both.
+- **Phones: one screen, nothing scrolls under the Download button** (from 360x640). Picture and choices sit in one white card, like the pick page. The picture takes the spare height: `--rest` in `FigureExperience.css` is everything except the picture, so change it when you add or remove a line. Phones under about 600px of height still scroll a little.
+- **Nothing moves between Digital, Sticker and Card**: the details have the same height for all three (`min-h-[84px]`).
+- **Rays and confetti** (`Confetti.tsx`, `FigureExperience.css`) appear behind the finished figure at all sizes, in the pack's colours. On web every position is as before, so Continue still keeps the picture in place.
+- **Footer:** Instagram and Facebook only. YouTube and X were removed until there is something to post there.
+
 ## 2026-12-27 · Claude · Continue keeps the picture in place (web)
 
 - **On web the results page has the same shape as My designs**: title at the top, picture and columns below it in exactly the same place and size, so the picture doesn't jump after Continue. The numbers in `SavedFigureExperience` (`--picture`, `--gap`, `--picture-height`, `30px`) copy `designs.css`: change them together.
