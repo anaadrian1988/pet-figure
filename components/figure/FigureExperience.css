@@ -4,7 +4,7 @@
     .figure-experience .preview-reveal { --scene: clamp(216px, min(72vw, 32svh), 340px); }
   }
   @media (min-width: 768px) {
-    .figure-experience .preview-reveal { --scene: clamp(468px, 56svh, 542px); }
+    .figure-experience .preview-reveal { --scene: var(--picture-height, clamp(468px, 56svh, 542px)); }
     .figure-experience .reveal-trading { max-width: 77%; height: auto; width: min(77%, calc(var(--scene) * .55)); }
   }
 

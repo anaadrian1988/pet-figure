@@ -75,10 +75,12 @@ type Props = {
   result: FigureResult | null;
   onReady?: () => void;
   onUpdate: (result: FigureResult) => void;
+  /** On web, show the title above the picture, like the My designs page. */
+  titleAbove?: boolean;
   children?: ReactNode;
 };
 
-export default function FigureExperience({ photo, subject, pack, phase, products, result, onReady, onUpdate, children }: Props) {
+export default function FigureExperience({ photo, subject, pack, phase, products, result, onReady, onUpdate, titleAbove, children }: Props) {
   const [number, , , Badge] = boxes[pack.id];
   const [dirty, setDirty] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -102,8 +104,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   }, [photo]);
 
   return (
-    <section className={`figure-experience mx-auto mt-2 w-full max-w-[1000px] ${complete ? "max-md:grid max-md:flex-1 max-md:pb-[118px]" : ""}`}>
-      <div className={`grid items-center gap-3 text-center md:grid-cols-[49%_minmax(0,1fr)] md:gap-x-[6%] md:gap-y-[18px] md:text-left ${complete ? "max-md:grid-rows-[auto_1fr] md:items-start" : ""}`}>
+    <section className={`figure-experience mx-auto mt-2 w-full ${complete ? "max-md:grid max-md:flex-1 max-md:pb-[118px]" : ""}`}>
+      <div className={`grid items-center gap-3 text-center md:grid-cols-[var(--picture,49%)_minmax(0,1fr)] md:gap-x-[var(--gap,6%)] md:text-left ${titleAbove ? "md:gap-y-[30px]" : "md:gap-y-[18px]"} ${complete ? "max-md:grid-rows-[auto_1fr] md:items-start" : ""}`}>
         <PreviewReveal
           key={retry}
           kind="figure"
@@ -119,15 +121,19 @@ export default function FigureExperience({ photo, subject, pack, phase, products
           }}
           onError={() => setFailed(true)}
         />
-        <div className={`min-w-0 ${complete ? "max-md:flex max-md:flex-col max-md:self-stretch" : ""}`}>
-          <div className="inline-flex items-center gap-[7px] self-center text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase"><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
+        <div className={`min-w-0 ${titleAbove ? "md:contents" : ""} ${complete ? "max-md:flex max-md:flex-col max-md:self-stretch" : ""}`}>
+          <div className={titleAbove ? "contents md:order-first md:col-span-full md:flex md:flex-col-reverse md:items-start md:gap-[9px]" : "contents"}>
+          <div className={`inline-flex items-center gap-[7px] self-center text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase ${titleAbove ? "md:h-[21px] md:self-start" : ""}`}><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
           <h1 ref={title} tabIndex={-1} aria-live="polite"
-            className={`mt-1 mb-[5px] font-display text-[clamp(23px,6.6vw,32px)]/[1.1] tracking-[-.02em] outline-none ${complete
+            className={`mt-1 mb-[5px] font-display text-[clamp(23px,6.6vw,32px)]/[1.1] tracking-[-.02em] outline-none ${titleAbove
+              ? "md:my-0 md:text-[42px]/[1.14] md:tracking-[-.035em]" : complete
               ? "md:my-2.5 md:text-[clamp(28px,3.6vw,38px)]/[1.1]" : "md:mt-[18px] md:mb-3.5 md:text-[clamp(36px,4vw,50px)]/[1.1]"}`}>
             {failed ? "Preview unavailable" : phase === "who" ? "One quick question" : (
               <>{ready ? "Meet" : "Making"} your <span className="text-toy-red">mini.</span></>
             )}
           </h1>
+          </div>
+          <div className={titleAbove ? "contents md:block md:min-w-0" : "contents"}>
           {failed ? (
             <>
               <p role="alert" className={`text-[14px]/[1.55] font-[550] text-balance md:text-base/[1.55] ${note}`}>Your figure is saved. Reload the preview without using another try.</p>
@@ -193,6 +199,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
               </div>
             </>
           )}
+          </div>
         </div>
       </div>
     </section>
