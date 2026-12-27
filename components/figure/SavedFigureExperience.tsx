@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import DifferentPackLink from "@/components/DifferentPackLink";
 import { getPreset } from "@/lib/presets";
 import type { figureProducts } from "@/lib/pricing";
@@ -12,6 +13,7 @@ type Props = { packId: string; initial: FigureResult; products: typeof figurePro
 
 /** Reopen the same product chooser without the upload step or a second reveal. */
 export default function SavedFigureExperience({ packId, initial, products }: Props) {
+  const router = useRouter();
   const [result, setResult] = useState(initial);
   const pack = getPreset(packId)!;
   return (
@@ -21,7 +23,11 @@ export default function SavedFigureExperience({ packId, initial, products }: Pro
         products={products}
         phase="ready"
         result={result}
-        onUpdate={setResult}
+        onUpdate={(update) => {
+          setResult(update);
+          // Forget the browser's copy of this page, so reopening it shows the new name.
+          router.refresh();
+        }}
       />
       <DifferentPackLink packId={packId} />
     </div>

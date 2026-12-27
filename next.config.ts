@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     "/api/generate": ["./lib/fonts/**/*"],
   },
   partialPrefetching: true,
+  // Reopening a design within 5 minutes uses the copy in the visitor's browser: instant, and no database call.
+  // Saving a new name clears it (SavedFigureExperience), and coming back from Stripe loads the page fresh.
+  experimental: { staleTimes: { dynamic: 300 } },
   // The old addresses from when the site was split into pets and humans.
   async redirects() {
     return [
