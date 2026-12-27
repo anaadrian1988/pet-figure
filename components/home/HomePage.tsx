@@ -143,7 +143,7 @@ export default function HomePage() {
 
       {/* Home FAQ section on regular cream background */}
       <section id="faq" className="scroll-mt-12 section-line">
-        <div className="mx-auto max-w-3xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
+        <div className="mx-auto max-w-5xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
           <div className="text-center">
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Got questions?</h2>
             <p className="mx-auto mt-2 max-w-md text-sm font-medium text-ink/75 sm:text-base">
@@ -152,7 +152,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 sm:mt-10">
-            <Faq items={HOME_FAQ} />
+            <Faq items={HOME_FAQ} columns />
           </div>
         </div>
       </section>
