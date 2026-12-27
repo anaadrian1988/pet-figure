@@ -1,0 +1,15 @@
+.motion-review > p { margin: 6px 0 16px; font-size: 14px; }
+.motion-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.motion-controls button {
+  background: white;
+  padding: 0 16px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px;
+}
+.motion-controls button:first-child { background: var(--create-yellow); }
+.motion-controls button:hover { box-shadow: inset 0 0 0 2px var(--toy-yellow); }
+@media (max-width: 500px) {
+  .motion-controls { display: grid; grid-template-columns: repeat(2, 1fr); }
+}

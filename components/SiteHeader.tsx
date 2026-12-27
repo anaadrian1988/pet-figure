@@ -16,6 +16,57 @@ const HELP_LINKS = [
   { label: "Support", href: "/contact", Icon: Headphones },
 ];
 
+// Only an explicit link from another page should animate the destination.
+let pendingHomeSection = "";
+
+const ENTRANCE_MS = 350;
+
+/**
+ * A 10px rise that slows down, moving in whole screen pixels. In between pixels, browsers draw some titles
+ * slightly off and they visibly shift into place when the movement ends.
+ */
+function riseKeyframes(): Keyframe[] {
+  const steps = Math.round(10 * devicePixelRatio);
+  const frames: Keyframe[] = [];
+  for (let left = steps; left >= 0; left--) {
+    const offset = left === steps ? 0 : 1 - ((left + 0.5) / steps) ** 0.7;
+    frames.push({ offset, transform: `translateY(${left / devicePixelRatio}px)`, easing: "step-end" });
+  }
+  return [...frames, { offset: 1, transform: "translateY(0)" }];
+}
+
+function useSectionEntrance(home: boolean) {
+  useLayoutEffect(() => {
+    if (!home || !pendingHomeSection) return;
+    // Let Next position the anchor before applying the small visual offset.
+    const frame = requestAnimationFrame(() => {
+      const id = pendingHomeSection;
+      pendingHomeSection = "";
+      if (location.hash !== `#${id}` || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const section = document.getElementById(id);
+      section?.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: ENTRANCE_MS, easing: "cubic-bezier(.25, .6, .35, 1)" });
+      section?.animate(riseKeyframes(), { duration: ENTRANCE_MS });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [home]);
+}
+
+export function SiteLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+  return (
+    <Link href={href} className={className} onNavigate={(event) => {
+      pendingHomeSection = location.pathname !== "/" && href.startsWith("/#") ? href.slice(2) : "";
+      // Next skips the scroll when the URL is already on the requested fragment.
+      if (!location.hash || location.pathname + location.search + location.hash !== href) return;
+      const section = document.getElementById(location.hash.slice(1));
+      if (!section) return;
+      event.preventDefault();
+      section.scrollIntoView();
+    }}>
+      {children}
+    </Link>
+  );
+}
+
 /** Little retro toy-box mark next to the Unboxd wordmark. */
 export function BrandMark() {
   return (
@@ -198,22 +249,22 @@ function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boo
               loading="eager" decoding="sync" />
           );
           return (
-            <Link key={product.id} href={productHref(product)}>
+            <SiteLink key={product.id} href={productHref(product)}>
               <span className={`nav-art ${product.tint}`}>
                 {product.id === "action-figure" ? (
                   <span className="collector-biscuit" aria-hidden>{art}</span>
                 ) : art}
               </span>
               {product.label}
-            </Link>
+            </SiteLink>
           );
         })}
       </div>
       <div className="nav-help">
         {HELP_LINKS.map(({ href, label, Icon }) => (
-          <Link key={href} href={href}>
+          <SiteLink key={href} href={href}>
             <Icon size={19} aria-hidden /> {label}
-          </Link>
+          </SiteLink>
         ))}
       </div>
     </div>
@@ -233,6 +284,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
 }) {
   const [open, setOpen] = useState(initiallyOpen);
   const { bar, away, atTop, pastGifts } = useBarPosition(!!onCreateGift);
+  useSectionEntrance(!!onCreateGift);
   const giftAction = onCreateGift && { visible: pastGifts, open: onCreateGift };
   const toggle = useRef<HTMLButtonElement>(null);
   const toggleEvents = useMenuToggle(() => setOpen((value) => !value));
@@ -274,8 +326,8 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
           </Link>
           <nav aria-label="Main" className="site-nav">
             <div className="nav-desktop">
-              <Link className="nav-gifts-link" href="/#products">Gifts</Link>
-              <Link className="nav-gifts-link" href="/#pricing">Pricing</Link>
+              <SiteLink className="nav-gifts-link" href="/#products">Gifts</SiteLink>
+              <SiteLink className="nav-gifts-link" href="/#pricing">Pricing</SiteLink>
               <AccountLinks {...counts} giftAction={giftAction} />
             </div>
             <div className="nav-anchor">

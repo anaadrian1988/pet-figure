@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import CatBubble from "@/components/CatBubble";
-import { BrandMark } from "@/components/SiteHeader";
+import { BrandMark, SiteLink } from "@/components/SiteHeader";
 import { LEGAL } from "@/lib/legal";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import "./SiteFooter.css";
@@ -145,9 +145,9 @@ export default function SiteFooter() {
                 <ul className="mt-3 space-y-2 text-sm font-medium text-ink/65">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="transition-colors duration-200 hover:text-ink">
+                      <SiteLink href={l.href} className="transition-colors duration-200 hover:text-ink">
                         {l.label}
-                      </Link>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
