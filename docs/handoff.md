@@ -5,6 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Country window
+
+- **Only the list scrolls (`CountryButton.tsx`), with a thin bar inside the window,** the same pattern at every size. The owner turned down showing all countries at once: it has to work on phones and while searching.
+- A part that scrolls on its own inside a window needs `data-scrolls`, otherwise `useHoldPage` blocks it.
+- **Phone keyboard:** the list gets extra room at its end while the keyboard is open (`--covered`), so the last match can be reached.
+- iPhone simulator: with the keyboard open, start a swipe well above Safari's small address pill, or Safari takes the swipe and the list looks stuck.
+
 ## 2026-12-27 · Claude · Questions and Create buttons
 
 - **Questions (`Faq.tsx`), the owner's choice after comparing many layouts:** always closed, with plain black arrows (no coloured circles). The homepage shows two columns of white boxes from tablets up, read down the left one first, with an envelope box to Support in the last place ("Got a different question? We're happy to help"; white and a sliding arrow on hover). Every box has a very thin line around it, and an open question stays black; red is only for hover. Phones keep one white card with thin lines, with the envelope as its last row. The action figure page keeps the card without the envelope. The cream background and the yellow footer stay. Opening one doesn't close the others.
