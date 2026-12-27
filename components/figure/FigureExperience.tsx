@@ -71,7 +71,6 @@ type Props = {
   subject?: Subject;
   pack: AccessoryPack;
   phase: Phase;
-  initialFormat?: FigureFormat;
   products: typeof figureProducts;
   result: FigureResult | null;
   onReady?: () => void;
@@ -79,13 +78,13 @@ type Props = {
   children?: ReactNode;
 };
 
-export default function FigureExperience({ photo, subject, pack, phase, products, initialFormat, result, onReady, onUpdate, children }: Props) {
+export default function FigureExperience({ photo, subject, pack, phase, products, result, onReady, onUpdate, children }: Props) {
   const [number, , , Badge] = boxes[pack.id];
   const [dirty, setDirty] = useState(false);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
   const [picked, setPicked] = useState<FigureFormat>();
-  const format = picked ?? initialFormat ?? FIGURE_FORMATS[0];
+  const format = picked ?? FIGURE_FORMATS[0];
   const product = products[format];
   const step = (direction: number) => {
     const index = FIGURE_FORMATS.indexOf(format);

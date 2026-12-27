@@ -1,5 +1,4 @@
 @layer components {
-  /* The format control and the picture always occupy the same space. */
   .showcase {
     /* A little lower on short phones, so "Add your photo" stays above the button at the bottom. */
     --stage-height: clamp(140px, min(55vw, 100svh - 460px), 290px);

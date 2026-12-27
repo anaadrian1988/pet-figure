@@ -16,7 +16,6 @@ import { boxes } from "./CollectorCard";
 import FigureExperience, { type FigureResult, type Phase } from "./FigureExperience";
 import PackAlternatives from "./PackAlternatives";
 import PackPicker from "./PackPicker";
-import { FIGURE_FORMATS } from "@/lib/shop";
 import PackShowcase from "./PackShowcase";
 import "./PackPage.css";
 
@@ -35,8 +34,6 @@ type Props = { packId: string; examples: PackExamples; products: typeof figurePr
 /** A new file starts its preview immediately. Browsing examples never spends a try. */
 export default function PackPage({ packId, examples, products }: Props) {
   const [id, setId] = useState(packId);
-  const [formatIndex, setFormatIndex] = useState(0);
-  const format = FIGURE_FORMATS[formatIndex];
   const pack = getPreset(id)!;
   const [number, colour, description] = boxes[id];
   const [photo, setPhoto] = useState(getKeptPhoto);
@@ -183,7 +180,6 @@ export default function PackPage({ packId, examples, products }: Props) {
             pack={pack}
             phase={phase}
             products={products}
-            initialFormat={format}
             result={result}
             onReady={() => setStage("ready")}
             onUpdate={setResult}
@@ -204,7 +200,7 @@ export default function PackPage({ packId, examples, products }: Props) {
           </FigureExperience>
         ) : (
           <div className="mt-1.5 grid items-center gap-[18px] max-md:pb-16 md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
-            <PackShowcase key={id} pack={pack} example={examples[id]} index={formatIndex} onChange={setFormatIndex} />
+            <PackShowcase key={id} pack={pack} example={examples[id]} />
 
             <div className="min-w-0 text-center">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[.09em] text-(--back) uppercase md:rounded-[10px] md:bg-(--tint) md:px-3 md:py-[7px] md:text-[12px] md:text-ink">
