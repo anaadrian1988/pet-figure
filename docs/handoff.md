@@ -5,6 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Pages fade in when opened from a link
+
+- One rule for the whole site (`PageFade` in the root layout): a link to another page fades its content in over 300ms, the same fade as the homepage sections (`lib/fadeIn.ts`). The top bar stays still, back and forward are instant, and reduced motion gets no fade.
+- The homepage keeps its own entrance, and pop-ups keep theirs. Please don't add separate page animations on top.
+- It fades whatever comes after the header, so new pages need `SiteHeader` before their content.
+- It only follows clicked links. A page opened by code (`router.push`) won't fade.
+
 ## 2026-12-27 · Claude · Opening a design, and the loading pattern
 
 - Continue on My designs no longer shows white boxes. The design arrives in about 200ms, but React holds any placeholder for at least 300ms, so `/result/[id]` now waits for the design (`instant = false`, no Suspense).
