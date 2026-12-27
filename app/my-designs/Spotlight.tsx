@@ -8,6 +8,7 @@ import {
   ListFilter, Maximize2, MonitorSmartphone, Package, Plus, Trash2, X,
 } from "lucide-react";
 import type { FigureSummary } from "@/app/api/figures/route";
+import LinkProgress from "@/components/LinkProgress";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import type { Sample } from "./_samples/collection";
 import { useFigureSummaries } from "./useFigureSummaries";
@@ -177,7 +178,7 @@ function Featured({ design, step, openPicker }: { design: Design; step: (directi
           </button>
         ) : (
           <Link className="designs-action" href={`/result/${design.id}`} prefetch={false}>
-            Continue <ArrowRight size={18} aria-hidden />
+            Continue <LinkProgress><ArrowRight size={18} aria-hidden /></LinkProgress>
           </Link>
         )}
       </div>

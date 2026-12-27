@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
@@ -19,6 +18,10 @@ import DifferentPackLink from "@/components/DifferentPackLink";
 import { markPaidFromSession, stripe } from "@/lib/stripe";
 import { figureName } from "@/lib/presets";
 import BoxNameEditor from "./BoxNameEditor";
+
+// Wait for the design instead of showing empty boxes first. It arrives in about 200ms, but React keeps a
+// placeholder on screen for at least 300ms. Links here show LinkProgress if it takes longer.
+export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -48,9 +51,7 @@ export default function ResultPage(props: PageProps<"/result/[id]">) {
   return (
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader />
-      <Suspense fallback={<ResultSkeleton />}>
-        <Result {...props} />
-      </Suspense>
+      <Result {...props} />
     </main>
   );
 }
@@ -206,14 +207,5 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
       </div>
     </section>
     </>
-  );
-}
-
-function ResultSkeleton() {
-  return (
-    <section className="mx-auto grid max-w-5xl gap-8 px-4 pb-16 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
-      <div className="mx-auto aspect-[896/1152] w-full max-w-md animate-pulse rounded-3xl border-[0.5px] border-ink/20 bg-white md:h-[min(calc(100svh-8rem),40rem)] md:w-auto" />
-      <div className="h-80 animate-pulse rounded-3xl border-[0.5px] border-ink/20 bg-white md:max-w-md" />
-    </section>
   );
 }
