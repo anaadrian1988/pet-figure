@@ -4,7 +4,6 @@ import { ArrowLeft, ImagePlus, Sparkles, Sun, Upload } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { cropToFile, DEFAULT_FRAMING } from "@/components/PhotoFramer";
 import { forgetKeptPhoto, getKeptPhoto, keepPhoto, matchPhotoToFigure, type KeptPhoto } from "@/lib/keptPhoto";
@@ -258,7 +257,11 @@ export default function PackPage({ packId, examples, products }: Props) {
                 ) : (
                   <p><Sun size={17} aria-hidden /> One pet or person, face in focus, good light.</p>
                 )}
-                <p>No sign-up</p>
+                {/* This page has no footer, and visitors hand over a photo here, so Privacy sits with the photo tips. */}
+                <p>
+                  No sign-up <span className="mx-[3px]">·</span>
+                  <Link href="/privacy" className="-my-2 py-2 underline decoration-[#14141445] underline-offset-4 hover:decoration-current">Privacy</Link>
+                </p>
               </div>
             </div>
           </div>
@@ -271,7 +274,6 @@ export default function PackPage({ packId, examples, products }: Props) {
           </>
         )}
       </div>
-      {!phase && <SiteFooter />}
     </main>
   );
 }
