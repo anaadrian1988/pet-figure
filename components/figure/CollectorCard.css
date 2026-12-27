@@ -242,7 +242,10 @@
   }
 
   @media (max-width: 767px) {
+    /* The picture gives up height on short phones, so the row of packs shows on the first screen. */
+    .pack-spotlight { --stage-height: clamp(150px, 100svh - 480px, clamp(225px, 65vw, 320px)); }
     .pack-picker .pack-strip {
+      margin-top: 10px;
       --visible-cards: 3;
       --peek: 29px;
       margin-inline: -16px;
