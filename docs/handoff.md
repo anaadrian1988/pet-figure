@@ -5,6 +5,70 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Picked up from Astra
+
+- Astra is out of usage, so Claude continues in `pet-figure-astra`. Checked the 500ms section entrance from Refunds (868px and 375px), same-page and repeat links, types, lint on `app`, `components` and `lib`, and the production build. All fine.
+- Nothing is committed. The homepage pricing still shows $00 placeholders, so ask before it goes live.
+- Final choice for the section entrance from other pages: 350ms (the owner found 500ms too slow with the rise). Keep the 10px rise. It now moves in whole screen pixels (`riseKeyframes` in `components/SiteHeader.tsx`), because the smooth version made the "Gift pricing" and "Portrait" titles shift when it ended. Do not swap it for a fade or a plain transform.
+- On the homepage, scrolling (wheel, touch or keys) now stops the glide to a section, because Chrome and Safari otherwise ignore the visitor until it ends (`useInterruptibleGlide` in `components/SiteHeader.tsx`). The owner approved this.
+- The red "Create a gift" button on the homepage now uses `SiteLink`. As a plain `<a>` it changed the address without the router knowing, so the section link clicked before it stopped working. Use `SiteLink` for every link to a homepage section.
+
+## 2026-12-27 · Astra · 500ms preview
+
+- The owner is trying 500ms for cross-page entrances to homepage sections. Kept the easing from the 350ms version.
+
+## 2026-12-27 · Astra · Section entrance timing
+
+- Slowed the entrance from other pages to homepage sections from 230ms to 350ms with gentler easing. Same-page scrolling and reduced motion are unchanged.
+
+## 2026-12-27 · Astra · Footer and section links
+
+- The owner wants the original SVG looping wherever the footer appears. Keep the existing reduced-motion fallback and speech bubble. No timers, replay controls or per-page still overrides.
+- Cross-page links to homepage sections now fade and rise for 230ms. Same-page links keep smooth scrolling. Policy and contact pages use an 88px minimum footer gap, with extra space below 360px for the bubble. Local desktop and phone preview at `/navigation-preview/motion`. No deployment.
+
+## 2026-12-27 · Astra · Navigation and footer review
+
+- Review only. Gallery and upload request the still cat. Home and legal pages animate unless reduced motion is enabled. Next scrolls smoothly for same-page anchors and jumps directly across routes. Tested Chrome desktop and simulated phone layouts.
+- Tried 88px after the policy text in browser-only mockups, with more room below 360px for the cat bubble. No UI changes. Await the owner's choice.
+
+## 2026-12-27 · Astra · Homepage price labels
+
+- Removed “From” from homepage pricing and its preview. Section 5 of `docs/unboxd-plan.md` records when to use “From” during product selection and when to show the final configured price. Checkout is unchanged.
+
+## 2026-12-27 · Astra · Portrait pricing
+
+- Removed the left “Product” heading. Keep only “From” above the amount column.
+
+## 2026-12-27 · Astra · Portrait pricing columns
+
+- Moved “From” to a single column heading beside “Product” on Portrait. No explainer sentence or per-row labels. Apparel is a list item here. Leave specific garment choices for the product picker. Verified all three tabs in Chrome at 320, 390 and 1280px. Local only.
+
+## 2026-12-27 · Astra · Starting price style approved
+
+- Applied option A to Wall print and Apparel. “From” uses the price typeface at a smaller size with a gap before the amount. Verified alignment at 320, 390 and 1280px in Chrome. Local only.
+
+## 2026-12-27 · Astra · Starting price review
+
+- The owner disliked the inline “From” treatment. Compared A (spaced, matching type) and B ($00+) in desktop and phone screenshots. Homepage unchanged pending a choice.
+
+## 2026-12-27 · Astra · Portrait price labels
+
+- The owner chose one Apparel row for T-shirts and hoodies. Show “From $00” only for Apparel and Wall print in Portrait pricing. Keep checkout unchanged. Review competitors and supplier options before designing the 1, 2, 4 and 6 print choices.
+
+## 2026-12-27 · Astra · Homepage pricing and raised gift picker
+
+- The owner chose A above “Got questions?” with Portrait first and manual switching only. Keep $00 placeholders until providers are connected. Defer “From” until variant pricing is known. Checkout is unchanged. See [pricing artwork](pricing-artwork.md).
+- Pricing links in the header, menu and footer work on repeat visits to the same anchor. The shared picker lifts by 54px at 900px height, keeps the desktop scrollbar and stays a bottom sheet on phones. Tested locally at 360–1280px in Chrome. No deployment.
+
+## 2026-12-27 · Astra · Pricing and gift popup review
+
+- Added development-only `/pricing-preview` with two interactive pricing templates and `?view=popup` to compare centred and raised desktop dialogs. All $00 amounts are placeholders pending provider quotes. No storefront, checkout or price changes. Wait for the owner's choice.
+- The owner confirmed iPhone tapping can stay as it is. Keep the drawer. The gift picker still shows a 15px bright gutter with desktop scrollbars. A browser-only test kept the scrollbar and blocked background wheel input, allowing inner scroll only on the dialog body. No popup fix deployed.
+
+## 2026-12-27 · Astra
+
+Started the local Next.js server on port 3001. The homepage and `/action-figure` both returned HTTP 200. No app changes. Keep the phone drawer and menu behavior described below.
+
 ## 2026-12-22 · Claude
 
 **Phone menu is a drawer on the right** (`components/SiteHeader.css`, under 640px)
