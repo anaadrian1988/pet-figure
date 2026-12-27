@@ -233,9 +233,11 @@ export default function PackPage({ packId, examples, products }: Props) {
                 </div>
               </div>
 
+              {/* Spare height on phones: a little above the upload box, the rest under the privacy line. */}
+              <div aria-hidden className="max-h-3 flex-1 md:hidden" />
               <div
                 ref={panel}
-                className="flex flex-col justify-center rounded-[20px] max-md:my-auto border-2 border-dashed border-(--back) bg-[color-mix(in_srgb,var(--tint)_45%,white)] text-center text-[12px] text-[#494640] md:font-[550] hover:bg-[color-mix(in_srgb,var(--tint)_30%,white)] data-[dragging=true]:border-solid data-[dragging=true]:bg-(--tint) md:min-h-[152px] md:text-[14px]"
+                className="flex flex-col justify-center rounded-[20px] border-2 border-dashed border-(--back) bg-[color-mix(in_srgb,var(--tint)_45%,white)] text-center text-[12px] text-[#494640] md:font-[550] hover:bg-[color-mix(in_srgb,var(--tint)_30%,white)] data-[dragging=true]:border-solid data-[dragging=true]:bg-(--tint) md:min-h-[152px] md:text-[14px]"
                 data-dragging={dragging}
                 onDragOver={(event) => {
                   event.preventDefault();
