@@ -5,6 +5,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Canada
+
+- **Canada can be chosen for stickers and cards**, as its own zone in `lib/countries.ts` and `lib/pricing.ts`. Its fees are examples like the others, with Prodigi as the maker. Not confirmed yet: that Prodigi makes stickers and cards in Canada (see "Check first" in `docs/unboxd-plan.md`).
+
 ## 2026-12-27 · Claude · Country window
 
 - **Only the list scrolls (`CountryButton.tsx`), with a thin bar inside the window,** the same pattern at every size. The owner turned down showing all countries at once: it has to work on phones and while searching.
