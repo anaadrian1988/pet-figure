@@ -5,6 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Menu after a reload
+
+- The owner saw the menu stutter on the live site, mostly after a reload. Two likely causes were fixed; the stutter itself was never caught in a recording, so ask the owner before calling it solved.
+  - A click made before React had loaded was lost. `components/EarlyMenu.tsx` is a small inline script that opens the menu until `HeaderView` takes over (`data-ready` on the button). If you change the menu's `data-open`, `aria-expanded` or labels, change them there too.
+  - The full-screen blur behind the menu is gone, on every screen size. It doubled the drawing cost of each frame. The dim is `#25190935` everywhere. Please don't bring the blur back.
+- If it still stutters, look at the homepage's `hero-rise` entrance next: it runs for about 1.3 seconds after a load, behind the menu.
+
 ## 2026-12-27 · Claude · Menu accessibility
 
 - Checked the header and menu against WCAG 2.2 AA with axe and by keyboard, in Chrome. Two fixes:
