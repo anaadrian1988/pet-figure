@@ -140,7 +140,6 @@ export default function FigureExperience({ photo, subject, pack, phase, products
             <>
               <ProductPicker
                 products={products}
-                src={result.previewUrl}
                 selected={format}
                 onChoose={setPicked}
               />

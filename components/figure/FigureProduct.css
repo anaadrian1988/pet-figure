@@ -77,8 +77,4 @@
   .product-square .sample-card { font-size: min(4.5cqh, 5.4cqw); }
   .mock-digital { height: min(90%, 115cqw); aspect-ratio: 896 / 1152; }
   .mock-digital img { box-shadow: 0 2cqh 5cqh #34214f38; }
-
-  /* The three small pictures to choose from */
-  .product-strip { --stage-height: clamp(58px, 16vw, 72px); }
-  .product-strip :is(.sample-notebook, .sample-card) { box-shadow: 0 2px 4px #3824372e; }
 }
