@@ -46,3 +46,11 @@ export function refreshCart(checked: readonly string[], designs: ReadonlyMap<str
   if (JSON.stringify(after) !== JSON.stringify(before)) store.write(after);
   return before.length - after.length;
 }
+
+/** Empty the cart after it was paid for. Each order does this once. */
+const lastOrder = browserStore<string>("unboxd:last-order:v1", "", (stored) => (typeof stored === "string" ? stored : ""));
+export function clearOrderedCart(sessionId: string) {
+  if (lastOrder.read() === sessionId) return;
+  lastOrder.write(sessionId);
+  store.write(EMPTY);
+}

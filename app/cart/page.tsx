@@ -4,7 +4,10 @@ import { connection } from "next/server";
 import SiteHeader from "@/components/SiteHeader";
 import { figureProducts } from "@/lib/pricing";
 import { visitorCountry } from "@/lib/region";
+import { confirmOrder, type PlacedOrder } from "@/lib/orders";
+import { stripe } from "@/lib/stripe";
 import Cart from "./Cart";
+import OrderPlaced from "./OrderPlaced";
 
 export const metadata: Metadata = {
   title: "Your cart · Unboxd",
@@ -24,9 +27,20 @@ export default function CartPage(props: PageProps<"/cart">) {
 }
 
 async function CartWithCountry({ searchParams }: PageProps<"/cart">) {
-  // Only on a real visit: the delivery dates count from today.
+  // Only on a real visit: a paid order is confirmed here, and the delivery dates count from today.
   await connection();
-  const [requestHeaders, { country }] = await Promise.all([headers(), searchParams]);
+  const [requestHeaders, { country, checkout, session_id: sessionId }] = await Promise.all([headers(), searchParams]);
+
+  // Back from Stripe: confirm the payment directly, so the page doesn't wait on the webhook.
+  if (checkout === "success" && typeof sessionId === "string" && sessionId.startsWith("cs_")) {
+    let order: PlacedOrder | null = null;
+    try {
+      order = await confirmOrder(await stripe().checkout.sessions.retrieve(sessionId));
+    } catch (err) {
+      console.error("[cart] could not confirm the order", err);
+    }
+    return <OrderPlaced order={order} sessionId={sessionId} />;
+  }
 
   return (
     <Cart

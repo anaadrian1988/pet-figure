@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import type { PlacedOrder } from "@/lib/orders";
 import { HD_BUCKET, supabaseAdmin } from "@/lib/supabase";
 
 function esc(s: string): string {
@@ -114,5 +115,55 @@ You can download it again from that page any time, on any device.${withdrawalNot
     if (error) console.error("[email] Resend error", error);
   } catch (err) {
     console.error("[email] failed to send unlock email", err);
+  }
+}
+
+/** Confirms a cart order: what was bought, which parcel it comes in, and a link to each free download. Never throws. */
+export async function sendOrderEmail({ to, orderId, order }: { to: string; orderId: string; order: PlacedOrder }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (!apiKey || !from) {
+    console.info("[email] RESEND_API_KEY or EMAIL_FROM not set; skipping order email");
+    return;
+  }
+  const site = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  const designs = [...new Map(order.lines.map((line) => [line.id, line.name])).entries()];
+  const several = order.parcels.length > 1;
+  const parcels = order.parcels.map(({ names, dates }, i) => `${several ? `Parcel ${i + 1}, ${names.join(" and ").toLowerCase()}` : "Delivery"}: ${dates}`);
+  const heading = several ? `Your order comes in ${order.parcels.length} parcels, each sent as soon as it’s ready.` : "We’ll send your order as soon as it’s ready.";
+
+  const row = (left: string, right: string) =>
+    `<tr><td style="padding:8px 0;border-top:1px solid #e5e5e5">${left}</td><td style="padding:8px 0;border-top:1px solid #e5e5e5;text-align:right">${right}</td></tr>`;
+  const html = `<!doctype html>
+<html><body style="margin:0;background:#fffaf0;font-family:Arial,Helvetica,sans-serif;color:#141414">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1px solid #141414;border-radius:16px">
+<tr><td style="background:#e5262e;border-radius:15px 15px 0 0;padding:20px 24px;color:#ffffff;font-size:22px;font-weight:900">Thank you for your order!</td></tr>
+<tr><td style="padding:24px;font-size:15px;line-height:1.5">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px">
+${order.lines.map((line) => row(`<strong>${esc(line.name)}</strong><br>${esc(line.product)}`, `× ${line.quantity}`)).join("")}
+</table>
+<p style="margin:16px 0 4px">${heading}</p>
+<p style="margin:0 0 16px">${parcels.map(esc).join("<br>")}</p>
+<p style="margin:0 0 8px;font-weight:900">Your free digital downloads</p>
+${designs.map(([id, name]) => `<p style="margin:0 0 8px"><a href="${site}/result/${id}" style="color:#e5262e;font-weight:bold">${esc(name)}</a></p>`).join("")}
+</td></tr></table>
+<p style="font-size:12px;color:#666;margin:16px 0 0">Unboxd · You're receiving this because you placed an order.</p>
+</td></tr></table></body></html>`;
+  const text = [
+    "Thank you for your order!", "",
+    ...order.lines.map((line) => `${line.quantity} × ${line.product}, ${line.name}`), "",
+    heading, ...parcels, "",
+    "Your free digital downloads:", ...designs.map(([id, name]) => `${name}: ${site}/result/${id}`),
+  ].join("\n");
+
+  try {
+    const { error } = await new Resend(apiKey).emails.send(
+      { from, to, subject: "Your Unboxd order", html, text, ...(process.env.EMAIL_REPLY_TO ? { replyTo: process.env.EMAIL_REPLY_TO } : {}) },
+      { idempotencyKey: `order/${orderId}` },
+    );
+    if (error) console.error("[email] Resend error", error);
+  } catch (err) {
+    console.error("[email] failed to send order email", err);
   }
 }

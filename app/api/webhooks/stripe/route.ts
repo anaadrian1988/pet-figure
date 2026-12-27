@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { confirmOrder } from "@/lib/orders";
 import { markPaidFromSession, stripe } from "@/lib/stripe";
 
 export async function POST(request: Request) {
@@ -26,7 +27,8 @@ export async function POST(request: Request) {
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded": {
       try {
-        const updated = await markPaidFromSession(event.data.object);
+        const session = event.data.object;
+        const updated = session.metadata?.cart ? await confirmOrder(session) : await markPaidFromSession(session);
         if (!updated) console.info("[stripe] nothing to update for", event.data.object.id);
       } catch (err) {
         console.error("[stripe] failed to mark paid", err);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { LockKeyhole, Plus } from "lucide-react";
 import type { FigureSummary } from "@/app/api/figures/route";
@@ -15,6 +15,7 @@ import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from 
 import { figureName } from "@/lib/presets";
 import { productHref, SHOP_PRODUCTS, type FigureFormat, type ShopProduct } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
+import { startOrder } from "./actions";
 import AddDesign from "./AddDesign";
 import Parcels from "./Parcels";
 import "@/components/figure/PackPage.css";
@@ -72,6 +73,7 @@ function Row({ item, product, each }: { item: CartItem; product: Product; each: 
 export default function Cart({ products, country: guess, today }: { products: Products; country: string | null; today: string }) {
   const items = useCart();
   const country = useCountry(guess);
+  const [problem, checkout, opening] = useActionState(startOrder, null);
   const expired = useFreshDesigns(items);
   const picker = useRef<HTMLDialogElement>(null);
   const [adding, setAdding] = useState<PrintFormat>("Sticker");
@@ -148,7 +150,14 @@ export default function Cart({ products, country: guess, today }: { products: Pr
               )}
               <div className="border-t border-[#1414141f] pt-3 text-[17px] font-extrabold"><dt>{shipping ? "Total" : "Total before shipping"}</dt><dd>{formatPrice(total)}</dd></div>
             </dl>
-            <div className={buyBar}><button type="button" disabled className="photo-button">Checkout · {formatPrice(total)}</button></div>
+            <form action={checkout} className={buyBar}>
+              <input type="hidden" name="items" value={JSON.stringify((items ?? []).map(({ id, format, quantity }) => ({ id, format, quantity })))} />
+              <input type="hidden" name="country" value={country ?? ""} />
+              {problem && <p role="alert" className="mb-2 text-center text-[14px] font-bold text-[#bb1821]">{problem}</p>}
+              <button type="submit" disabled={opening} className="photo-button disabled:opacity-60">
+                {opening ? "Opening checkout…" : `Checkout · ${formatPrice(total)}`}
+              </button>
+            </form>
             <p className={`mt-3 flex items-center justify-center gap-1.5 text-center ${small}`}><LockKeyhole size={13} aria-hidden /> Secure checkout by Stripe</p>
             <p className={`text-center ${small}`}>Free digital downloads included</p>
             <PurchaseInfo quiet />
