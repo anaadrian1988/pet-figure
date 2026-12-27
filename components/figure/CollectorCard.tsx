@@ -37,7 +37,7 @@ export const boxes: Record<string, Box> = {
   firefighter: [13, "red", "A red helmet and a hose for putting out tiny fires.", Flame, Axe],
   doctor: [14, "green", "A white coat, a stethoscope and a first-aid kit.", ClipboardPlus, Stethoscope],
   detective: [15, "gold", "A trench coat, a notebook and an eye for clues.", Search, Notebook],
-  scientist: [16, "green", "Safety goggles, a microscope and a bubbling test tube.", FlaskRound, Microscope],
+  scientist: [16, "green", "Goggles, a microscope and a bubbling test tube.", FlaskRound, Microscope],
   pilot: [17, "blue", "A captain’s cap, golden wings and a propeller plane.", Plane, Cloud],
   rockstar: [18, "purple", "A leather jacket, dark shades and an electric guitar.", Guitar, Speaker],
   dj: [19, "red", "Big headphones and a tiny set of decks.", Headphones, Disc3],
