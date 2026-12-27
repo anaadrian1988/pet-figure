@@ -62,7 +62,7 @@ function Row({ item, product, each }: { item: CartItem; product: Product; each: 
   return (
     <li className="flex items-center gap-3 border-[#14141414] py-2.5 not-first:border-t">
       {/* eslint-disable-next-line @next/next/no-img-element -- the same hosted preview file as on the results page */}
-      <img src={item.previewUrl} alt="" className="h-20 w-[62px] flex-none rounded-lg bg-cream object-cover" />
+      <img src={item.previewUrl} alt="" className="h-20 w-[62px] flex-none figure-corners bg-cream object-cover" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-base font-extrabold">{item.name}</p>
         <p className={small}>{formatPrice(each)} each</p>

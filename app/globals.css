@@ -61,6 +61,11 @@
   }
 }
 
+/* The curve of the black frame drawn on every figure picture (lib/composeCard.ts). A rounder corner cuts the frame off. */
+@utility figure-corners {
+  border-radius: 3.8% / 3%;
+}
+
 /* Flat buttons get a little brighter on hover. Add it next to the background class. */
 @utility btn-tint {
   transition: background-color 180ms ease-out, transform 140ms ease-out, box-shadow 140ms ease-out;

@@ -57,7 +57,7 @@ export default function AddDesign({ dialog, open, onClose, format, one }: {
                 dialog.current?.close();
               }}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- the same hosted preview file as in My designs */}
-                <img src={figure.previewUrl} alt="" className="mb-1.5 aspect-7/9 w-full rounded-[11px] bg-cream object-cover" />
+                <img src={figure.previewUrl} alt="" className="mb-1.5 aspect-7/9 w-full figure-corners bg-cream object-cover" />
                 <span className="block truncate">{name}</span>
               </button>
             </li>

@@ -21,7 +21,7 @@ export default function OrderPlaced({ order, sessionId }: { order: PlacedOrder |
               {order.lines.map((line) => (
                 <li key={line.id + line.product} className="flex items-center gap-3 border-t border-[#14141414] py-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element -- the same hosted preview file as in the cart */}
-                  <img src={line.previewUrl} alt="" className="h-[67px] w-[52px] flex-none rounded-lg bg-cream object-cover" />
+                  <img src={line.previewUrl} alt="" className="h-[67px] w-[52px] flex-none figure-corners bg-cream object-cover" />
                   <span className="min-w-0 flex-1"><strong className="block truncate">{line.name}</strong><span className="text-[13px] text-[#54504a]">{line.product}</span></span>
                   <span className="font-bold">× {line.quantity}</span>
                 </li>
