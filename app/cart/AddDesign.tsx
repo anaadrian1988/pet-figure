@@ -31,7 +31,7 @@ export default function AddDesign({ dialog, open, onClose, format, one }: {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
-      <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-5 py-4">
+      <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-5 pt-4 pb-3">
         <h2 tabIndex={-1} id="add-design-title" className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none">
           Add a <span className="text-toy-red">{one}</span>
         </h2>
@@ -46,7 +46,8 @@ export default function AddDesign({ dialog, open, onClose, format, one }: {
           We couldn’t load your designs. <button type="button" className="font-bold underline underline-offset-4" onClick={retry}>Try again</button>
         </p>
       )}
-      <ul className="grid grid-cols-3 gap-2.5 px-4 pb-[max(20px,env(safe-area-inset-bottom))] md:grid-cols-4 md:px-5 md:pb-6">
+      {/* The space on top keeps the outline of the designs clear of the title bar. */}
+      <ul className="grid grid-cols-3 gap-2.5 px-4 pt-1 pb-[max(20px,env(safe-area-inset-bottom))] md:grid-cols-4 md:px-5 md:pb-6">
         {open && figures.map((figure) => {
           const name = figureName(figure.petName, figure.preset);
           return (
