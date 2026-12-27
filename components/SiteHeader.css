@@ -76,8 +76,7 @@
   .nav-toggle[aria-expanded="false"] svg:last-child { opacity: 0; transform: rotate(-25deg) scale(.8); }
   .nav-toggle[aria-expanded="true"] svg:first-child { opacity: 0; transform: rotate(25deg) scale(.85); }
 
-  /* A plain dim, on its own layer outside the sliding header. No blur on large screens: the browser would have
-     to redo it over the whole screen for every frame of the opening. Phones keep theirs (below). */
+  /* Keep the blur on its own layer outside the sliding header. Only fade its opacity. */
   .nav-shade {
     position: fixed;
     inset: 76px 0 0;
@@ -85,7 +84,8 @@
     visibility: hidden;
     pointer-events: none;
     opacity: 0;
-    background: #25190935;
+    background: #25190926;
+    backdrop-filter: blur(1.5px);
   }
   /* iOS Safari paints a solid strip behind its toolbar when a pinned layer touches the bottom of the screen.
      There the shade is part of the page instead, placed at the current scroll position (--page-y). */
@@ -146,6 +146,7 @@
   @media (max-width: 1023px) {
     .nav-desktop { display: contents; }
     .nav-desktop > :not(.nav-create) { display: none; }
+    .nav-shade { background: #25190935; backdrop-filter: blur(2px); }
     .nav-panel { padding: 16px 15px 11px; }
     .nav-mobile-account {
       display: grid;
@@ -173,7 +174,7 @@
     /* Wraps only when a visitor's own text spacing makes it too wide, so the menu button stays on screen. */
     .nav-create { font-size: 13px; padding: 0 12px; white-space: normal; }
     .nav-anchor { flex: none; }
-    .nav-shade { top: 72px; backdrop-filter: blur(2px); }
+    .nav-shade { top: 72px; }
     /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
     .nav-anchor { position: static; }
     .nav-toggle { position: relative; z-index: 3; }
