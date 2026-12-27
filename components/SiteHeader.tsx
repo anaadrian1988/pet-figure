@@ -335,7 +335,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
     : (atTop ? "border-b border-transparent" : "border-b border-ink/15");
 
   return (
-    <div className="h-[72px] shrink-0 sm:h-[76px]">
+    <div className="site-header h-[72px] shrink-0 sm:h-[76px]">
       <div ref={shade} className="nav-shade" data-open={open} aria-hidden onClick={close} suppressHydrationWarning />
       <div
         ref={bar}

@@ -92,8 +92,9 @@
 
 /* Retro print halftone dots */
 @utility halftone-soft {
-  background-image: radial-gradient(rgba(20, 20, 20, 0.055) 1.25px, transparent 1.35px);
-  background-size: 16px 16px;
+  /* The open menu lays a veil over the dots (SiteHeader.css). */
+  background-image: var(--halftone-veil, none), radial-gradient(rgba(20, 20, 20, 0.055) 1.25px, transparent 1.35px);
+  background-size: auto, 16px 16px;
 }
 
 /* Subtle blister-pack plastic diagonal highlight */
