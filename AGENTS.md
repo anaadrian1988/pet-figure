@@ -12,6 +12,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Two AI assistants work on this project in turns. Before anything else, read `docs/handoff.md` and run `git log --oneline -10`, then tell the owner in one or two lines what changed since your last turn. Don't undo what the notes say to keep. When you finish, add a short entry at the top of `docs/handoff.md`.
 
+## Professional development: the standard for all work
+
+The owner wants this project built the way a professional team would. Two rules apply to every change from now on, for every assistant, without being asked:
+
+1. **Separate commits:** one issue, one commit, so any change can be found, undone or restored on its own. See "Commits" below.
+2. **One styling approach:** Tailwind first, small CSS files where they help. See "Styling" below.
+
 ## Commits: one issue, one commit
 
 This applies to every assistant and to all work, without the owner having to ask.
