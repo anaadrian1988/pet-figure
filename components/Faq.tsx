@@ -8,7 +8,7 @@ const closeOnLeave = (el: HTMLDetailsElement) => () => {
 };
 
 /**
- * The question list (home page and action figure page): no boxes, a thin line under each question. The padding sits
+ * The question list (home page and action figure page): one white card, a thin line between questions. The padding sits
  * on the <summary>, so a click anywhere in a closed item opens it. The arrows are red. The question goes red on hover
  * and stays red while open, with its arrow turned up. Opening one leaves the others as they are.
  * The whole list fades up together.
@@ -16,9 +16,9 @@ const closeOnLeave = (el: HTMLDetailsElement) => () => {
 export default function Faq({ items, still = false }: { items: { q: string; a: string }[]; still?: boolean }) {
   const Wrapper = still ? "div" : Reveal;
   return (
-    <Wrapper className="[--reveal-time:600ms]">
+    <Wrapper className="rounded-[18px] bg-white [--reveal-time:600ms]">
       {items.map((f) => (
-        <details key={f.q} ref={closeOnLeave} className="group border-b border-ink/8">
+        <details key={f.q} ref={closeOnLeave} className="group border-b border-ink/8 px-5 last:border-b-0">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-5 font-bold transition-colors duration-200 group-open:pb-2 group-open:text-toy-red hover:text-toy-red motion-reduce:transition-none sm:text-[17px]">
             {f.q}
             <svg
@@ -36,7 +36,7 @@ export default function Faq({ items, still = false }: { items: { q: string; a: s
               <path d="m6 9 6 6 6-6" />
             </svg>
           </summary>
-          <p className="pr-8 pb-[22px] text-sm font-medium leading-relaxed text-ink/80 sm:text-[15px]">{f.a}</p>
+          <p className="pr-8 pb-[22px] text-sm font-medium leading-relaxed text-pretty text-ink/80 sm:text-[15px]">{f.a}</p>
         </details>
       ))}
     </Wrapper>
