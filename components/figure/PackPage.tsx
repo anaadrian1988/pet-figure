@@ -28,6 +28,22 @@ const photoLabel =
   "cursor-pointer has-focus-visible:rounded-[14px] has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-toy-blue";
 const errorText = "text-[13px] font-bold text-[#b8141b]";
 
+/** The page title is the name and the short text on the box. Where that only repeats the name or is too long for one line, the title is here. */
+const titles: Record<string, string> = {
+  superhero: "Saving the Day",
+  "dragon-tamer": "Ready to Fly",
+  chef: "Boss of the Kitchen",
+  reindeer: "Leading the Sleigh",
+  "let-it-snow": "Cocoa Weather",
+  "cake-boss": "First Slice",
+  cupid: "Straight to the Heart",
+  "welcome-home": "Key in Hand",
+  "best-mum": "Tea and Tulips",
+  "best-dad": "Grill Master",
+  "sealed-with-a-lick": "With a Kiss",
+  grandparent: "Extra Cosy",
+};
+
 type Stage = "upload" | "kept" | Phase;
 type Props = { packId: string; examples: PackExamples; products: typeof figureProducts };
 
@@ -203,13 +219,18 @@ export default function PackPage({ packId, examples, products }: Props) {
             <PackShowcase key={id} pack={pack} example={examples[id]} />
 
             <div className="min-w-0 text-center">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[.09em] text-(--back) uppercase md:rounded-[10px] md:bg-(--tint) md:px-3 md:py-[7px] md:text-[12px] md:text-ink">
-                <Sparkles size={16} aria-hidden /> Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}
+              <div>
+                <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[.09em] text-(--back) uppercase md:mt-0 md:rounded-[10px] md:bg-(--tint) md:px-3 md:py-[7px] md:text-[12px] md:text-ink">
+                  <Sparkles size={16} aria-hidden /> Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}
+                </div>
+                {/* On web the title starts where the description starts, and the pair is centred. */}
+                <div className="md:mx-auto md:w-fit md:text-left">
+                  <h1 className="mt-3.5 font-display text-[clamp(12px,3.8vw,17px)]/[1.2] whitespace-nowrap uppercase md:mt-3 md:text-[clamp(16px,2vw,25px)]/[1.2]">
+                    <span className="text-toy-red">{pack.label}:</span> {titles[id] ?? pack.tagline}
+                  </h1>
+                  <p className="mt-1.5 mb-3 text-[14px]/[1.4] text-pretty text-[#494640] md:font-[550] md:mt-2.5 md:mb-[22px] md:text-base/[1.45]">{description}</p>
+                </div>
               </div>
-              <h1 className="mt-1.5 font-display text-[clamp(21px,6vw,30px)]/[1.16] text-balance md:mt-3 md:text-[clamp(25px,3.15vw,35px)]/[1.16]">
-                <span className="whitespace-nowrap text-toy-red">{pack.label}</span> action figure
-              </h1>
-              <p className="mx-auto mt-2 mb-4 max-w-[38ch] text-[14px]/[1.45] font-[550] text-balance text-[#494640] md:mt-3.5 md:mb-[22px] md:text-base/[1.45]">{description}</p>
 
               <div
                 ref={panel}
