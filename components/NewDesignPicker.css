@@ -8,10 +8,13 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
   font-weight: 500;
   position: fixed;
   inset: 0;
+  /* Auto margins split the extra bottom inset evenly. Leave short windows centred. */
+  --lift-inset: clamp(0px, min(12dvh, 100dvh - 640px), 112px);
+  bottom: var(--lift-inset);
   margin: auto;
   width: 848px;
   max-width: calc(100vw - 28px);
-  max-height: calc(100dvh - 30px);
+  max-height: calc(100dvh - var(--lift-inset) - 30px);
   padding: 0;
   border: 0;
   border-radius: 29px;
