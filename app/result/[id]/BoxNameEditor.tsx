@@ -29,6 +29,8 @@ export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAct
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!changed || busy) return;
+    // On phones, close the keyboard so the new box and the Download button are in view, also after Return.
+    if (window.matchMedia("(max-width: 767px)").matches) (document.activeElement as HTMLElement | null)?.blur();
     setSaving(true);
     setError(null);
     try {
