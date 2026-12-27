@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Continue keeps the picture in place (web)
+
+- **On web the results page has the same shape as My designs**: title at the top, picture and columns below it in exactly the same place and size, so the picture doesn't jump after Continue. The numbers in `SavedFigureExperience` (`--picture`, `--gap`, `--picture-height`, `30px`) copy `designs.css`: change them together.
+- `titleAbove` on `FigureExperience` is only for that page. The page right after making a figure keeps its title beside the picture, and phones are unchanged.
+
 ## 2026-12-27 · Claude · Pick page on phones
 
 - **The whole row of packs shows on the first phone screen** of `/action-figure`. The owner tried hiding it behind a "View all" link and chose to keep it visible: fewer clicks. The arrows on the big picture stay too.
