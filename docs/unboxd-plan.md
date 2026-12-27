@@ -93,7 +93,7 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 
 ## 5. Prices and spending limits
 
-- **Prices set** (all in `lib/pricing.ts`, US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. Sticker and card are shown but can't be bought until the cart is built. Everything else is still to be decided.
+- **Prices set** (all in `lib/pricing.ts`, US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. The sticker stays at $3.99 because the products are sold as affordable (decided 2026-12-27). A small increase can be considered once there are sales. Sticker and card are shown but can't be bought until the cart is built. Everything else is still to be decided.
 - Free previews: a hidden limit of 10 per visitor per day, $3 of free previews per day for the whole site plus 20% of that day's sales, and a hard stop at $25 per day for all AI spending.
 - One free picture per try, shown on every product. Never a new AI picture per product before payment.
 - Video is only ever a paid extra after purchase.
@@ -132,6 +132,28 @@ Agreed on 2026-12-27, to be built together with the cart and shipping. Until the
 
 - [ ] In the live Stripe account: which of the four it can pay out to a Romanian company without converting, and the fee for the others. An older list shows leu, euro and US dollar, but not Canadian dollar.
 - [ ] Canada: Digital works there, but no maker has been checked for printed products. The rule is that an order is made in the buyer's own region.
+
+### More than one: packs and several figures
+
+Asked for on 2026-12-27, to be built with the cart. Buyers can order several of the same design and mix several designs, for example five dogs with two stickers each. The layout is agreed. The discounts are a first version, to be checked against real quotes.
+
+- **No separate pack product.** A quantity control (− 1 +) sits beside "Add to cart", and the price follows it. Digital has no quantity.
+- **Discount per product type, any mix of designs:** 3 or more stickers $2.99 each, 3 or more cards $3.99 each. Portraits: a discount from the second set, amount to be decided once the printing cost is known.
+- **Results page:** one line under the product, "3 or more: $2.99 each, mix any figures". It takes the place of the payment line, which moves to the cart for printed products.
+- **One cart, one section per product, always in the site's order:** Portraits, Storybooks, Stickers, Greeting cards. An empty section stays, as one short row with "+ Add".
+- Each section has its own discount line ("Add 1 more: $1 off each", then "You save $3.00") and its own button: "Add another sticker" opens the visitor's own designs, with "New figure" as the last choice.
+- **Portraits for several pets:** each pet's set is its own line in the cart. Offer the same theme again with another photo. Several pets together in one portrait is a separate question for the Portrait design.
+- Each design in a paid order includes its own digital download, once, whatever the quantity.
+
+**Several parcels in one order:**
+
+- Products from different makers, and large wall prints even from the same maker, arrive separately. The buyer still sees one shipping amount and pays once.
+- With more than one parcel, list what comes in each and when, under the one shipping price: "2 parcels, each sent as soon as it's ready", then "Portraits · January 8–13" and "Stickers and cards · January 6–9". Don't show the price per parcel in the cart, it reads like paying twice. Never name the makers.
+- Build that list from the makers' quotes, because it depends on the country: in the US stickers and cards come from different makers.
+- The order email repeats the list, with a tracking link per parcel. Add a FAQ answer on why an order can come in several parcels.
+- Ask each maker for a quote and add them up. After payment, send one order to each maker. If one fails, alert the owner and keep the other going.
+- Prodigi charges the highest first-item rate once and a smaller additional rate for every other item, so more small items cost little extra to ship.
+- Fewer makers means fewer parcels. Prefer Prodigi for wall prints if its quality and price hold up, so Europe is one maker for everything except pillows.
 
 ## 6. Next steps, in order
 
