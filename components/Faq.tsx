@@ -9,7 +9,7 @@ const closeOnLeave = (el: HTMLDetailsElement) => () => {
 
 /**
  * The question list (home page and action figure page): one white card, a thin line between questions. The padding sits
- * on the <summary>, so a click anywhere in a closed item opens it. The arrows are red. The question goes red on hover
+ * on the <summary>, so a click anywhere in a closed item opens it. The arrows are black. The question goes red on hover
  * and stays red while open, with its arrow turned up. Opening one leaves the others as they are.
  * The whole list fades up together.
  */
@@ -31,7 +31,7 @@ export default function Faq({ items, still = false }: { items: { q: string; a: s
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden
-              className="my-1 shrink-0 text-toy-red transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+              className="my-1 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
             >
               <path d="m6 9 6 6 6-6" />
             </svg>
