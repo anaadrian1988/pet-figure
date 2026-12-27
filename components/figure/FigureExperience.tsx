@@ -26,9 +26,9 @@ export type FigureResult = {
 export type Phase = "checking" | "who" | "preparing" | "making" | "opening" | "ready";
 
 const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
-/* Phones: the last thing in the column, held above "Try a different pack" at the bottom of the screen. */
+/* Phones: held above "Try a different pack" at the bottom of the screen. */
 const buyBar =
-  "mt-3 max-md:sticky max-md:bottom-11 max-md:z-20 max-md:order-last max-md:-mx-4 max-md:mt-auto max-md:bg-cream max-md:px-4 max-md:pt-2 " +
+  "mt-3 max-md:fixed max-md:inset-x-0 max-md:bottom-11 max-md:z-20 max-md:bg-cream max-md:px-4 max-md:pt-2 " +
   "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent md:before:hidden";
 const smallPrint = "mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
 
@@ -103,7 +103,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   }, [photo]);
 
   return (
-    <section className={`figure-experience mx-auto mt-2 w-full max-w-[1000px] ${complete ? "max-md:grid max-md:flex-1" : ""}`}>
+    <section className={`figure-experience mx-auto mt-2 w-full max-w-[1000px] ${complete ? "max-md:grid max-md:flex-1 max-md:pb-[118px]" : ""}`}>
       <div className={`grid items-center gap-3 text-center md:grid-cols-[49%_minmax(0,1fr)] md:gap-x-[6%] md:gap-y-[18px] md:text-left ${complete ? "max-md:grid-rows-[auto_1fr] md:items-start" : ""}`}>
         <PreviewReveal
           key={retry}

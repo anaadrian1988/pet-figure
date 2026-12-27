@@ -203,7 +203,7 @@ export default function PackPage({ packId, examples, products }: Props) {
             )}
           </FigureExperience>
         ) : (
-          <div className="mt-1.5 grid items-center gap-[18px] max-md:pb-5 md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
+          <div className="mt-1.5 grid items-center gap-[18px] max-md:pb-16 md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
             <PackShowcase key={id} pack={pack} example={examples[id]} index={formatIndex} onChange={setFormatIndex} />
 
             <div className="min-w-0 text-center">

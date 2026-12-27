@@ -31,7 +31,8 @@
 
   /* Keep the field being typed in, or tabbed to, clear of the buttons held at the bottom. */
   @media (max-width: 767px) {
-    html:has(.figure-page) { scroll-padding-bottom: 120px; }
+    /* No pull-to-refresh: in Safari it drags the whole page down, with the buttons held at the bottom. */
+    html:has(.figure-page) { scroll-padding-bottom: 120px; overscroll-behavior-y: none; }
   }
 
   @media (min-width: 768px) {

@@ -20,6 +20,7 @@ type Props = {
 
 /**
  * "Try a different pack", held at the bottom of the screen; longer content fades out behind it.
+ * On phones it is fixed, not sticky: Safari moves a sticky one late when its toolbar comes and goes.
  * It opens every pack in the same window as "New design" (NewDesignPicker.css): from the bottom on phones, centred on wider screens.
  */
 export default function PackPicker({ current, examples, onChoose, className = "" }: Props) {
@@ -30,7 +31,7 @@ export default function PackPicker({ current, examples, onChoose, className = ""
   useHoldPage(dialog);
 
   return (
-    <div className={`sticky bottom-0 z-10 -mx-4 mt-auto bg-cream text-center pb-[env(safe-area-inset-bottom)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent ${className}`}>
+    <div className={`bottom-0 z-10 bg-cream text-center max-md:fixed max-md:inset-x-0 md:sticky md:-mx-4 md:mt-auto pb-[env(safe-area-inset-bottom)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent ${className}`}>
       <button type="button" aria-haspopup="dialog"
         className="h-11 px-4 text-sm font-bold underline underline-offset-4 md:h-15"
         onClick={() => {
