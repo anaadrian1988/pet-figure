@@ -76,8 +76,8 @@
   .nav-toggle[aria-expanded="false"] svg:last-child { opacity: 0; transform: rotate(-25deg) scale(.8); }
   .nav-toggle[aria-expanded="true"] svg:first-child { opacity: 0; transform: rotate(25deg) scale(.85); }
 
-  /* A plain dim, on its own layer outside the sliding header. No blur: it covers the whole screen, so the
-     browser would have to redo it for every frame of the opening. */
+  /* A plain dim, on its own layer outside the sliding header. No blur on large screens: the browser would have
+     to redo it over the whole screen for every frame of the opening. Phones keep theirs (below). */
   .nav-shade {
     position: fixed;
     inset: 76px 0 0;
@@ -173,7 +173,7 @@
     /* Wraps only when a visitor's own text spacing makes it too wide, so the menu button stays on screen. */
     .nav-create { font-size: 13px; padding: 0 12px; white-space: normal; }
     .nav-anchor { flex: none; }
-    .nav-shade { top: 72px; }
+    .nav-shade { top: 72px; backdrop-filter: blur(2px); }
     /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
     .nav-anchor { position: static; }
     .nav-toggle { position: relative; z-index: 3; }
@@ -199,6 +199,7 @@
       inset: 0;
       z-index: 1;
       background: #25190935;
+      backdrop-filter: blur(2px);
       opacity: 0;
       pointer-events: none;
     }
