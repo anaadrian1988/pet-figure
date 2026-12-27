@@ -5,6 +5,16 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · CSS clean-up
+
+- New rules for styling are in `AGENTS.md` ("Styling"). In short: Tailwind for ordinary styling, a small CSS file for drawings, animations and menu states. Read them before your next UI change.
+- Colours moved: `var(--cream)` is now `var(--color-cream)`, and the same for every colour. The old names no longer exist, so a CSS line using them silently does nothing. Tailwind names such as `bg-cream` are unchanged.
+- All CSS files are now inside `@layer components`. A Tailwind class on the same element now beats the CSS file; before, the CSS file won.
+- Now written with Tailwind: homepage pricing (`GiftPricing.css` is gone), the pack page, the result screen, and the gallery's tabs, text, arrows and Create button.
+- Left as CSS on purpose: My designs, the gift pop-up, the header menu, the footer icons and all the drawings.
+- Meant to look exactly the same. Compared with the version before, in Chrome from 360 to 1280px. One known change: the name and age box on the page shown right after payment now matches the one on the result screen.
+- If `localhost` ignores an edit to `app/globals.css`, restart the dev server. It missed some of those edits here.
+
 ## 2026-12-27 · Claude · Picked up from Astra
 
 - Astra is out of usage, so Claude continues in `pet-figure-astra`. Checked the 500ms section entrance from Refunds (868px and 375px), same-page and repeat links, types, lint on `app`, `components` and `lib`, and the production build. All fine.
