@@ -7,6 +7,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-27 · Claude · CSS clean-up
 
+- The owner made two rules the standard for all future work: separate commits and this styling approach. See "Professional development" in `AGENTS.md`.
 - New rules for styling are in `AGENTS.md` ("Styling"). In short: Tailwind for ordinary styling, a small CSS file for drawings, animations and menu states. Read them before your next UI change.
 - Colours moved: `var(--cream)` is now `var(--color-cream)`, and the same for every colour. The old names no longer exist, so a CSS line using them silently does nothing. Tailwind names such as `bg-cream` are unchanged.
 - All CSS files are now inside `@layer components`. A Tailwind class on the same element now beats the CSS file; before, the CSS file won.
