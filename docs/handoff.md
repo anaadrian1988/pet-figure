@@ -9,6 +9,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **Questions (`Faq.tsx`, homepage and action figure page):** a plain list with thin lines, red arrows and no boxes, after resume.io (the owner's choice). Opening one doesn't close the others, and none starts open.
 - **Create buttons:** no border, and lighter under the mouse, never darker. The shade is `create-yellow-hover` in `globals.css`.
+- **Footer:** its top line is the same pale line as between the homepage sections (the owner's choice, on every page).
 
 ## 2026-12-27 · Claude · Cart and checkout for stickers and cards
 
