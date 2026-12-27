@@ -12,7 +12,7 @@ type Question = { q: string; a: string };
 
 /**
  * One question. The padding sits on the <summary>, so a click anywhere in a closed item opens it. The question goes red
- * on hover and stays red while open, with its black arrow turned up. Opening one leaves the others as they are.
+ * on hover only; an open one is black, with its arrow turned up. Opening one leaves the others as they are.
  * `box` makes it a separate white box from tablets up.
  */
 function Item({ q, a, box }: Question & { box: boolean }) {
@@ -22,7 +22,7 @@ function Item({ q, a, box }: Question & { box: boolean }) {
       className={`group border-b border-ink/8 px-5 last-of-type:border-b-0 sm:px-8 ${box ? "md:rounded-[18px] md:border-b-0 md:bg-white md:px-6 md:ring-1 md:ring-ink/10 lg:px-7" : ""}`}
     >
       <summary
-        className={`flex cursor-pointer list-none items-center justify-between gap-3 py-[22px] font-bold transition-colors duration-200 group-open:pb-2 group-open:text-toy-red sm:py-7 sm:group-open:pb-2.5 hover:text-toy-red motion-reduce:transition-none sm:text-[17px] ${box ? "lg:text-lg" : ""}`}
+        className={`flex cursor-pointer list-none items-center justify-between gap-3 py-[22px] font-bold transition-colors duration-200 group-open:pb-2 sm:py-7 sm:group-open:pb-2.5 hover:text-toy-red motion-reduce:transition-none sm:text-[17px] ${box ? "lg:text-lg" : ""}`}
       >
         {q}
         <svg
