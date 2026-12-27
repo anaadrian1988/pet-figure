@@ -10,6 +10,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **Digital, Sticker and Card say the same three things in the same order** on the results page: what you get, payment, delivery. Keep new products to that pattern. The pixel size is gone, also from the localhost version.
 - **Nothing moves between products on phones**, down to 320px wide (`min-h` on the details in `FigureExperience`).
 - **Shipping:** "Shipping added at checkout" stays until the cart is built. The owner then wants the country with its flag as the button, and the full total in the cart. See "How buyers see shipping" in `docs/unboxd-plan.md`.
+- **Currencies:** four are planned (US dollar, euro, Canadian dollar, Romanian leu), each with its own price. Build them with the cart. See "Currencies" in the same file.
 
 ## 2026-12-27 · Claude · Results page and the phone keyboard
 
