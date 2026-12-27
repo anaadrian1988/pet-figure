@@ -5,6 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Menu accessibility
+
+- Checked the header and menu against WCAG 2.2 AA with axe and by keyboard, in Chrome. Two fixes:
+  - "GIFT" in the menu title uses `#df252d`, slightly deeper than the brand red, because text that small needs a contrast of 4.5. The owner tried a larger title instead and didn't like it: keep 19px and 17px.
+  - On phones, Create a gift may wrap when a visitor uses wide text spacing, so the menu button never leaves the screen. Below 340px the header buttons sit slightly closer together.
+- The header already shows Gifts, Pricing and My designs on desktop, and the owner wants it left that way.
+
 ## 2026-12-27 · Claude · Menu opens with a fade
 
 - On desktop and tablet the menu panel only fades in now. It used to zoom 2% and slide 4px as well, which made the gift pictures drift while it opened. The phone drawer still slides in from the right, and the timings are unchanged. Please don't add a zoom or slide back to the panel.
