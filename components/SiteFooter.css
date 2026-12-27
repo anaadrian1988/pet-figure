@@ -9,6 +9,8 @@
     height: 44px;
     border-radius: 50%;
     color: #252422;
+    /* The profile links aren't set yet, and a link without an address shows the arrow. */
+    cursor: pointer;
   }
   .site-social::before {
     content: "";
@@ -20,14 +22,9 @@
     box-shadow: 0 2px 6px #6439000a;
   }
   .site-social[aria-label="Facebook"] svg { position: relative; top: -1px; }
+  /* Only the mark changes colour. Nothing moves. */
   .site-social:is(:hover, :focus-visible, :active) { color: var(--social-color); }
-  .site-social:is(:hover, :focus-visible, :active)::before { box-shadow: 0 4px 10px #64390018; }
   @media (prefers-reduced-motion: no-preference) {
-    .site-social, .site-social::before, .site-social svg {
-      transition: color 160ms, box-shadow 160ms, transform 180ms ease-out;
-    }
-    .site-social:is(:hover, :focus-visible) { transform: translateY(-2px); }
-    .site-social:is(:hover, :focus-visible) svg { transform: scale(1.07); }
-    .site-social:active { transform: scale(.97); }
+    .site-social { transition: color 100ms; }
   }
 }
