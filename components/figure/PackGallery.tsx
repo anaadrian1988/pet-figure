@@ -134,7 +134,7 @@ function PackPicker({ examples }: GalleryProps) {
           </div>
           {/* On phones it sits beside the name, just under the picture. */}
           <Link href={`/action-figure/${pack.id}`} aria-label={`Create ${pack.label}`}
-            className="absolute top-[calc(var(--stage-height)+10px)] right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-[18px] font-display text-[14px]/none shadow-[0_2px_4px_#6c461215] hover:bg-[#ffe559] md:static md:mt-[22px] md:inline-flex md:h-[52px] md:px-[34px] md:text-[17px]/none md:shadow-[0_2px_6px_#6c461219]">
+            className="absolute top-[calc(var(--stage-height)+10px)] right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-[18px] font-display text-[14px]/none shadow-[0_2px_4px_#6c461215] hover:bg-create-yellow-hover md:static md:mt-[22px] md:inline-flex md:h-[52px] md:px-[34px] md:text-[17px]/none md:shadow-[0_2px_6px_#6c461219]">
             Create
           </Link>
         </div>
