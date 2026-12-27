@@ -164,37 +164,33 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   }}
                 />
               )}
-              {/* On phones every product gets the same height here, so nothing moves when another one is chosen. */}
-              <div className="max-md:min-h-[84px]">
+              {/* Every product says the same three things in the same order: what you get, payment, delivery.
+                  On phones they also get the same height here, so nothing moves when another one is chosen. */}
+              <div className="max-md:min-h-[84px] max-[22.4rem]:min-h-[103px]">
                 <p className="mt-3 text-[13px] font-medium text-[#54504a] md:mt-[18px] md:border-t md:border-[#14141424] md:pt-4" aria-live="polite" aria-atomic="true">
-                  {product.includesFreeDownload && <strong className="text-ink">{product.name} · </strong>}
+                  <strong className="text-ink">{product.name} · </strong>
                   {product.detail}
                 </p>
                 {format === "Digital" ? (
-                  <>
-                    <form action={startCheckout} className={buyBar}>
-                      <input type="hidden" name="id" value={result.id} />
-                      <BuyButton price={product.price} disabled={dirty || updating} />
-                    </form>
-                    <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
-                      {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
-                    </p>
-                    {result.withdrawalNotice && (
-                      <p className={`mx-auto max-w-[50ch] md:mx-0 md:max-w-none md:text-pretty ${smallPrint}`}>Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>
-                    )}
-                  </>
+                  <form action={startCheckout} className={buyBar}>
+                    <input type="hidden" name="id" value={result.id} />
+                    <BuyButton price={product.price} disabled={dirty || updating} />
+                  </form>
                 ) : (
-                  <>
-                    {/* Design only until the cart can handle shipping and the included PNG. */}
-                    <div className={buyBar}>
-                      <button className="photo-button text-[clamp(14px,3.9vw,17px)]" type="button" disabled>
-                        Add to cart · {product.price}
-                      </button>
-                    </div>
-                    <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}>
-                      {dirty ? "Update your box before ordering." : updating ? "Loading your updated preview…" : "Shipping charged separately"}
-                    </p>
-                  </>
+                  /* Design only until the cart can handle shipping and the included PNG. */
+                  <div className={buyBar}>
+                    <button className="photo-button text-[clamp(14px,3.9vw,17px)]" type="button" disabled>
+                      Add to cart · {product.price}
+                    </button>
+                  </div>
+                )}
+                <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
+                  {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
+                </p>
+                {format !== "Digital" ? (
+                  <p className={smallPrint}>Shipping added at checkout</p>
+                ) : result.withdrawalNotice && (
+                  <p className={`mx-auto max-w-[50ch] md:mx-0 md:max-w-none md:text-pretty ${smallPrint}`}>Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>
                 )}
               </div>
               <PurchaseInfo quiet />

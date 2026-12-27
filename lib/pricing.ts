@@ -30,15 +30,10 @@ export const PRICE_LABEL = formatPrice(PRICE_AMOUNT);
 
 // The print price includes the same figure PNG. Shipping is separate.
 // Physical checkout will unlock that PNG only once the order is paid.
-const printBundle = { includesFreeDownload: true, detail: "Free digital download included" } as const;
-
-// Show the approved target in design reviews until paid upscaling is verified.
-const downloadDetail = process.env.NODE_ENV === "development"
-  ? "High-resolution PNG · 1792 × 2304 px · No watermark"
-  : "PNG · 896 × 1152 px · No watermark";
+const printDetail = "Free digital download included";
 
 export const figureProducts = {
-  Digital: { name: "Digital download", price: PRICE_LABEL, detail: downloadDetail, includesFreeDownload: false },
-  Sticker: { name: "Sticker", price: formatPrice(PRICES_CENTS.sticker), ...printBundle },
-  Card: { name: "Greeting card", price: formatPrice(PRICES_CENTS.card), ...printBundle },
-} satisfies Record<FigureFormat, { name: string; price: string; detail: string; includesFreeDownload: boolean }>;
+  Digital: { name: "Digital download", price: PRICE_LABEL, detail: "PNG file, no watermark" },
+  Sticker: { name: "Sticker", price: formatPrice(PRICES_CENTS.sticker), detail: printDetail },
+  Card: { name: "Greeting card", price: formatPrice(PRICES_CENTS.card), detail: printDetail },
+} satisfies Record<FigureFormat, { name: string; price: string; detail: string }>;
