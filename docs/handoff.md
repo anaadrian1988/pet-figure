@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Questions and Create buttons
+
+- **Questions (`Faq.tsx`, homepage and action figure page):** a plain list with thin lines, red arrows and no boxes, after resume.io (the owner's choice). Opening one doesn't close the others, and none starts open.
+- **Create buttons:** no border, and lighter under the mouse, never darker. The shade is `create-yellow-hover` in `globals.css`.
+
 ## 2026-12-27 · Claude · Cart and checkout for stickers and cards
 
 - **`lib/pricing.ts` holds every price, discount and shipping fee.** The shipping fees are examples. `SHIPPING_IS_EXAMPLE` blocks cart orders with a live Stripe key; set it to false only when every fee there is a real quote.
