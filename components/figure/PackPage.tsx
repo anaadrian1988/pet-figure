@@ -38,7 +38,6 @@ export default function PackPage({ packId, examples, products }: Props) {
   const [id, setId] = useState(packId);
   const [formatIndex, setFormatIndex] = useState(0);
   const format = FIGURE_FORMATS[formatIndex];
-  const product = products[format];
   const pack = getPreset(id)!;
   const [number, colour, description] = boxes[id];
   const [photo, setPhoto] = useState(getKeptPhoto);
@@ -259,10 +258,7 @@ export default function PackPage({ packId, examples, products }: Props) {
                 ) : (
                   <p><Sun size={17} aria-hidden /> One pet or person, face in focus, good light.</p>
                 )}
-                <p aria-live="polite" aria-atomic="true">
-                  {product.includesFreeDownload ? format : product.name} <strong className="font-extrabold text-ink">{product.price}</strong> <span className="mx-[3px]">·</span>
-                  {product.includesFreeDownload ? product.detail : "No sign-up"}
-                </p>
+                <p>No sign-up</p>
               </div>
             </div>
           </div>
