@@ -20,7 +20,6 @@
   --toy-peach: #f9bfb6;
   --toy-lavender: #dcd0f7;
   --toy-mint: #c6ebd4;
-  --toy-cardboard: #d9a066;
 }
 
 @theme inline {
@@ -35,7 +34,6 @@
   --color-toy-peach: var(--toy-peach);
   --color-toy-lavender: var(--toy-lavender);
   --color-toy-mint: var(--toy-mint);
-  --color-toy-cardboard: var(--toy-cardboard);
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-bungee);
 }
@@ -97,24 +95,7 @@ body {
   }
 }
 
-/* Clickable cards: a soft lift on hover, no black edge */
-.toy-card-interactive {
-  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
-}
-.toy-card-interactive:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(20, 20, 20, 0.12);
-}
-.toy-card-interactive:active {
-  transform: translateY(-1px);
-}
-
-/* Retro print halftone dot patterns */
-.halftone {
-  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1.5px, transparent 1.6px);
-  background-size: 14px 14px;
-}
-
+/* Retro print halftone dots */
 .halftone-soft {
   background-image: radial-gradient(rgba(20, 20, 20, 0.055) 1.25px, transparent 1.35px);
   background-size: 16px 16px;
@@ -129,23 +110,6 @@ body {
     rgba(255, 255, 255, 0.08) 44%,
     rgba(255, 255, 255, 0) 56%
   );
-}
-
-/* Vintage paper-grain accent strip (subtle diagonal barber/toy-shop stripes) */
-.toy-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(20, 20, 20, 0.04) 0 10px,
-    transparent 10px 20px
-  );
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
-.animate-wiggle {
-  animation: wiggle 1.2s ease-in-out infinite;
 }
 
 @keyframes card-reveal {
@@ -200,13 +164,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-wiggle,
   .animate-card-reveal,
   .hero-rise {
     animation: none;
   }
-  .btn-tint,
-  .toy-card-interactive {
+  .btn-tint {
     transition: none;
   }
 }
