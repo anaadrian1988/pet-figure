@@ -65,6 +65,12 @@
   border-radius: 3.8% / 3%;
 }
 
+/* The line above a page section: it fades out at both sides. */
+@utility section-line {
+  border-top: 1px solid;
+  border-image: linear-gradient(90deg, transparent, rgb(20 20 20 / 0.15) 25%, rgb(20 20 20 / 0.15) 75%, transparent) 1;
+}
+
 /* Flat buttons get a little brighter on hover. Add it next to the background class. */
 @utility btn-tint {
   transition: background-color 180ms ease-out, transform 140ms ease-out, box-shadow 140ms ease-out;

@@ -209,7 +209,7 @@ export default function PackGallery({ examples }: GalleryProps) {
       </div>
 
       {/* Figure-only questions, styled like the home page FAQ (the general ones are there). */}
-      <section className="border-t border-ink/15">
+      <section className="section-line">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
           <h2 className="text-center font-display text-2xl sm:text-3xl">About your figure</h2>
           <div className="mt-8">
