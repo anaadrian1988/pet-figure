@@ -51,10 +51,9 @@ function Item({ q, a, box }: Question & { box: boolean }) {
 }
 
 /**
- * The question list (home page and action figure page): one white card, a thin line around it and between
- * questions. With `columns`
- * (home page), it becomes two columns of separate boxes from tablets up, read down the left one first, and a link to
- * Support fills the last place. The whole list fades up together.
+ * The question list (home page and action figure page): one white card, a thin line around it and between questions.
+ * With `columns` (home page), a link to Support comes last, and from tablets up it becomes two columns of separate
+ * boxes, read down the left one first. The whole list fades up together.
  */
 export default function Faq({ items, still = false, columns = false }: { items: Question[]; still?: boolean; columns?: boolean }) {
   const Wrapper = still ? "div" : Reveal;
@@ -84,14 +83,14 @@ export default function Faq({ items, still = false, columns = false }: { items: 
         ))}
         <Link
           href="/contact"
-          className="group hidden items-center gap-2.5 rounded-[18px] px-6 py-[21px] ring-1 ring-ink/10 transition-colors duration-200 hover:bg-white motion-reduce:transition-none md:flex lg:gap-3.5 lg:px-7"
+          className="group flex items-center gap-3.5 border-t border-ink/8 px-5 py-[18px] transition-colors duration-200 hover:bg-white motion-reduce:transition-none sm:px-8 md:gap-2.5 md:rounded-[18px] md:border-t-0 md:px-6 md:py-[21px] md:ring-1 md:ring-ink/10 lg:gap-3.5 lg:px-7"
         >
           <span className="grid size-[42px] shrink-0 place-items-center rounded-full bg-cream-deep">
             <Mail size={20} aria-hidden />
           </span>
-          <span className="text-[17px]/[1.25] font-bold lg:text-lg/[1.25]">
+          <span className="text-base/[1.25] font-bold sm:text-[17px]/[1.25] lg:text-lg/[1.25]">
             Got a different question?
-            <span className="block text-[15px]/[1.3] font-medium text-ink/80">We&apos;re happy to help</span>
+            <span className="block text-sm/[1.3] sm:text-[15px]/[1.3] font-medium text-ink/80">We&apos;re happy to help</span>
           </span>
           <ArrowRight
             size={20}
