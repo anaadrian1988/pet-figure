@@ -28,3 +28,14 @@ This applies to every assistant and to all work, without the owner having to ask
 Any call that costs money (fal or any other image/video/3D/LLM/voice/upscaling API) must go through `guardedCall` from `@/lib/guard`. Provider SDKs live only in `lib/guard/providers/` (ESLint blocks importing them anywhere else). The guard applies the visitor's free tries, the sales-based free budget, the hard daily ceiling, owner alerts and the spend table in the daily email.
 
 Every style and product declares its preview level (`lib/styles/types.ts`): 0 template and 2 mockup cost nothing (sharp only); 1 is one personal watermarked image per free try, reused on every product; 3 runs only after a confirmed payment, once per order. Video is always level 3, never a free preview.
+
+## Styling: Tailwind first, small CSS files where they help
+
+- **Tailwind classes in the component** for ordinary styling: layout, spacing, text, colours, borders, hover, screen sizes. This is the default for anything new.
+- **A CSS file beside the component** for what reads badly as classes: drawings (the collector box, card and sticker mockups), animations, `::before`/`::after`, the menu's open and closed states, browser fixes, and layouts that change at several odd widths.
+- **One owner per element.** Don't set the same thing (say, the margin) both in a CSS file and with a Tailwind class.
+- **Every CSS file is wrapped in `@layer components { … }`**, so a Tailwind class always wins over it. Never use `!important` to win.
+- **Colours are named once**, in `@theme` at the top of `app/globals.css`. Use `bg-toy-red` in a component and `var(--color-toy-red)` in a CSS file. A colour used in three or more places gets a name there; a one-off can stay as `bg-[#fff3d3]`.
+- **`app/globals.css` holds only what the whole site shares.** A small shared effect is an `@utility` there, like `btn-tint`. A repeated block of markup becomes a component, not a class and not `@apply`.
+- **Don't convert working CSS just for the sake of it.** `designs.css`, `NewDesignPicker.css` and `SiteHeader.css` stay as they are. Move a part to Tailwind when you are changing it anyway, in its own commit, with nothing visibly different.
+- Delete a style together with the last thing that uses it.
