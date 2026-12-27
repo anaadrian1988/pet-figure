@@ -5,6 +5,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Gift pricing starts fresh
+
+- Next keeps a page's state while the visitor is elsewhere, so Gift pricing kept the last chosen tab. It is now keyed on `useRouter().bfcacheId`: a visit through a link starts at Portrait, and the Back button still restores the choice. Remember this for any new tabs or pickers on pages people return to.
+
 ## 2026-12-27 · Claude · Logo alignment
 
 - Below 1024px the header logo sat 3px higher than Create a gift and the menu button. Its link is now `flex` at every width, so all three share one centre line. Keep it that way.
