@@ -25,6 +25,9 @@ export type FigureResult = {
 
 export type Phase = "checking" | "who" | "preparing" | "making" | "opening" | "ready";
 
+const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
+const smallPrint = "mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
+
 function Wait({ packId, subject, phase }: {
   packId: string;
   subject?: Subject;
@@ -40,12 +43,12 @@ function Wait({ packId, subject, phase }: {
 
   return (
     <>
-      <p className="loading-line" role="status">
+      <p className={`text-[14px]/[1.55] font-normal text-balance md:text-base/[1.55] ${note}`} role="status">
         {phase === "opening" ? "Your figure is ready. Loading your preview." :
           "We’ve got your photo. Your figure will appear here as soon as it’s ready."}
       </p>
       <div className="figure-track" role="progressbar" aria-label="Creating figure" />
-      <p className="wait-note">{lines[index]}</p>
+      <p className={`text-[13px]/[1.55] font-normal text-pretty ${note}`}>{lines[index]}</p>
     </>
   );
 }
@@ -53,7 +56,7 @@ function Wait({ packId, subject, phase }: {
 function BuyButton({ price, disabled }: { price: string; disabled: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button className="photo-button" type="submit" disabled={pending || disabled}>
+    <button className="photo-button text-[clamp(14px,3.9vw,17px)] disabled:opacity-60" type="submit" disabled={pending || disabled}>
       {pending ? "Opening checkout…" : `Download · ${price}`}
     </button>
   );
@@ -86,6 +89,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   };
   const title = useRef<HTMLHeadingElement>(null);
   const ready = phase === "ready";
+  const complete = ready && !failed;
   const [updating, setUpdating] = useState(false);
 
   useEffect(() => {
@@ -95,8 +99,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   }, [photo]);
 
   return (
-    <section className="figure-experience" data-complete={ready && !failed}>
-      <div className="experience-row">
+    <section className="figure-experience mx-auto mt-2 max-w-[1000px]">
+      <div className={`grid items-center gap-3 text-center md:grid-cols-[49%_minmax(0,1fr)] md:gap-x-[6%] md:gap-y-[18px] md:text-left ${complete ? "md:items-start" : ""}`}>
         <PreviewReveal
           key={retry}
           kind="figure"
@@ -112,16 +116,18 @@ export default function FigureExperience({ photo, subject, pack, phase, products
           }}
           onError={() => setFailed(true)}
         />
-        <div className="experience-info">
-          <div className="experience-label"><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
-          <h1 ref={title} tabIndex={-1} aria-live="polite">
+        <div className="min-w-0">
+          <div className="inline-flex items-center gap-[7px] text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase"><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
+          <h1 ref={title} tabIndex={-1} aria-live="polite"
+            className={`mt-1 mb-[5px] font-display text-[clamp(23px,6.6vw,32px)]/[1.1] tracking-[-.02em] outline-none ${complete
+              ? "md:my-2.5 md:text-[clamp(28px,3.6vw,38px)]/[1.1]" : "md:mt-[18px] md:mb-3.5 md:text-[clamp(36px,4vw,50px)]/[1.1]"}`}>
             {failed ? "Preview unavailable" : phase === "who" ? "One quick question" : (
-              <>{ready ? "Meet" : "Making"} your <span>mini.</span></>
+              <>{ready ? "Meet" : "Making"} your <span className="text-toy-red">mini.</span></>
             )}
           </h1>
           {failed ? (
             <>
-              <p role="alert">Your figure is saved. Reload the preview without using another try.</p>
+              <p role="alert" className={`text-[14px]/[1.55] font-[550] text-balance md:text-base/[1.55] ${note}`}>Your figure is saved. Reload the preview without using another try.</p>
               <button type="button" className="photo-button mt-4" onClick={() => {
                 setFailed(false);
                 setUpdating(true);
@@ -150,36 +156,36 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   }}
                 />
               )}
-              <div className="figure-offer md:[&_nav]:justify-start">
-                <p className="product-detail" aria-live="polite" aria-atomic="true">
-                  {product.includesFreeDownload && <strong>{product.name} · </strong>}
+              <div className="mt-3.5 border-t border-[#14141424] pt-3 text-center md:mt-[18px] md:pt-4 md:text-left">
+                <p className="text-[13px] font-medium text-[#54504a]" aria-live="polite" aria-atomic="true">
+                  {product.includesFreeDownload && <strong className="text-ink">{product.name} · </strong>}
                   {product.detail}
                 </p>
                 {format === "Digital" ? (
                   <>
-                    <form action={startCheckout}>
+                    <form action={startCheckout} className="mt-3">
                       <input type="hidden" name="id" value={result.id} />
                       <BuyButton price={product.price} disabled={dirty || updating} />
-                      <p role="status"><LockKeyhole size={13} aria-hidden />
+                      <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
                         {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
                       </p>
                     </form>
                     {result.withdrawalNotice && (
-                      <p className="figure-notice">Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>
+                      <p className={`mx-auto max-w-[50ch] md:mx-0 md:max-w-none md:text-pretty ${smallPrint}`}>Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>
                     )}
                   </>
                 ) : (
-                  <div className="physical-offer">
+                  <div className="mt-3">
                     {/* Design only until the cart can handle shipping and the included PNG. */}
-                    <button className="photo-button" type="button" disabled>
+                    <button className="photo-button text-[clamp(14px,3.9vw,17px)]" type="button" disabled>
                       Add to cart · {product.price}
                     </button>
-                    <p role="status">
+                    <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}>
                       {dirty ? "Update your box before ordering." : updating ? "Loading your updated preview…" : "Shipping charged separately"}
                     </p>
                   </div>
                 )}
-                <PurchaseInfo />
+                <PurchaseInfo quiet />
               </div>
             </>
           )}

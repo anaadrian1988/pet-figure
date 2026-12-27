@@ -24,6 +24,11 @@ const MAX_ORIGINAL_BYTES = 25 * 1024 * 1024;
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif";
 
+/** The whole label opens the file picker, so it shows the keyboard focus of the hidden input inside it. */
+const photoLabel =
+  "cursor-pointer has-focus-visible:rounded-[14px] has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-toy-blue";
+const errorText = "text-[13px] font-bold text-[#b8141b]";
+
 type Stage = "upload" | "kept" | Phase;
 type Props = { packId: string; examples: PackExamples; products: typeof figureProducts };
 
@@ -48,7 +53,7 @@ export default function PackPage({ packId, examples, products }: Props) {
   const shown = pending?.src ?? photo?.src;
 
   useEffect(() => {
-    if (stage === "who") top.current?.querySelector<HTMLButtonElement>(".subject-options button")?.focus({ preventScroll: true });
+    if (stage === "who") top.current?.querySelector<HTMLButtonElement>("fieldset button")?.focus({ preventScroll: true });
     if (error) panel.current?.querySelector<HTMLElement>("button, input")?.focus({ preventScroll: true });
   }, [stage, error]);
 
@@ -169,7 +174,7 @@ export default function PackPage({ packId, examples, products }: Props) {
             </label>
           )}
         </div>
-        {stage === "ready" && error && <p role="alert" className="photo-error text-right">{error}</p>}
+        {stage === "ready" && error && <p role="alert" className={`text-right ${errorText}`}>{error}</p>}
 
         {phase && shown ? (
           <FigureExperience
@@ -185,11 +190,12 @@ export default function PackPage({ packId, examples, products }: Props) {
             onUpdate={setResult}
           >
             {pending && (
-              <fieldset>
-                <legend>Who’s in your photo?</legend>
-                <div className="subject-options">
+              <fieldset className="mt-4 text-[14px]">
+                <legend className="mx-auto font-bold md:mx-0">Who’s in your photo?</legend>
+                <div className="mt-1.5 grid grid-cols-3 gap-[5px]">
                   {SUBJECTS.map((s) => (
-                    <button key={s.id} type="button" onClick={() => make({ ...pending, subject: s.id })}>
+                    <button key={s.id} type="button" onClick={() => make({ ...pending, subject: s.id })}
+                      className="flex min-h-11 items-center justify-center gap-[5px] rounded-[10px] bg-white text-[12px] font-[750] hover:shadow-[inset_0_0_0_1px_var(--tint)]">
                       <Image src={s.icon} alt="" width={18} height={18} /> {s.label}
                     </button>
                   ))}
@@ -198,19 +204,21 @@ export default function PackPage({ packId, examples, products }: Props) {
             )}
           </FigureExperience>
         ) : (
-          <div className="figure-layout">
+          <div className="mt-1.5 grid items-center gap-[18px] md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
             <PackShowcase key={id} pack={pack} example={examples[id]} index={formatIndex} onChange={setFormatIndex} />
 
-            <div className="figure-info">
-              <div className="figure-series">
+            <div className="min-w-0 text-center">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[.09em] text-(--back) uppercase md:rounded-[10px] md:bg-(--tint) md:px-3 md:py-[7px] md:text-[12px] md:text-ink">
                 <Sparkles size={16} aria-hidden /> Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}
               </div>
-              <h1><span>{pack.label}</span> action figure</h1>
-              <p className="figure-description">{description}</p>
+              <h1 className="mt-1.5 font-display text-[clamp(21px,6vw,30px)]/[1.16] text-balance md:mt-3 md:text-[clamp(25px,3.15vw,35px)]/[1.16]">
+                <span className="whitespace-nowrap text-toy-red">{pack.label}</span> action figure
+              </h1>
+              <p className="mx-auto mt-2 mb-4 max-w-[38ch] text-[14px]/[1.45] font-[550] text-balance text-[#494640] md:mt-3.5 md:mb-[22px] md:text-base/[1.45]">{description}</p>
 
               <div
                 ref={panel}
-                className="photo-panel"
+                className="flex min-h-[146px] flex-col justify-center rounded-[20px] border border-dashed border-[#14141438] bg-white p-3 text-[13px] font-[550] shadow-[0_5px_16px_#3b280c08] data-[dragging=true]:border-toy-red data-[dragging=true]:bg-cream-deep md:min-h-[158px] md:p-4 md:text-[14px]"
                 data-dragging={dragging}
                 onDragOver={(event) => {
                   event.preventDefault();
@@ -224,34 +232,34 @@ export default function PackPage({ packId, examples, products }: Props) {
                 }}
               >
                 {stage === "upload" && (
-                  <label className="figure-upload">
-                    <span className="photo-button"><Upload size={20} aria-hidden />{dragging ? "Drop it here" : "Add your photo"}</span>
+                  <label className={`group grid flex-1 content-center gap-3 text-[#494640] md:max-[921px]:text-balance ${photoLabel}`}>
+                    <span className="photo-button group-hover:bg-toy-red-hover"><Upload size={20} aria-hidden />{dragging ? "Drop it here" : "Add your photo"}</span>
                     <span><span className="hidden md:inline">Or drop it here. </span>Your free preview starts right away.</span>
                     {input}
                   </label>
                 )}
 
                 {stage === "kept" && photo && (
-                  <div className="photo-in-use">
+                  <div className="grid grid-cols-[min(24%,96px)_1fr] items-center gap-3.5">
                     {/* eslint-disable-next-line @next/next/no-img-element -- in-memory object URL */}
-                    <img src={photo.src} alt="Your selected photo" />
+                    <img src={photo.src} alt="Your selected photo" className="aspect-square w-full rounded-xl object-cover" />
                     <div>
-                      <button className="photo-button" type="button" onClick={() => make(photo)}>
+                      <button className="photo-button text-[14px]" type="button" onClick={() => make(photo)}>
                         {error ? "Try again" : "Use this photo"}
                       </button>
-                      <label className="photo-replace"><ImagePlus size={16} aria-hidden />Choose another photo{input}</label>
+                      <label className={`flex min-h-11 items-center justify-center gap-[5px] text-[12px] font-[750] ${photoLabel}`}><ImagePlus size={16} aria-hidden />Choose another photo{input}</label>
                     </div>
                   </div>
                 )}
               </div>
-              <div className="photo-notes" id="photo-tips">
+              <div className="mt-3 grid min-h-[calc(2lh+6px)] content-center gap-1.5 text-[13px] font-[550] text-[#494640] *:flex *:items-center *:justify-center *:gap-[5px] md:mt-[18px] md:text-[14px]" id="photo-tips">
                 {error ? (
-                  <p role="alert" className="photo-error">{error}</p>
+                  <p role="alert" className={errorText}>{error}</p>
                 ) : (
                   <p><Sun size={17} aria-hidden /> One pet or person, face in focus, good light.</p>
                 )}
                 <p aria-live="polite" aria-atomic="true">
-                  {product.includesFreeDownload ? format : product.name} <strong>{product.price}</strong> <span>·</span>
+                  {product.includesFreeDownload ? format : product.name} <strong className="font-extrabold text-ink">{product.price}</strong> <span className="mx-[3px]">·</span>
                   {product.includesFreeDownload ? product.detail : "No sign-up"}
                 </p>
               </div>

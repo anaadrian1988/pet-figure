@@ -39,11 +39,12 @@ export default function PackShowcase({ pack, example, index, onChange }: Props) 
           </FigureProduct>
         )}
       </div>
-      <div className="format-options" role="group" aria-label="View an example">
+      <div className="mx-auto flex w-fit max-w-[96%] justify-center rounded-2xl bg-[#fffc] p-1 shadow-[0_3px_10px_#24133810]" role="group" aria-label="View an example">
         {FIGURE_FORMATS.map((label, i) => {
           const { Icon } = examples[label];
           return (
-            <button type="button" key={label} aria-pressed={i === index} onClick={() => onChange(i)}>
+            <button type="button" key={label} aria-pressed={i === index} onClick={() => onChange(i)}
+              className="inline-flex h-11 items-center justify-center gap-[5px] rounded-xl px-[clamp(9px,2.8vw,18px)] font-display text-[clamp(11px,3vw,13px)]/none hover:bg-white aria-pressed:bg-(--tint) aria-pressed:hover:bg-[color-mix(in_srgb,var(--tint),white_12%)] md:max-[921px]:px-3 md:max-[921px]:text-[12px]/none">
               <Icon size={16} aria-hidden />{label}
             </button>
           );
