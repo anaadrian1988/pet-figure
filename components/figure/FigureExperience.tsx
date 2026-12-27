@@ -1,4 +1,5 @@
 import { LockKeyhole, RefreshCw } from "lucide-react";
+import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import BoxNameEditor from "@/app/result/[id]/BoxNameEditor";
@@ -6,7 +7,11 @@ import { startCheckout } from "@/app/result/[id]/actions";
 import CountryButton from "@/components/CountryButton";
 import PreviewReveal from "@/components/PreviewReveal";
 import PurchaseInfo from "@/components/PurchaseInfo";
-import type { AccessoryPack } from "@/lib/presets";
+import QuantityControl from "@/components/QuantityControl";
+import { buyBar } from "@/components/buyBar";
+import { addToCart } from "@/lib/cart";
+import { formatPrice, priceFor, type Product } from "@/lib/money";
+import { figureName, type AccessoryPack } from "@/lib/presets";
 import type { Subject } from "@/lib/subject";
 import type { figureProducts } from "@/lib/pricing";
 import { FIGURE_FORMATS, type FigureFormat } from "@/lib/shop";
@@ -29,11 +34,16 @@ export type FigureResult = {
 export type Phase = "checking" | "who" | "preparing" | "making" | "opening" | "ready";
 
 const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
-/* Phones: held at the bottom of the screen, and out of sight while a name is typed (buy-bar in PackPage.css). */
-const buyBar =
-  "buy-bar mt-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:bg-cream max-md:px-4 max-md:pt-2 max-md:pb-[max(12px,env(safe-area-inset-bottom))] " +
-  "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent md:before:hidden";
 const smallPrint = "mt-1 md:mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
+
+const cartButton = "photo-button min-w-0 flex-1 text-[clamp(14px,3.9vw,17px)]";
+
+/** The lower price for several, and once it applies, what it saves. */
+function offer(product: Product, quantity: number) {
+  const { each, saved } = priceFor(product, quantity);
+  if (saved) return `${formatPrice(each)} each: you save ${formatPrice(saved)}`;
+  return product.many && `${product.many.from} or more: ${formatPrice(product.cents - product.many.off)} each, mix any figures`;
+}
 
 function Wait({ packId, subject, phase }: {
   packId: string;
@@ -91,6 +101,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   const [picked, setPicked] = useState<FigureFormat>();
   const format = picked ?? FIGURE_FORMATS[0];
   const product = products[format];
+  const [quantity, setQuantity] = useState(1);
+  const order = priceFor(product, quantity);
   const step = (direction: number) => {
     const index = FIGURE_FORMATS.indexOf(format);
     setPicked(FIGURE_FORMATS[(index + direction + FIGURE_FORMATS.length) % FIGURE_FORMATS.length]);
@@ -180,16 +192,25 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                     <BuyButton price={product.price} disabled={dirty || updating} />
                   </form>
                 ) : (
-                  /* Design only until the cart can handle shipping and the included PNG. */
-                  <div className={buyBar}>
-                    <button className="photo-button text-[clamp(14px,3.9vw,17px)]" type="button" disabled>
-                      Add to cart · {product.price}
-                    </button>
+                  <div className={`${buyBar} flex gap-2.5`}>
+                    <QuantityControl label={product.name} value={quantity} onChange={setQuantity} />
+                    {dirty || updating || !result ? (
+                      <button type="button" disabled className={`${cartButton} opacity-60`}>Add to cart · {formatPrice(order.total)}</button>
+                    ) : (
+                      <Link href="/cart" className={cartButton} onNavigate={() => {
+                        addToCart({ id: result.id, format, quantity, name: figureName(result.name, pack.id), previewUrl: result.previewUrl });
+                        setQuantity(1);
+                      }}>Add to cart · {formatPrice(order.total)}</Link>
+                    )}
                   </div>
                 )}
-                <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
-                  {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
-                </p>
+                {format !== "Digital" && !dirty && !updating ? (
+                  <p role="status" className={`${smallPrint} font-bold text-[#1c7a3e]`}>{offer(product, quantity)}</p>
+                ) : (
+                  <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
+                    {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
+                  </p>
+                )}
                 {format !== "Digital" ? (
                   <div className={`flex flex-wrap items-center justify-center gap-x-1.5 md:justify-start ${smallPrint}`}>
                     Shipping to <CountryButton guess={result.country} /> added at checkout
