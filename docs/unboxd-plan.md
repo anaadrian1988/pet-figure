@@ -66,11 +66,11 @@ Visitors can create and buy as guests. Offer Google and email/password sign-in w
 
 ### Action figure PNG quality · planned
 
-The current download is 896 × 1152 px. Keep the free watermarked preview at that size. The approved download wording for the design review is **High-resolution PNG · 1792 × 2304 px · No watermark**.
+The current download is 896 × 1152 px. Keep the free watermarked preview at that size. The results page says "PNG file, no watermark", without a size (2026-12-27). The larger file is planned at 1792 × 2304 px.
 
 - [ ] After confirmed payment, use a 2× AI upscaler to improve detail and double the width and height of the original artwork. Run it once per order as a level 3 operation through `guardedCall`. Reuse the result for repeat downloads.
 - [ ] Render the box lettering, name and age at the final resolution so they stay sharp. Supply the same watermark-free PNG to digital buyers and with every sticker or greeting card purchase.
-- [ ] Verify the exported dimensions, likeness, fine detail and lettering against the preview. Once verified, use the approved wording in production and update the checkout description and terms to match the delivered file.
+- [ ] Verify the exported dimensions, likeness, fine detail and lettering against the preview. Once verified, agree the wording with the owner and update the checkout description and terms to match the delivered file.
 
 ## 4. Merch makers, for both continents
 
@@ -104,6 +104,19 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 2. **Product selection.** When buyers choose what to put their design on, show “From” for products with price options, such as Apparel and Wall print. Show a single price for fixed-price products.
 3. **Configuration.** Keep “From” until the buyer has made every choice that affects the price. For wall prints, that includes choosing 1, 2, 4 or 6 portraits and a print size. Review competitor flows and supplier options before designing this step.
 4. **Final product price.** Show the exact price for the chosen configuration before adding it to the cart. Recalculate it whenever a selection changes.
+
+### How buyers see shipping
+
+Chosen on 2026-12-27, to be built together with the cart. Until then the results page says "Shipping added at checkout".
+
+1. **Results page, printed products only.** "Shipping to [flag] **Germany** ▾ from $X". The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
+2. **Country list.** Searchable, with a flag and the full name, and only countries we deliver to. Flags are small images, because Chrome on Windows doesn't show flag emojis.
+3. **Cart.** Shipping for the chosen country, delivery dates and the full total, before payment. Use "Shipping" for the price and "Delivery" for the date.
+4. **Checkout.** Accept only an address in the country chosen in the cart, so a VPN or a wrong guess can't change what is paid. Stripe's hosted page can't change shipping once the address is typed.
+
+**Where the price comes from:** the makers' APIs return it before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Save the "from" price per product and country and refresh it on a schedule. Ask for a fresh quote for the cart.
+
+**Still to decide:** charge shipping separately, or include it and raise the prices. Prodigi's own figures for one card in the EU, Standard shipping: €8.05 now and €4.50 from January 2027, before the card itself. So $4.99 can't include shipping. Check VAT and the sticker rates with real quotes.
 
 ## 6. Next steps, in order
 
