@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Bungee, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import EarlyMenu from "@/components/EarlyMenu";
 import FreshStart from "@/components/FreshStart";
+import PageFade from "@/components/PageFade";
 import "./globals.css";
 
 const bungee = Bungee({ variable: "--font-bungee", weight: "400", subsets: ["latin"] });
@@ -25,6 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <EarlyMenu />
         <FreshStart />
         {children}
+        {/* Reading the address on pages like /result/[id] has to wait for the request. */}
+        <Suspense><PageFade /></Suspense>
         <Analytics />
       </body>
     </html>

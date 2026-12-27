@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, Tag, UserRound, X } from "lucide-react";
+import { fadeIn } from "@/lib/fadeIn";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import "./figure/Biscuit.css";
@@ -19,8 +20,6 @@ const HELP_LINKS = [
 // Only an explicit link from another page should animate the destination.
 let pendingHomeSection = "";
 
-const ENTRANCE_MS = 300;
-
 function useSectionEntrance(home: boolean) {
   useLayoutEffect(() => {
     if (!home || !pendingHomeSection) return;
@@ -28,10 +27,7 @@ function useSectionEntrance(home: boolean) {
     const frame = requestAnimationFrame(() => {
       const id = pendingHomeSection;
       pendingHomeSection = "";
-      if (location.hash !== `#${id}` || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const section = document.getElementById(id);
-      // Published guidance: fade 0 to 100% (browser view transitions, Atlassian), 200-300ms and ease-out (Nielsen Norman).
-      section?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ENTRANCE_MS, easing: "ease-out" });
+      if (location.hash === `#${id}`) fadeIn(document.getElementById(id));
     });
     return () => cancelAnimationFrame(frame);
   }, [home]);
