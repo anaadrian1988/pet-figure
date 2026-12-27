@@ -146,12 +146,11 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             );
           })}
         </div>
-        {/* Wider screens keep the right column when the cart is empty. Before the cart is read (null) it only holds the space. */}
+        {/* Takes the place of the order summary. Before the cart is read (null) it only holds the space. */}
         {!count && (
-          <section aria-label="Empty cart" className={`grid justify-items-center rounded-3xl bg-white p-6 text-center shadow-[0_2px_8px_#1414140d] max-md:hidden ${items ? "" : "invisible"}`}>
+          <section aria-label="Empty cart" className={`grid justify-items-center rounded-3xl bg-white p-6 text-center shadow-[0_2px_8px_#1414140d] ${items ? "" : "invisible"}`}>
             <span className="grid size-14 place-items-center rounded-full bg-cream-deep"><ShoppingBag size={24} aria-hidden /></span>
-            <h2 className="mt-3 text-[17px] font-extrabold">Your cart is empty</h2>
-            <p className="mt-1 mb-4 text-[14px] text-balance text-[#54504a]">Add a gift to see your total, with shipping and delivery dates.</p>
+            <h2 className="mt-3 mb-4 text-[17px] font-extrabold">Your cart is empty</h2>
             <button type="button" aria-haspopup="dialog" className="photo-button" onClick={() => gifts.current?.showModal()}>Create a gift</button>
           </section>
         )}
