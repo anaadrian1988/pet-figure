@@ -11,7 +11,7 @@
 }
 
 .sample-notebook {
-  background: linear-gradient(90deg, #0001, transparent 6%, #fff6 7%, transparent 8%), var(--cream-deep);
+  background: linear-gradient(90deg, #0001, transparent 6%, #fff6 7%, transparent 8%), var(--color-cream-deep);
   transform: rotate(-8deg);
 }
 
@@ -36,7 +36,7 @@
   border-radius: 2%;
   gap: 6%;
   font: 400 calc(var(--stage-height) * .046)/1 var(--font-bungee);
-  color: var(--toy-red);
+  color: var(--color-toy-red);
 }
 
 .sample-card > :first-child { width: 62%; }

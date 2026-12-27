@@ -13,7 +13,7 @@
 .designs-page svg { flex: none; }
 .designs-intro, .designs-info { justify-content: space-between; }
 .designs-intro h1 { font: 400 42px/1.14 var(--font-bungee); letter-spacing: -.035em; }
-.designs-intro h1 span { color: var(--toy-red); }
+.designs-intro h1 span { color: var(--color-toy-red); }
 .designs-intro p { margin-top: 9px; color: var(--muted); gap: 7px; font-size: 14px; font-weight: 550; }
 .designs-create, .designs-action {
   font: 400 14px var(--font-bungee);
@@ -24,7 +24,7 @@
   border-radius: 13px;
   white-space: nowrap;
 }
-.designs-create { background: var(--create-yellow); box-shadow: 0 3px 6px #b9590011; }
+.designs-create { background: var(--color-create-yellow); box-shadow: 0 3px 6px #b9590011; }
 .designs-create:hover { background: #ffe456; }
 .designs-studio {
   display: grid;
@@ -116,8 +116,8 @@
 .designs-info h2 { font: 400 29px/1.1 var(--font-bungee); overflow-wrap: anywhere; }
 .designs-info p { gap: 6px; font-size: 13px; font-weight: 600; margin-top: 7px; }
 .designs-info p:not(.designs-paid) { color: var(--muted); }
-.designs-action { background: var(--toy-red); color: white; min-height: 49px; min-width: 37%; font-size: 15px; }
-.designs-action:hover { background: var(--toy-red-hover); }
+.designs-action { background: var(--color-toy-red); color: white; min-height: 49px; min-width: 37%; font-size: 15px; }
+.designs-action:hover { background: var(--color-toy-red-hover); }
 .designs-tools {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
@@ -140,7 +140,7 @@
 }
 .designs-tools label:hover { border-color: #24171342; }
 .designs-tools label:has(select:open) svg:last-of-type { transform: rotate(180deg); }
-.designs-tools label:has(:focus-visible) { outline: 3px solid var(--toy-blue); outline-offset: 2px; }
+.designs-tools label:has(:focus-visible) { outline: 3px solid var(--color-toy-blue); outline-offset: 2px; }
 .designs-tools svg:last-of-type { margin-left: auto; color: var(--muted); }
 .designs-filter span {
   font-size: 11px;
@@ -149,7 +149,7 @@
   text-align: center;
   min-width: 22px;
   border-radius: 7px;
-  background: var(--cream-deep);
+  background: var(--color-cream-deep);
 }
 .designs-tools select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 /* Keep native keyboard and touch selection, including the platform picker on older browsers. */
@@ -164,7 +164,7 @@
     border-radius: 14px;
     border: 1px solid #24171318;
     box-shadow: 0 8px 26px #2417131c;
-    color: var(--ink);
+    color: var(--color-ink);
   }
   .designs-tools option {
     padding: 0 10px;
@@ -173,8 +173,8 @@
     font: 650 14px var(--font-jakarta);
     gap: 8px;
   }
-  .designs-tools option:checked { background: var(--cream-deep); }
-  .designs-tools option:hover, .designs-tools option:focus-visible { background: var(--cream); }
+  .designs-tools option:checked { background: var(--color-cream-deep); }
+  .designs-tools option:hover, .designs-tools option:focus-visible { background: var(--color-cream); }
   .designs-tools option::checkmark { order: 1; margin-left: auto; }
 }
 .designs-list ul { isolation: isolate; }
@@ -200,12 +200,12 @@
 .designs-thumb { width: 66px; height: 66px; border-radius: 12px; flex-shrink: 0; }
 .designs-thumb img { height: 82%; width: auto; min-height: 0; object-fit: contain; transform: rotate(-5deg); border-radius: 5%; }
 .designs-desc { margin-right: auto; min-width: 0; color: var(--muted); font-size: 13px; font-weight: 550; }
-.designs-desc strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -.025em; color: var(--ink); margin-bottom: 3px; overflow-wrap: anywhere; }
+.designs-desc strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -.025em; color: var(--color-ink); margin-bottom: 3px; overflow-wrap: anywhere; }
 .designs-paid, .designs-left { font-weight: 700; font-size: 12px; gap: 5px; white-space: nowrap; }
 .designs-left { color: #6b625a; }
 .designs-paid { color: #176348; }
 .designs-missing { display: grid; justify-items: center; gap: 8px; font-size: 14px; }
-.designs-dialog { border: 1px solid var(--line); margin: auto; padding: 24px; width: min(90vw, 360px); background: var(--cream); color: var(--ink); border-radius: 23px; }
+.designs-dialog { border: 1px solid var(--line); margin: auto; padding: 24px; width: min(90vw, 360px); background: var(--color-cream); color: var(--color-ink); border-radius: 23px; }
 .designs-dialog::backdrop { background: #14141466; }
 .designs-dialog h3, .designs-empty h2 { font: 400 20px/1.25 var(--font-bungee); overflow-wrap: anywhere; }
 .designs-dialog h3 { margin: 3px 42px 18px 0; }
@@ -214,9 +214,9 @@
 .designs-dialog a:hover, .designs-dialog button:hover { background: white; }
 .designs-remove { color: #ba151d; }
 .designs-empty, .designs-notice { margin: 32px auto; text-align: center; font-size: 15px; color: var(--muted); }
-.designs-empty { padding: 48px 24px; border-radius: 23px; background: var(--cream-deep); display: grid; justify-items: center; gap: 14px; }
+.designs-empty { padding: 48px 24px; border-radius: 23px; background: var(--color-cream-deep); display: grid; justify-items: center; gap: 14px; }
 .designs-empty p { max-width: 42ch; text-wrap: balance; }
-.designs-empty h2, .designs-empty button, .designs-notice button { color: var(--ink); }
+.designs-empty h2, .designs-empty button, .designs-notice button { color: var(--color-ink); }
 .designs-studio .designs-empty { margin: 0; width: 100%; }
 .designs-empty button, .designs-notice button { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
 @media (max-width: 1000px) {
@@ -273,7 +273,7 @@
 .designs-sample { width: min(90vw, 460px); text-align: center; }
 .designs-sample img { max-height: 52dvh; margin: auto; border-radius: 12px; }
 .designs-sample p { margin: 14px 0; color: var(--muted); }
-.designs-sample .designs-sample-create { justify-content: center; background: var(--create-yellow); font-family: var(--font-bungee); }
+.designs-sample .designs-sample-create { justify-content: center; background: var(--color-create-yellow); font-family: var(--font-bungee); }
 .designs-sample .designs-sample-create:hover { background: #ffe456; }
 @media (max-width: 460px) {
   .designs-intro p:has(button) { font-size: 11px; gap: 5px; }

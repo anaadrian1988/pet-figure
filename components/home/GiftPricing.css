@@ -3,7 +3,7 @@
   width: min(100% - 48px, 972px);
   margin: 0 auto;
   padding: clamp(42px, 6vw, 76px) 0;
-  color: var(--ink);
+  color: var(--color-ink);
   line-height: 1.4;
 }
 .gift-pricing > h2, .price-list h3, .price-switch button, .price-items dd {
@@ -11,7 +11,7 @@
   letter-spacing: -.02em;
 }
 .gift-pricing > h2 { font-size: clamp(27px, 3.2vw, 36px); text-align: center; }
-.gift-pricing > h2 span { color: var(--toy-red); }
+.gift-pricing > h2 span { color: var(--color-toy-red); }
 .price-switch { display: flex; justify-content: center; gap: 7px; margin: 24px auto 28px; }
 .price-switch button {
   font-size: 14px;
@@ -20,7 +20,7 @@
   padding: 0 20px;
 }
 .price-switch button:hover { background: white; }
-.price-switch button[aria-pressed=true] { background: var(--cream-deep); }
+.price-switch button[aria-pressed=true] { background: var(--color-cream-deep); }
 .price-switch button[aria-pressed=true]:hover { background: #fff3d3; }
 .price-spotlight {
   background: white;
@@ -67,11 +67,11 @@
   color: #382d26;
 }
 .price-icon svg { width: 49%; height: auto; stroke-width: 1.8; }
-.price-sky { background: var(--toy-sky); }
-.price-mint { background: var(--toy-mint); }
-.price-peach { background: var(--toy-peach); }
-.price-lavender { background: var(--toy-lavender); }
-.price-yellow { background: var(--cream-deep); }
+.price-sky { background: var(--color-toy-sky); }
+.price-mint { background: var(--color-toy-mint); }
+.price-peach { background: var(--color-toy-peach); }
+.price-lavender { background: var(--color-toy-lavender); }
+.price-yellow { background: var(--color-cream-deep); }
 .price-disclaimer { margin-top: 16px; text-align: center; font-size: 13px; font-weight: 500; color: #685e52; }
 @media (min-width: 701px) {
   .price-spotlight[data-gift="portrait"] .price-icon { width: 37px; border-radius: 11px; }

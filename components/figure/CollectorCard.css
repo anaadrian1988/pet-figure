@@ -1,8 +1,8 @@
-.collector-purple { --tint: var(--toy-lavender); --back: #6345a7; }
-.collector-red { --tint: var(--toy-peach); --back: #c93331; }
-.collector-blue { --tint: var(--toy-sky); --back: #225ab8; }
-.collector-green { --tint: var(--toy-mint); --back: #17655c; }
-.collector-gold { --tint: var(--cream-deep); --back: #b63543; }
+.collector-purple { --tint: var(--color-toy-lavender); --back: #6345a7; }
+.collector-red { --tint: var(--color-toy-peach); --back: #c93331; }
+.collector-blue { --tint: var(--color-toy-sky); --back: #225ab8; }
+.collector-green { --tint: var(--color-toy-mint); --back: #17655c; }
+.collector-gold { --tint: var(--color-cream-deep); --back: #b63543; }
 
 .collector-box {
   position: relative;
@@ -46,7 +46,7 @@
   font-family: var(--font-bungee);
   white-space: nowrap;
   line-height: 1.12;
-  color: var(--cream-deep);
+  color: var(--color-cream-deep);
   text-shadow: 0 2px #14141447;
 }
 
@@ -93,7 +93,7 @@
   height: auto;
   padding: 15%;
   color: var(--back);
-  background-color: var(--cream-deep);
+  background-color: var(--color-cream-deep);
 }
 
 .pack-groups {
@@ -123,7 +123,7 @@
   color: #58534b;
 }
 
-.pack-groups button[aria-pressed="true"] { background: var(--cream-deep); }
+.pack-groups button[aria-pressed="true"] { background: var(--color-cream-deep); }
 .pack-groups button[aria-pressed="true"] span { background: #fffaf0; }
 .pack-groups button:hover { background: white; }
 .pack-groups button[aria-pressed="true"]:hover { background: #fff3d3; }
@@ -252,7 +252,7 @@
   border-radius: 14px;
   padding-inline: 18px;
   font: 400 14px/1 var(--font-bungee);
-  background: var(--create-yellow);
+  background: var(--color-create-yellow);
   box-shadow: 0 2px 4px #6c461215;
 }
 
@@ -293,7 +293,7 @@
 }
 
 .pack-option[aria-checked="true"] .pack-thumb {
-  outline: 2px solid var(--toy-red);
+  outline: 2px solid var(--color-toy-red);
   outline-offset: 1px;
 }
 
@@ -319,8 +319,8 @@
   pointer-events: none;
   opacity: 0;
 }
-.pack-rail::before { left: -16px; background: linear-gradient(to right, var(--cream), transparent); }
-.pack-rail::after { right: -16px; background: linear-gradient(to left, var(--cream), transparent); }
+.pack-rail::before { left: -16px; background: linear-gradient(to right, var(--color-cream), transparent); }
+.pack-rail::after { right: -16px; background: linear-gradient(to left, var(--color-cream), transparent); }
 .pack-rail:has(> [data-more-left])::before,
 .pack-rail:has(> [data-more-right])::after { opacity: 1; }
 .pack-rail .pack-strip { scroll-snap-type: x proximity; }

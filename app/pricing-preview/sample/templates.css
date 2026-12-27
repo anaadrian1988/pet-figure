@@ -2,7 +2,7 @@ html:has(.sample-pricing) { scrollbar-width: none; }
 html:has(.sample-pricing) nextjs-portal { display: none; }
 .sample-pricing h1, .price-sheet h2 { font: 400 20px/1.2 var(--font-bungee); letter-spacing: -.02em; }
 .sample-pricing h1 { font-size: clamp(27px, 3.2vw, 36px); text-align: center; }
-.sample-pricing h1 span { color: var(--toy-red); }
+.sample-pricing h1 span { color: var(--color-toy-red); }
 .price-sheet { background: white; box-shadow: 0 0 0 1px var(--line), 0 8px 18px #3e250508; overflow: hidden; }
 .price-sheets {
   display: grid;

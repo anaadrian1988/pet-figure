@@ -21,15 +21,15 @@
 .nav-desktop .nav-cart { width: 44px; height: 44px; order: 1; }
 .nav-desktop .nav-cart-label, .nav-mobile-account { display: none; }
 .nav-desktop .nav-designs .nav-icon { display: contents; }
-.nav-desktop .nav-designs .nav-count { position: static; order: 1; min-width: 21px; height: 21px; background: var(--cream); }
+.nav-desktop .nav-designs .nav-count { position: static; order: 1; min-width: 21px; height: 21px; background: var(--color-cream); }
 .nav-create {
   min-height: 42px;
   padding: 0 16px;
   white-space: nowrap;
   font: 400 14px var(--font-bungee);
   letter-spacing: 0;
-  color: var(--ink);
-  background: var(--create-yellow);
+  color: var(--color-ink);
+  background: var(--color-create-yellow);
   border: 1px solid #14141414;
   border-radius: 13px;
   opacity: 0;
@@ -52,8 +52,8 @@
   font-weight: 800;
   letter-spacing: 0;
   border-radius: 999px;
-  background: var(--create-yellow);
-  color: var(--ink);
+  background: var(--color-create-yellow);
+  color: var(--color-ink);
 }
 .site-nav button:disabled { pointer-events: none; }
 .nav-anchor { position: relative; }
@@ -102,14 +102,14 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: 21px 18px 13px;
-  background: var(--cream);
+  background: var(--color-cream);
   border-radius: 23px;
   box-shadow: 0 16px 40px #321e0924, 0 3px 9px #24171309, 0 0 0 1px #24171310;
   transform-origin: top right;
 }
 .nav-panel[data-open="false"] { visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.98); }
 .nav-title { font: 400 19px/1.2 var(--font-bungee); letter-spacing: -.015em; margin: 0 3px 16px; }
-.nav-title span { color: var(--toy-red); }
+.nav-title span { color: var(--color-toy-red); }
 .nav-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .nav-gifts a {
   text-align: center;
@@ -122,7 +122,7 @@
   border-radius: 14px;
   box-shadow: 0 2px 7px #24171309, 0 0 0 1px #2417130c;
 }
-.nav-gifts a:hover { box-shadow: 0 0 0 2px var(--create-yellow); }
+.nav-gifts a:hover { box-shadow: 0 0 0 2px var(--color-create-yellow); }
 .nav-art {
   position: relative;
   display: block;
@@ -134,7 +134,7 @@
 .nav-art:has(.collector-biscuit) {
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--toy-sky);
+  background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--color-toy-sky);
 }
 .nav-art .collector-biscuit { position: absolute; width: auto; height: 82%; transform: rotate(-5deg); }
 .nav-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
@@ -212,7 +212,7 @@
       position: absolute;
       inset: 0 0 0 auto;
       width: max(70vw, 264px);
-      background: var(--cream);
+      background: var(--color-cream);
       transform: translateX(100%);
     }
     .nav-shade[data-open="true"]::after { transform: none; }

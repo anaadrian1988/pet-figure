@@ -1,7 +1,7 @@
 .price-review > p { font-size: 14px; }
 .review-switch { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 12px; }
 .review-switch a { font-size: 14px; font-weight: 800; border-radius: 12px; padding: 10px 15px; background: white; }
-.review-switch a[aria-current=page] { background: var(--create-yellow); }
+.review-switch a[aria-current=page] { background: var(--color-create-yellow); }
 .review-switch a:hover { filter: brightness(1.05); }
 .price-review .review-popups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 800px) {

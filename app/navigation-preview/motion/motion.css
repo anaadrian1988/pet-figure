@@ -8,8 +8,8 @@
   font-weight: 800;
   border-radius: 12px;
 }
-.motion-controls button:first-child { background: var(--create-yellow); }
-.motion-controls button:hover { box-shadow: inset 0 0 0 2px var(--toy-yellow); }
+.motion-controls button:first-child { background: var(--color-create-yellow); }
+.motion-controls button:hover { box-shadow: inset 0 0 0 2px var(--color-toy-yellow); }
 @media (max-width: 500px) {
   .motion-controls { display: grid; grid-template-columns: repeat(2, 1fr); }
 }

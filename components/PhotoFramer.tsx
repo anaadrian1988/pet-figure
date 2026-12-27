@@ -207,7 +207,7 @@ export default function PhotoFramer({ src, size = null, framing, onChange, onLoa
           step={0.01}
           value={framing.zoom}
           onChange={(e) => update({ ...framing, zoom: Number(e.target.value) })}
-          className="w-full accent-[var(--toy-red)]"
+          className="w-full accent-toy-red"
           aria-label="Zoom"
         />
         <span aria-hidden>➕</span>

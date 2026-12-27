@@ -22,7 +22,7 @@
   letter-spacing: -.02em;
   outline: none;
 }
-.experience-info h1 span { color: var(--toy-red); }
+.experience-info h1 span { color: var(--color-toy-red); }
 .experience-info > p { font-size: 14px; color: #54504a; line-height: 1.55; font-weight: 550; text-wrap: balance; }
 .experience-info > form { margin: 14px auto 0; }
 .experience-info input { font-size: 16px; height: 44px; }
@@ -64,7 +64,7 @@
   text-align: center;
 }
 .figure-offer .product-detail { font-size: 13px; font-weight: 500; color: #54504a; }
-.product-detail strong { color: var(--ink); }
+.product-detail strong { color: var(--color-ink); }
 .figure-offer form, .physical-offer { margin-top: 12px; }
 .figure-offer button { font-size: clamp(14px, 3.9vw, 17px); }
 .figure-offer form button:disabled { opacity: .6; }

@@ -20,8 +20,8 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
   padding: 0;
   border: 0;
   border-radius: 29px;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--color-cream);
+  color: var(--color-ink);
   overflow: auto;
   overscroll-behavior: contain;
   box-shadow: 0 20px 70px #20130932, 0 2px 6px #2416120d;
@@ -38,7 +38,7 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
   margin-bottom: 26px;
 }
 .gift-picker-header h2 { font: 400 29px/1.18 var(--font-bungee); letter-spacing: -.03em; }
-.gift-picker-header h2 span span, .gift-picker-header h2 > span:only-child { color: var(--toy-red); }
+.gift-picker-header h2 span span, .gift-picker-header h2 > span:only-child { color: var(--color-toy-red); }
 .gift-picker .gift-small { display: none; }
 .gift-picker-close, .gift-picker-arrow {
   display: grid;
@@ -55,7 +55,7 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
   background: white;
   box-shadow: 0 2px 6px #492c000a;
 }
-.gift-picker-close:hover { background: var(--cream-deep); }
+.gift-picker-close:hover { background: var(--color-cream-deep); }
 .gift-picker-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .gift-picker-choice {
   display: flex;
@@ -77,7 +77,7 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
 }
 .gift-picker-art img { object-fit: cover; }
 .gift-picker-art:has(.collector-biscuit) {
-  background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--toy-sky);
+  background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--color-toy-sky);
 }
 .gift-picker-art .collector-biscuit { position: absolute; width: auto; height: 82%; transform: rotate(-5deg); }
 .gift-picker-copy {
@@ -90,7 +90,7 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
 }
 .gift-picker-copy strong {
   display: block;
-  color: var(--ink);
+  color: var(--color-ink);
   font: 400 19px/1.18 var(--font-bungee);
   letter-spacing: -.02em;
   white-space: nowrap;
@@ -99,8 +99,8 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
 .gift-picker-arrow {
   right: 15px;
   top: -20px;
-  color: var(--ink);
-  background: var(--create-yellow);
+  color: var(--color-ink);
+  background: var(--color-create-yellow);
   box-shadow: 0 3px 8px #50230017;
 }
 .gift-picker-choice:hover .gift-picker-arrow, .gift-picker-example button:hover { background: #ffe771; }
@@ -114,7 +114,7 @@ html:has(.gift-picker[data-review]) { scrollbar-width: none; }
   padding: 14px 20px;
   border-radius: 12px;
   font: 400 14px var(--font-bungee);
-  background: var(--create-yellow);
+  background: var(--color-create-yellow);
 }
 @media (max-width: 860px) {
   .gift-picker-body { padding: 24px; }

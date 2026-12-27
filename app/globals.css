@@ -1,39 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  --cream: #fffaf0;
+/* Every colour is named once here. Tailwind turns each into classes (bg-toy-red, text-ink/75) and CSS files use
+   var(--color-toy-red). `static` keeps them all available to the CSS files next to the components. */
+@theme static {
+  --color-cream: #fffaf0;
   /* The footer: a pale version of the logo yellow */
-  --cream-deep: #ffefc2;
-  --ink: #141414;
-  --toy-red: #e5262e;
-  --toy-yellow: #ffd60a;
-  --toy-blue: #2563eb;
+  --color-cream-deep: #ffefc2;
+  --color-ink: #141414;
+  --color-toy-red: #e5262e;
+  --color-toy-yellow: #ffd60a;
+  --color-toy-blue: #2563eb;
+  --color-toy-sky: #bfe3ff;
+  --color-toy-peach: #f9bfb6;
+  --color-toy-lavender: #dcd0f7;
+  --color-toy-mint: #c6ebd4;
   /* The exact yellow of public/brand/logo.svg */
-  --logo-yellow: #fed000;
+  --color-logo-yellow: #fed000;
   /* The product cards' Create buttons; they turn logo yellow on hover */
-  --create-yellow: #ffdc2e;
+  --color-create-yellow: #ffdc2e;
   /* Buttons under the mouse: one small step brighter, close to the normal colour */
-  --toy-red-hover: #ef383f;
-  --toy-yellow-hover: #ffdc2e;
-  --white-hover: #fff1c2;
-  --toy-sky: #bfe3ff;
-  --toy-peach: #f9bfb6;
-  --toy-lavender: #dcd0f7;
-  --toy-mint: #c6ebd4;
+  --color-toy-red-hover: #ef383f;
+  --color-toy-yellow-hover: #ffdc2e;
+  --color-white-hover: #fff1c2;
 }
 
+/* `inline`, because next/font sets the font variables on <html>. */
 @theme inline {
-  --color-cream: var(--cream);
-  --color-cream-deep: var(--cream-deep);
-  --color-ink: var(--ink);
-  --color-toy-red: var(--toy-red);
-  --color-toy-yellow: var(--toy-yellow);
-  --color-toy-blue: var(--toy-blue);
-  --color-create-yellow: var(--create-yellow);
-  --color-toy-sky: var(--toy-sky);
-  --color-toy-peach: var(--toy-peach);
-  --color-toy-lavender: var(--toy-lavender);
-  --color-toy-mint: var(--toy-mint);
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-bungee);
 }
@@ -50,8 +42,8 @@ html {
 }
 
 body {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
 
 /* Tailwind v4 gives buttons the plain arrow cursor; show the hand instead.
@@ -65,7 +57,7 @@ body {
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible {
-    outline: 3px solid var(--toy-blue);
+    outline: 3px solid var(--color-toy-blue);
     outline-offset: 2px;
   }
 }
@@ -82,16 +74,16 @@ body {
 }
 @media (hover: hover) {
   .btn-tint.bg-toy-red:hover:not(:disabled) {
-    background-color: var(--toy-red-hover);
+    background-color: var(--color-toy-red-hover);
   }
   .btn-tint.bg-toy-yellow:hover:not(:disabled) {
-    background-color: var(--toy-yellow-hover);
+    background-color: var(--color-toy-yellow-hover);
   }
   .btn-tint.bg-create-yellow:hover {
-    background-color: var(--logo-yellow);
+    background-color: var(--color-logo-yellow);
   }
   .btn-tint.bg-white:hover:not(:disabled) {
-    background-color: var(--white-hover);
+    background-color: var(--color-white-hover);
   }
 }
 

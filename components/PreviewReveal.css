@@ -69,7 +69,7 @@
 }
 .reveal-seal svg { width: 56%; height: 56%; }
 .reveal-trading strong {
-  background: var(--toy-red);
+  background: var(--color-toy-red);
   color: white;
   position: relative;
   margin: -4% auto 0;

@@ -1,6 +1,6 @@
 .picker-review { flex: 1; background: #eeeae2; padding: 2vw; }
 .picker-review h1 { font: 400 26px var(--font-bungee); }
-.picker-review h1 span { color: var(--toy-red); }
+.picker-review h1 span { color: var(--color-toy-red); }
 .picker-review-pair { display: grid; grid-template-columns: minmax(0, 1280fr) minmax(0, 416fr); gap: 2vw; }
 .picker-review-pair h2 { font-size: 14px; font-weight: 750; margin: 18px 0 10px; }
 .picker-review-pair section div {
