@@ -7,10 +7,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-27 · Claude · Menu after a reload
 
-- The owner saw the menu stutter on the live site, mostly after a reload. Two likely causes were fixed; the stutter itself was never caught in a recording, so ask the owner before calling it solved.
+- The owner saw the menu stutter on the live site, mostly after a reload. One real bug was fixed; the stutter itself was never caught in a recording, so ask the owner before calling it solved.
   - A click made before React had loaded was lost. `components/EarlyMenu.tsx` is a small inline script that opens the menu until `HeaderView` takes over (`data-ready` on the button). If you change the menu's `data-open`, `aria-expanded` or labels, change them there too.
-  - The blur behind the menu is gone from 640px up, where it doubled the drawing cost of each frame. The dim is `#25190935` everywhere.
-  - Phones (under 640px) keep their 2px blur and the slide from the right. The owner likes both as they are: don't change them.
+  - The blur behind the menu was removed for a short while and is back exactly as it was, at every screen size. It takes about 0.6ms a frame, which is well within budget, so it was not shown to cause the stutter. The owner wants it: keep it.
+- The owner also likes the phone menu's slide from the right as it is.
 - The owner's rule: fix only what was reported. If a change would also affect another screen size or page, ask first.
 - If it still stutters, look at the homepage's `hero-rise` entrance next: it runs for about 1.3 seconds after a load, behind the menu.
 
