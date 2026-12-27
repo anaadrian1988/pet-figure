@@ -110,7 +110,8 @@
   /* Only a fade: any zoom or slide here also moves the gift pictures while the menu opens. */
   .nav-panel[data-open="false"] { visibility: hidden; opacity: 0; }
   .nav-title { font: 400 19px/1.2 var(--font-bungee); letter-spacing: -.015em; margin: 0 3px 16px; }
-  .nav-title span { color: var(--color-toy-red); }
+  /* The brand red, a touch deeper: text this small needs a contrast of 4.5 on cream (WCAG). */
+  .nav-title span { color: #df252d; }
   .nav-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .nav-gifts a {
     text-align: center;
