@@ -17,6 +17,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 The owner chose every detail here one by one, so please ask before changing the look.
 
 - **One phone screen, no scrolling**, from 320x568 up. The picture gives up height first on short phones (`.showcase` in `PackPage.css`). Check the longest names when you add text.
+- **Spare height on tall phones goes under the privacy line**, never between it and the upload box. Check a narrow, tall screen too (402x1000).
 - **"Try a different pack" and Download are `fixed` on phones**, not `sticky`: Safari moved a sticky one late when its toolbar came and went. Pull-to-refresh is off on these pages, because it dragged them down.
 - **Upload box** (`PackPage`): takes the pack's colour (`--tint`, `--back`), and the whole box is the button. It says "Add your photo" on web too.
 - **Title:** pack name in red and its short title, all capitals in the toy font, on one line. It uses the text printed on the box (`tagline`), or `titles` in `PackPage` where that repeats the name or is too long. On web it starts where the description starts.
