@@ -18,7 +18,8 @@ export default function SavedFigureExperience({ packId, initial, products, examp
   const [result, setResult] = useState(initial);
   const pack = getPreset(packId)!;
   return (
-    <div className={`figure-page collector-${boxes[packId][1]} mx-auto flex max-w-[1032px] flex-1 flex-col px-4`}>
+    // The space above follows the screen height, not the text, so nothing moves when another product is chosen.
+    <div className={`figure-page collector-${boxes[packId][1]} mx-auto flex max-w-[1032px] flex-1 flex-col px-4 max-md:-mt-2 md:pt-[max(0px,calc((100svh-690px)*.4))]`}>
       <FigureExperience
         pack={pack}
         products={products}
