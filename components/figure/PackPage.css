@@ -1,10 +1,7 @@
 @layer components {
   .showcase {
-    /* A little lower on short phones, so "Add your photo" stays above the button at the bottom. */
-    --stage-height: clamp(140px, min(55vw, 100svh - 460px), 290px);
     border-radius: 24px;
     background: radial-gradient(ellipse at 42% 42%, #ffffffa6, transparent 70%), var(--tint);
-    padding: 3px 0 14px;
     box-shadow: inset 0 0 0 1px #14141409, 0 6px 16px #47330d08;
   }
 
@@ -28,6 +25,12 @@
   .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) .pack-thumb { outline: 2px solid var(--color-toy-red); outline-offset: 1px; }
   .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) { color: #bb1821; }
 
+  /* The upload page fills one phone screen: the picture gives up height first on short ones. */
+  @media (max-width: 767px) {
+    .showcase { --stage-height: 100cqh; flex: 1000 1 0; max-height: 37svh; display: flex; }
+    .showcase .pack-stage { container-type: size; flex: 1; min-height: 100px; height: auto; }
+  }
+
   /* Keep the field being typed in, or tabbed to, clear of the buttons held at the bottom. */
   @media (max-width: 767px) {
     /* No pull-to-refresh: in Safari it drags the whole page down, with the buttons held at the bottom. */
@@ -35,7 +38,7 @@
   }
 
   @media (min-width: 768px) {
-    .showcase { --stage-height: clamp(325px, 34vw, 392px); padding: 10px 0 20px; }
+    .showcase { --stage-height: clamp(325px, 34vw, 400px); }
     .showcase .pack-stage { margin-left: 0; }
     .photo-button { min-height: 58px; font-size: 18px; }
   }

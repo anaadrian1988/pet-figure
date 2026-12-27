@@ -175,7 +175,7 @@ export default function PackPage({ packId, examples, products }: Props) {
   return (
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader />
-      <div ref={top} className={`figure-page collector-${colour} mx-auto max-w-[1032px] scroll-mt-20 px-4 max-md:flex max-md:flex-1 max-md:flex-col md:pb-10`}>
+      <div ref={top} className={`figure-page collector-${colour} mx-auto max-w-[1032px] scroll-mt-20 px-4 max-md:flex max-md:flex-1 max-md:flex-col md:pb-10 ${phase ? "" : "max-md:min-h-[calc(100svh-72px)] max-md:flex-none sm:max-md:min-h-[calc(100svh-76px)]"}`}>
         <div className="flex items-center justify-between text-sm font-bold text-ink/75">
           <Link href="/action-figure" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-normal text-ink/70 hover:text-ink">
             <ArrowLeft size={15} aria-hidden /> All packs
@@ -215,10 +215,11 @@ export default function PackPage({ packId, examples, products }: Props) {
             )}
           </FigureExperience>
         ) : (
-          <div className="mt-1.5 grid items-center gap-[18px] max-md:pb-16 md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
+          // On phones the picture shrinks to the space that is left, so everything fits on one screen and nothing scrolls.
+          <div className="flex flex-1 flex-col text-center max-md:pb-14 md:mt-3 md:grid md:grid-cols-[47%_1fr] md:items-center md:gap-[5%]">
             <PackShowcase key={id} pack={pack} example={examples[id]} />
 
-            <div className="min-w-0 text-center">
+            <div className="min-w-0 max-md:flex max-md:grow max-md:flex-col">
               <div>
                 <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[.09em] text-(--back) uppercase md:mt-0 md:rounded-[10px] md:bg-(--tint) md:px-3 md:py-[7px] md:text-[12px] md:text-ink">
                   <Sparkles size={16} aria-hidden /> Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}
@@ -234,7 +235,7 @@ export default function PackPage({ packId, examples, products }: Props) {
 
               <div
                 ref={panel}
-                className="flex flex-col justify-center rounded-[20px] border-2 border-dashed border-(--back) bg-[color-mix(in_srgb,var(--tint)_45%,white)] text-center text-[12px] text-[#494640] md:font-[550] hover:bg-[color-mix(in_srgb,var(--tint)_30%,white)] data-[dragging=true]:border-solid data-[dragging=true]:bg-(--tint) md:min-h-[152px] md:text-[14px]"
+                className="flex flex-col justify-center rounded-[20px] max-md:my-auto border-2 border-dashed border-(--back) bg-[color-mix(in_srgb,var(--tint)_45%,white)] text-center text-[12px] text-[#494640] md:font-[550] hover:bg-[color-mix(in_srgb,var(--tint)_30%,white)] data-[dragging=true]:border-solid data-[dragging=true]:bg-(--tint) md:min-h-[152px] md:text-[14px]"
                 data-dragging={dragging}
                 onDragOver={(event) => {
                   event.preventDefault();
@@ -271,7 +272,7 @@ export default function PackPage({ packId, examples, products }: Props) {
                   </div>
                 )}
               </div>
-              <div className="mt-2.5 grid gap-1 text-[12px] text-[#494640] md:mt-3.5 md:font-[550] md:text-[14px]" id="photo-tips">
+              <div className="mt-2.5 grid gap-1 text-[12px] max-md:mb-auto text-[#494640] md:mt-3.5 md:font-[550] md:text-[14px]" id="photo-tips">
                 {error && <p role="alert" className={errorText}>{error}</p>}
                 {/* This page has no footer, and visitors hand over a photo here, so Privacy sits under the upload box. */}
                 <p className={error ? "max-md:hidden" : ""}>
