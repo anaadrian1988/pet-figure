@@ -70,9 +70,13 @@ export default function Cart({ products, country }: { products: Products; countr
   const expired = useFreshDesigns(items);
   const picker = useRef<HTMLDialogElement>(null);
   const [adding, setAdding] = useState<PrintFormat>("Sticker");
+  const [picking, setPicking] = useState(false);
   const add = (format: PrintFormat) => {
     setAdding(format);
+    setPicking(true);
     picker.current?.showModal();
+    // Otherwise Safari puts a focus ring around the close button after a tap.
+    picker.current?.querySelector("h2")?.focus();
   };
 
   const inSection = (format?: PrintFormat) => (items ?? []).filter((item) => item.format === format);
@@ -141,7 +145,7 @@ export default function Cart({ products, country }: { products: Products; countr
           </section>
         )}
       </div>
-      <AddDesign dialog={picker} format={adding} one={SECTIONS.find((s) => s.format === adding)!.one} />
+      <AddDesign dialog={picker} open={picking} onClose={() => setPicking(false)} format={adding} one={SECTIONS.find((s) => s.format === adding)!.one} />
     </div>
   );
 }

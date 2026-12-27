@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type RefObject } from "react";
+import type { RefObject } from "react";
 import Link from "next/link";
 import { Plus, X } from "lucide-react";
 import { useFigureSummaries } from "@/app/my-designs/useFigureSummaries";
@@ -10,10 +10,14 @@ import { figureName } from "@/lib/presets";
 import "@/components/NewDesignPicker.css";
 
 /** The visitor's own designs, to add one as a sticker or card. The last choice makes a new one. */
-export default function AddDesign({ dialog, format, one }: { dialog: RefObject<HTMLDialogElement | null>; format: PrintFormat; one: string }) {
+export default function AddDesign({ dialog, open, onClose, format, one }: {
+  dialog: RefObject<HTMLDialogElement | null>;
+  open: boolean;
+  onClose: () => void;
+  format: PrintFormat;
+  one: string;
+}) {
   const { figures, loading, error, retry } = useFigureSummaries();
-  const title = useRef<HTMLHeadingElement>(null);
-  const [open, setOpen] = useState(false);
   useHoldPage(dialog);
   const tile = "block w-full rounded-[16px] bg-white p-1.5 pb-2 text-center text-[13px] font-bold shadow-[0_0_0_1px_#24171316] hover:shadow-[0_0_0_2px_var(--color-create-yellow)]";
 
@@ -22,17 +26,13 @@ export default function AddDesign({ dialog, format, one }: { dialog: RefObject<H
       ref={dialog}
       className="gift-picker md:w-[560px]"
       aria-labelledby="add-design-title"
-      onToggle={(event) => {
-        setOpen(event.newState === "open");
-        // Otherwise Safari puts a focus ring around the close button after a tap.
-        if (event.newState === "open") title.current?.focus();
-      }}
+      onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
       <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-5 py-4">
-        <h2 ref={title} tabIndex={-1} id="add-design-title" className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none">
+        <h2 tabIndex={-1} id="add-design-title" className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none">
           Add a <span className="text-toy-red">{one}</span>
         </h2>
         <button type="button" className="gift-picker-close md:static" aria-label="Close" onClick={() => dialog.current?.close()}>
