@@ -5,11 +5,19 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Cart and checkout for stickers and cards
+
+- **`lib/pricing.ts` holds every price, discount and shipping fee.** The shipping fees are examples. `SHIPPING_IS_EXAMPLE` blocks cart orders with a live Stripe key; set it to false only when every fee there is a real quote.
+- **Flow:** results page (country, quantity, Add to cart) → `/cart` → Stripe → thank-you page. The browser sends only ids and quantities; `lib/orders.ts` sets the prices. Digital is still bought directly, without the cart.
+- **`confirmOrder` runs from both the webhook and the thank-you page.** The sale and the emails happen once per order. Nothing is sent to a print company yet: the owner gets an email instead.
+- **Cart sections are always shown, in the site's order,** also when empty. One shipping price, never one per parcel, and never name the makers.
+- Don't use `onToggle` on a `<dialog>`: React misses it when the page is opened directly or reloaded. Set the state where you call `showModal()`.
+
 ## 2026-12-27 · Claude · Product wording and the shipping plan
 
 - **Digital, Sticker and Card say the same three things in the same order** on the results page: what you get, payment, delivery. Keep new products to that pattern. The pixel size is gone, also from the localhost version.
 - **Nothing moves between products on phones**, down to 320px wide (`min-h` on the details in `FigureExperience`).
-- **Shipping:** "Shipping added at checkout" stays until the cart is built. The owner then wants the country with its flag as the button, and the full total in the cart. See "How buyers see shipping" in `docs/unboxd-plan.md`.
+- **Shipping:** the country with its flag is the button, and the full total is in the cart. See "How buyers see shipping" in `docs/unboxd-plan.md`.
 - **Currencies:** four are planned (US dollar, euro, Canadian dollar, Romanian leu), each with its own price. Build them with the cart. See "Currencies" in the same file.
 
 ## 2026-12-27 · Claude · Results page and the phone keyboard

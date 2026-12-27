@@ -107,7 +107,7 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 
 ### How buyers see shipping
 
-Chosen on 2026-12-27, to be built together with the cart. Until then the results page says "Shipping added at checkout".
+Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:** product prices, discounts and shipping per maker and zone (Europe, UK, US) are all in `lib/pricing.ts`. While `SHIPPING_IS_EXAMPLE` is true there, printed products can only be ordered in Stripe's test mode.
 
 1. **Results page, printed products only.** "Shipping to [flag] **Germany** ▾ from $X". The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
 2. **Country list.** Searchable, with a flag and the full name, and only countries we deliver to. Flags are small images, because Chrome on Windows doesn't show flag emojis.
@@ -135,7 +135,7 @@ Agreed on 2026-12-27, to be built together with the cart and shipping. Until the
 
 ### More than one: packs and several figures
 
-Asked for on 2026-12-27, to be built with the cart. Buyers can order several of the same design and mix several designs, for example five dogs with two stickers each. The layout is agreed. The discounts are a first version, to be checked against real quotes.
+Asked for on 2026-12-27 and built with the cart, for stickers and cards. Buyers can order several of the same design and mix several designs, for example five dogs with two stickers each. The layout is agreed. The discounts are a first version, to be checked against real quotes.
 
 - **No separate pack product.** A quantity control (− 1 +) sits beside "Add to cart", and the price follows it. Digital has no quantity.
 - **Discount per product type, any mix of designs:** 3 or more stickers $2.99 each, 3 or more cards $3.99 each. Portraits: a discount from the second set, amount to be decided once the printing cost is known.
@@ -151,7 +151,7 @@ Asked for on 2026-12-27, to be built with the cart. Buyers can order several of 
 - With more than one parcel, list what comes in each and when, under the one shipping price: "2 parcels, each sent as soon as it's ready", then "Portraits · January 8–13" and "Stickers and cards · January 6–9". Don't show the price per parcel in the cart, it reads like paying twice. Never name the makers.
 - Build that list from the makers' quotes, because it depends on the country: in the US stickers and cards come from different makers.
 - The order email repeats the list, with a tracking link per parcel. Add a FAQ answer on why an order can come in several parcels.
-- Ask each maker for a quote and add them up. After payment, send one order to each maker. If one fails, alert the owner and keep the other going.
+- Ask each maker for a quote and add them up. Only after payment, send one order to each maker (from `confirmOrder` in `lib/orders.ts`). Until the accounts exist, the owner gets an email with what to print. If one fails, alert the owner and keep the other going.
 - Prodigi charges the highest first-item rate once and a smaller additional rate for every other item, so more small items cost little extra to ship.
 - Fewer makers means fewer parcels. Prefer Prodigi for wall prints if its quality and price hold up, so Europe is one maker for everything except pillows.
 
