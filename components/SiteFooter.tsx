@@ -61,7 +61,7 @@ const CAT_HEIGHT = 83;
 const CAT_SINK = Math.round(((456 - 387) / 456) * CAT_HEIGHT);
 /** Aligned to the right side of the max-w-6xl (72rem -> 36rem half-width) container. */
 const CAT_POSITION = "right-[max(8px,calc(50%-36rem+12px))]";
-const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 1.5px - ${CAT_SINK}px)` };
+const CAT_STYLE = { height: CAT_HEIGHT, bottom: `calc(100% + 1px - ${CAT_SINK}px)` };
 
 /**
  * Full-width adaptive footer (inspired by evertiles.io's 6-column structure):
@@ -73,7 +73,7 @@ export default function SiteFooter() {
   return (
     <>
       <div aria-hidden className="h-16 shrink-0" />
-      <footer className="relative mt-auto border-t-[1.5px] border-ink bg-cream-deep px-4 sm:px-6">
+      <footer className="relative mt-auto border-t border-ink/15 bg-cream-deep px-4 sm:px-6">
         <picture>
           <source srcSet="/cat-playing-still.svg" media="(prefers-reduced-motion: reduce)" />
           <img
