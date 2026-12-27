@@ -101,12 +101,13 @@ function PackPicker({ examples }: GalleryProps) {
 
   return (
     <section aria-label="Choose a pack" className="pack-picker">
-      <div className="pack-groups" role="group" aria-label="Pack collections">
+      <div className="mx-auto my-4 flex items-center justify-center gap-[5px] md:my-[22px]" role="group" aria-label="Pack collections">
         {SHELVES.map((group) => (
           <button
             key={group.id}
             type="button"
             aria-pressed={group.id === shelf.id}
+            className="group inline-flex h-11 items-center gap-[5px] rounded-[14px] px-[clamp(6px,1.8vw,20px)] font-display text-[clamp(11px,3.1vw,14px)]/none whitespace-nowrap hover:bg-white aria-pressed:bg-cream-deep aria-pressed:hover:bg-[#fff3d3]"
             onClick={() => {
               if (group.id === shelf.id) return;
               setShelf(group);
@@ -114,7 +115,8 @@ function PackPicker({ examples }: GalleryProps) {
               row.current?.scrollTo({ left: 0, behavior: "instant" });
             }}
           >
-            {group.title} <span>{group.packs.length}</span>
+            {group.title}
+            <span className="min-w-5 rounded-lg bg-[#1414140a] font-sans text-[11px]/[20px] font-[750] text-[#58534b] group-aria-pressed:bg-cream">{group.packs.length}</span>
           </button>
         ))}
       </div>
@@ -124,13 +126,15 @@ function PackPicker({ examples }: GalleryProps) {
           <PackArtwork pack={pack} example={example} />
         </div>
 
-        <div className="pack-details">
+        <div className="rounded-b-3xl bg-white px-[17px] pt-[15px] pb-[18px] shadow-[0_2px_8px_#1414140d] md:rounded-none md:bg-transparent md:py-0 md:pr-[66px] md:pl-3 md:shadow-none">
           <div aria-live="polite" aria-atomic="true">
-            <p className="pack-edition">Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}</p>
-            <h2>{pack.label}</h2>
-            <p className="pack-copy">{description}</p>
+            <p className="text-[10px] font-extrabold tracking-[.09em] text-(--back) uppercase md:text-[13px]">Collector series &nbsp; / &nbsp; No. {String(number).padStart(2, "0")}</p>
+            <h2 className="mt-[5px] font-display text-[clamp(22px,6.3vw,30px)]/[1.2] whitespace-nowrap md:mt-2.5 md:text-[clamp(30px,3.85vw,48px)]/[1.2]">{pack.label}</h2>
+            <p className="mt-2 min-h-[2lh] text-[14px]/[1.45] font-[550] text-pretty text-[#494640] md:max-w-[310px] md:text-[17px]/[1.45]">{description}</p>
           </div>
-          <Link className="pack-create" href={`/action-figure/${pack.id}`} aria-label={`Create ${pack.label}`}>
+          {/* On phones it sits beside the name, just under the picture. */}
+          <Link href={`/action-figure/${pack.id}`} aria-label={`Create ${pack.label}`}
+            className="absolute top-[calc(var(--stage-height)+18px)] right-4 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-[18px] font-display text-[14px]/none shadow-[0_2px_4px_#6c461215] hover:bg-[#ffe559] md:static md:mt-[22px] md:inline-flex md:h-[52px] md:px-[34px] md:text-[17px]/none md:shadow-[0_2px_6px_#6c461219]">
             Create
           </Link>
         </div>
@@ -139,7 +143,8 @@ function PackPicker({ examples }: GalleryProps) {
           <button
             key={step}
             type="button"
-            className={`pack-arrow ${step === -1 ? "pack-prev" : "pack-next"}`}
+            className={`absolute top-[calc(var(--stage-height)/2-22px)] grid size-11 place-items-center rounded-full bg-[#ffffffe8] shadow-[0_2px_6px_#14141414] hover:bg-white ${
+              step === -1 ? "left-2 md:left-4" : "right-2 md:right-4"}`}
             aria-label={step === -1 ? "Previous pack" : "Next pack"}
             onClick={() => select(index + step)}
           >
