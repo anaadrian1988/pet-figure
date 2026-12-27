@@ -16,7 +16,7 @@ export default function Templates({ placeholder }: { placeholder: string }) {
           <section className={`price-sheet sheet-${product.id}`} key={product.id}>
             <div className={`sheet-title ${product.tint}`}>
               <h2>{product.label}</h2>
-              <PriceArt product={product} />
+              <PriceArt product={product} className="bg-transparent" />
             </div>
             <Prices id={product.id} placeholder={placeholder} />
             {product.id === "action-figure" && <p>Sticker and card include a free digital download.</p>}

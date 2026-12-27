@@ -34,6 +34,13 @@ const formats: Record<ShopProduct["id"], Format[]> = {
   ],
 };
 
+// A little softer than the product tints, so the picture blends into the white card.
+const backdrops: Record<ShopProduct["id"], string> = {
+  portrait: "bg-[#e3d7f7]",
+  storybook: "bg-[#d3eee0]",
+  "action-figure": "bg-[#d0e7f6]",
+};
+
 export function Prices({ id, placeholder, notes }: { id: ShopProduct["id"]; placeholder: string; notes?: boolean }) {
   return (
     <dl className="price-items" aria-label="Prices">
@@ -49,9 +56,9 @@ export function Prices({ id, placeholder, notes }: { id: ShopProduct["id"]; plac
   );
 }
 
-export function PriceArt({ product }: { product: ShopProduct }) {
+export function PriceArt({ product, className = product.tint }: { product: ShopProduct; className?: string }) {
   return (
-    <div className={`price-art ${product.tint}`}>
+    <div className={`price-art ${className}`}>
       <Image src={`/home/product-${product.id}.webp`} alt="" width={420} height={420}
         sizes="(max-width: 700px) 220px, 420px" />
     </div>
@@ -70,7 +77,7 @@ export default function GiftPricing({ placeholder }: { placeholder: string }) {
         ))}
       </div>
       <section className="price-spotlight" data-gift={selected.id} aria-live="polite" aria-atomic="true">
-        <PriceArt product={selected} />
+        <PriceArt product={selected} className={backdrops[selected.id]} />
         <div className="price-list">
           <h3>{selected.label}</h3>
           <p>{selected.blurb}</p>

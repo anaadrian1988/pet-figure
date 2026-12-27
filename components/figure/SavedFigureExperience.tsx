@@ -15,7 +15,7 @@ export default function SavedFigureExperience({ packId, initial, products }: Pro
   const [result, setResult] = useState(initial);
   const pack = getPreset(packId)!;
   return (
-    <div className={`figure-page collector-${boxes[packId][1]} mx-auto max-w-[1032px] space-y-8 px-4 pb-8`}>
+    <div className={`figure-page collector-${boxes[packId][1]} mx-auto max-w-[1032px] px-4 pb-8`}>
       <FigureExperience
         pack={pack}
         products={products}

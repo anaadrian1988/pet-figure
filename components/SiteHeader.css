@@ -1,247 +1,249 @@
-.site-nav, .nav-desktop, .nav-designs, .nav-sign-in, .nav-cart, .nav-icon, .nav-help a {
-  display: flex;
-  align-items: center;
-}
-.site-nav {
-  flex: 1;
-  justify-content: flex-end;
-  gap: 16px;
-  color: #24221f;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -.02em;
-}
-.nav-desktop { flex: 1; margin-left: 26px; gap: 16px; }
-.nav-gifts-link { margin-right: 5px; padding-block: 11px; }
-.nav-designs, .nav-sign-in, .nav-cart { justify-content: center; gap: 8px; }
-.nav-designs { background: #fff0c8; border-radius: 13px; }
-.nav-designs:hover { background: #fff5dc; }
-.nav-desktop .nav-designs { min-height: 39px; padding: 0 12px; margin-right: auto; }
-.nav-desktop .nav-sign-in { min-height: 44px; padding: 0 8px; }
-.nav-desktop .nav-cart { width: 44px; height: 44px; order: 1; }
-.nav-desktop .nav-cart-label, .nav-mobile-account { display: none; }
-.nav-desktop .nav-designs .nav-icon { display: contents; }
-.nav-desktop .nav-designs .nav-count { position: static; order: 1; min-width: 21px; height: 21px; background: var(--color-cream); }
-.nav-create {
-  min-height: 42px;
-  padding: 0 16px;
-  white-space: nowrap;
-  font: 400 14px var(--font-bungee);
-  letter-spacing: 0;
-  color: var(--color-ink);
-  background: var(--color-create-yellow);
-  border: 1px solid #14141414;
-  border-radius: 13px;
-  opacity: 0;
-  visibility: hidden;
-}
-.nav-create[data-visible="true"] { opacity: 1; visibility: visible; }
-.nav-create:hover { background: #ffe666; }
-.nav-icon { position: relative; }
-.nav-count {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  left: calc(100% - 5px);
-  top: -8px;
-  min-width: 18px;
-  height: 18px;
-  padding-inline: 4px;
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: 0;
-  border-radius: 999px;
-  background: var(--color-create-yellow);
-  color: var(--color-ink);
-}
-.site-nav button:disabled { pointer-events: none; }
-.nav-anchor { position: relative; }
-.nav-toggle {
-  touch-action: manipulation;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 1px 5px #2715040a, 0 0 0 1px #27150417;
-}
-@media (hover: hover) {
-  .nav-toggle:hover { background: #fff5db; }
-}
-.nav-toggle[aria-expanded="true"] { background: #ffedb0; box-shadow: none; }
-.nav-toggle svg { grid-area: 1 / 1; pointer-events: none; }
-.nav-toggle[aria-expanded="false"] svg:last-child { opacity: 0; transform: rotate(-25deg) scale(.8); }
-.nav-toggle[aria-expanded="true"] svg:first-child { opacity: 0; transform: rotate(25deg) scale(.85); }
-
-/* Keep the blur on its own layer outside the sliding header. Only fade its opacity. */
-.nav-shade {
-  position: fixed;
-  inset: 76px 0 0;
-  z-index: 39;
-  visibility: hidden;
-  pointer-events: none;
-  opacity: 0;
-  background: #25190926;
-  backdrop-filter: blur(1.5px);
-}
-/* iOS Safari paints a solid strip behind its toolbar when a pinned layer touches the bottom of the screen.
-   There the shade is part of the page instead, placed at the current scroll position (--page-y). */
-@supports (-webkit-touch-callout: none) {
-  body { position: relative; }
-  .nav-shade { position: absolute; margin-top: var(--page-y, 0px); max-height: calc(100lvh + 80px); }
-}
-.nav-shade[data-open="true"] { visibility: visible; pointer-events: auto; opacity: 1; }
-.nav-panel {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: min(394px, 100vw - 48px);
-  max-height: calc(100dvh - 86px);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 21px 18px 13px;
-  background: var(--color-cream);
-  border-radius: 23px;
-  box-shadow: 0 16px 40px #321e0924, 0 3px 9px #24171309, 0 0 0 1px #24171310;
-  transform-origin: top right;
-}
-.nav-panel[data-open="false"] { visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.98); }
-.nav-title { font: 400 19px/1.2 var(--font-bungee); letter-spacing: -.015em; margin: 0 3px 16px; }
-.nav-title span { color: var(--color-toy-red); }
-.nav-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.nav-gifts a {
-  text-align: center;
-  background: white;
-  font-size: 13px;
-  font-weight: 800;
-  white-space: nowrap;
-  padding-bottom: 10px;
-  line-height: 1.3;
-  border-radius: 14px;
-  box-shadow: 0 2px 7px #24171309, 0 0 0 1px #2417130c;
-}
-.nav-gifts a:hover { box-shadow: 0 0 0 2px var(--color-create-yellow); }
-.nav-art {
-  position: relative;
-  display: block;
-  aspect-ratio: 1.12;
-  overflow: hidden;
-  border-radius: 14px 14px 0 0;
-  margin-bottom: 9px;
-}
-.nav-art:has(.collector-biscuit) {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--color-toy-sky);
-}
-.nav-art .collector-biscuit { position: absolute; width: auto; height: 82%; transform: rotate(-5deg); }
-.nav-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
-.nav-help { margin: 16px 1px 0; padding-top: 9px; border-top: 1px solid #24171319; }
-.nav-help a { min-height: 44px; gap: 13px; font-size: 14px; letter-spacing: -.015em; padding-inline: 4px; border-radius: 10px; }
-.nav-help a:hover { background: white; }
-@media (max-width: 1023px) {
-  .nav-desktop { display: contents; }
-  .nav-desktop > :not(.nav-create) { display: none; }
-  .nav-shade { background: #25190935; backdrop-filter: blur(2px); }
-  .nav-panel { padding: 16px 15px 11px; }
-  .nav-mobile-account {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-bottom: 21px;
-    background: white;
-    box-shadow: 0 0 0 1px #2417130c;
-    border-radius: 14px;
+@layer components {
+  .site-nav, .nav-desktop, .nav-designs, .nav-sign-in, .nav-cart, .nav-icon, .nav-help a {
+    display: flex;
+    align-items: center;
   }
-  .nav-mobile-account > * { flex-direction: column; gap: 5px; height: 65px; font-size: 12px; font-weight: 750; }
-  .nav-mobile-account .nav-sign-in { position: relative; }
-  .nav-mobile-account .nav-sign-in::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 20%;
-    height: 60%;
-    border-left: 1px solid #24171319;
+  .site-nav {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 16px;
+    color: #24221f;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.02em;
   }
-  .nav-title { font-size: 17px; margin-bottom: 13px; }
-  .nav-gifts a { font-size: 12px; }
-}
-@media (max-width: 639px) {
-  .site-nav { gap: 10px; }
-  .nav-create { font-size: 13px; padding: 0 12px; }
-  .nav-shade { top: 72px; }
-  /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
-  .nav-anchor { position: static; }
-  .nav-toggle { position: relative; z-index: 3; }
-  .nav-panel {
-    top: 0;
-    z-index: 2;
-    width: max(70vw, 264px);
-    height: 100lvh;
-    max-height: none;
-    /* The last link can always scroll clear of the browser's toolbar. */
-    padding: 76px 16px calc(20px + 100lvh - 100svh);
-    border-radius: 26px 0 0;
-    box-shadow: none;
-  }
-  .nav-panel[data-open="false"] { opacity: 1; transform: translateX(100%); }
-  .nav-gifts { grid-template-columns: 1fr; }
-  .nav-gifts a { display: flex; align-items: center; gap: 13px; padding: 0; font-size: 14px; }
-  .nav-art { flex: none; width: 76px; margin: 0; border-radius: 14px 0 0 14px; }
-  /* Dims the bar together with the page. A tap there closes the menu. */
-  .site-bar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: #25190935;
-    backdrop-filter: blur(2px);
+  .nav-desktop { flex: 1; margin-left: 26px; gap: 16px; }
+  .nav-gifts-link { margin-right: 5px; padding-block: 11px; }
+  .nav-designs, .nav-sign-in, .nav-cart { justify-content: center; gap: 8px; }
+  .nav-designs { background: #fff0c8; border-radius: 13px; }
+  .nav-designs:hover { background: #fff5dc; }
+  .nav-desktop .nav-designs { min-height: 39px; padding: 0 12px; margin-right: auto; }
+  .nav-desktop .nav-sign-in { min-height: 44px; padding: 0 8px; }
+  .nav-desktop .nav-cart { width: 44px; height: 44px; order: 1; }
+  .nav-desktop .nav-cart-label, .nav-mobile-account { display: none; }
+  .nav-desktop .nav-designs .nav-icon { display: contents; }
+  .nav-desktop .nav-designs .nav-count { position: static; order: 1; min-width: 21px; height: 21px; background: var(--color-cream); }
+  .nav-create {
+    min-height: 42px;
+    padding: 0 16px;
+    white-space: nowrap;
+    font: 400 14px var(--font-bungee);
+    letter-spacing: 0;
+    color: var(--color-ink);
+    background: var(--color-create-yellow);
+    border: 1px solid #14141414;
+    border-radius: 13px;
     opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
   }
-  .site-bar:has(.nav-panel[data-open="true"])::after { opacity: 1; pointer-events: auto; }
-  /* Pages with a line under the bar: cover it once, without the two dim layers overlapping. */
-  .site-bar.border-b::after { bottom: -1px; }
-  .nav-shade:has(+ .site-bar.border-b) { top: 73px; }
-  /* iOS Safari cuts the drawer off at its toolbar. This piece, inside the shade, carries it to the bottom of the screen. */
+  .nav-create[data-visible="true"] { opacity: 1; visibility: visible; }
+  .nav-create:hover { background: #ffe666; }
+  .nav-icon { position: relative; }
+  .nav-count {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: calc(100% - 5px);
+    top: -8px;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 4px;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0;
+    border-radius: 999px;
+    background: var(--color-create-yellow);
+    color: var(--color-ink);
+  }
+  .site-nav button:disabled { pointer-events: none; }
+  .nav-anchor { position: relative; }
+  .nav-toggle {
+    touch-action: manipulation;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px #2715040a, 0 0 0 1px #27150417;
+  }
+  @media (hover: hover) {
+    .nav-toggle:hover { background: #fff5db; }
+  }
+  .nav-toggle[aria-expanded="true"] { background: #ffedb0; box-shadow: none; }
+  .nav-toggle svg { grid-area: 1 / 1; pointer-events: none; }
+  .nav-toggle[aria-expanded="false"] svg:last-child { opacity: 0; transform: rotate(-25deg) scale(.8); }
+  .nav-toggle[aria-expanded="true"] svg:first-child { opacity: 0; transform: rotate(25deg) scale(.85); }
+
+  /* Keep the blur on its own layer outside the sliding header. Only fade its opacity. */
+  .nav-shade {
+    position: fixed;
+    inset: 76px 0 0;
+    z-index: 39;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    background: #25190926;
+    backdrop-filter: blur(1.5px);
+  }
+  /* iOS Safari paints a solid strip behind its toolbar when a pinned layer touches the bottom of the screen.
+     There the shade is part of the page instead, placed at the current scroll position (--page-y). */
   @supports (-webkit-touch-callout: none) {
-    .nav-shade { overflow: hidden; }
-    .nav-shade::after {
+    body { position: relative; }
+    .nav-shade { position: absolute; margin-top: var(--page-y, 0px); max-height: calc(100lvh + 80px); }
+  }
+  .nav-shade[data-open="true"] { visibility: visible; pointer-events: auto; opacity: 1; }
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(394px, 100vw - 48px);
+    max-height: calc(100dvh - 86px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 21px 18px 13px;
+    background: var(--color-cream);
+    border-radius: 23px;
+    box-shadow: 0 16px 40px #321e0924, 0 3px 9px #24171309, 0 0 0 1px #24171310;
+    transform-origin: top right;
+  }
+  .nav-panel[data-open="false"] { visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.98); }
+  .nav-title { font: 400 19px/1.2 var(--font-bungee); letter-spacing: -.015em; margin: 0 3px 16px; }
+  .nav-title span { color: var(--color-toy-red); }
+  .nav-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .nav-gifts a {
+    text-align: center;
+    background: white;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    line-height: 1.3;
+    border-radius: 14px;
+    box-shadow: 0 2px 7px #24171309, 0 0 0 1px #2417130c;
+  }
+  .nav-gifts a:hover { box-shadow: 0 0 0 2px var(--color-create-yellow); }
+  .nav-art {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.12;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    margin-bottom: 9px;
+  }
+  .nav-art:has(.collector-biscuit) {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 38% 30%, #fffa, transparent 74%), var(--color-toy-sky);
+  }
+  .nav-art .collector-biscuit { position: absolute; width: auto; height: 82%; transform: rotate(-5deg); }
+  .nav-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+  .nav-help { margin: 16px 1px 0; padding-top: 9px; border-top: 1px solid #24171319; }
+  .nav-help a { min-height: 44px; gap: 13px; font-size: 14px; letter-spacing: -.015em; padding-inline: 4px; border-radius: 10px; }
+  .nav-help a:hover { background: white; }
+  @media (max-width: 1023px) {
+    .nav-desktop { display: contents; }
+    .nav-desktop > :not(.nav-create) { display: none; }
+    .nav-shade { background: #25190935; backdrop-filter: blur(2px); }
+    .nav-panel { padding: 16px 15px 11px; }
+    .nav-mobile-account {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 21px;
+      background: white;
+      box-shadow: 0 0 0 1px #2417130c;
+      border-radius: 14px;
+    }
+    .nav-mobile-account > * { flex-direction: column; gap: 5px; height: 65px; font-size: 12px; font-weight: 750; }
+    .nav-mobile-account .nav-sign-in { position: relative; }
+    .nav-mobile-account .nav-sign-in::before {
       content: "";
       position: absolute;
-      inset: 0 0 0 auto;
-      width: max(70vw, 264px);
-      background: var(--color-cream);
-      transform: translateX(100%);
+      left: 0;
+      top: 20%;
+      height: 60%;
+      border-left: 1px solid #24171319;
     }
-    .nav-shade[data-open="true"]::after { transform: none; }
+    .nav-title { font-size: 17px; margin-bottom: 13px; }
+    .nav-gifts a { font-size: 12px; }
   }
-}
-@media (max-width: 384px) {
-  .nav-create { padding: 0 8px; font-size: 12px; }
-}
-@media (max-width: 374px) {
-  .nav-create { padding: 0 8px; font-size: 11px; }
-}
-@media (max-width: 357px) {
-  .nav-create { padding: 0 5px; font-size: 10px; }
-  .nav-create span { display: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }
-  /* The panel, the shade behind it and the button icon share one timing, shorter on tablets. */
-  .site-bar, .nav-shade { --menu-time: 120ms; }
-  @media (max-width: 1023px) {
-    .site-bar, .nav-shade { --menu-time: 80ms; }
-  }
-  /* The phone drawer travels further, so it needs a little longer to read as a slide. */
   @media (max-width: 639px) {
-    .site-bar, .nav-shade { --menu-time: 160ms; }
+    .site-nav { gap: 10px; }
+    .nav-create { font-size: 13px; padding: 0 12px; }
+    .nav-shade { top: 72px; }
+    /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
+    .nav-anchor { position: static; }
+    .nav-toggle { position: relative; z-index: 3; }
+    .nav-panel {
+      top: 0;
+      z-index: 2;
+      width: max(70vw, 264px);
+      height: 100lvh;
+      max-height: none;
+      /* The last link can always scroll clear of the browser's toolbar. */
+      padding: 76px 16px calc(20px + 100lvh - 100svh);
+      border-radius: 26px 0 0;
+      box-shadow: none;
+    }
+    .nav-panel[data-open="false"] { opacity: 1; transform: translateX(100%); }
+    .nav-gifts { grid-template-columns: 1fr; }
+    .nav-gifts a { display: flex; align-items: center; gap: 13px; padding: 0; font-size: 14px; }
+    .nav-art { flex: none; width: 76px; margin: 0; border-radius: 14px 0 0 14px; }
+    /* Dims the bar together with the page. A tap there closes the menu. */
+    .site-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: #25190935;
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .site-bar:has(.nav-panel[data-open="true"])::after { opacity: 1; pointer-events: auto; }
+    /* Pages with a line under the bar: cover it once, without the two dim layers overlapping. */
+    .site-bar.border-b::after { bottom: -1px; }
+    .nav-shade:has(+ .site-bar.border-b) { top: 73px; }
+    /* iOS Safari cuts the drawer off at its toolbar. This piece, inside the shade, carries it to the bottom of the screen. */
+    @supports (-webkit-touch-callout: none) {
+      .nav-shade { overflow: hidden; }
+      .nav-shade::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: max(70vw, 264px);
+        background: var(--color-cream);
+        transform: translateX(100%);
+      }
+      .nav-shade[data-open="true"]::after { transform: none; }
+    }
   }
-  .nav-shade, .nav-panel { transition: opacity var(--menu-time) ease-out, transform var(--menu-time) ease-out, visibility 0s linear var(--menu-time); }
-  .nav-shade[data-open="true"], .nav-panel[data-open="true"] { transition-delay: 0s; }
-  .site-bar::after { transition: opacity var(--menu-time) ease-out; }
-  .nav-shade::after { transition: transform var(--menu-time) ease-out; }
-  .nav-toggle, .nav-toggle svg { transition: background-color var(--menu-time), opacity var(--menu-time), transform var(--menu-time) ease-out; }
+  @media (max-width: 384px) {
+    .nav-create { padding: 0 8px; font-size: 12px; }
+  }
+  @media (max-width: 374px) {
+    .nav-create { padding: 0 8px; font-size: 11px; }
+  }
+  @media (max-width: 357px) {
+    .nav-create { padding: 0 5px; font-size: 10px; }
+    .nav-create span { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }
+    /* The panel, the shade behind it and the button icon share one timing, shorter on tablets. */
+    .site-bar, .nav-shade { --menu-time: 120ms; }
+    @media (max-width: 1023px) {
+      .site-bar, .nav-shade { --menu-time: 80ms; }
+    }
+    /* The phone drawer travels further, so it needs a little longer to read as a slide. */
+    @media (max-width: 639px) {
+      .site-bar, .nav-shade { --menu-time: 160ms; }
+    }
+    .nav-shade, .nav-panel { transition: opacity var(--menu-time) ease-out, transform var(--menu-time) ease-out, visibility 0s linear var(--menu-time); }
+    .nav-shade[data-open="true"], .nav-panel[data-open="true"] { transition-delay: 0s; }
+    .site-bar::after { transition: opacity var(--menu-time) ease-out; }
+    .nav-shade::after { transition: transform var(--menu-time) ease-out; }
+    .nav-toggle, .nav-toggle svg { transition: background-color var(--menu-time), opacity var(--menu-time), transform var(--menu-time) ease-out; }
+  }
 }

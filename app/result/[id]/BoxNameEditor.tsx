@@ -53,11 +53,11 @@ export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAct
   }
 
   const input =
-    "w-full min-w-0 rounded-lg border-[0.5px] border-ink/15 bg-white px-3 py-2 text-sm outline-none placeholder:text-ink/40 focus:border-ink/40";
+    "h-11 w-full min-w-0 rounded-lg border-[0.5px] border-ink/15 bg-white px-3 text-base outline-none placeholder:text-ink/40 focus:border-ink/40";
 
   return (
-    <form onSubmit={save} className="mt-4">
-      <p className="mb-1.5 text-xs font-semibold text-ink/55">Name and age on the box · optional</p>
+    <form onSubmit={save} className="mt-[9px] md:mt-3.5">
+      <p className="mb-2 text-[13px]/[calc(4/3)] font-[550] text-[#514e49]">Name and age on the box · optional</p>
       <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_auto] gap-2">
         <input
           aria-label="Name on the box (optional)"
@@ -90,7 +90,7 @@ export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAct
         <button
           type="submit"
           disabled={!changed || busy}
-          className="btn-tint rounded-lg bg-ink px-3.5 text-sm font-bold text-white transition-opacity disabled:opacity-35"
+          className="btn-tint rounded-lg bg-ink px-3.5 text-sm font-bold text-white disabled:bg-[#ede9e2] disabled:text-[#706b63]"
         >
           {busy ? "Updating…" : "Update"}
         </button>

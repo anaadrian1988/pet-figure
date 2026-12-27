@@ -150,7 +150,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   }}
                 />
               )}
-              <div className="figure-offer">
+              <div className="figure-offer md:[&_nav]:justify-start">
                 <p className="product-detail" aria-live="polite" aria-atomic="true">
                   {product.includesFreeDownload && <strong>{product.name} · </strong>}
                   {product.detail}

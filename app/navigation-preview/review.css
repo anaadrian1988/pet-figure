@@ -1,1 +1,3 @@
-html:has(.nav-sample) { scrollbar-width: none; }
+@layer components {
+  html:has(.nav-sample) { scrollbar-width: none; }
+}
