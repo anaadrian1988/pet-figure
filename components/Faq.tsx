@@ -83,7 +83,7 @@ export default function Faq({ items, still = false, columns = false }: { items: 
         ))}
         <Link
           href="/contact"
-          className="group hidden items-center justify-between gap-3 rounded-[18px] bg-cream-deep ring-1 ring-ink/10 px-6 py-7 text-[17px] font-bold md:flex lg:px-7 lg:text-lg"
+          className="group hidden items-center justify-between gap-3 rounded-[18px] ring-1 ring-ink/10 px-6 py-7 text-[17px] font-bold md:flex lg:px-7 lg:text-lg"
         >
           Still have questions?
           <span className="shrink-0 text-toy-red underline-offset-4 group-hover:underline">Contact us</span>
