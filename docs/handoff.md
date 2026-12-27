@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Pick page on phones
+
+- **The row of packs shows on the first phone screen** of `/action-figure`. The big picture gives up height on short phones (`.pack-spotlight` in `CollectorCard.css`, `100svh - 480px`), and the spacing above and inside the card is tighter. If you add anything above the packs, change that 480px too.
+- Laptop and tablet are unchanged. The footer stays on this page, below the questions.
+
 ## 2026-12-27 · Claude · New upload page
 
 The owner chose every detail here one by one, so please ask before changing the look.
