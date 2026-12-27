@@ -268,7 +268,7 @@ function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: Gif
 
 function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boolean }) {
   return (
-    <div id={id} className="nav-panel" data-open={open} tabIndex={-1}>
+    <div id={id} className="nav-panel" data-open={open} tabIndex={-1} suppressHydrationWarning>
       <div className="nav-mobile-account"><AccountLinks {...counts} /></div>
       <p className="nav-title">Create a <span>gift</span></p>
       <div className="nav-gifts">
@@ -322,6 +322,13 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
   const panelId = useId();
   const shade = useStillPage(open, panelId);
   const close = () => setOpen(false);
+  // Take over from EarlyMenu, keeping the menu open if the visitor clicked before this code had loaded.
+  useLayoutEffect(() => {
+    const button = toggle.current;
+    if (!button) return;
+    if (!button.dataset.ready && button.getAttribute("aria-expanded") === "true") setOpen(true);
+    button.dataset.ready = "true";
+  }, []);
   const hidden = away && !open && !pastGifts;
   const barEdge = giftAction
     ? (!atTop && !hidden ? "shadow-[0_6px_20px_-8px_#3a240c28]" : "")
@@ -329,7 +336,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
 
   return (
     <div className="h-[72px] shrink-0 sm:h-[76px]">
-      <div ref={shade} className="nav-shade" data-open={open} aria-hidden onClick={close} />
+      <div ref={shade} className="nav-shade" data-open={open} aria-hidden onClick={close} suppressHydrationWarning />
       <div
         ref={bar}
         className={`site-bar fixed inset-x-0 top-0 z-40 transition duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${
@@ -364,7 +371,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
             <div className="nav-anchor">
               <button type="button" className="nav-toggle" ref={toggle}
                 aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
-                aria-controls={panelId} {...toggleEvents}>
+                aria-controls={panelId} {...toggleEvents} suppressHydrationWarning>
                 <Menu size={22} aria-hidden />
                 <X size={19} aria-hidden />
               </button>
