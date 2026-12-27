@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Opening a design, and the loading pattern
+
+- Continue on My designs no longer shows white boxes. The design arrives in about 200ms, but React holds any placeholder for at least 300ms, so `/result/[id]` now waits for the design (`instant = false`, no Suspense).
+- **Loading pattern for the site:** keep the current page until the next is ready, and put `LinkProgress` around the link's icon. It turns into a small spinner after 300ms. Don't add skeleton boxes for quick pages.
+- An opened design stays in the browser for 5 minutes (`staleTimes.dynamic`, still experimental in Next), so reopening it makes no database call. Anything that changes a design must call `router.refresh()`, as a rename does. We don't preload designs, to avoid needless database calls.
+
 ## 2026-12-27 · Claude · Menu stutter on web
 
 - The `backdrop-filter` on the shade caused the stutter: on a 5K 144Hz screen Chrome redrew the whole window for every frame and dropped 4 to 12 of them. With a mouse, from 640px up, the page after the header now gets `filter: blur()` instead. Same strength, same shade, same animation. Safari, phones and touch tablets keep the `backdrop-filter`.
