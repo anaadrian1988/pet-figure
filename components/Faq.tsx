@@ -18,7 +18,7 @@ export default function Faq({ items, still = false }: { items: { q: string; a: s
   return (
     <Wrapper className="[--reveal-time:600ms]">
       {items.map((f) => (
-        <details key={f.q} ref={closeOnLeave} className="group border-b border-ink/15">
+        <details key={f.q} ref={closeOnLeave} className="group border-b border-ink/8">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-5 font-bold transition-colors duration-200 group-open:pb-2 group-open:text-toy-red hover:text-toy-red motion-reduce:transition-none sm:text-[17px]">
             {f.q}
             <svg
