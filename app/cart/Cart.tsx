@@ -22,12 +22,15 @@ import "@/components/figure/PackPage.css";
 
 type Products = Record<FigureFormat, Product>;
 
-/** Every section is always shown, in the site's order: portraits, storybooks, then what a figure is printed on. */
-const SECTIONS: { title: string; one: string; product: ShopProduct["id"]; format?: PrintFormat }[] = [
+/**
+ * Every section is always shown, in the site's order: portraits, storybooks, then what a figure is printed on.
+ * Each one with something in it is its own card, and `header` is its colour.
+ */
+const SECTIONS: { title: string; one: string; product: ShopProduct["id"]; format?: PrintFormat; header?: string }[] = [
   { title: "Portraits", one: "portrait", product: "portrait" },
   { title: "Storybooks", one: "storybook", product: "storybook" },
-  { title: "Stickers", one: "sticker", product: "action-figure", format: "Sticker" },
-  { title: "Greeting cards", one: "card", product: "action-figure", format: "Card" },
+  { title: "Stickers", one: "sticker", product: "action-figure", format: "Sticker", header: "bg-[#e0f1ff]" },
+  { title: "Greeting cards", one: "card", product: "action-figure", format: "Card", header: "bg-[#fff0c4]" },
 ];
 
 const outlined = "flex items-center justify-center gap-1.5 rounded-[13px] bg-white font-bold shadow-[inset_0_0_0_1.5px_#14141426] hover:bg-[#fff5dc]";
@@ -56,15 +59,18 @@ function useFreshDesigns(items: CartItem[] | null) {
 
 function Row({ item, product, each }: { item: CartItem; product: Product; each: number }) {
   return (
-    <li className="flex items-center gap-3 border-t border-[#14141414] py-2.5">
+    <li className="flex items-center gap-3 border-[#14141414] py-2.5 not-first:border-t">
       {/* eslint-disable-next-line @next/next/no-img-element -- the same hosted preview file as on the results page */}
-      <img src={item.previewUrl} alt="" className="h-[67px] w-[52px] flex-none rounded-lg bg-cream object-cover" />
+      <img src={item.previewUrl} alt="" className="h-20 w-[62px] flex-none rounded-lg bg-cream object-cover" />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-bold">{item.name}</p>
-        <p className={small}><span className="max-[359px]:hidden">{product.name} · </span>{formatPrice(each)}</p>
+        <p className="truncate text-base font-extrabold">{item.name}</p>
+        <p className={small}>{formatPrice(each)} each</p>
       </div>
-      <QuantityControl label={`${item.name}, ${product.name}`} value={item.quantity} removable className="h-[42px]"
-        onChange={(quantity) => setQuantity(item, quantity)} />
+      <div className="grid justify-items-end gap-1.5">
+        <p className="text-base/[1.3] font-extrabold">{formatPrice(each * item.quantity)}</p>
+        <QuantityControl label={`${item.name}, ${product.name}`} value={item.quantity} removable className="h-[42px]"
+          onChange={(quantity) => setQuantity(item, quantity)} />
+      </div>
     </li>
   );
 }
@@ -95,24 +101,25 @@ export default function Cart({ products, country: guess, today }: { products: Pr
 
   return (
     <div className={`mx-auto w-full max-w-[1032px] px-4 pt-1 text-[15px]/[1.45] font-medium ${count ? "pb-[96px] md:pb-10" : "pb-10"} md:w-[calc(100%-48px)] md:px-0 md:pt-[30px]`}>
-      <h1 className="font-display text-[clamp(21px,6.2vw,24px)]/[1.2] tracking-[-.02em] max-md:mx-1 md:text-[42px]/[1.14] md:tracking-[-.035em]">
-        Your <span className="text-toy-red">cart</span>
+      {/* Never bigger than the logo above it, and in one colour, so it doesn't read as a second logo. */}
+      <h1 className="flex items-baseline gap-2 font-display text-[17px]/[1.2] tracking-[-.01em] max-md:mx-1 max-md:mt-1 md:text-[22px]/[1.2]">
+        Your cart {count > 0 && <span className="font-sans text-[13px] font-semibold tracking-normal text-[#54504a] md:text-[15px]">{count} {count === 1 ? "item" : "items"}</span>}
       </h1>
       {expired > 0 && (
         <p role="status" className="mt-3 rounded-[13px] bg-cream-deep px-4 py-2.5 text-[14px]">
           {expired === 1 ? "A design has expired and left your cart." : `${expired} designs have expired and left your cart.`} Make it again with the same photo to order it.
         </p>
       )}
-      <div className={`mt-3 grid items-start gap-3 md:mt-[30px] md:gap-6 lg:gap-10 ${count ? "md:grid-cols-[minmax(0,1fr)_340px]" : "md:max-w-[640px]"}`}>
-        <div className="rounded-3xl bg-white px-4 shadow-[0_2px_8px_#1414140d] md:px-6">
-          {SECTIONS.map(({ title, one, product, format }) => {
+      <div className={`mt-2.5 grid items-start gap-3 md:mt-5 md:gap-6 lg:gap-10 ${count ? "md:grid-cols-[minmax(0,1fr)_340px]" : "md:max-w-[640px]"}`}>
+        <div className="grid gap-2 md:gap-3">
+          {SECTIONS.map(({ title, one, product, format, header }) => {
             const rows = inSection(format);
             const quantity = countItems(rows);
             const shop = SHOP_PRODUCTS.find((p) => p.id === product)!;
             const addLabel = <><Plus size={16} strokeWidth={2.6} aria-hidden /> Add<span className="sr-only"> a {one}</span></>;
             if (!format || !quantity) return (
-              <section key={title} aria-label={title} className="flex items-center gap-3 border-[#14141414] py-2.5 not-first:border-t">
-                <Image src={`/home/product-${product}.webp`} alt="" width={88} height={88} className={`size-11 rounded-[10px] object-cover ${shop.tint}`} />
+              <section key={title} aria-label={title} className="flex items-center gap-3 rounded-[20px] border-[1.5px] border-dashed border-[#1414142b] py-[5px] pr-2 pl-3 md:py-2 md:pr-3 md:pl-5">
+                <Image src={`/home/product-${product}.webp`} alt="" width={88} height={88} className={`size-9 rounded-[10px] object-cover ${shop.tint}`} />
                 <h2 className="mr-auto font-bold">{title}</h2>
                 {format
                   ? <button type="button" aria-haspopup="dialog" onClick={() => add(format)} className={`h-10 px-4 text-[13px] ${outlined}`}>{addLabel}</button>
@@ -122,9 +129,9 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             const { each, saved } = priceFor(products[format], quantity);
             const { many } = products[format];
             return (
-              <section key={title} aria-label={title} className="border-[#14141414] pb-3.5 not-first:border-t">
-                <div className="flex items-center justify-between gap-3 py-2.5">
-                  <h2 className="font-bold">{title}</h2>
+              <section key={title} aria-label={title} className="overflow-hidden rounded-[20px] bg-white px-3.5 pb-3 shadow-[0_2px_10px_#14141412] md:px-5 md:pb-4">
+                <div className={`flex items-center justify-between gap-2.5 whitespace-nowrap -mx-3.5 px-3.5 py-[9px] md:-mx-5 md:px-5 ${header}`}>
+                  <h2 className="text-[17px] font-extrabold">{title}</h2>
                   {many && (saved
                     ? <p className="text-[13px] font-bold text-[#1c7a3e]">You save {formatPrice(saved)}</p>
                     : <p className={small}><span className="max-[359px]:hidden">Add </span>{many.from - quantity} more: {formatPrice(many.off, true)} off each</p>)}
@@ -137,8 +144,10 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             );
           })}
         </div>
+        {count > 0 && <hr className="mx-1 my-1.5 border-[#14141426] md:hidden" />}
         {count > 0 && (
           <section aria-label="Order summary" className="rounded-3xl bg-white px-4 py-4 shadow-[0_2px_8px_#1414140d] md:sticky md:top-[92px] md:p-6">
+            <h2 className="mb-2.5 text-[17px] font-extrabold">Order summary</h2>
             <dl className="grid gap-2.5 [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-3">
               <div><dt>{count} {count === 1 ? "item" : "items"}</dt><dd>{formatPrice(subtotal)}</dd></div>
               <div>
