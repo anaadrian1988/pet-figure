@@ -29,6 +29,11 @@
   .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) .pack-thumb { outline: 2px solid var(--color-toy-red); outline-offset: 1px; }
   .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) { color: #bb1821; }
 
+  /* Keep the field being typed in, or tabbed to, clear of the buttons held at the bottom. */
+  @media (max-width: 767px) {
+    html:has(.figure-page) { scroll-padding-bottom: 120px; }
+  }
+
   @media (min-width: 768px) {
     .showcase { --stage-height: clamp(325px, 34vw, 392px); padding: 10px 0 20px; }
     .showcase .pack-stage { margin-left: 0; }

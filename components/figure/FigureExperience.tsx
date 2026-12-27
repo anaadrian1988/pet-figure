@@ -26,6 +26,10 @@ export type FigureResult = {
 export type Phase = "checking" | "who" | "preparing" | "making" | "opening" | "ready";
 
 const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
+/* Phones: the last thing in the column, held above "Try a different pack" at the bottom of the screen. */
+const buyBar =
+  "mt-3 max-md:sticky max-md:bottom-11 max-md:z-20 max-md:order-last max-md:-mx-4 max-md:mt-auto max-md:bg-cream max-md:px-4 max-md:pt-2 " +
+  "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent md:before:hidden";
 const smallPrint = "mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
 
 function Wait({ packId, subject, phase }: {
@@ -99,8 +103,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   }, [photo]);
 
   return (
-    <section className="figure-experience mx-auto mt-2 w-full max-w-[1000px]">
-      <div className={`grid items-center gap-3 text-center md:grid-cols-[49%_minmax(0,1fr)] md:gap-x-[6%] md:gap-y-[18px] md:text-left ${complete ? "md:items-start" : ""}`}>
+    <section className={`figure-experience mx-auto mt-2 w-full max-w-[1000px] ${complete ? "max-md:grid max-md:flex-1" : ""}`}>
+      <div className={`grid items-center gap-3 text-center md:grid-cols-[49%_minmax(0,1fr)] md:gap-x-[6%] md:gap-y-[18px] md:text-left ${complete ? "max-md:grid-rows-[auto_1fr] md:items-start" : ""}`}>
         <PreviewReveal
           key={retry}
           kind="figure"
@@ -116,8 +120,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
           }}
           onError={() => setFailed(true)}
         />
-        <div className="min-w-0">
-          <div className="inline-flex items-center gap-[7px] text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase"><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
+        <div className={`min-w-0 ${complete ? "max-md:flex max-md:flex-col max-md:self-stretch" : ""}`}>
+          <div className="inline-flex items-center gap-[7px] self-center text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase"><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
           <h1 ref={title} tabIndex={-1} aria-live="polite"
             className={`mt-1 mb-[5px] font-display text-[clamp(23px,6.6vw,32px)]/[1.1] tracking-[-.02em] outline-none ${complete
               ? "md:my-2.5 md:text-[clamp(28px,3.6vw,38px)]/[1.1]" : "md:mt-[18px] md:mb-3.5 md:text-[clamp(36px,4vw,50px)]/[1.1]"}`}>
@@ -155,34 +159,36 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   }}
                 />
               )}
-              <div className="mt-3.5 border-t border-[#14141424] pt-3 text-center md:mt-[18px] md:pt-4 md:text-left">
-                <p className="text-[13px] font-medium text-[#54504a]" aria-live="polite" aria-atomic="true">
+              <div className="max-md:contents">
+                <p className="mt-3.5 border-t border-[#14141424] pt-3 text-[13px] font-medium text-[#54504a] md:mt-[18px] md:pt-4" aria-live="polite" aria-atomic="true">
                   {product.includesFreeDownload && <strong className="text-ink">{product.name} · </strong>}
                   {product.detail}
                 </p>
                 {format === "Digital" ? (
                   <>
-                    <form action={startCheckout} className="mt-3">
+                    <form action={startCheckout} className={buyBar}>
                       <input type="hidden" name="id" value={result.id} />
                       <BuyButton price={product.price} disabled={dirty || updating} />
-                      <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
-                        {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
-                      </p>
                     </form>
+                    <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
+                      {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
+                    </p>
                     {result.withdrawalNotice && (
                       <p className={`mx-auto max-w-[50ch] md:mx-0 md:max-w-none md:text-pretty ${smallPrint}`}>Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>
                     )}
                   </>
                 ) : (
-                  <div className="mt-3">
+                  <>
                     {/* Design only until the cart can handle shipping and the included PNG. */}
-                    <button className="photo-button text-[clamp(14px,3.9vw,17px)]" type="button" disabled>
-                      Add to cart · {product.price}
-                    </button>
+                    <div className={buyBar}>
+                      <button className="photo-button text-[clamp(14px,3.9vw,17px)]" type="button" disabled>
+                        Add to cart · {product.price}
+                      </button>
+                    </div>
                     <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}>
                       {dirty ? "Update your box before ordering." : updating ? "Loading your updated preview…" : "Shipping charged separately"}
                     </p>
-                  </div>
+                  </>
                 )}
                 <PurchaseInfo quiet />
               </div>
