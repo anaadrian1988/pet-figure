@@ -18,8 +18,8 @@ export default function Faq({ items, still = false }: { items: { q: string; a: s
   return (
     <Wrapper className="rounded-[18px] bg-white [--reveal-time:600ms]">
       {items.map((f) => (
-        <details key={f.q} ref={closeOnLeave} className="group border-b border-ink/8 px-5 last:border-b-0">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-5 font-bold transition-colors duration-200 group-open:pb-2 group-open:text-toy-red hover:text-toy-red motion-reduce:transition-none sm:text-[17px]">
+        <details key={f.q} ref={closeOnLeave} className="group border-b border-ink/8 px-5 last:border-b-0 sm:px-8">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-[22px] font-bold transition-colors duration-200 group-open:pb-2 group-open:text-toy-red sm:py-7 sm:group-open:pb-2.5 hover:text-toy-red motion-reduce:transition-none sm:text-[17px]">
             {f.q}
             <svg
               width="20"
@@ -36,7 +36,7 @@ export default function Faq({ items, still = false }: { items: { q: string; a: s
               <path d="m6 9 6 6 6-6" />
             </svg>
           </summary>
-          <p className="pr-8 pb-[22px] text-sm font-medium leading-relaxed text-pretty text-ink/80 sm:text-[15px]">{f.a}</p>
+          <p className="pr-8 pb-6 text-sm font-medium leading-relaxed text-pretty text-ink/80 sm:pb-[30px] sm:text-[15px]">{f.a}</p>
         </details>
       ))}
     </Wrapper>
