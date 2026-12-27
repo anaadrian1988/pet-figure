@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Section fade from other pages
+
+- Coming from another page, a homepage section now fades from invisible to fully visible in 300ms with ease-out (`ENTRANCE_MS` in `components/SiteHeader.tsx`). This replaces the 250ms version below. Still no lift, and links clicked on the homepage itself only scroll.
+- The values follow published guidance (W3C view transitions, Nielsen Norman Group, Material, Atlassian). The owner approved this after trying several versions, so please don't tune it again. For motion questions, the owner wants published best practice rather than our own taste.
+
 ## 2026-12-27 · Claude · Pricing entrance
 
 - The homepage Pricing card now fades and lifts in once on scroll, using `Reveal` at the FAQ's 600ms. The owner wants every homepage section to follow this design. The title and gift tabs stay still.
