@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Results page and the phone keyboard
+
+- **Phones: while the name or age is typed, the Download button is hidden and the page can't be dragged** (`.buy-bar` in `PackPage.css`). Safari keeps the page at full height behind the keyboard, so it could be pulled up over an empty area with the button riding along. The owner chose this; don't show the button above the keyboard.
+- **Saving closes the keyboard on phones**, with Update or Return (`BoxNameEditor`), otherwise the button would stay hidden.
+- Test text fields in the iPhone simulator with the on-screen keyboard open: Chrome doesn't show this problem.
+
 ## 2026-12-27 · Claude · Results page redesign
 
 - **"Try a different pack" is gone from the results**, at every size. The owner didn't want "All packs" added there instead. The upload page keeps both.
