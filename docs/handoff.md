@@ -7,8 +7,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-27 · Claude · Pick page on phones
 
-- **The row of packs shows on the first phone screen** of `/action-figure`. The big picture gives up height on short phones (`.pack-spotlight` in `CollectorCard.css`, `100svh - 480px`), and the spacing above and inside the card is tighter. If you add anything above the packs, change that 480px too.
-- Laptop and tablet are unchanged. The footer stays on this page, below the questions.
+- **The whole row of packs shows on the first phone screen** of `/action-figure`. The owner tried hiding it behind a "View all" link and chose to keep it visible: fewer clicks. The arrows on the big picture stay too.
+- The big picture gives up height on short phones (`.pack-spotlight` in `CollectorCard.css`, `100svh - 442px`). If you add anything above the packs, change that 442px too.
+- **Pack descriptions stay on one line on phones** (360px and wider): the text size follows the screen width. Keep new ones under about 50 characters and check them at 360px.
+- Laptop and tablet layout is unchanged. The footer stays on this page, below the questions.
 
 ## 2026-12-27 · Claude · New upload page
 
