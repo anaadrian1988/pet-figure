@@ -9,6 +9,21 @@
     .figure-experience .reveal-trading { max-width: 77%; height: auto; width: min(77%, calc(var(--scene) * .55)); }
   }
 
+  /* The finished figure: rays in the pack's colour turn up behind it, with confetti at the sides. */
+  .figure-experience .preview-reveal[data-ready="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from 0deg at 50% 54%, #ffffff8c 0deg 10deg, transparent 10deg 20deg);
+    mask-image: radial-gradient(circle at 50% 54%, #000 25%, #0006 100%);
+  }
+  .figure-confetti { width: 14%; max-width: 74px; max-height: 88%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .figure-experience .preview-reveal[data-ready="true"]::before { animation: figure-celebrate .4s ease-out both; }
+    .figure-confetti { animation: figure-celebrate .4s .15s ease-out both; }
+  }
+  @keyframes figure-celebrate { from { opacity: 0; } }
+
   /* A light that keeps passing along the bar while the figure is made */
   .figure-track {
     height: 5px;

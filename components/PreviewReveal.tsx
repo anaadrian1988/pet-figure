@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { AccessoryPack } from "@/lib/presets";
 import type { FigureFormat } from "@/lib/shop";
 import { boxes } from "./figure/CollectorCard";
+import Confetti from "./figure/Confetti";
 import FigureProduct from "./figure/FigureProduct";
 import { useSwipe } from "./figure/packShared";
 import "./PreviewReveal.css";
@@ -64,9 +65,12 @@ export default function PreviewReveal(props: Props) {
         </div>
       )}
       {props.kind === "figure" ? (
-        <div className="product-square">
-          <FigureProduct format={props.format}>{image}</FigureProduct>
-        </div>
+        <>
+          {revealed && <Confetti />}
+          <div className="product-square">
+            <FigureProduct format={props.format}>{image}</FigureProduct>
+          </div>
+        </>
       ) : image}
     </div>
   );
