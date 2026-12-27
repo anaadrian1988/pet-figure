@@ -15,14 +15,18 @@ const WITHDRAWAL_RIGHT_COUNTRIES = new Set([
   "GB",
 ]);
 
+/** The visitor's country from the connection (Vercel), or null when it is unknown. Locally, `override` stands in for it. */
+export function visitorCountry(headers: Headers, override?: string | null): string | null {
+  const devOverride = process.env.NODE_ENV !== "production" ? override?.toUpperCase() : undefined;
+  return devOverride || headers.get("x-vercel-ip-country")?.toUpperCase() || null;
+}
+
 /**
- * Whether to show the cancellation-period notice. Uses the visitor's country from Vercel
- * (x-vercel-ip-country). When the country is unknown (e.g. local development), the notice is
+ * Whether to show the cancellation-period notice. When the country is unknown (e.g. local development), the notice is
  * shown, to be safe. `override` lets you preview another country locally (never in production).
  */
 export function showWithdrawalNotice(headers: Headers, override?: string | null): boolean {
-  const devOverride = process.env.NODE_ENV !== "production" ? override?.toUpperCase() : undefined;
-  const country = devOverride || headers.get("x-vercel-ip-country")?.toUpperCase();
+  const country = visitorCountry(headers, override);
   if (!country) return true;
   return WITHDRAWAL_RIGHT_COUNTRIES.has(country);
 }

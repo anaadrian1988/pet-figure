@@ -9,7 +9,7 @@ import { figureProducts } from "@/lib/pricing";
 import SavedFigureExperience from "@/components/figure/SavedFigureExperience";
 import { startCheckout } from "./actions";
 import PaymentPoller from "./PaymentPoller";
-import { showWithdrawalNotice } from "@/lib/region";
+import { showWithdrawalNotice, visitorCountry } from "@/lib/region";
 import { RememberFigure } from "@/components/MyFigures";
 import SiteHeader from "@/components/SiteHeader";
 import PurchaseInfo from "@/components/PurchaseInfo";
@@ -60,7 +60,8 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
   const [{ id }, sp, requestHeaders] = await Promise.all([params, searchParams, headers()]);
   // EU/EEA/UK visitors see a short note that the 14-day cancellation period ends on delivery.
   // Locally, ?country=US previews the non-EU view (ignored in production).
-  const withdrawalNotice = showWithdrawalNotice(requestHeaders, typeof sp.country === "string" ? sp.country : null);
+  const override = typeof sp.country === "string" ? sp.country : null;
+  const withdrawalNotice = showWithdrawalNotice(requestHeaders, override);
   const gen = await getGeneration(id);
   if (!gen) notFound();
 
@@ -99,6 +100,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
             previewUrl: gen.preview_url,
             editable: !!gen.art_path,
             withdrawalNotice,
+            country: visitorCountry(requestHeaders, override),
           }}
         />
       </>

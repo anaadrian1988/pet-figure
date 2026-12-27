@@ -3,6 +3,7 @@ import { useFormStatus } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import BoxNameEditor from "@/app/result/[id]/BoxNameEditor";
 import { startCheckout } from "@/app/result/[id]/actions";
+import CountryButton from "@/components/CountryButton";
 import PreviewReveal from "@/components/PreviewReveal";
 import PurchaseInfo from "@/components/PurchaseInfo";
 import type { AccessoryPack } from "@/lib/presets";
@@ -18,6 +19,8 @@ export type FigureResult = {
   id: string;
   previewUrl: string;
   withdrawalNotice: boolean;
+  /** Where the visitor seems to be, to suggest where to ship. */
+  country?: string | null;
   name: string;
   age: string;
   editable?: boolean;
@@ -188,7 +191,9 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
                 </p>
                 {format !== "Digital" ? (
-                  <p className={smallPrint}>Shipping added at checkout</p>
+                  <div className={`flex flex-wrap items-center justify-center gap-x-1.5 md:justify-start ${smallPrint}`}>
+                    Shipping to <CountryButton guess={result.country} /> added at checkout
+                  </div>
                 ) : result.withdrawalNotice && (
                   <p className={`mx-auto max-w-[50ch] md:mx-0 md:max-w-none md:text-pretty ${smallPrint}`}>Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>
                 )}

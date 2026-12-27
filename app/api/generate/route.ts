@@ -3,7 +3,7 @@ import { clientIp, guardedCall } from "@/lib/guard";
 import { getOccasion } from "@/lib/occasions";
 import { figureName } from "@/lib/presets";
 import { getProduct } from "@/lib/products";
-import { showWithdrawalNotice } from "@/lib/region";
+import { showWithdrawalNotice, visitorCountry } from "@/lib/region";
 import { getStyle } from "@/lib/styles";
 import { parseSubject } from "@/lib/subject";
 import { HD_BUCKET, PREVIEW_BUCKET, supabaseAdmin } from "@/lib/supabase";
@@ -103,7 +103,7 @@ export async function POST(request: Request) {
     });
     if (insertError) throw insertError;
 
-    return Response.json({ id, previewUrl, withdrawalNotice: showWithdrawalNotice(request.headers) });
+    return Response.json({ id, previewUrl, withdrawalNotice: showWithdrawalNotice(request.headers), country: visitorCountry(request.headers) });
   } catch (err) {
     console.error("[generate] failed", err);
     // The visitor gets their try back; money already spent stays counted in today's budget.

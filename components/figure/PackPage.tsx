@@ -122,6 +122,7 @@ export default function PackPage({ packId, examples, products }: Props) {
         id: json.id,
         previewUrl: json.previewUrl,
         withdrawalNotice: json.withdrawalNotice ?? true,
+        country: json.country,
         name: "",
         age: "",
       });
