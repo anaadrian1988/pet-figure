@@ -177,8 +177,8 @@ export default function PackPage({ packId, examples, products }: Props) {
       <SiteHeader />
       <div ref={top} className={`figure-page collector-${colour} mx-auto max-w-[1032px] scroll-mt-20 px-4 max-md:flex max-md:flex-1 max-md:flex-col md:pb-10`}>
         <div className="flex items-center justify-between text-sm font-bold text-ink/75">
-          <Link href="/action-figure" className="inline-flex min-h-11 items-center gap-2">
-            <ArrowLeft size={17} aria-hidden /> All packs
+          <Link href="/action-figure" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-normal text-ink/70 hover:text-ink">
+            <ArrowLeft size={15} aria-hidden /> All packs
           </Link>
           {stage === "ready" && (
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 has-focus-visible:outline-2">
