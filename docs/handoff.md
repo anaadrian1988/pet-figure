@@ -7,8 +7,9 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-27 · Claude · Menu stutter on web
 
-- The `backdrop-filter` on the shade caused the stutter: on a 5K 144Hz screen Chrome redrew the whole window for every frame and dropped 4 to 12 of them. With a mouse, from 640px up, the page after the header now gets `filter: blur()` instead. Same strength, same shade, same animation. Phones and touch tablets keep the `backdrop-filter`.
-- Please don't put a full-screen `backdrop-filter` back on web. The blur must stay; the owner wants it.
+- The `backdrop-filter` on the shade caused the stutter: on a 5K 144Hz screen Chrome redrew the whole window for every frame and dropped 4 to 12 of them. With a mouse, from 640px up, the page after the header now gets `filter: blur()` instead. Same strength, same shade, same animation. Safari, phones and touch tablets keep the `backdrop-filter`.
+- Safari is the opposite of Chrome: blurring the page made its first opening slower, on Mac (38-110ms against 26-34ms) and in the iPhone simulator (55-199ms against 22-39ms). That is why the rule sits in `@supports not (font: -apple-system-body)`. Android isn't measured.
+- Please don't put a full-screen `backdrop-filter` back on web in Chrome. The blur must stay; the owner wants it.
 - The header has to come before the page content (as a sibling, or inside the first block of `main`), or that content won't blur.
 - Headless Chrome doesn't show this problem. Measure in a real window at full size, with the mouse moving to the button first. `will-change: filter` on hover made it worse.
 - Near the footer, 2 or 3 frames can still drop just after the menu stops.
