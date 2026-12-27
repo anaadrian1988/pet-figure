@@ -10,7 +10,9 @@ import PurchaseInfo from "@/components/PurchaseInfo";
 import QuantityControl from "@/components/QuantityControl";
 import { buyBar } from "@/components/buyBar";
 import { addToCart } from "@/lib/cart";
+import { zoneOf } from "@/lib/countries";
 import { formatPrice, priceFor, type Product } from "@/lib/money";
+import { useCountry } from "@/lib/useCountry";
 import { figureName, type AccessoryPack } from "@/lib/presets";
 import type { Subject } from "@/lib/subject";
 import type { figureProducts } from "@/lib/pricing";
@@ -34,7 +36,8 @@ export type FigureResult = {
 export type Phase = "checking" | "who" | "preparing" | "making" | "opening" | "ready";
 
 const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
-const smallPrint = "mt-1 md:mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
+const smallSize = "mt-1 md:mt-2.5 text-[12px]/[1.55] text-balance";
+const smallPrint = `${smallSize} font-medium text-[#54504a]`;
 
 const cartButton = "photo-button min-w-0 flex-1 text-[clamp(14px,3.9vw,17px)]";
 
@@ -103,6 +106,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   const product = products[format];
   const [quantity, setQuantity] = useState(1);
   const order = priceFor(product, quantity);
+  const country = useCountry(result?.country);
+  const rate = country && product.shipping?.[zoneOf(country)];
   const step = (direction: number) => {
     const index = FIGURE_FORMATS.indexOf(format);
     setPicked(FIGURE_FORMATS[(index + direction + FIGURE_FORMATS.length) % FIGURE_FORMATS.length]);
@@ -205,7 +210,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   </div>
                 )}
                 {format !== "Digital" && !dirty && !updating ? (
-                  <p role="status" className={`${smallPrint} font-bold text-[#1c7a3e]`}>{offer(product, quantity)}</p>
+                  <p role="status" className={`${smallSize} font-bold text-[#1c7a3e]`}>{offer(product, quantity)}</p>
                 ) : (
                   <p role="status" className={`flex items-center justify-center gap-1.5 md:justify-start ${smallPrint}`}><LockKeyhole size={13} aria-hidden />
                     {dirty ? "Update your box before checkout." : updating ? "Loading your updated preview…" : "One-time payment · Secure checkout by Stripe"}
@@ -213,7 +218,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                 )}
                 {format !== "Digital" ? (
                   <div className={`flex flex-wrap items-center justify-center gap-x-1.5 md:justify-start ${smallPrint}`}>
-                    Shipping to <CountryButton guess={result.country} /> added at checkout
+                    Shipping to <CountryButton guess={result.country} /> {rate ? `from ${formatPrice(rate.first)}` : "added at checkout"}
                   </div>
                 ) : result.withdrawalNotice && (
                   <p className={`mx-auto max-w-[50ch] md:mx-0 md:max-w-none md:text-pretty ${smallPrint}`}>Delivered instantly: the 14-day cancellation period ends once your figure is unlocked.</p>

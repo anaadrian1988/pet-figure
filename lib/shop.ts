@@ -19,6 +19,10 @@ export type ShopProduct = {
 export const FIGURE_FORMATS = ["Digital", "Sticker", "Card"] as const;
 export type FigureFormat = (typeof FIGURE_FORMATS)[number];
 
+/** The figure products that are printed and shipped. Digital is bought directly, without the cart. */
+export type PrintFormat = Exclude<FigureFormat, "Digital">;
+export const isPrintFormat = (value: unknown): value is PrintFormat => value === "Sticker" || value === "Card";
+
 export const SHOP_PRODUCTS: readonly ShopProduct[] = [
   {
     id: "portrait",

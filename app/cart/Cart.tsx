@@ -10,10 +10,13 @@ import QuantityControl from "@/components/QuantityControl";
 import { SiteLink } from "@/components/SiteHeader";
 import { buyBar } from "@/components/buyBar";
 import { countItems, refreshCart, setQuantity, useCart, type CartItem, type PrintFormat } from "@/lib/cart";
-import { formatPrice, priceFor, type Product } from "@/lib/money";
+import { zoneOf } from "@/lib/countries";
+import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
 import { figureName } from "@/lib/presets";
 import { productHref, SHOP_PRODUCTS, type FigureFormat, type ShopProduct } from "@/lib/shop";
+import { useCountry } from "@/lib/useCountry";
 import AddDesign from "./AddDesign";
+import Parcels from "./Parcels";
 import "@/components/figure/PackPage.css";
 
 type Products = Record<FigureFormat, Product>;
@@ -65,8 +68,10 @@ function Row({ item, product, each }: { item: CartItem; product: Product; each: 
   );
 }
 
-export default function Cart({ products, country }: { products: Products; country: string | null }) {
+/** `country` is where the visitor seems to be, and `today` the server's date, for the delivery dates. */
+export default function Cart({ products, country: guess, today }: { products: Products; country: string | null; today: string }) {
   const items = useCart();
+  const country = useCountry(guess);
   const expired = useFreshDesigns(items);
   const picker = useRef<HTMLDialogElement>(null);
   const [adding, setAdding] = useState<PrintFormat>("Sticker");
@@ -81,7 +86,10 @@ export default function Cart({ products, country }: { products: Products; countr
 
   const inSection = (format?: PrintFormat) => (items ?? []).filter((item) => item.format === format);
   const count = countItems(items ?? []);
-  const total = SECTIONS.reduce((sum, { format }) => sum + (format ? priceFor(products[format], countItems(inSection(format))).total : 0), 0);
+  const lines = SECTIONS.flatMap(({ format }) => (format ? [{ product: products[format], quantity: countItems(inSection(format)) }] : []));
+  const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0);
+  const shipping = country && shippingFor(lines, zoneOf(country));
+  const total = subtotal + (shipping ? shipping.cents : 0);
 
   return (
     <div className={`mx-auto w-full max-w-[1032px] px-4 pt-1 text-[15px]/[1.45] font-medium ${count ? "pb-[96px] md:pb-10" : "pb-10"} md:w-[calc(100%-48px)] md:px-0 md:pt-[30px]`}>
@@ -117,7 +125,7 @@ export default function Cart({ products, country }: { products: Products; countr
                   <h2 className="font-bold">{title}</h2>
                   {many && (saved
                     ? <p className="text-[13px] font-bold text-[#1c7a3e]">You save {formatPrice(saved)}</p>
-                    : <p className={small}>Add {many.from - quantity} more: {formatPrice(many.off, true)} off each</p>)}
+                    : <p className={small}><span className="max-[359px]:hidden">Add </span>{many.from - quantity} more: {formatPrice(many.off, true)} off each</p>)}
                 </div>
                 <ul>{rows.map((item) => <Row key={item.id} item={item} product={products[format]} each={each} />)}</ul>
                 <button type="button" aria-haspopup="dialog" onClick={() => add(format)} className={`mt-1 h-11 w-full text-[14px] ${outlined}`}>
@@ -130,14 +138,16 @@ export default function Cart({ products, country }: { products: Products; countr
         {count > 0 && (
           <section aria-label="Order summary" className="rounded-3xl bg-white px-4 py-4 shadow-[0_2px_8px_#1414140d] md:sticky md:top-[92px] md:p-6">
             <dl className="grid gap-2.5 [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-3">
-              <div><dt>{count} {count === 1 ? "item" : "items"}</dt><dd>{formatPrice(total)}</dd></div>
+              <div><dt>{count} {count === 1 ? "item" : "items"}</dt><dd>{formatPrice(subtotal)}</dd></div>
               <div>
-                <dt className="flex flex-wrap items-center gap-x-1.5">Shipping to <CountryButton guess={country} /></dt>
-                <dd className={`${small} text-right`}>Added at checkout</dd>
+                <dt className="flex flex-wrap items-center gap-x-1.5">Shipping to <CountryButton guess={guess} /></dt>
+                <dd>{shipping ? formatPrice(shipping.cents) : "–"}</dd>
               </div>
-              <div className="border-t border-[#1414141f] pt-3 text-[17px] font-extrabold"><dt>Total before shipping</dt><dd>{formatPrice(total)}</dd></div>
+              {shipping && (
+                <div className="*:w-full"><dd><Parcels parcels={shipping.parcels.map(({ names, days }) => ({ names, dates: deliveryDates(today, days) }))} /></dd></div>
+              )}
+              <div className="border-t border-[#1414141f] pt-3 text-[17px] font-extrabold"><dt>{shipping ? "Total" : "Total before shipping"}</dt><dd>{formatPrice(total)}</dd></div>
             </dl>
-            {/* Orders open once the print companies' accounts give real shipping prices (docs/unboxd-plan.md). */}
             <div className={buyBar}><button type="button" disabled className="photo-button">Checkout · {formatPrice(total)}</button></div>
             <p className={`mt-3 flex items-center justify-center gap-1.5 text-center ${small}`}><LockKeyhole size={13} aria-hidden /> Secure checkout by Stripe</p>
             <p className={`text-center ${small}`}>Free digital downloads included</p>

@@ -1,5 +1,5 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { MAX_QUANTITY } from "@/lib/cart";
+import { MAX_QUANTITY } from "@/lib/money";
 
 type Props = {
   /** What is counted, for screen readers. */

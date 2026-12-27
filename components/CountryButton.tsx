@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
-import { chooseCountry, COUNTRIES, COUNTRY_CODES, useCountry } from "@/lib/countries";
+import { COUNTRIES, COUNTRY_CODES } from "@/lib/countries";
+import { chooseCountry, useCountry } from "@/lib/useCountry";
 import Flag from "./Flag";
 import { useHoldPage } from "./useHoldPage";
 import "./NewDesignPicker.css";

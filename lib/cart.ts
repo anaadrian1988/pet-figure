@@ -1,9 +1,8 @@
 import { browserStore } from "./browserStore";
-import { FIGURE_FORMATS, type FigureFormat } from "./shop";
+import { MAX_QUANTITY } from "./money";
+import { isPrintFormat, type PrintFormat } from "./shop";
 
-/** The figure products that are printed and shipped. Digital is bought directly, without the cart. */
-export type PrintFormat = Exclude<FigureFormat, "Digital">;
-export const MAX_QUANTITY = 50;
+export type { PrintFormat };
 
 /** One design as one product. The name and picture are a copy, so the cart opens at once; the cart page refreshes them. */
 export type CartItem = { id: string; format: PrintFormat; quantity: number; name: string; previewUrl: string };
@@ -11,8 +10,7 @@ export type CartItem = { id: string; format: PrintFormat; quantity: number; name
 const isItem = (item: unknown): item is CartItem => {
   const { id, format, quantity, name, previewUrl } = (item ?? {}) as Partial<CartItem>;
   return typeof id === "string" && typeof name === "string" && typeof previewUrl === "string" &&
-    format !== undefined && FIGURE_FORMATS.includes(format) && (format as string) !== "Digital" &&
-    Number.isInteger(quantity) && quantity! > 0 && quantity! <= MAX_QUANTITY;
+    isPrintFormat(format) && Number.isInteger(quantity) && quantity! > 0 && quantity! <= MAX_QUANTITY;
 };
 
 const EMPTY: CartItem[] = [];
