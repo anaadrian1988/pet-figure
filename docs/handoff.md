@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Create a gift button on phones
+
+- On iPhone the text in the top bar button sat 2px too low, because the arrow comes from another font with a taller line. Phones now set the line height, and the arrow no longer affects it. Tablet and web are unchanged.
+- Chrome didn't show this. Check text centring in the iPhone simulator too.
+
 ## 2026-12-27 · Claude · Menu animation on web and tablet
 
 - From 640px up the menu now drops 8px while it fades in (150ms) and leaves in 100ms, moving up 4px. These are Atlassian's values for dropdown menus. The owner chose this after trying it next to a full slide and a plain fade, so please don't tune it again. No zoom: it made the gift pictures drift.
