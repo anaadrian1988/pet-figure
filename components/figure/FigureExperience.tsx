@@ -99,7 +99,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   }, [photo]);
 
   return (
-    <section className="figure-experience mx-auto mt-2 max-w-[1000px]">
+    <section className="figure-experience mx-auto mt-2 w-full max-w-[1000px]">
       <div className={`grid items-center gap-3 text-center md:grid-cols-[49%_minmax(0,1fr)] md:gap-x-[6%] md:gap-y-[18px] md:text-left ${complete ? "md:items-start" : ""}`}>
         <PreviewReveal
           key={retry}

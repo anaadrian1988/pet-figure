@@ -1,7 +1,8 @@
 @layer components {
   /* The format control and the picture always occupy the same space. */
   .showcase {
-    --stage-height: clamp(200px, 55vw, 290px);
+    /* A little lower on short phones, so "Add your photo" stays above the button at the bottom. */
+    --stage-height: clamp(140px, min(55vw, 100svh - 460px), 290px);
     border-radius: 24px;
     background: radial-gradient(ellipse at 42% 42%, #ffffffa6, transparent 70%), var(--tint);
     padding: 3px 0 14px;
@@ -25,8 +26,8 @@
   .photo-button:hover { background: var(--color-toy-red-hover); }
 
   .figure-page .pack-strip { margin-top: 10px; }
-  .figure-page .pack-option[aria-pressed="true"] .pack-thumb { outline: 2px solid var(--color-toy-red); outline-offset: 1px; }
-  .figure-page .pack-option[aria-pressed="true"] { color: #bb1821; }
+  .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) .pack-thumb { outline: 2px solid var(--color-toy-red); outline-offset: 1px; }
+  .figure-page .pack-option:is([aria-pressed="true"], [aria-current]) { color: #bb1821; }
 
   @media (min-width: 768px) {
     .showcase { --stage-height: clamp(325px, 34vw, 392px); padding: 10px 0 20px; }

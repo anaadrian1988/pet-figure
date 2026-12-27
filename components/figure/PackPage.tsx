@@ -16,6 +16,7 @@ import { SUBJECTS } from "@/lib/subject";
 import { boxes } from "./CollectorCard";
 import FigureExperience, { type FigureResult, type Phase } from "./FigureExperience";
 import PackAlternatives from "./PackAlternatives";
+import PackPicker from "./PackPicker";
 import { FIGURE_FORMATS } from "@/lib/shop";
 import PackShowcase from "./PackShowcase";
 import "./PackPage.css";
@@ -163,7 +164,7 @@ export default function PackPage({ packId, examples, products }: Props) {
   return (
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader />
-      <div ref={top} className={`figure-page collector-${colour} mx-auto max-w-[1032px] scroll-mt-20 px-4 pb-10`}>
+      <div ref={top} className={`figure-page collector-${colour} mx-auto max-w-[1032px] scroll-mt-20 px-4 max-md:flex max-md:flex-1 max-md:flex-col md:pb-10`}>
         <div className="flex items-center justify-between text-sm font-bold text-ink/75">
           <Link href="/action-figure" className="inline-flex min-h-11 items-center gap-2">
             <ArrowLeft size={17} aria-hidden /> All packs
@@ -204,7 +205,7 @@ export default function PackPage({ packId, examples, products }: Props) {
             )}
           </FigureExperience>
         ) : (
-          <div className="mt-1.5 grid items-center gap-[18px] md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
+          <div className="mt-1.5 grid items-center gap-[18px] max-md:pb-5 md:mt-3 md:grid-cols-[47%_1fr] md:gap-[4%]">
             <PackShowcase key={id} pack={pack} example={examples[id]} index={formatIndex} onChange={setFormatIndex} />
 
             <div className="min-w-0 text-center">
@@ -267,7 +268,12 @@ export default function PackPage({ packId, examples, products }: Props) {
           </div>
         )}
 
-        {!busy && <PackAlternatives current={id} examples={examples} onChoose={switchTo} />}
+        {!busy && (
+          <>
+            <PackAlternatives current={id} examples={examples} onChoose={switchTo} />
+            <PackPicker current={id} examples={examples} onChoose={switchTo} className="md:hidden" />
+          </>
+        )}
       </div>
       {!phase && <SiteFooter />}
     </main>

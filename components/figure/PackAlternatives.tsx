@@ -41,7 +41,7 @@ export default function PackAlternatives({ current, examples, onChoose }: Props)
   }
 
   return (
-    <section id="more-packs" aria-labelledby="alternatives" className="mt-6 scroll-mt-20 md:mt-10">
+    <section id="more-packs" aria-labelledby="alternatives" className="mt-10 scroll-mt-20 max-md:hidden">
       <div className="flex items-center gap-2">
         <h2 id="alternatives" className="mr-auto font-display text-base sm:text-xl">Try another pack</h2>
         {[
