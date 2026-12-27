@@ -118,6 +118,21 @@ Chosen on 2026-12-27, to be built together with the cart. Until then the results
 
 **Still to decide:** charge shipping separately, or include it and raise the prices. Prodigi's own figures for one card in the EU, Standard shipping: €8.05 now and €4.50 from January 2027, before the card itself. So $4.99 can't include shipping. Check VAT and the sticker rates with real quotes.
 
+### Currencies
+
+Agreed on 2026-12-27, to be built together with the cart and shipping. Until then prices are in US dollars and Stripe converts them at checkout (Adaptive Pricing).
+
+- **Four currencies: US dollar, euro, Canadian dollar and Romanian leu.** Each has its own price that we set, not a converted one. Buyers in other countries see US dollars. Amounts are still to be decided.
+- **The country sets the currency** everywhere: site, cart, shipping and Stripe. Digital has no shipping line, so use the detected country, with a small currency choice in the footer.
+- Stripe supports this with a price per currency (`currency_options`). Products, shipping rates and discounts all need the same currencies.
+- Prices shown to EU buyers include VAT, so the euro and leu prices must leave room for it.
+- The sales total that raises the free preview budget is counted in US dollars (`recordSale`). Convert the other currencies before counting them.
+
+**Check first:**
+
+- [ ] In the live Stripe account: which of the four it can pay out to a Romanian company without converting, and the fee for the others. An older list shows leu, euro and US dollar, but not Canadian dollar.
+- [ ] Canada: Digital works there, but no maker has been checked for printed products. The rule is that an order is made in the buyer's own region.
+
 ## 6. Next steps, in order
 
 1. Design review and improvements, plus the pricing section on the home page (the Astra prompt, `docs/astra-prompt.md`).
