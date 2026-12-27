@@ -7,7 +7,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-27 · Claude · Questions and Create buttons
 
-- **Questions (`Faq.tsx`, homepage and action figure page):** one white card with thin lines and red arrows (the owner's choice, after comparing it with separate boxes and a bare list on cream). The cream background and the yellow footer stay. Opening one doesn't close the others, and none starts open.
+- **Questions (`Faq.tsx`), the owner's choice after comparing many layouts:** always closed, with plain black arrows (no coloured circles). The homepage shows two columns of white boxes from tablets up, read down the left one first, with "Still have questions? Contact us" in the last place. Phones and the action figure page keep one white card with thin lines. The cream background and the yellow footer stay. Opening one doesn't close the others.
 - **Create buttons:** no border, and lighter under the mouse, never darker. The shade is `create-yellow-hover` in `globals.css`.
 - **Lines (the owner's choice):** between page sections use `section-line` (`globals.css`), which fades out at both sides. The lines between questions are paler and don't fade. The footer's top line is pale and solid, on every page.
 
