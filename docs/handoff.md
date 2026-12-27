@@ -5,6 +5,17 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Results and upload pages, phones first
+
+The owner wants the important things visible straight away on phones, like Evertiles: one big picture, options as plain text, the main button held at the bottom.
+
+- **Products** (`ProductPicker`): short buttons with name and price, no small pictures. The big picture shows the choice.
+- **Download** stays at the bottom of the screen on phones (`buyBar` in `FigureExperience`), above "Try a different pack". On web it stays in its place.
+- **Packs** (`PackPicker`): "Try a different pack" stays at the bottom and opens every pack in the same window as New design. The results page has it at all sizes; the upload page only on phones, where it replaces the carousel (`PackAlternatives`, still on web).
+- The packs in that window use flat shadows (`.pack-grid`). With the soft ones, iPhone Safari took 0.6s to open it. Please keep them flat.
+- **Upload page:** no price (the results show it) and no footer. Privacy sits beside "No sign-up" because visitors hand over a photo there; please keep it.
+- **Results on web** start lower. The space follows the screen height, not the text, so nothing moves when another product is chosen.
+
 ## 2026-12-27 · Claude · Pages fade in when opened from a link
 
 - One rule for the whole site (`PageFade` in the root layout): a link to another page fades its content in over 300ms, the same fade as the homepage sections (`lib/fadeIn.ts`). The top bar stays still, back and forward are instant, and reduced motion gets no fade.
