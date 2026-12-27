@@ -20,7 +20,7 @@ export default function ProductPicker({ products, selected, onChoose }: Props) {
             aria-pressed={selected === format}
             aria-label={`${products[format].name}, ${products[format].price}`}
             onClick={() => onChoose(format)}
-            className="grid h-[52px] content-center justify-items-center rounded-[14px] border border-[#14141417] bg-[#fffc] text-[14px]/[1.25] font-[750] hover:bg-white aria-pressed:border-(--back) aria-pressed:bg-[color-mix(in_srgb,var(--tint)_48%,white)] aria-pressed:shadow-[inset_0_0_0_1px_var(--back)]"
+            className="grid h-[52px] content-center justify-items-center rounded-[14px] border border-[#14141417] bg-cream md:bg-[#fffc] text-[14px]/[1.25] font-[750] hover:bg-white aria-pressed:border-(--back) aria-pressed:bg-[color-mix(in_srgb,var(--tint)_48%,white)] aria-pressed:shadow-[inset_0_0_0_1px_var(--back)]"
           >
             {format}
             <span className="text-[12px] font-medium text-[#54504a]">{products[format].price}</span>

@@ -30,7 +30,7 @@ const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
 const buyBar =
   "mt-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:bg-cream max-md:px-4 max-md:pt-2 max-md:pb-[max(12px,env(safe-area-inset-bottom))] " +
   "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent md:before:hidden";
-const smallPrint = "mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
+const smallPrint = "mt-1 md:mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
 
 function Wait({ packId, subject, phase }: {
   packId: string;
@@ -104,8 +104,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   }, [photo]);
 
   return (
-    <section className={`figure-experience mx-auto mt-2 w-full ${complete ? "max-md:grid max-md:flex-1 max-md:pb-[78px]" : ""}`}>
-      <div className={`grid items-center gap-3 text-center md:grid-cols-[var(--picture,49%)_minmax(0,1fr)] md:gap-x-[var(--gap,6%)] md:text-left ${titleAbove ? "md:gap-y-[30px]" : "md:gap-y-[18px]"} ${complete ? "max-md:grid-rows-[auto_1fr] md:items-start" : ""}`}>
+    <section className={`figure-experience mx-auto w-full md:mt-2 ${complete ? "max-md:mb-[78px]" : ""}`}>
+      <div className={`grid items-center gap-1 text-center md:gap-3 md:grid-cols-[var(--picture,49%)_minmax(0,1fr)] md:gap-x-[var(--gap,6%)] md:text-left ${titleAbove ? "md:gap-y-[30px]" : "md:gap-y-[18px]"} ${complete ? "max-md:rounded-3xl max-md:bg-white max-md:shadow-[0_2px_8px_#1414140d] md:items-start" : ""}`}>
         <PreviewReveal
           key={retry}
           kind="figure"
@@ -121,11 +121,11 @@ export default function FigureExperience({ photo, subject, pack, phase, products
           }}
           onError={() => setFailed(true)}
         />
-        <div className={`min-w-0 ${titleAbove ? "md:contents" : ""} ${complete ? "max-md:flex max-md:flex-col max-md:self-stretch" : ""}`}>
+        <div className={`min-w-0 ${titleAbove ? "md:contents" : ""} ${complete ? "max-md:px-3.5" : ""}`}>
           <div className={titleAbove ? "contents md:order-first md:col-span-full md:flex md:flex-col-reverse md:items-start md:gap-[9px]" : "contents"}>
           <div className={`inline-flex items-center gap-[7px] self-center text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase ${titleAbove ? "md:h-[21px] md:self-start" : ""}`}><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
           <h1 ref={title} tabIndex={-1} aria-live="polite"
-            className={`mt-1 mb-[5px] font-display text-[clamp(23px,6.6vw,32px)]/[1.1] tracking-[-.02em] outline-none ${titleAbove
+            className={`mt-1 mb-[5px] font-display text-[clamp(18px,5.4vw,24px)]/[1.2] tracking-[-.02em] outline-none ${titleAbove
               ? "md:my-0 md:text-[42px]/[1.14] md:tracking-[-.035em]" : complete
               ? "md:my-2.5 md:text-[clamp(28px,3.6vw,38px)]/[1.1]" : "md:mt-[18px] md:mb-3.5 md:text-[clamp(36px,4vw,50px)]/[1.1]"}`}>
             {failed ? "Preview unavailable" : phase === "who" ? "One quick question" : (
@@ -164,8 +164,9 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   }}
                 />
               )}
-              <div className="max-md:contents">
-                <p className="mt-3.5 border-t border-[#14141424] pt-3 text-[13px] font-medium text-[#54504a] md:mt-[18px] md:pt-4" aria-live="polite" aria-atomic="true">
+              {/* On phones every product gets the same height here, so nothing moves when another one is chosen. */}
+              <div className="max-md:min-h-[84px]">
+                <p className="mt-3 text-[13px] font-medium text-[#54504a] md:mt-[18px] md:border-t md:border-[#14141424] md:pt-4" aria-live="polite" aria-atomic="true">
                   {product.includesFreeDownload && <strong className="text-ink">{product.name} · </strong>}
                   {product.detail}
                 </p>
@@ -195,8 +196,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                     </p>
                   </>
                 )}
-                <PurchaseInfo quiet />
               </div>
+              <PurchaseInfo quiet />
             </>
           )}
           </div>

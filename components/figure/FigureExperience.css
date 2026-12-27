@@ -1,7 +1,8 @@
 @layer components {
   /* How tall the preview is on the result screen (see PreviewReveal.css) */
   @media (max-width: 767px) {
-    .figure-experience .preview-reveal { --scene: clamp(216px, min(72vw, 32svh), 340px); }
+    /* The picture takes the height the rest leaves, so the results fit one screen: --rest is everything but the picture. */
+    .figure-experience .preview-reveal { --scene: clamp(150px, 100svh - var(--rest, 512px), 100vw - 60px); }
   }
   @media (min-width: 768px) {
     .figure-experience .preview-reveal { --scene: var(--picture-height, clamp(468px, 56svh, 542px)); }

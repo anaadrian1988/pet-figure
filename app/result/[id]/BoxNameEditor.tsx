@@ -75,7 +75,7 @@ export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAct
             className={`peer max-md:placeholder:text-transparent ${input}`}
           />
           {/* Phones have no line of text above, so the box itself says what the name is for. */}
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base text-ink/40 peer-not-placeholder-shown:hidden md:hidden">
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base whitespace-nowrap text-ink/40 max-[359px]:text-[11px] peer-not-placeholder-shown:hidden md:hidden">
             Name on the box
           </span>
         </div>
