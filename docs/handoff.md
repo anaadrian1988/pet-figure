@@ -5,6 +5,14 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Menu stutter on web
+
+- The `backdrop-filter` on the shade caused the stutter: on a 5K 144Hz screen Chrome redrew the whole window for every frame and dropped 4 to 12 of them. With a mouse, from 640px up, the page after the header now gets `filter: blur()` instead. Same strength, same shade, same animation. Phones and touch tablets keep the `backdrop-filter`.
+- Please don't put a full-screen `backdrop-filter` back on web. The blur must stay; the owner wants it.
+- The header has to come before the page content (as a sibling, or inside the first block of `main`), or that content won't blur.
+- Headless Chrome doesn't show this problem. Measure in a real window at full size, with the mouse moving to the button first. `will-change: filter` on hover made it worse.
+- Near the footer, 2 or 3 frames can still drop just after the menu stops.
+
 ## 2026-12-27 · Claude · Social icons in the footer
 
 - The icons show the hand cursor and only the mark changes colour on hover (100ms). No lift, zoom or stronger shadow. The owner chose this over filling the circle, so please keep it.
