@@ -171,7 +171,9 @@
   }
   @media (max-width: 639px) {
     .site-nav { gap: 10px; }
-    .nav-create { font-size: 13px; padding: 0 12px; }
+    /* Wraps only when a visitor's own text spacing makes it too wide, so the menu button stays on screen. */
+    .nav-create { font-size: 13px; padding: 0 12px; white-space: normal; }
+    .nav-anchor { flex: none; }
     .nav-shade { top: 72px; }
     /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
     .nav-anchor { position: static; }
@@ -229,6 +231,11 @@
   @media (max-width: 357px) {
     .nav-create { padding: 0 5px; font-size: 10px; }
     .nav-create span { display: none; }
+  }
+  /* The narrowest phones: just enough room for the button on one line. */
+  @media (max-width: 339px) {
+    .site-nav { gap: 6px; }
+    .nav-create { padding: 0 4px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }
