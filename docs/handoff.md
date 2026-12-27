@@ -5,6 +5,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-27 · Claude · Menu opens with a fade
+
+- On desktop and tablet the menu panel only fades in now. It used to zoom 2% and slide 4px as well, which made the gift pictures drift while it opened. The phone drawer still slides in from the right, and the timings are unchanged. Please don't add a zoom or slide back to the panel.
+
 ## 2026-12-27 · Claude · Gift pricing starts fresh
 
 - Next keeps a page's state while the visitor is elsewhere, so Gift pricing kept the last chosen tab. It is now keyed on `useRouter().bfcacheId`: a visit through a link starts at Portrait, and the Back button still restores the choice. Remember this for any new tabs or pickers on pages people return to.
