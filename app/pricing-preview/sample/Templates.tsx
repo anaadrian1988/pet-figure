@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import GiftPricing, { PriceArt, Prices } from "@/components/home/GiftPricing";
+import GiftPricing, { giftFormats } from "@/components/home/GiftPricing";
 import { SHOP_PRODUCTS } from "@/lib/shop";
 
 export default function Templates({ placeholder }: { placeholder: string }) {
@@ -9,16 +10,26 @@ export default function Templates({ placeholder }: { placeholder: string }) {
   if (!all) return <main className="sample-pricing"><GiftPricing placeholder={placeholder} /></main>;
 
   return (
-    <main className="sample-pricing gift-pricing">
+    <main className="sample-pricing sample-all">
       <h1>Gift <span>pricing</span></h1>
       <div className="price-sheets">
         {SHOP_PRODUCTS.map((product) => (
           <section className={`price-sheet sheet-${product.id}`} key={product.id}>
             <div className={`sheet-title ${product.tint}`}>
               <h2>{product.label}</h2>
-              <PriceArt product={product} className="bg-transparent" />
+              <div className="price-art">
+                <Image src={`/home/product-${product.id}.webp`} alt="" width={420} height={420}
+                  sizes="(max-width: 700px) 220px, 420px" />
+              </div>
             </div>
-            <Prices id={product.id} placeholder={placeholder} />
+            <dl className="price-items" aria-label="Prices">
+              {giftFormats[product.id].map(({ name, icon: Icon, colour }) => (
+                <div key={name}>
+                  <dt><span className={`price-icon ${colour}`}><Icon aria-hidden /></span><span>{name}</span></dt>
+                  <dd>{placeholder}</dd>
+                </div>
+              ))}
+            </dl>
             {product.id === "action-figure" && <p>Sticker and card include a free digital download.</p>}
           </section>
         ))}
