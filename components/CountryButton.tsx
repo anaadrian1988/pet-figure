@@ -14,6 +14,7 @@ export default function CountryButton({ guess }: { guess?: string | null }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   useHoldPage(dialog);
@@ -41,14 +42,14 @@ export default function CountryButton({ guess }: { guess?: string | null }) {
       </button>
       <dialog
         ref={dialog}
-        className="gift-picker text-left text-base text-ink max-md:h-[88dvh] md:h-[560px] md:w-[420px]"
+        className="gift-picker overflow-hidden text-left text-base text-ink open:flex open:flex-col max-md:h-[88dvh] md:h-[560px] md:w-[420px]"
         aria-labelledby="country-title"
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
-        <div className="sticky top-0 z-10 bg-cream px-5 pt-4 pb-3">
+        <div className="border-b border-ink/10 px-5 pt-4 pb-3">
           <div className="flex items-center justify-between">
             <h2 ref={title} tabIndex={-1} id="country-title" className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none">
               Where to <span className="text-toy-red">send it?</span>
@@ -57,11 +58,17 @@ export default function CountryButton({ guess }: { guess?: string | null }) {
               <X size={20} aria-hidden />
             </button>
           </div>
-          <input ref={field} type="search" value={search} onChange={(event) => setSearch(event.target.value)}
+          <input ref={field} type="search" value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              list.current?.scrollTo(0, 0);
+            }}
             aria-label="Search for a country" placeholder="Search for a country" autoComplete="off" enterKeyHint="search"
             className="mt-3 h-[46px] w-full appearance-none rounded-[13px] border border-[#1414142e] bg-white px-3.5 text-base outline-none focus:border-ink/50" />
         </div>
-        <ul className="px-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+        {/* Only the list scrolls, so its thin bar stays inside the round corners. The bar's room is kept when a search is short. */}
+        <ul ref={list} data-scrolls
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-2.5 pb-[max(16px,env(safe-area-inset-bottom))] select-none [scrollbar-color:#14141480_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin] md:mr-1.5 md:mb-4 md:pr-1">
           {open && matches.map((code) => (
             <li key={code}>
               <button type="button" aria-pressed={code === country}

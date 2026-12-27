@@ -3,6 +3,7 @@ import { useEffect, type RefObject } from "react";
 /**
  * Stops the page behind an open dialog from scrolling, with the desktop scrollbar kept in place.
  * The native backdrop targets the dialog itself, while the contents of a tall dialog can still scroll.
+ * Mark a part that scrolls on its own inside the dialog with `data-scrolls`.
  */
 export function useHoldPage(dialog: RefObject<HTMLDialogElement | null>) {
   useEffect(() => {
@@ -10,7 +11,9 @@ export function useHoldPage(dialog: RefObject<HTMLDialogElement | null>) {
     if (!picker) return;
     const holdPage = (event: WheelEvent | TouchEvent) => {
       if ("touches" in event ? event.touches.length > 1 : event.ctrlKey) return;
-      if (event.target !== picker && picker.contains(event.target as Node) && picker.scrollHeight > picker.clientHeight) return;
+      const target = event.target as Element;
+      const scroller = target.closest("[data-scrolls]") ?? picker;
+      if (target !== picker && picker.contains(target) && scroller.scrollHeight > scroller.clientHeight) return;
       if (event.cancelable) event.preventDefault();
     };
     const release = () => {
