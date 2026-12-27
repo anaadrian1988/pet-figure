@@ -35,6 +35,12 @@
   @media (max-width: 767px) {
     /* No pull-to-refresh: in Safari it drags the whole page down, with the buttons held at the bottom. */
     html:has(.figure-page) { scroll-padding-bottom: 120px; overscroll-behavior-y: none; }
+
+    /* While a name is typed: Safari would let the page be dragged up over an empty area, with the Download button
+       riding along. So the page stays still (pinch zoom still works) and the button stays out of sight, as if behind
+       the keyboard, until typing ends. */
+    html:has(.figure-page form input:focus) { touch-action: pinch-zoom; }
+    .figure-page:has(form input:focus) .buy-bar { visibility: hidden; }
   }
 
   @media (min-width: 768px) {

@@ -26,9 +26,9 @@ export type FigureResult = {
 export type Phase = "checking" | "who" | "preparing" | "making" | "opening" | "ready";
 
 const note = "text-[#54504a] md:max-w-[36ch] md:text-pretty";
-/* Phones: held at the bottom of the screen. */
+/* Phones: held at the bottom of the screen, and out of sight while a name is typed (buy-bar in PackPage.css). */
 const buyBar =
-  "mt-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:bg-cream max-md:px-4 max-md:pt-2 max-md:pb-[max(12px,env(safe-area-inset-bottom))] " +
+  "buy-bar mt-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:bg-cream max-md:px-4 max-md:pt-2 max-md:pb-[max(12px,env(safe-area-inset-bottom))] " +
   "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent md:before:hidden";
 const smallPrint = "mt-1 md:mt-2.5 text-[12px]/[1.55] font-medium text-balance text-[#54504a]";
 
