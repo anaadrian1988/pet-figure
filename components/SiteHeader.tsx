@@ -51,6 +51,50 @@ function useSectionEntrance(home: boolean) {
   }, [home]);
 }
 
+const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+
+/**
+ * Lets the visitor take over while the homepage glides to a section. Chrome and Safari ignore their scrolling
+ * until the glide ends, which feels like a stutter. Never blocks input, and only listens during a glide.
+ */
+function useInterruptibleGlide(home: boolean) {
+  useEffect(() => {
+    if (!home) return;
+    let release = () => {};
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
+      if (!link || !link.hash || link.origin + link.pathname !== location.origin + location.pathname) return;
+      release();
+      const stop = () => {
+        release();
+        window.scrollTo({ top: window.scrollY, behavior: "instant" });
+      };
+      // The last tiny movements of an earlier trackpad swipe, and pinch zoom, are not a new scroll.
+      const onWheel = (wheel: WheelEvent) => { if (!wheel.ctrlKey && Math.abs(wheel.deltaY) >= 4) stop(); };
+      const onTouch = (touch: globalThis.TouchEvent) => { if (touch.touches.length === 1) stop(); };
+      const onKey = (key: KeyboardEvent) => { if (SCROLL_KEYS.includes(key.key)) stop(); };
+      window.addEventListener("wheel", onWheel, { passive: true });
+      window.addEventListener("touchmove", onTouch, { passive: true });
+      window.addEventListener("keydown", onKey);
+      // For browsers without scrollend.
+      const timer = setTimeout(() => release(), 1500);
+      release = () => {
+        clearTimeout(timer);
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchmove", onTouch);
+        window.removeEventListener("keydown", onKey);
+        document.removeEventListener("scrollend", release);
+      };
+      document.addEventListener("scrollend", release);
+    };
+    document.addEventListener("click", onClick);
+    return () => {
+      release();
+      document.removeEventListener("click", onClick);
+    };
+  }, [home]);
+}
+
 export function SiteLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <Link href={href} className={className} onNavigate={(event) => {
@@ -285,6 +329,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
   const [open, setOpen] = useState(initiallyOpen);
   const { bar, away, atTop, pastGifts } = useBarPosition(!!onCreateGift);
   useSectionEntrance(!!onCreateGift);
+  useInterruptibleGlide(!!onCreateGift);
   const giftAction = onCreateGift && { visible: pastGifts, open: onCreateGift };
   const toggle = useRef<HTMLButtonElement>(null);
   const toggleEvents = useMenuToggle(() => setOpen((value) => !value));
