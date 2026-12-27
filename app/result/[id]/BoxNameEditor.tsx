@@ -57,22 +57,28 @@ export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAct
 
   return (
     <form onSubmit={save} className="mt-[9px] md:mt-3.5">
-      <p className="mb-2 text-[13px]/[calc(4/3)] font-[550] text-[#514e49]">Name and age on the box · optional</p>
+      <p className="mb-2 max-md:hidden text-[13px]/[calc(4/3)] font-[550] text-[#514e49]">Name and age on the box · optional</p>
       <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_auto] gap-2">
-        <input
-          aria-label="Name on the box (optional)"
-          readOnly={busy}
-          value={newName}
-          onChange={(e) => {
-            setNewName(e.target.value);
-            onDirtyAction?.(e.target.value.trim() !== name || newAge.trim() !== age);
-            setError(null);
-          }}
-          maxLength={20}
-          placeholder="Name"
-          autoComplete="off"
-          className={input}
-        />
+        <div className="relative">
+          <input
+            aria-label="Name on the box (optional)"
+            readOnly={busy}
+            value={newName}
+            onChange={(e) => {
+              setNewName(e.target.value);
+              onDirtyAction?.(e.target.value.trim() !== name || newAge.trim() !== age);
+              setError(null);
+            }}
+            maxLength={20}
+            placeholder="Name"
+            autoComplete="off"
+            className={`peer max-md:placeholder:text-transparent ${input}`}
+          />
+          {/* Phones have no line of text above, so the box itself says what the name is for. */}
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base text-ink/40 peer-not-placeholder-shown:hidden md:hidden">
+            Name on the box
+          </span>
+        </div>
         <input
           aria-label="Age on the box (optional)"
           readOnly={busy}
