@@ -19,33 +19,18 @@ const HELP_LINKS = [
 // Only an explicit link from another page should animate the destination.
 let pendingHomeSection = "";
 
-const ENTRANCE_MS = 350;
-
-/**
- * A 10px rise that slows down, moving in whole screen pixels. In between pixels, browsers draw some titles
- * slightly off and they visibly shift into place when the movement ends.
- */
-function riseKeyframes(): Keyframe[] {
-  const steps = Math.round(10 * devicePixelRatio);
-  const frames: Keyframe[] = [];
-  for (let left = steps; left >= 0; left--) {
-    const offset = left === steps ? 0 : 1 - ((left + 0.5) / steps) ** 0.7;
-    frames.push({ offset, transform: `translateY(${left / devicePixelRatio}px)`, easing: "step-end" });
-  }
-  return [...frames, { offset: 1, transform: "translateY(0)" }];
-}
+const ENTRANCE_MS = 250;
 
 function useSectionEntrance(home: boolean) {
   useLayoutEffect(() => {
     if (!home || !pendingHomeSection) return;
-    // Let Next position the anchor before applying the small visual offset.
+    // Let Next position the anchor before the section fades in.
     const frame = requestAnimationFrame(() => {
       const id = pendingHomeSection;
       pendingHomeSection = "";
       if (location.hash !== `#${id}` || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const section = document.getElementById(id);
       section?.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: ENTRANCE_MS, easing: "cubic-bezier(.25, .6, .35, 1)" });
-      section?.animate(riseKeyframes(), { duration: ENTRANCE_MS });
     });
     return () => cancelAnimationFrame(frame);
   }, [home]);
