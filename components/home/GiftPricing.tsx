@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   BookOpen, Coffee, Download, Frame, Mail, RectangleHorizontal, Shirt,
@@ -66,7 +67,16 @@ function Prices({ id, placeholder }: { id: ShopProduct["id"]; placeholder: strin
   );
 }
 
+/**
+ * Next keeps the homepage's state while the visitor is on another page. A new visit through a link starts at
+ * Portrait again; the browser's Back button still brings back the gift they had chosen.
+ */
 export default function GiftPricing({ placeholder }: { placeholder: string }) {
+  const { bfcacheId } = useRouter();
+  return <GiftPrices key={bfcacheId} placeholder={placeholder} />;
+}
+
+function GiftPrices({ placeholder }: { placeholder: string }) {
   const [selected, select] = useState<ShopProduct>(() => SHOP_PRODUCTS.find(({ id }) => id === "portrait")!);
   return (
     <div className="mx-auto w-[calc(100%-32px)] max-w-[972px] py-[38px] leading-[1.4] min-[701px]:w-[calc(100%-48px)] min-[701px]:py-[clamp(42px,6vw,76px)]">
