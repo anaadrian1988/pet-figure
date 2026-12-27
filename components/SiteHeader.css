@@ -175,7 +175,9 @@
   @media (max-width: 639px) {
     .site-nav { gap: 10px; }
     /* Wraps only when a visitor's own text spacing makes it too wide, so the menu button stays on screen. */
-    .nav-create { font-size: 13px; padding: 0 12px; white-space: normal; }
+    .nav-create { font-size: 13px; padding: 0 12px; white-space: normal; line-height: 1.2; }
+    /* The arrow comes from another font. On iPhones its taller line pushed the words below the middle. */
+    .nav-create span { line-height: 0; }
     .nav-anchor { flex: none; }
     .nav-shade { top: 72px; }
     /* On phones the menu is a drawer on the right, from top to bottom, with the close button on top of it. */
