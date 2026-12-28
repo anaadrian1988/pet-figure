@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { scenesOf, type PortraitScene, type PortraitTheme } from "@/lib/portraits";
 import "./Wall.css";
 
@@ -13,49 +13,45 @@ const PLACEHOLDER_PET = "/portrait/example-pet.webp";
 /** The tiles of each row stay together: 1 to 3 in a row, 2 × 2, 3 + 2, 3 × 2. */
 const columnsFor = (count: number) => (count <= 3 ? count : count === 4 ? 2 : 3);
 
-function Contents({ picture, sizes }: { picture: Picture; sizes: string }) {
+function Contents({ picture, sizes, eager }: { picture: Picture; sizes: string; eager?: boolean }) {
+  const loading = eager ? "eager" : "lazy";
   if (!picture) return null;
   if ("scene" in picture) return (
     <span className="portrait-placeholder" style={{ background: picture.scene.tint }}>
-      <Image src={PLACEHOLDER_PET} alt="" width={420} height={557} sizes={sizes} />
+      <Image src={PLACEHOLDER_PET} alt="" width={420} height={557} sizes={sizes} loading={loading} />
       <span aria-hidden>{picture.scene.emoji}</span>
     </span>
   );
   // A visitor's own picture is a data address, which needs no resizing by Next.
-  return <Image src={picture.src} alt="" fill sizes={sizes} unoptimized={picture.src.startsWith("data:")} className="portrait-arrive object-cover" />;
+  return <Image src={picture.src} alt="" fill sizes={sizes} loading={loading} unoptimized={picture.src.startsWith("data:")} className="portrait-arrive object-cover" />;
 }
 
 /** One framed picture of `width` × `height` cm. Off the wall, set --cm on a parent to give it a size. */
-export function Framed({ picture, width, height, frame, sizes = "240px" }: {
-  picture: Picture; width: number; height: number; frame: FrameColour; sizes?: string;
+export function Framed({ picture, width, height, frame, sizes = "240px", eager }: {
+  picture: Picture; width: number; height: number; frame: FrameColour; sizes?: string; eager?: boolean;
 }) {
   return (
     <span className={`portrait-frame block frame-${frame}`} style={{ width: `calc(var(--cm) * ${width})`, height: `calc(var(--cm) * ${height})` }}>
-      <Contents picture={picture} sizes={sizes} />
+      <Contents picture={picture} sizes={sizes} eager={eager} />
     </span>
   );
 }
 
-/**
- * `zoom`, `x` and `y` choose the part of the photo; `larger` hangs things bigger than life, for small pictures of the room.
- * Where phones and the web need different ones, set the variables of Wall.css with classes instead.
- */
-type RoomProps = { zoom?: number; x?: number; y?: number; hang?: string; larger?: number; label: string; className?: string; sizes: string; eager?: boolean };
+/** `zoom`, `x` and `y` choose the part of the photo. Where these depend on the screen, set the variables of Wall.css with classes instead. */
+type RoomProps = { zoom?: number; x?: number; y?: number; hang?: string; label: string; className?: string; sizes: string; eager?: boolean };
 
 /** Framed pictures on the wall of a real room. All of them have the same size. */
-export function Room({ pictures, width, height, frame, zoom, x, y, hang, larger, label, className = "", sizes, eager }: RoomProps & {
-  pictures: readonly Picture[]; width: number; height: number; frame: FrameColour;
+export function Room({ pictures, width, height, frame, columns = columnsFor(pictures.length), zoom, x, y, hang, label, className = "", sizes, pictureSizes = sizes, eager, children }: RoomProps & {
+  pictures: readonly Picture[]; width: number; height: number; frame: FrameColour; columns?: number; pictureSizes?: string; children?: ReactNode;
 }) {
-  const columns = columnsFor(pictures.length);
-  const style = { "--zoom": zoom, "--x": x, "--y": y, "--hang": hang, "--larger": larger,
-    // Bigger than life, the pictures only have to fit the space, so a low one makes them smaller.
-    ...(larger && { "--unit": "min(1cqw, 1cqh)" }) } as CSSProperties;
+  const style = { "--zoom": zoom, "--x": x, "--y": y, "--hang": hang } as CSSProperties;
   return (
     <span role="img" aria-label={label} className={`room block ${className}`} style={style}>
       <Image src="/portrait/room.webp" alt="" width={1000} height={1263} sizes={sizes} loading={eager ? "eager" : "lazy"} />
       <span className="room-wall" style={{ width: `calc(var(--cm) * ${columns * width + (columns - 1) * 3.4 + 0.1})` }}>
-        {pictures.map((picture, i) => <Framed key={i} picture={picture} width={width} height={height} frame={frame} sizes={sizes} />)}
+        {pictures.map((picture, i) => <Framed key={i} picture={picture} width={width} height={height} frame={frame} sizes={pictureSizes} eager={eager} />)}
       </span>
+      {children}
     </span>
   );
 }
@@ -79,18 +75,27 @@ export function SixWall({ pictures, label, className = "" }: { pictures: readonl
   );
 }
 
-/** The wall with only the top of the sofa: the pictures are what we sell, so they get the room. */
-export const CLOSE_UP = { zoom: 1.75, x: 0.22, y: 0.32, hang: "42%", larger: 1.62 };
-
-/** How a theme looks in the shop: its example on the wall. Packs show four tiles, or three when they have fewer. */
-export function ThemeRoom({ theme, example = 0, ...room }: { theme: PortraitTheme; example?: number } & Omit<RoomProps, "label">) {
-  const label = `Example of ${theme.name}`;
-  if (theme.kind === "pack") {
-    const scenes = scenesOf(theme);
-    return <Room {...room} larger={(room.larger ?? 1) * 1.15} label={label} frame="black" width={20} height={20}
-      pictures={scenes.slice(0, scenes.length < 4 ? 3 : 4).map((scene) => ({ scene }))} />;
-  }
-  const picture = theme.examples?.[example];
-  return <Room {...room} label={label} frame={picture?.wide ? "oak" : "black"} width={picture?.wide ? 54 : 34} height={picture?.wide ? 40 : 46}
-    pictures={[picture ?? { scene: theme.scene }]} />;
+/**
+ * How a theme looks in the shop: its example on the wall, with the photo it was made from (not on a small `thumb`).
+ * A pack always shows four of its pictures; all of them only hang on the finished wall (WallReady).
+ */
+export function ThemeRoom({ theme, view, example = 0, className = "", ...room }: {
+  theme: PortraitTheme; view: "wide" | "tall" | "thumb"; example?: number; className?: string; sizes: string; eager?: boolean;
+}) {
+  const pack = theme.kind === "pack";
+  const picture = pack ? undefined : theme.examples?.[example];
+  const scenes = scenesOf(theme).slice(0, 4);
+  const [width, height] = pack ? [20, 20] : picture?.wide ? [54, 40] : [34, 46];
+  return (
+    <Room {...room} label={`Example of ${theme.name}`} className={`shop-${view} ${pack ? "shop-pack" : ""} ${className}`}
+      frame={picture?.wide ? "oak" : "black"} width={width} height={height}
+      pictureSizes={view === "thumb" ? "120px" : pack ? "170px" : "(max-width: 767px) 50vw, 320px"}
+      pictures={picture ? [picture] : scenes.map((scene) => ({ scene }))}>
+      {view !== "thumb" && (
+        <span className="room-photo" aria-hidden>
+          <Image src={picture?.photo ?? "/portrait/photo-dog.webp"} alt="" width={320} height={320} sizes="104px" loading={room.eager ? "eager" : "lazy"} />
+        </span>
+      )}
+    </Room>
+  );
 }

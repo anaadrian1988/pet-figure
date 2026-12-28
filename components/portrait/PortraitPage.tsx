@@ -8,7 +8,7 @@ import { getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictu
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import ChooseProduct from "./ChooseProduct";
 import ChooseTiles from "./ChooseTiles";
-import { CLOSE_UP, ThemeRoom } from "./Wall";
+import { ThemeRoom } from "./Wall";
 import WallReady from "./WallReady";
 import "@/components/figure/PackPage.css";
 
@@ -56,7 +56,7 @@ function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: str
         <ArrowLeft size={15} aria-hidden /> All portraits
       </Link>
       <div className="flex flex-1 flex-col md:mt-3 md:grid md:flex-none md:grid-cols-[47%_1fr] md:items-center md:gap-[5%]">
-        <ThemeRoom theme={theme} {...CLOSE_UP} eager sizes="(max-width: 767px) 100vw, 480px"
+        <ThemeRoom theme={theme} view="wide" eager sizes="(max-width: 767px) 100vw, 480px"
           className="w-full rounded-[20px] max-md:h-[clamp(150px,100svh-400px,100vw)] md:aspect-square" />
         <div>
           <h1 className="mt-4 font-display text-[clamp(18px,5.6vw,24px)]/[1.2] md:mt-0 md:text-[32px]/[1.2]">{theme.name}</h1>

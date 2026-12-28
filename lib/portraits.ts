@@ -10,12 +10,15 @@ export type PortraitGroup = "dress-up" | "art" | "real-photo" | "fun";
 /** One picture of a theme. A pack has several, a single picture has one. */
 export type PortraitScene = { label: string; emoji: string; tint: string };
 
-export type PortraitExample = { src: string; label: string; wide?: boolean };
+/** `photo` is the photo it was made from, shown beside it. */
+export type PortraitExample = { src: string; label: string; photo: string; wide?: boolean };
 
 type Common = {
   /** Stable ID, also the address of its page. Never rename an existing one. */
   id: string;
   name: string;
+  /** For the row under the big picture, when `name` does not fit there on one line. */
+  short?: string;
   line: string;
   group: PortraitGroup;
   /** Who it suits, as the buyer reads it. */
@@ -25,7 +28,7 @@ type Common = {
 export type PortraitTheme = Common & (
   /** One picture in one large frame, of one pet or person, or of everyone together. */
   | { kind: "single"; scene: PortraitScene; examples?: readonly PortraitExample[] }
-  /** One pet or person in several scenes, hung together as wall tiles. */
+  /** One pet or person in several scenes (at least four), hung together as wall tiles. */
   | { kind: "pack"; scenes: readonly PortraitScene[] }
 );
 
@@ -35,16 +38,16 @@ const PETS_AND_PEOPLE = "Pets, people";
 const single = (id: string, name: string, line: string, group: PortraitGroup, emoji: string, tint: string, more: { suits?: string; examples?: readonly PortraitExample[] } = {}): PortraitTheme =>
   ({ kind: "single", id, name, line, group, suits: EVERYONE, scene: { label: name, emoji, tint }, ...more });
 
-const pack = (id: string, name: string, line: string, group: PortraitGroup, suits: string, scenes: readonly (readonly [label: string, emoji: string, tint: string])[]): PortraitTheme =>
-  ({ kind: "pack", id, name, line, group, suits, scenes: scenes.map(([label, emoji, tint]) => ({ label, emoji, tint })) });
+const pack = (id: string, name: string, line: string, group: PortraitGroup, suits: string, scenes: readonly (readonly [label: string, emoji: string, tint: string])[], short?: string): PortraitTheme =>
+  ({ kind: "pack", id, name, short, line, group, suits, scenes: scenes.map(([label, emoji, tint]) => ({ label, emoji, tint })) });
 
 export const PORTRAITS: readonly PortraitTheme[] = [
   single("royal-court", "Royal Court", "Velvet, ermine and a very serious face", "dress-up", "👑", "#8f3b3b", {
     examples: [
-      { src: "/portrait/royal-dog.webp", label: "A dog" },
-      { src: "/portrait/royal-cat.webp", label: "A cat" },
-      { src: "/portrait/royal-person.webp", label: "A person" },
-      { src: "/portrait/royal-group.webp", label: "All together", wide: true },
+      { src: "/portrait/royal-dog.webp", label: "A dog", photo: "/portrait/photo-dog.webp" },
+      { src: "/portrait/royal-cat.webp", label: "A cat", photo: "/portrait/photo-cat.webp" },
+      { src: "/portrait/royal-person.webp", label: "A person", photo: "/portrait/photo-person.webp" },
+      { src: "/portrait/royal-group.webp", label: "All together", photo: "/portrait/photo-group.webp", wide: true },
     ],
   }),
   pack("palace-life", "Palace Life", "A normal day for the king", "dress-up", PETS_AND_PEOPLE, [
@@ -97,7 +100,7 @@ export const PORTRAITS: readonly PortraitTheme[] = [
   pack("employee-of-the-month", "Employee of the Month", "Six jobs, no training", "fun", PETS_AND_PEOPLE, [
     ["Head of Security", "🔦", "#5a6b86"], ["Chief Nap Officer", "💤", "#b9c8ee"], ["Treat tester", "🦴", "#f3cf8f"],
     ["Post inspector", "📦", "#d3a677"], ["Head chef", "👨‍🍳", "#c6ebd4"], ["Boss on a call", "📞", "#f9bfb6"],
-  ]),
+  ], "Employee"),
   pack("official-papers", "Official Papers", "Finally, some proper ID", "fun", PETS_AND_PEOPLE, [
     ["Passport", "🛂", "#b0606c"], ["Driving licence", "🚗", "#9fc6e8"], ["Diploma in naps", "🎓", "#f0e2bd"], ["Library card", "📚", "#a9cfa5"],
   ]),
@@ -111,11 +114,16 @@ const FEATURED = ["royal-court", "palace-life", "daydream", "splash-day", "colou
 
 export const getPortrait = (id: string) => PORTRAITS.find((theme) => theme.id === id);
 
+export type PortraitShelf = { id: string; title: string; themes: readonly PortraitTheme[] };
+
+/** Every theme, by kind. */
+export const PORTRAIT_GROUPS: readonly PortraitShelf[] = ([["dress-up", "Dress up"], ["art", "Art"], ["real-photo", "Real photo"], ["fun", "Fun"]] as const)
+  .map(([id, title]) => ({ id, title, themes: PORTRAITS.filter((theme) => theme.group === id) }));
+
 /** The gallery's tabs, in display order. */
-export const PORTRAIT_SHELVES: readonly { id: string; title: string; themes: readonly PortraitTheme[] }[] = [
+export const PORTRAIT_SHELVES: readonly PortraitShelf[] = [
   { id: "featured", title: "Featured", themes: FEATURED.map((id) => getPortrait(id)!) },
-  ...([["dress-up", "Dress up"], ["art", "Art"], ["real-photo", "Real photo"], ["fun", "Fun"]] as const)
-    .map(([id, title]) => ({ id, title, themes: PORTRAITS.filter((theme) => theme.group === id) })),
+  ...PORTRAIT_GROUPS,
 ];
 
 /** The pictures of a theme: one for a single picture, several for a pack. */
