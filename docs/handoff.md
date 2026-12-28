@@ -5,6 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Astra's Portrait work goes live, titles and wording
+
+- **All of Astra's Portrait work is live**, with the changes below. Checkout stays blocked while a portrait is in the cart.
+- **New rule in `AGENTS.md`, "Site copy":** every text describes the finished product. The owner had "aren't available yet", "Preview" and "sample" labels removed. The cart shows its normal order summary with $00 again (Edit sits under each portrait's details), and Storybook says Create and Add. Don't bring the hedged versions back.
+- **Page titles** use `components/pageTitle.ts`: small, one colour, never bigger than the logo. My designs and the results page share it, so their pictures stay lined up on web.
+- **Photo effects are calculated on the pixels** (`applyTone`), because Safari ignores `filter` on a canvas. Don't go back to `pen.filter`.
+- The button after a finished single portrait says Continue.
+- Not tested: real phones, Android, pinch to zoom, and saving or reopening a portrait in Safari. Visitors can't make their own storybook yet: `/storybook` is a sample story.
+
 ## 2026-12-28 · Astra · Portrait editor and price preview, local only
 
 - Owner likes the editor. Show changes in the in-app browser, using [the local Royal Court sample](http://localhost:3001/portrait/royal-court?sample#choose) → Edit. Keep the product and frame visible through editing, Close-up, cart and My designs. Tile finish applies to the set. Crop, border and effects are per picture.
