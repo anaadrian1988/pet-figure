@@ -5,6 +5,17 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Astra · Portrait and gift flow, local only
+
+- Owner approved the new gallery. Keep View all at the top, Close-up, examples off the room photo, keyboard focus and the selected example through upload. Each theme can have its own subjects and display wall (see [portrait artwork](portrait-artwork.md)). Castle and other artwork are for later. Keep the real room for scale.
+- Shelf gifts lead into the flow, Mystery picks a surprise theme and Storybook opens a sample. Portrait has Compare, Adjust, Change gift, persistent choices on Back, and country-aware saving. Save to cart keeps editable previews on this browser only, also shown in My designs. No original upload is stored. Portrait checkout stays blocked until real prices and fulfilment exist.
+- Checked Chrome at 320–1280px, type checking, lint and production build. Physical iOS and Android still need a pass. No paid calls, no push.
+
+## 2026-12-28 · Astra · Usability review
+
+- Review only. Browser-only mockups moved View all up, separated examples from themes and tried a compact print picker with Close-up. No storefront changes or decisions. Keep the shared upload layout and the owner's room photo.
+- Chrome at phone and desktop sizes: Back resets print size and tile choices, the selected Royal Court example resets on Create, and Next portrait loses keyboard focus. Canada hides tiles in pricing but still allows a tile pack into the cart. Storybook Create has no destination. No paid calls, checkout or physical-device tests.
+
 ## 2026-12-28 · Claude · Portrait picker, and design work moves to Astra
 
 - **The owner continues the design in your folder.** Everything of mine is committed and live; nothing is waiting.
