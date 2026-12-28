@@ -8,6 +8,7 @@ import { fadeIn } from "@/lib/fadeIn";
 import { countItems, useCart } from "@/lib/cart";
 import { COUNTRIES } from "@/lib/countries";
 import { openCart } from "@/lib/cartWindow";
+import { isReturn } from "@/lib/pageReturn";
 import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
@@ -149,12 +150,15 @@ function useBarPosition(home: boolean) {
       const maxY = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.min(Math.max(window.scrollY, 0), Math.max(maxY, 0));
       setAtTop(y <= 4);
-      if (y <= 80) setAway(false);
+      if (isReturn()) lastY = y; // The browser moved the page, not the visitor: leave the bar as it was.
+      else if (y <= 80) setAway(false);
       else if (Math.abs(y - lastY) < 6) return;
       else setAway(y > lastY);
       lastY = y;
     };
-    onScroll();
+    // On a return the page is still at its top here, for a moment.
+    if (isReturn()) requestAnimationFrame(onScroll);
+    else onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     const resize = cards && new ResizeObserver(checkGifts);
     resize?.observe(document.body);
@@ -370,7 +374,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
       <div ref={shade} className="nav-shade lg:hidden" data-open={open} aria-hidden onClick={close} suppressHydrationWarning />
       <div
         ref={bar}
-        className={`site-bar fixed inset-x-0 top-0 z-40 transition duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${
+        className={`site-bar fixed inset-x-0 top-0 z-40 transition duration-300 in-data-returned:transition-none ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${
           atTop ? "" : "bg-cream"
         } ${barEdge} ${hidden ? "-translate-y-full" : "translate-y-0"}`}
         onClick={(event) => {

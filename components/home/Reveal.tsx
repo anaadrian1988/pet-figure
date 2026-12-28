@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { isReturn } from "@/lib/pageReturn";
 
 /**
  * Fades its content up once, the first time it scrolls into view (styles: `[data-reveal]` in globals.css).
- * The space is always kept, so nothing around it moves. Content that is already on screen, or visitors who
- * prefer reduced motion, simply see it in place. `order` staggers items that sit side by side.
+ * The space is always kept, so nothing around it moves. Content that is already on screen, and visitors who come
+ * back to the page or prefer reduced motion, simply see it in place. `order` staggers items that sit side by side.
  */
 export default function Reveal({ order = 0, className, children }: { order?: number; className?: string; children?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || el.dataset.reveal) return;
+    if (!el || el.dataset.reveal || isReturn()) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight) return;
 

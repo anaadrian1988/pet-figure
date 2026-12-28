@@ -3,9 +3,11 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { fadeIn } from "@/lib/fadeIn";
+import { markReturn } from "@/lib/pageReturn";
 
 /**
- * Fades in a page opened from a link. The top bar stays still, and going back or forward is instant.
+ * Fades in a page opened from a link. The top bar stays still. Going back or forward is instant, and shows the page
+ * where the visitor left it.
  * The homepage has its own entrance (hero-rise, and useSectionEntrance in SiteHeader).
  */
 export default function PageFade() {
@@ -28,6 +30,7 @@ export default function PageFade() {
     shown.current = pathname;
     const fromLink = clicked.current === pathname;
     clicked.current = "";
+    if (!fromLink) markReturn();
     if (!fromLink || pathname === "/") return;
     // Next keeps earlier pages hidden in the document, so look for the visible header. The page is what follows it.
     const header = [...document.querySelectorAll<HTMLElement>(".site-header")].find((item) => item.offsetParent);

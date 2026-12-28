@@ -41,6 +41,10 @@
     html {
       scroll-behavior: smooth;
     }
+    /* Not when the browser returns to the old place on an earlier page (lib/pageReturn.ts). */
+    html[data-returned] {
+      scroll-behavior: auto;
+    }
   }
 
   body {
