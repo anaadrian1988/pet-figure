@@ -1,12 +1,11 @@
 import biscuit from "./biscuit.png";
-import dog from "./dog.png";
 import luna from "./luna.png";
 import pip from "./pip.png";
 import mochi from "./mochi.png";
 
 // Sample designs, also shown on the live site for now. No generation IDs, storage, or orders.
 export const samples = [
-  { name: "Biscuit", preset: "superhero", src: biscuit.src, photo: dog.src, paid: false },
+  { name: "Biscuit", preset: "superhero", src: biscuit.src, paid: false },
   { name: "Leo & Scout", product: "portrait", src: "/home/product-portrait.webp", paid: true },
   { name: "The Big Adventure", product: "storybook", src: "/home/product-storybook.webp", paid: false },
   { name: "Luna", preset: "wizard", src: luna.src, paid: false },

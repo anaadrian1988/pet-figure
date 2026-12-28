@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import { cropToFile, DEFAULT_FRAMING } from "@/components/PhotoFramer";
-import { forgetKeptPhoto, getKeptPhoto, keepPhoto, matchPhotoToFigure, type KeptPhoto } from "@/lib/keptPhoto";
+import { forgetKeptPhoto, getKeptPhoto, keepPhoto, type KeptPhoto } from "@/lib/keptPhoto";
 import { rememberFigure } from "@/lib/myFigures";
 import type { PackExamples } from "@/lib/packExamples";
 import type { figureProducts } from "@/lib/pricing";
@@ -111,7 +111,6 @@ export default function PackPage({ packId, examples, products }: Props) {
         setStage(replace ? "upload" : "kept");
         return;
       }
-      matchPhotoToFigure(json.id, kept.src);
       rememberFigure(json.id);
       if (!json.previewUrl) {
         setError("Your figure was saved. Open My designs from the menu to see it.");

@@ -13,6 +13,7 @@ import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import { useCountryOnce } from "@/lib/useCountry";
 import { CountryWindow, type CountryWindowHandle } from "./CountryButton";
+import FloatingButton from "./FloatingButton";
 import NewDesignPicker from "./NewDesignPicker";
 import "./SiteHeader.css";
 
@@ -317,7 +318,7 @@ function MenuPanel({ id, designs, open, country, onCreateGift, onCountry }: {
   );
 }
 
-/** `back` is an arrow for the steps of making a gift. Phones show it in place of the menu, with a lower bar. */
+/** `back` is the way out: an arrow on the steps of making a gift, an X on My designs. Phones show it in place of the menu, with a lower bar. */
 export default function SiteHeader({ onCreateGift, back }: { onCreateGift?: () => void; back?: React.ReactNode }) {
   const saved = useSavedFigures();
   const cart = useCart();
@@ -419,17 +420,8 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
           </nav>
         </header>
       </div>
-      {/* The homepage's one Create a gift, from the first screen down to the footer: as wide as the screen on phones,
-          within reach of the thumb, and a floating button in the middle from `sm`. */}
-      {onCreateGift && (
-        <div data-visible={!atFooter}
-          className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pt-7 max-sm:bg-linear-to-t from-cream from-65% to-transparent sm:pb-6 pb-[max(12px,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-150 ease-out data-[visible=true]:visible data-[visible=true]:opacity-100 motion-reduce:transition-none">
-          <button type="button" aria-haspopup="dialog" onClick={onCreateGift}
-            className="btn-tint pointer-events-auto mx-auto flex h-[58px] w-full items-center justify-center rounded-full bg-toy-red font-display text-base text-white sm:h-[52px] sm:w-56 sm:text-[15px] sm:shadow-[0_2px_5px_#14141424,0_12px_28px_#14141438]">
-            Create a gift
-          </button>
-        </div>
-      )}
+      {/* The homepage's one Create a gift, from the first screen down to the footer. */}
+      {onCreateGift && <FloatingButton visible={!atFooter} onClick={onCreateGift}>Create a gift</FloatingButton>}
       {/* Outside the bar, so they stay open and in view when the menu goes away. */}
       {!onCreateGift && <NewDesignPicker dialog={gifts} />}
       <CountryWindow ref={countries} country={country.country} />

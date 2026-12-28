@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import ClosePage from "@/components/ClosePage";
 import SiteHeader from "@/components/SiteHeader";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
-import Spotlight from "./Spotlight";
+import MyDesigns from "./MyDesigns";
 import { samples } from "./_samples/collection";
-import "./designs.css";
 
 export const metadata: Metadata = {
   title: "My designs · Unboxd",
@@ -14,10 +14,8 @@ export const metadata: Metadata = {
 export default function MyDesignsPage() {
   return (
     <main>
-      <SiteHeader />
-      <div className="designs-page">
-        <Spotlight retentionDays={UNPAID_RETENTION_DAYS} examples={samples} />
-      </div>
+      <SiteHeader back={<ClosePage plain />} />
+      <MyDesigns retentionDays={UNPAID_RETENTION_DAYS} examples={samples} />
     </main>
   );
 }
