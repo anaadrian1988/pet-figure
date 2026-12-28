@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Product list and prices by country
+
+- **`lib/catalogue.ts` is the one list of what a design can be bought as,** with the places each product can be sent to and an `off` switch. The gift cards and Gift pricing on the homepage read from it. The results page, cart and checkout don't yet: connect them when Portrait is built.
+- **Gift pricing has a "Shipping to" line,** the same country button as the cart, and lists only what we can send there (no wall tile or pillow in Canada). The page itself stays instant: only that line and the list wait for the country. All homepage prices are still $00.
+- New for portraits: a stick-on wall tile. **No memorial products, themes or copy:** Unboxd is a happy brand (the owner's decision).
+
 ## 2026-12-28 · Claude · Products and makers (plan only, no code)
 
 - **Section 4 of `docs/unboxd-plan.md` has a new list, agreed with the owner:** the same products in Europe, the UK, the US and Canada, with a maker per country and the cost delivered. It replaces the Prodigi and Gooten list. `lib/pricing.ts` keeps its example fees until there are real quotes.
