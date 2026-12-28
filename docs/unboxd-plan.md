@@ -32,6 +32,10 @@ Cover Star, Big Heads and Holiday can join later. Each theme has six looks, list
 - **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
 - **Fun sets:** the first picture is free, and the others are added one by one from the same photo. Each one counts as a free try.
 - **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour, white border. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
+- **Group photos** (owner's idea, 2026-12-28): one photo with several people and pets. We find each one, the visitor taps who stays in, and each gets a picture in the same theme, ready as a set of wall tiles. "All together" in one picture is the second choice, after a test. The prompt follows who each one is (person, dog, cat and so on), and the visitor can correct a wrong guess.
+  - What we have: the free check in the browser (`lib/detectSubject.ts`) already returns a box for each person or pet, but only the main one is used. Showing them all, and cutting each one out, is still to build.
+  - Each person or pet costs one AI picture, so the first one is free and the others follow the same rule as Fun sets.
+- **Finished product pictures:** a room, a mug and so on are made once for the site. Each visitor's picture is then placed into them by our own code, at no cost.
 - **Before building:** a picture test on real photos to choose the AI model, then the page design with the owner.
 
 ## 2. What is built, and what is not
