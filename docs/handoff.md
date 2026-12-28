@@ -9,7 +9,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **Action figure page** (`FigureExperience.tsx`): the same parts as the portrait's Make it yours. `ChoiceTabs.tsx` holds the tabs and `PriceButton.tsx` the red button with the price; use them for every product. Rays, confetti, swiping, the name on the box and the discount work as before. "Add to cart" is now "Save to cart".
 - **The red button must not move** when another gift or tab is chosen, at any size. That is why the text above it always has two lines, and why "How many" is on one line on web.
-- **Add your photo** (`components/AddPhoto.tsx`) is one page for every product: a white box with a thin dashed line and the yellow icon (the owner's choice). The storybook must use it too. Only the picture, the title and the hint differ.
+- **Add your photo** (`components/AddPhoto.tsx`) is one page for every product: a white box with a thin dashed line and the yellow icon (the owner's choice). The storybook must use it too. Only the picture, the title and the hint differ. The box has the same size on phones and web, and only its line gets darker under the mouse: the owner found a yellow hover too strong.
 - **A photo can be dropped anywhere on that page,** so a near miss doesn't open the file in the browser. File checks are in `lib/photoFile.ts`.
 - "Try a different portrait" and "Try a different pack" are a white button on the picture. On web, action figures keep the "Try another pack" row instead.
 - **Every way back** uses `components/BackLink.tsx`: `BackTo` for a fixed page, the default one for where the visitor was.
@@ -27,7 +27,7 @@ Both are built as drawn on the owner's design canvas. The owner agreed to the wh
 - **Editor** (`EditPicture.tsx`): X, undo, redo and Done on top, the picture from edge to edge, icon tabs, and one red button with the price. Before and Reset sit beside the picture so they never cover it. On web the page behind is darker, without blur.
 - **`--color-chosen`** (`bg-chosen`) is the yellow behind a chosen option where a gift is made. Use it for every choice there.
 - **Each gift will get its own choices** (mug sides, clothes cuts, pillow back and so on): see "Each gift has its own choices" in `docs/unboxd-plan.md`. Decide them with each maker.
-- If a new colour in `@theme` doesn't show in `next dev`, the styles are cached: change the text of `globals.css`, or check the production build.
+- If a new colour in `@theme` doesn't show in `next dev`, the styles are cached: stop it, delete `.next/dev/cache`, and start it again.
 - Not tested: Android and real phones. My designs was tested with example designs, not the real database.
 
 ## 2026-12-28 · Claude · Five currencies, by delivery country
