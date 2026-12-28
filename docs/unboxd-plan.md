@@ -18,42 +18,53 @@ The site is organised by product. Nobody has to say whether the photo is a pet o
 
 ### Portrait v1
 
-The four groups were agreed on 2026-12-28. The list below is proposed and waits for the owner's OK. The themes sit in one gallery, two in a row on phones and four on the web, and each opens in a window. Royal Court gets real pictures first; the others use placeholders until their prompts are written.
+The four groups were agreed on 2026-12-28. The list below is proposed and waits for the owner's OK. There are two kinds of theme, in one gallery (two in a row on phones, four on the web, each opening in a window). Packs carry a small "Pack of 6" label.
 
-| Group | Theme | What it is | For | Comes as |
-|---|---|---|---|---|
-| **Dress up** | Royal Court | Velvet, ermine and a very serious face | Everyone, groups | Print or tiles |
-| | Hero Squad | Capes, masks and a city to save | Everyone, groups | Print or tiles |
-| | Time Machine | The Wild West, the twenties, the disco years | Everyone, groups | Set of 4 |
-| | Big Heads | Tiny body, huge head, favourite hobby | People, groups | Tiles |
-| **Art** | Daydream | Their outline, filled with the place they dream of: sea, mountains, night sky | Everyone, groups | Print or set of 3 |
-| | The Gallery | Watercolour, oil, pencil, pop art, stained glass, mosaic | Everyone, groups | Print or tiles |
-| | Toon Town | Ready for their own animated film | Everyone, groups | Tiles or print |
-| | One Line | Drawn in one line | Everyone, groups | Print |
-| | Paper World | Layers of cut paper | Everyone, groups | Print |
-| | Grand Tour | A vintage travel poster from the city they pick | Everyone, groups | Print or set of 3 |
-| | Cover Star | Cereal box, comic, film poster, arcade game | Everyone, groups | Print or set of 4 |
-| **Real photo** | Colour Pop | The real photo on a bold colour, with the name | Everyone, groups | Print or tiles |
-| | After Dark | The real photo in dramatic black and white | Everyone, groups | Print |
-| | Nose to Tail | Three close-ups: nose, eyes, paws | Pets | Set of 3 |
-| | Side by Side | You and your best friend, close up | A person and a pet | Print |
-| **Fun sets** | Splash Day | Bubbles, a shower cap and a rival duck | Pets | Set of 6 |
-| | Lazy Sunday | Pancakes, slippers and nothing to do | Pets | Set of 6 |
-| | Most Wanted | Wanted for stealing one whole sausage | Everyone, groups | Print or set of 4 |
-| | Employee of the Month | Head of Security, Chief Nap Officer | Everyone, groups | Print or set of 4 |
-| | Official Papers | A passport, a licence and a diploma in naps | Everyone, groups | Set of 3, or a card |
-| | Snow Day | Knitted jumpers and the first snow | Everyone, groups | In season |
+**Single pictures:** one scene, one big framed print.
 
-- **From start to finish:** pick a theme, open its window, choose "One each" or "All together", add a photo, choose who is in it, see the free preview, choose what to put it on, choose the frame or the number of tiles, adjust the picture if wanted, cart.
-- **Groups:** almost every theme works both ways, "One each" (a tile per person or pet) and "All together" (up to 6 in one picture). Together costs us one AI picture, however many are in it.
-- **Frames and tiles:** size, frame colour, white border, number of tiles (1, 3, 4, 6, 9) and how they hang. Placeholders until the maker's list is connected.
+| Group | Theme | What it is | For |
+|---|---|---|---|
+| **Dress up** | Royal Court | Velvet, ermine and a very serious face | Everyone, groups |
+| | Hero Squad | Capes, masks and a city to save | Everyone, groups |
+| **Art** | Daydream | Their outline, filled with the place they dream of: sea, mountains, night sky | Everyone, groups |
+| | Toon Town | Ready for their own animated film | Everyone, groups |
+| | One Line | Drawn in one line | Everyone, groups |
+| | Paper World | Layers of cut paper | Everyone, groups |
+| **Real photo** | Colour Pop | The real photo on a bold colour, with the name | Everyone, groups |
+| | After Dark | The real photo in dramatic black and white | Everyone, groups |
+| | Side by Side | You and your best friend, close up | A person and a pet |
+| **Fun** | Most Wanted | Wanted for stealing one whole sausage | Everyone, groups |
+
+**Packs:** one photo becomes several different scenes of the same pet or person, in one matching look, hung together as tiles.
+
+| Group | Pack | Scenes | For |
+|---|---|---|---|
+| **Dress up** | Palace Life | Signing the law, the banquet, the balcony wave, a ride in the coach, knighting the ball, the royal nap | Pets, people |
+| | Time Machine | Wild West, jazz club, rock and roll, flower power, disco, arcade kid | Pets, people |
+| | Big Heads | Chef, striker, guitar hero, gardener, angler, cyclist | People |
+| **Art** | The Gallery | Watercolour, oil, pencil, pop art, stained glass, mosaic | Pets, people |
+| | Grand Tour | Paris, Rome, New York, Tokyo, the Alps, Greek islands | Pets, people |
+| | Cover Star | Cereal box, comic book, film poster, magazine, arcade game, record sleeve | Pets, people |
+| **Real photo** | Nose to Tail | Nose, eyes, paws | Pets |
+| **Fun** | Splash Day | Bubble beard, duck fleet, snorkel check, singing in the shower, caped in a towel, hairdryer storm | Pets |
+| | Lazy Sunday | Pancakes, still in bed, film night, crossword, yoga, sofa inspection | Pets |
+| | Employee of the Month | Head of Security, Chief Nap Officer, treat tester, post inspector, head chef, boss on a call | Pets, people |
+| | Official Papers | Passport, driving licence, diploma in naps, library card | Pets, people |
+| | Snow Day (in season) | Knitted jumper, snowman helper, sledge captain, hot chocolate, snow angel, by the fire | Pets, people |
+
+Royal Court gets real pictures first; the others use placeholders until their prompts are written.
+
+- **Path of a single picture:** window, "One each" or "All together", photo, who is in it, one free preview, what to put it on, size and frame, cart.
+- **Path of a pack:** window with all its scenes, photo, free previews of every scene, keep the favourites, the tiles together on the wall (order, how they hang, frame), adjust one tile if wanted, cart. Nobody has to buy the whole pack: the price is per tile and drops with more tiles.
+- **What a pack costs us:** about 9 cents for six scenes, against 1.5 cents for a single picture. Proposed: show every scene at once, because choosing favourites is the point of a pack, and count each scene as one free try. With today's 10 tries a day, a visitor gets one pack and four single pictures. The free budget of $3 a day covers about 33 packs, and grows with sales. This replaces the earlier idea of adding the scenes one by one.
+- **Groups:** almost every single picture works both ways, "One each" (a tile per person or pet) and "All together" (up to 6 in one picture). Together costs us one AI picture, however many are in it.
+- **Frames and tiles:** size, frame colour, white border, which scenes of the pack, and how they hang. Placeholders until the maker's list is connected.
 - **People stay covered:** prompts ask for closed, high-collared clothes, and every theme with people is checked for it. In the test, the AI lowered necklines on its own.
 - **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
-- **Fun sets:** the first picture is free, and the others are added one by one from the same photo. Each one counts as a free try.
 - **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour, white border. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
 - **Group photos** (owner's idea, 2026-12-28): one photo with several people and pets. We find each one, the visitor taps who stays in, and each gets a picture in the same theme, ready as a set of wall tiles. Or all of them together in one picture: tested once on 2026-12-28 with three adults and a dog, and all four stayed recognisable. The prompt follows who each one is (person, dog, cat and so on), and the visitor can correct a wrong guess.
   - What we have: the free check in the browser (`lib/detectSubject.ts`) already returns a box for each person or pet, but only the main one is used. Showing them all, and cutting each one out, is still to build.
-  - Each person or pet costs one AI picture, so the first one is free and the others follow the same rule as Fun sets.
+  - Each person or pet costs one AI picture, and counts as one free try.
 - **Finished product pictures:** a room, a mug and so on are made once for the site. Each visitor's picture is then placed into them by our own code, at no cost.
 - **AI model:** FLUX 3.1 fast ($0.015 a picture) kept faces best for its price in the test on 2026-12-28 (a dog, a cat and a person). FLUX.3 Klein ($0.009) is good for pets but changed the person's face more.
 - **Group photos need a better detector:** in the test, the free one found 2 of the 4 in a group photo and missed the dog.
