@@ -122,6 +122,31 @@ Action figures peaked in spring 2025 (Google Trends), so they stay as one style 
 - One free picture per try, shown on every product. Never a new AI picture per product before payment.
 - Video is only ever a paid extra after purchase.
 
+### Protection before going live
+
+Asked for on 2026-12-28, from the owner's own research, compared with what is built. To finish before the live launch. The aim: invisible to real visitors, and capped in money even if a bot gets through.
+
+| Protection | Status |
+|---|---|
+| Previews only through our server, with our own prompts (no free text to the AI) | Built |
+| Daily money limit for free previews, taken before each call, and a hard daily stop for everything | Built |
+| Limit per visitor (IP address, 10 a day), hidden | Built |
+| Watermark on unpaid previews, full files private until payment | Built |
+| Reopening a design never makes a new picture | Built |
+| Owner alerts at 80% and 100% of the limits | Built |
+| **Cloudflare Turnstile**, checked on our server before every preview (the box on the page alone protects nothing) | To build first |
+| **Same photo and same look again:** show the existing picture, don't pay twice | To build |
+| **One preview at a time** per visitor | To build |
+| **More than the IP address:** a signed visitor cookie too, and IPv6 counted per network, because one person can have many addresses | To build |
+| **Firewall rate limit** in front of the site, so floods never reach our server | To build, check what Vercel includes |
+| **Extra free tries** after confirming an email, and for buyers | To decide |
+| Load test and a security review | Before launch |
+
+- Keep previews free without an account.
+- Device fingerprinting (Fingerprint.com) only if abuse shows up: it costs money and needs consent in Europe.
+- **AI models:** stay on fal.ai, with one connection for many models. A cheap preview, then a larger file after payment. Prices read on 2026-12-28 at 1K: FLUX.3 Klein edit $0.009 (used today), FLUX 3.1 fast edit $0.015, FLUX 3.1 edit $0.03, Nano Banana 2 edit $0.08. Choose by a test on real photos, not by price alone.
+- **At 10,000 visitors a day**, with half of them making one preview: about $1,350 a month with Klein and $4,500 with FLUX 3.1. The daily limits in `lib/guard/config.ts` must be raised step by step with sales.
+
 ### How buyers see prices
 
 1. **Homepage.** Show one indicative amount per product without “From”. Keep the $00 placeholders in the design preview until prices are confirmed. Use the lowest available price for each product once pricing is live.
