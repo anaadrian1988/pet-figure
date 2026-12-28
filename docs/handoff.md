@@ -9,7 +9,8 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **The whole flow is at `/portrait`:** gallery, theme window, photo, the wall filling up, choice, cart. The 22 themes and their names are in `lib/portraits.ts`; add one there and everything else follows.
 - **Everything visible is a placeholder,** except the Royal Court examples: scenes are a colour and an emoji, products are drawings (`Mockup.tsx`), prices are $00. **Nothing calls the AI.** `makePicture` in `lib/portraitPictures.ts` is the one function to replace, through `lib/guard`. The owner wants prompts and pictures last: don't start them unasked.
-- **Not linked and hidden from search engines** until the pictures are real. To open it: `href: "/portrait"` in `lib/shop.ts` (this turns on the links on the homepage, menu, footer and cart) and remove `robots` from both pages.
+- **Open and linked** from the homepage, Create a gift, the menu, the footer and the cart. The site is live but not advertised, so finished work is linked right away, placeholders included (the owner's decision).
+- **One wall product per kind of theme:** packs are wall tiles, single pictures are a framed print in three sizes. No wall tile on a single picture: a tall portrait loses too much in a small square.
 - **Cart:** portraits are kept apart (`lib/portraitCart.ts`). While one is in the cart there is no total and `startOrder` refuses the order.
 - The six-tile wall is a photo with real empty frames; pictures lie under it (`mix-blend-mode`), so their places are in `Wall.css`. Every other wall is drawn at true size on `room.webp`.
 - Not built: who is in a group photo, move and zoom.
