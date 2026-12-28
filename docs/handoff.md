@@ -5,6 +5,14 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Delivery dates and a square size for portraits
+
+- **Sizes are the same in every country (the owner's rule).** Never hide or add one by country: find another maker for it. Who can make each size is in section 4 of `docs/unboxd-plan.md`.
+- **20 × 20 cm is the square size of a single portrait.** Choosing it switches the gift to Wall tile (black or white, no oak). This replaces the earlier "no wall tile on a single picture". Canada now gets wall tiles too, also in the homepage prices and for packs.
+- **Delivery dates** are on "Make it yours", "Choose your tiles" and in the cart. The days are in `lib/delivery.ts`: merchOne's are its published times, all others are examples until the accounts exist.
+- Off Vercel the country is Romania (`lib/region.ts`), so local copies look like the live site. `?country=` still works in development on the pages that read it.
+- To confirm: a maker for 40 × 60 and 60 × 80, and for white frames, in Canada. Not tested: Safari and real phones.
+
 ## 2026-12-28 · Claude · Astra's Portrait work goes live, titles and wording
 
 - **All of Astra's Portrait work is live**, with the changes below. Checkout stays blocked while a portrait is in the cart.
