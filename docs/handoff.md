@@ -5,6 +5,21 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · My designs and the photo editor in the new look
+
+Both are built as drawn on the owner's design canvas. The owner agreed to the whole look there, so build the next pages from it without asking again, then show real captures before pushing.
+
+- **My designs** (`app/my-designs/MyDesigns.tsx`, was `Spotlight.tsx`): large pictures, two in a row on phones and four on the web, and one tap opens a design. Portraits in the cart are in the same list. "Remove from list" is behind the three dots. The large picture with the original photo, the filter and sort menus and "Show mine" are gone on purpose. `designs.css` is deleted, everything is Tailwind.
+- **The samples show only to visitors with no designs of their own.**
+- **`FloatingButton.tsx`** is the red button at the bottom of a page: Create a gift on the homepage, New design on My designs.
+- **Phones have an X in the bar instead of the menu** on My designs (`back` on `SiteHeader`, `ClosePage plain`).
+- **Editor** (`EditPicture.tsx`): X, undo, redo and Done on top, the picture from edge to edge, icon tabs, and one red button with the price. Before and Reset sit beside the picture so they never cover it. On web the page behind is darker, without blur.
+- **`--color-chosen`** (`bg-chosen`) is the yellow behind a chosen option where a gift is made. Use it for every choice there.
+- **Each gift will get its own choices** (mug sides, clothes cuts, pillow back and so on): see "Each gift has its own choices" in `docs/unboxd-plan.md`. Decide them with each maker.
+- If a new colour in `@theme` doesn't show in `next dev`, the styles are cached: change the text of `globals.css`, or check the production build.
+- **Next, already drawn:** "Pick your portrait" and "Add your photo". Not drawn yet: the finished wall page, Choose your tiles, and the action figure page, which still has text buttons instead of icons.
+- Not tested: Android and real phones. My designs was tested with example designs, not the real database.
+
 ## 2026-12-28 · Claude · Five currencies, by delivery country
 
 - **Romania pays in lei, the UK in pounds, Canada in its dollars, the rest of Europe in euros,** and everyone else in US dollars (`currencyOf` in `lib/money.ts`).

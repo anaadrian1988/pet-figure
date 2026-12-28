@@ -113,7 +113,7 @@ From the model maker's guide (docs.bfl.ml) and our own test. The same photo and 
 | Legal pages | Live, with placeholder company details |
 | **Portrait** and **Storybook** pages | Not built: their home page cards lead nowhere yet |
 | **Stickers, cards and all printed products** | Not built: shown as examples, can't be ordered |
-| My Designs · Spotlight | Guests can revisit previews and purchases saved in this browser. Account sync is planned below. |
+| My designs | Guests can revisit previews and purchases saved in this browser. Account sync is planned below. |
 | **Cart** and **Sign in** | Buttons only |
 | **Homepage pricing** | Local template above “Got questions?” with Portrait selected first. Buyers switch gift types manually. |
 | Photo editor (crop, zoom, frame style and colour, mug styles) | Agreed for the merch step |
