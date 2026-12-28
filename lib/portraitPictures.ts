@@ -64,3 +64,16 @@ export function makePicture(photo: string, scene: PortraitScene, tile: boolean):
     pen.fillText(scene.emoji, width * 0.96, height * 0.98);
   });
 }
+
+/** x and y are the position within the available travel after zooming, from 0 to 1. */
+export type Crop = { x: number; y: number; zoom: number };
+export const centered: Crop = { x: 0.5, y: 0.5, zoom: 1 };
+
+export function cropPicture(image: HTMLImageElement, { x, y, zoom }: Crop) {
+  const canvas = document.createElement("canvas");
+  const width = canvas.width = image.naturalWidth;
+  const height = canvas.height = image.naturalHeight;
+  const pen = canvas.getContext("2d")!;
+  pen.drawImage(image, width * (1 - zoom) * x, height * (1 - zoom) * y, width * zoom, height * zoom);
+  return canvas.toDataURL("image/jpeg", 0.9);
+}

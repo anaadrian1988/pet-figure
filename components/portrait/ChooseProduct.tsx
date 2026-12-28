@@ -10,6 +10,7 @@ import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES, Options } from "./choices";
+import EditPicture from "./EditPicture";
 import Mockup from "./Mockup";
 import { Contents, Room } from "./Wall";
 import { CloseUp, PortraitDialog } from "./PortraitDialog";
@@ -18,7 +19,8 @@ import { PRODUCTS, PRINT_SIZES, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/por
 const named = <T extends string>(id: T) => ({ id, name: id });
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
-export default function ChooseProduct({ theme, picture, options, change, guess }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
+export default function ChooseProduct({ theme, picture: source, options, change, guess }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
+  const picture = options.edits[0]?.src ?? source;
   const router = useRouter();
   const location = use(guess);
   const country = useCountry(location);
@@ -52,6 +54,7 @@ export default function ChooseProduct({ theme, picture, options, change, guess }
             : <div role="img" aria-label={`Your portrait: ${name}`} className="relative h-full bg-[#efe3cd] md:aspect-square md:rounded-[24px]">
                 <div className="absolute inset-0 flex items-center justify-center"><Mockup kind={product} src={picture} dark={clothes && colour === "Black"} /></div>
               </div>}
+          <EditPicture src={source} index={0} options={options} change={change} />
           <CloseUp title={theme.name}>
             <div className="relative mx-auto aspect-[3/4] max-w-[52dvh] overflow-hidden rounded-xl">
               <Contents picture={{ src: picture }} sizes="640px" eager />

@@ -195,7 +195,7 @@ function Flow({ themeId, guess, gift }: PageProps & { gift?: ReturnType<typeof s
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader />
       {step === "photo" && <PhotoStep gift={gift?.id} theme={theme} photo={photo} onPhoto={hang} />}
-      {step === "wall" && <WallReady gift={gift?.name} theme={theme} pictures={pictures} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
+      {step === "wall" && <WallReady gift={gift?.name} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"
         ? <ChooseTiles theme={theme} pictures={pictures} guess={guess} options={options} change={change} />
         : <ChooseProduct theme={theme} picture={pictures[0]} guess={guess} options={options} change={change} />)}

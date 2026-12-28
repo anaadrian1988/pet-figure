@@ -1,3 +1,4 @@
+import type { Crop } from "./portraitPictures";
 import type { CatalogueId } from "./catalogue";
 
 /** Single-picture gifts. Packs use wall tiles instead. */
@@ -23,10 +24,11 @@ export type PortraitOptions = {
   clothesSize: (typeof CLOTHES_SIZES)[number];
   colour: (typeof CLOTHES_COLOURS)[number];
   omitted: number[];
+  edits: Record<number, { crop: Crop; src: string }>;
 };
 
 export const defaults: PortraitOptions = {
-  product: "print", printSize: "40 × 60", frame: "black", clothesSize: "M", colour: "White", omitted: [],
+  product: "print", printSize: "40 × 60", frame: "black", clothesSize: "M", colour: "White", omitted: [], edits: {},
 };
 
 export function shelfGift(id: string | null) {

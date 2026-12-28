@@ -11,10 +11,12 @@ import { addPortrait } from "@/lib/portraitCart";
 import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES } from "./choices";
+import EditPicture from "./EditPicture";
 import { Framed } from "./Wall";
 
 /** The choice for a pack: every scene large, all of them added from the start, and one tap leaves one out. */
-export default function ChooseTiles({ theme, pictures, options, change, guess }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
+export default function ChooseTiles({ theme, pictures: sources, options, change, guess }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
+  const pictures = sources.map((src, i) => options.edits[i]?.src ?? src);
   const router = useRouter();
   const location = use(guess);
   const country = useCountry(location);
@@ -52,17 +54,18 @@ export default function ChooseTiles({ theme, pictures, options, change, guess }:
         {pictures.map((src, i) => {
           const added = !omitted.includes(i);
           return (
-            <li key={i}>
+            <li key={i} className="relative scroll-mb-[204px]">
               {/* The tile sets its own size from the column: 20 cm is the whole width. */}
-              <button type="button" aria-pressed={added} aria-label={theme.scenes[i].label} onClick={() => toggle(i)} className="block w-full text-center [container-type:inline-size]">
+              <button type="button" aria-pressed={added} aria-label={theme.scenes[i].label} onClick={() => toggle(i)} className="block w-full scroll-mb-[204px] text-center [container-type:inline-size]">
                 <span className={`block transition-opacity duration-200 [--cm:5cqw] ${added ? "" : "opacity-35"}`}>
                   <Framed picture={{ src }} width={20} height={20} frame={frame} />
                 </span>
                 <span className="mt-2 block truncate text-[13px] font-bold md:text-[15px]">{theme.scenes[i].label}</span>
-                <span className={`mx-auto mt-1.5 flex h-9 w-fit items-center gap-1.5 rounded-full px-4 text-[13px] font-bold ${added ? "bg-ink text-white" : "bg-white shadow-[inset_0_0_0_1.5px_#14141433]"}`}>
+                <span className={`mt-1.5 mr-auto ml-[calc((100%-140px)/2)] flex h-11 w-[92px] items-center justify-center gap-1.5 rounded-full text-[13px] font-bold ${added ? "bg-ink text-white" : "bg-white shadow-[inset_0_0_0_1.5px_#14141433]"}`}>
                   {added ? <><Check size={15} strokeWidth={3} aria-hidden /> Added</> : <><Plus size={15} strokeWidth={3} aria-hidden /> Add</>}
                 </span>
               </button>
+              <EditPicture src={sources[i]} index={i} tile={theme.scenes[i].label} options={options} change={change} />
             </li>
           );
         })}
