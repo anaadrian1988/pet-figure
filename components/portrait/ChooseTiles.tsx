@@ -11,7 +11,7 @@ import { type ChoiceProps, BackToWall, FrameChoice, FRAMES } from "./choices";
 import { Framed } from "./Wall";
 
 /** The choice for a pack: every scene large, all of them added from the start, and one tap leaves one out. */
-export default function ChooseTiles({ theme, pictures, price, options, change }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[]; price: string }) {
+export default function ChooseTiles({ theme, pictures, options, change }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
   const router = useRouter();
   const { omitted, frame } = options;
   const [adding, setAdding] = useState(false);
@@ -64,10 +64,10 @@ export default function ChooseTiles({ theme, pictures, price, options, change }:
       <div className={`${buyBar} md:sticky md:bottom-0 md:z-20 md:-mx-6 md:mt-8 md:bg-cream md:px-6 md:py-4`}>
         <div className="mb-1 flex items-center justify-between md:mb-2">
           <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
-          <p className="text-[14px] font-medium text-[#54504a]">{price} per tile</p>
+          <p className="text-[14px] font-medium text-[#54504a]">Preview only</p>
         </div>
         <button type="button" disabled={!count || adding} onClick={add} className="photo-button disabled:opacity-40">
-          {count ? `Add ${tiles} · ${price}` : "Add a tile"}
+          {adding ? "Saving…" : count ? `Save ${tiles} to cart` : "Add a tile"}
         </button>
       </div>
     </div>

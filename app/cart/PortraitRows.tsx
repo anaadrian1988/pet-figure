@@ -2,7 +2,7 @@ import QuantityControl from "@/components/QuantityControl";
 import { setPortraitQuantity, type PortraitItem } from "@/lib/portraitCart";
 
 /** The portraits in the cart: each pack or picture is one line, with its choices written out. */
-export default function PortraitRows({ items, price }: { items: readonly PortraitItem[]; price: string }) {
+export default function PortraitRows({ items }: { items: readonly PortraitItem[] }) {
   return (
     <ul>
       {items.map((item) => (
@@ -14,7 +14,7 @@ export default function PortraitRows({ items, price }: { items: readonly Portrai
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-base/[1.3] font-extrabold">{item.name}</p>
-              <p className="text-base/[1.3] font-extrabold">{price}</p>
+              <span className="text-xs font-bold text-ink/70">Preview</span>
             </div>
             <div className="mt-1 flex items-end justify-between gap-3">
               <p className="text-[13px]/[1.4] text-[#54504a]">{item.detail.replace(/ × | cm/g, (part) => part.replaceAll(" ", "\u00a0"))}</p>

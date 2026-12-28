@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PortraitPage from "@/components/portrait/PortraitPage";
 import { getPortrait, PORTRAITS } from "@/lib/portraits";
-import { GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
 
 /** Every theme's page is built ahead of time, and an unknown one answers with a real 404, as in app/action-figure/[pack]. */
 export const instant = false;
@@ -21,5 +20,5 @@ export async function generateMetadata({ params }: PageProps<"/portrait/[theme]"
 export default async function PortraitRoute({ params }: PageProps<"/portrait/[theme]">) {
   const { theme } = await params;
   if (!getPortrait(theme)) notFound();
-  return <PortraitPage key={theme} themeId={theme} price={GIFT_PRICE_PLACEHOLDER} />;
+  return <PortraitPage key={theme} themeId={theme} />;
 }

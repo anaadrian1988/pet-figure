@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import SiteHeader from "@/components/SiteHeader";
-import { figureProducts, GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
+import { figureProducts } from "@/lib/pricing";
 import { visitorCountry } from "@/lib/region";
 import { confirmOrder, type PlacedOrder } from "@/lib/orders";
 import { stripe } from "@/lib/stripe";
@@ -47,7 +47,6 @@ async function CartWithCountry({ searchParams }: PageProps<"/cart">) {
       products={figureProducts}
       country={visitorCountry(requestHeaders, typeof country === "string" ? country : null)}
       today={new Date().toISOString()}
-      noPrice={GIFT_PRICE_PLACEHOLDER}
     />
   );
 }

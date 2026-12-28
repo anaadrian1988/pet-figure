@@ -18,7 +18,7 @@ import { PRODUCTS, PRINT_SIZES, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/por
 const named = <T extends string>(id: T) => ({ id, name: id });
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
-export default function ChooseProduct({ theme, picture, price, options, change }: ChoiceProps & { theme: PortraitTheme; picture: string; price: string }) {
+export default function ChooseProduct({ theme, picture, options, change }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
   const router = useRouter();
   const country = useCountry();
   const { product, printSize, frame, clothesSize, colour } = options;
@@ -84,7 +84,8 @@ export default function ChooseProduct({ theme, picture, price, options, change }
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
           {clothes && <Options title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>
-            <button type="button" disabled={adding} onClick={add} className="photo-button disabled:opacity-60">Add to cart · {price}</button>
+            <p className="mb-2 text-center text-[13px] font-semibold text-ink/75">Preview only · Ordering is unavailable</p>
+            <button type="button" disabled={adding} onClick={add} className="photo-button disabled:opacity-60">{adding ? "Saving…" : "Save to cart"}</button>
           </div>
         </div>
       </div>
