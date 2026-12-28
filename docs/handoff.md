@@ -5,9 +5,19 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Portrait picker, and design work moves to Astra
+
+- **The owner continues the design in your folder.** Everything of mine is committed and live; nothing is waiting.
+- **Pick your portrait works like Pick your action figure:** one large theme, a row below, and "View all" (no number in the label) with every theme in a window: two columns on phones, scrolled up and down. `AllPortraits.tsx` replaces the old theme window. The phone's Back button closes it. The photo page opens the same window with "Try a different portrait".
+- **The row is shared code now:** `useStrip` in `packShared.tsx` runs both pickers, so check the action figure page too when you change it.
+- **Four pictures or one, everywhere a theme is chosen or previewed** (the owner's decision). Six hang only on the finished wall. A pack needs at least four scenes.
+- **The "Add your photo" page is the same pattern for every product: don't redesign it.** Title, upload box and texts stay; only the example picture differs per product. The room photo is the owner's own and stays.
+- **Open idea, not decided or built:** the big portrait picture comes out of a coloured Unboxd box, so Portrait looks more like us. It would change the picture only. Show it on the pick page first and wait for the owner's OK.
+- Not checked: the View all window and the new photo page in Safari on an iPhone, and anything on Android.
+
 ## 2026-12-28 · Claude · Portrait, first version
 
-- **The whole flow is at `/portrait`:** gallery, theme window, photo, the wall filling up, choice, cart. The 22 themes and their names are in `lib/portraits.ts`; add one there and everything else follows.
+- **The whole flow is at `/portrait`:** gallery, photo, the wall filling up, choice, cart. The 22 themes and their names are in `lib/portraits.ts`; add one there and everything else follows.
 - **Everything visible is a placeholder,** except the Royal Court examples: scenes are a colour and an emoji, products are drawings (`Mockup.tsx`), prices are $00. **Nothing calls the AI.** `makePicture` in `lib/portraitPictures.ts` is the one function to replace, through `lib/guard`. The owner wants prompts and pictures last: don't start them unasked.
 - **Open and linked** from the homepage, Create a gift, the menu, the footer and the cart. The site is live but not advertised, so finished work is linked right away, placeholders included (the owner's decision).
 - **One wall product per kind of theme:** packs are wall tiles, single pictures are a framed print in three sizes. No wall tile on a single picture: a tall portrait loses too much in a small square.
