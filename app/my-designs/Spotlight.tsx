@@ -16,6 +16,7 @@ import { boxes } from "@/components/figure/CollectorCard";
 import { useSwipe } from "@/components/figure/packShared";
 import { figureName, getPreset } from "@/lib/presets";
 import { getPhotoForFigure } from "@/lib/keptPhoto";
+import { usePortraits, editHref } from "@/lib/portraitCart";
 import { forgetFigures } from "@/lib/myFigures";
 
 const filters = ["All designs", "Previews", "Purchased"] as const;
@@ -192,7 +193,8 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
   const openPicker = () => picker.current?.showModal();
   const [showSamples, setShowSamples] = useState<boolean>();
   // Real designs always take priority when opening the page.
-  const preview = examples && (showSamples ?? (!loading && !error && !figures.length));
+  const portraits = (usePortraits() ?? []).filter((item) => item.preview);
+  const preview = examples && (showSamples ?? (!loading && !error && !figures.length && !portraits.length));
   return (
     <>
       <div className="designs-intro">
@@ -211,6 +213,24 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
         </button>
       </div>
       <NewDesignPicker dialog={picker} />
+      {!preview && portraits.length > 0 && (
+        <section aria-label="Saved portraits" className="mt-6">
+          <h2 className="font-display text-lg">Portraits in your cart</h2>
+          <p className="mt-1 text-sm text-ink/75">Saved on this device for {retentionDays} days or until removed from the cart.</p>
+          <ul className="mt-3 grid gap-3 md:grid-cols-2">
+            {portraits.map((portrait) => (
+              <li key={portrait.key}>
+                <Link href={editHref(portrait)} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm hover:bg-cream-deep">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small preview stored in this browser */}
+                  <img src={portrait.pictures[0]} alt="" className="size-16 rounded-lg" />
+                  <span className="flex-1"><strong>{portrait.name}</strong><span className="block text-sm">{portrait.detail}</span></span>
+                  <span className="text-sm font-bold underline underline-offset-4">Edit</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {preview ? (
         <Collection key="samples" openPicker={openPicker} items={examples.map(describeSample)} />
       ) : loading ? (
@@ -221,7 +241,7 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
           <button type="button" onClick={retry}>Try again</button>
         </div>
       ) : (
-        <Collection key="mine" openPicker={openPicker} items={figures.map((f) => describe(f, now, retentionDays))} />
+        (figures.length > 0 || !portraits.length) && <Collection key="mine" openPicker={openPicker} items={figures.map((f) => describe(f, now, retentionDays))} />
       )}
     </>
   );
