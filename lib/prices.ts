@@ -9,7 +9,8 @@ export const money = (usd: number, eur: number, cad: number, ron: number): Money
 };
 
 /**
- * Every price on the site. We set the amount in each currency ourselves, all at about the same level, and the delivery
+ * Every price on the site. We set the amount in each currency ourselves, all at about the same level (lower in Romania, where
+ * local shops ask less), and the delivery
  * country decides which one a buyer sees and pays (currencyOf in lib/money.ts). To change a price, edit it here and deploy.
  * Discounts on stickers and cards, and what delivery costs when it isn't free, are in lib/pricing.ts.
  */
@@ -21,22 +22,22 @@ export const PRICES = {
 
 /** Portrait gifts, with delivery included (agreed 2026-12-28, section 5 of docs/unboxd-plan.md). A card pays delivery. */
 const PORTRAITS: Record<Exclude<PortraitOptions["product"], "print" | "tile">, Money> = {
-  pillow: money(39, 39, 55, 199),
-  mug: money(24, 24, 34, 119),
-  tshirt: money(34, 34, 49, 169),
-  hoodie: money(59, 59, 85, 299),
+  pillow: money(39, 39, 55, 169),
+  mug: money(24, 24, 34, 99),
+  tshirt: money(34, 34, 49, 139),
+  hoodie: money(59, 59, 85, 249),
   card: PRICES.card,
   digital: PRICES.digital,
 };
 const FRAMED: Record<PortraitOptions["printSize"], Money> = {
-  "30 × 40": money(49, 49, 69, 249),
-  "40 × 60": money(79, 79, 115, 399),
-  "60 × 80": money(99, 99, 139, 499),
+  "30 × 40": money(49, 49, 69, 169),
+  "40 × 60": money(79, 79, 115, 279),
+  "60 × 80": money(99, 99, 139, 379),
 };
 /** Each tile, when buying one, two, three… Six or more cost the last amount each. */
 const TILES = [
-  money(24, 24, 34, 119), money(22, 22, 32, 110), money(21, 21, 30, 105),
-  money(20, 20, 29, 99), money(19, 19, 27, 95), money(18, 18, 26, 90),
+  money(24, 24, 34, 99), money(22, 22, 32, 95), money(21, 21, 30, 90),
+  money(20, 20, 29, 87), money(19, 19, 27, 84), money(18, 18, 26, 80),
 ];
 
 export const tilesPrice = (count: number, currency: Currency) => count * TILES[Math.min(Math.max(count, 1), TILES.length) - 1][currency];

@@ -229,7 +229,7 @@ Agreed on 2026-12-28 and on the site since then (`lib/prices.ts`). To be checked
 - **The same price in every country.** The country decides what can be bought, when it arrives and the currency, never a different price. Each item is made in the buyer's own region, so our cost with delivery is close everywhere, and the tax inside European prices is about as much as the higher delivery to the US and Canada.
 - **Delivery is free, except when an order has only stickers or cards.** Their prices stay $3.99 and $4.99, with delivery added.
 - **Show "Free delivery" from the start,** beside the price and the date, and again in the cart. Not only after the address.
-- Euro, Canadian dollar and leu get their own round amounts at about the same level (see "Currencies").
+- Each other currency has its own round amounts in `lib/prices.ts`, at about the same level (see "Currencies"). **Romania is lower on purpose** (2026-12-28): local shops sell a framed 30 × 40 pet portrait for 99 to 169 lei. Ours is 169, and every price still leaves something after VAT, maker, delivery and card fees. Check again when the maker accounts exist, with a Romanian print shop too.
 - **Check before selling:** what merchOne and Prodigi charge to deliver wall products in the UK, the US and Canada, tax with the accountant, and the prices for the other pillow sizes and the printed storybook.
 
 ### Protection before going live
