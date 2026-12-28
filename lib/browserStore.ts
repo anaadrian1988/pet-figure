@@ -26,16 +26,18 @@ export function browserStore<T>(key: string, empty: T, parse: (stored: unknown) 
     return cached;
   }
 
-  function write(value: T) {
-    cached = value;
+  function save(value: T, persistent: boolean) {
     try {
       const raw = JSON.stringify(value);
       window.localStorage.setItem(key, raw);
       cachedRaw = raw;
     } catch {
+      if (persistent) return false;
       // Storage full or blocked: keep the value for this visit only.
     }
+    cached = value;
     listeners.forEach((listener) => listener());
+    return true;
   }
 
   function subscribe(onChange: () => void) {
@@ -53,5 +55,7 @@ export function browserStore<T>(key: string, empty: T, parse: (stored: unknown) 
   /** null until the page is ready in the browser, because the server doesn't know the value. */
   const useValue = (): T | null => useSyncExternalStore(subscribe, read, () => null);
 
-  return { read, write, useValue };
+  function write(value: T) { save(value, false); }
+  const writePersisted = (value: T) => save(value, true);
+  return { read, write, writePersisted, useValue };
 }

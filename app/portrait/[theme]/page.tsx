@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 import { visitorCountry } from "@/lib/region";
 import { notFound } from "next/navigation";
 import PortraitPage from "@/components/portrait/PortraitPage";
@@ -22,5 +23,5 @@ export async function generateMetadata({ params }: PageProps<"/portrait/[theme]"
 export default async function PortraitRoute({ params }: PageProps<"/portrait/[theme]">) {
   const { theme } = await params;
   if (!getPortrait(theme)) notFound();
-  return <PortraitPage key={theme} themeId={theme} guess={headers().then((sent) => visitorCountry(sent))} />;
+  return <PortraitPage key={theme} themeId={theme} retentionDays={UNPAID_RETENTION_DAYS} guess={headers().then((sent) => visitorCountry(sent))} />;
 }

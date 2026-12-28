@@ -4,25 +4,20 @@ import Link from "next/link";
 import { itemsFor } from "@/lib/catalogue";
 import { useCountry } from "@/lib/useCountry";
 import { Check, Plus } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { use, useState } from "react";
+import { use } from "react";
 import { buyBar } from "@/components/buyBar";
-import { addPortrait } from "@/lib/portraitCart";
-import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES } from "./choices";
 import EditPicture from "./EditPicture";
 import { Framed } from "./Wall";
 
 /** The choice for a pack: every scene large, all of them added from the start, and one tap leaves one out. */
-export default function ChooseTiles({ theme, pictures: sources, options, change, guess }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
+export default function ChooseTiles({ theme, pictures: sources, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
   const pictures = sources.map((src, i) => options.edits[i]?.src ?? src);
-  const router = useRouter();
   const location = use(guess);
   const country = useCountry(location);
   const available = itemsFor("portrait", country).some(({ id }) => id === "portrait-tile");
   const { omitted, frame } = options;
-  const [adding, setAdding] = useState(false);
   const count = pictures.length - omitted.length;
   const tiles = `${count} ${count === 1 ? "tile" : "tiles"}`;
 
@@ -30,22 +25,11 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
     omitted: omitted.includes(i) ? omitted.filter((index) => index !== i) : [...omitted, i],
   });
 
-  async function add() {
-    setAdding(true);
-    const chosen = pictures.map((src, i) => ({ src, scene: theme.scenes[i].label })).filter((_, i) => !omitted.includes(i));
-    addPortrait({
-      themeId: theme.id,
-      name: theme.name,
-      detail: `${tiles}, 20 × 20 cm, ${FRAMES[frame].name.toLowerCase()} frame`,
-      scenes: chosen.map(({ scene }) => scene),
-      pictures: await Promise.all(chosen.slice(0, 4).map(({ src }) => thumbnail(src))),
-    });
-    router.push("/cart");
-  }
+  const add = () => save(`${tiles}, 20 × 20 cm, ${FRAMES[frame].name.toLowerCase()} frame`);
 
   return (
     <div className="relative mx-auto max-w-[860px] px-4 pb-[205px] md:pb-0">
-      <BackToWall />
+      <BackToWall editing={editing} />
       <div className="text-center">
         <h1 className="font-display text-[clamp(14px,4.5vw,18px)]/[1.2] max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:grid max-md:h-11 max-md:place-items-center md:text-[30px]/[1.2]"><span>Choose your <span className="text-toy-red">tiles</span></span></h1>
         <p className="text-[13px] font-medium text-[#494640] md:mt-1.5 md:text-[16px]">20 × 20 cm each. Sticks on, no nails needed.</p>
@@ -75,11 +59,12 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
           <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
           <span className="text-sm font-bold">{count} selected</span>
         </div>
+        {error && <p role="alert" className="mb-2 text-center text-sm font-bold">{error}</p>}
         <PreviewNotice guess={location} available={available} />
         {!available ? <Link className="photo-button" href="/portrait/royal-court">Try a framed print</Link> : (
-        <button type="button" disabled={!count || adding} onClick={add} className="photo-button disabled:opacity-40">
-          {adding ? "Saving…" : count ? `Save ${tiles} to cart` : "Add a tile"}
-        </button>
+          <button type="button" disabled={!count || adding} onClick={add} className="photo-button disabled:opacity-40">
+            {adding ? "Saving…" : count ? editing ? "Save changes" : `Save ${tiles} to cart` : "Add a tile"}
+          </button>
         )}
       </div>
     </div>

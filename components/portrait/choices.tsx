@@ -1,4 +1,5 @@
 import type { PortraitOptions } from "@/lib/portraitOptions";
+import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
 import { ArrowLeft } from "lucide-react";
 import type { FrameColour } from "./Wall";
@@ -10,7 +11,12 @@ export const FRAMES: Record<FrameColour, { name: string; colour: string }> = {
 };
 
 /** Back to the wall, the same way as the phone's own back gesture. */
-export function BackToWall() {
+export function BackToWall({ editing }: { editing: boolean }) {
+  if (editing) return (
+    <Link href="/cart" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">
+      <ArrowLeft size={15} aria-hidden /> Cart
+    </Link>
+  );
   return (
     <button type="button" onClick={() => window.history.back()} className="inline-flex min-h-11 items-center gap-1.5 text-[14px] text-ink/70 hover:text-ink">
       <ArrowLeft size={15} aria-hidden /> Back
@@ -56,6 +62,10 @@ export function FrameChoice({ colours, value, onChange, className = "" }: {
 
 export type ChoiceProps = {
   guess: Promise<string | null>;
+  editing: boolean;
+  adding: boolean;
+  error: string;
+  save: (detail: string) => void;
   options: PortraitOptions;
   change: (patch: Partial<PortraitOptions>) => void;
 };

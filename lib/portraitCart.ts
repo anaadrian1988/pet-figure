@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import type { PortraitOptions } from "./portraitOptions";
 import { browserStore } from "./browserStore";
 import { MAX_QUANTITY } from "./money";
 
@@ -16,6 +18,8 @@ export type PortraitItem = {
   /** Up to four small copies. */
   pictures: string[];
   quantity: number;
+  /** Saved only on explicit request. Generated previews, never the source upload. Older carts have only thumbnails. */
+  preview?: { sources: readonly string[]; options: PortraitOptions; expires: number };
 };
 
 const isItem = (item: unknown): item is PortraitItem => {
@@ -28,11 +32,32 @@ const isItem = (item: unknown): item is PortraitItem => {
 const EMPTY: PortraitItem[] = [];
 const store = browserStore<PortraitItem[]>("unboxd:portraits:v1", EMPTY, (stored) => (Array.isArray(stored) ? stored.filter(isItem) : EMPTY));
 
-export const usePortraits = store.useValue;
+export function usePortraits() {
+  const items = store.useValue();
+  useEffect(() => {
+    if (!items?.some((item) => item.preview)) return;
+    const prune = () => {
+      const current = store.read();
+      const kept = current.filter((item) => !item.preview || item.preview.expires > Date.now());
+      if (kept.length !== current.length) store.write(kept);
+    };
+    prune();
+    window.addEventListener("focus", prune);
+    return () => window.removeEventListener("focus", prune);
+  }, [items]);
+  return items;
+}
+
+export const editHref = (item: PortraitItem) => `/portrait/${encodeURIComponent(item.themeId)}?edit=${encodeURIComponent(item.key)}`;
 export const countPortraits = (items: readonly PortraitItem[]) => items.reduce((sum, item) => sum + item.quantity, 0);
 
-export const addPortrait = (item: Omit<PortraitItem, "key" | "quantity">) =>
-  store.write([...store.read(), { ...item, key: crypto.randomUUID(), quantity: 1 }]);
+export function savePortrait(item: Omit<PortraitItem, "key" | "quantity">, key?: string) {
+  const current = store.read();
+  if (key && !current.some((entry) => entry.key === key)) return false;
+  return store.writePersisted(key
+    ? current.map((entry) => entry.key === key ? { ...entry, ...item } : entry)
+    : [...current, { ...item, key: crypto.randomUUID(), quantity: 1 }]);
+}
 
 /** A quantity of 0 removes the item. */
 export const setPortraitQuantity = (key: string, quantity: number) =>

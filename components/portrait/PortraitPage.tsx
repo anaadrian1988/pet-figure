@@ -2,11 +2,12 @@
 
 import { ArrowLeft, ImagePlus } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import SiteHeader from "@/components/SiteHeader";
-import { portraitHref, shelfGift, defaults, type PortraitOptions } from "@/lib/portraitOptions";
-import { getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
+import { savePortrait, usePortraits, type PortraitItem } from "@/lib/portraitCart";
+import { validOptions, portraitHref, shelfGift, defaults, type PortraitOptions } from "@/lib/portraitOptions";
+import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
 import ChooseProduct from "./ChooseProduct";
@@ -129,28 +130,49 @@ function PhotoStep({ theme, photo, onPhoto, gift }: { gift?: string; theme: Port
 }
 
 /** One theme from photo to cart: add a photo, see it on the wall, choose what to order. */
-type PageProps = { themeId: string; guess: Promise<string | null> };
+type PageProps = { retentionDays: number; themeId: string; guess: Promise<string | null> };
 
 export default function PortraitPage(props: PageProps) {
   return <Suspense fallback={<Flow {...props} />}><RequestedGift {...props} /></Suspense>;
 }
 
 function RequestedGift(props: PageProps) {
-  const gift = shelfGift(useSearchParams().get("gift"));
+  const params = useSearchParams();
+  const gift = shelfGift(params.get("gift"));
+  const key = params.get("edit");
+  if (key) return <SavedGift {...props} itemKey={key} key={key} />;
   return <Flow key={gift?.id} {...props} gift={gift} />;
 }
 
-function Flow({ themeId, guess, gift }: PageProps & { gift?: ReturnType<typeof shelfGift> }) {
+function SavedGift({ itemKey, ...props }: PageProps & { itemKey: string }) {
+  const items = usePortraits();
+  if (!items) return null;
+  const item = items.find((entry) => entry.key === itemKey && entry.themeId === props.themeId);
+  const preview = item?.preview;
+  const count = scenesOf(getPortrait(props.themeId)!).length;
+  if (!preview || !Array.isArray(preview.sources) || preview.sources.length !== count ||
+    !preview.sources.every((src) => typeof src === "string" && src.startsWith("data:image/jpeg;")) ||
+    !validOptions(preview.options, count)) {
+    return <main><SiteHeader /><p className="p-8 text-center">This preview is no longer available. <Link className="underline" href="/cart">Return to cart</Link></p></main>;
+  }
+  return <Flow {...props} saved={item} />;
+}
+
+function Flow({ themeId, guess, gift, retentionDays, saved }: PageProps & { gift?: ReturnType<typeof shelfGift>; saved?: PortraitItem }) {
+  const router = useRouter();
+  const [adding, setAdding] = useState(false);
+  const [error, setError] = useState("");
   const theme = getPortrait(themeId)!;
   const scenes = scenesOf(theme);
   const [photo, setPhoto] = useState(() => getDraft()?.photo ?? null);
   // Coming back from the cart, the pictures are still there.
   const [pictures, setPictures] = useState<string[]>(() => {
+    if (saved?.preview) return [...saved.preview.sources];
     const draft = getDraft();
     return draft?.themeId === themeId ? draft.pictures : [];
   });
-  const [step, setStep] = useState<"photo" | "wall" | "choose">(() => (!pictures.length ? "photo" : window.location.hash === CHOOSE ? "choose" : "wall"));
-  const [options, setOptions] = useState({ ...defaults, product: gift?.id ?? defaults.product });
+  const [step, setStep] = useState<"photo" | "wall" | "choose">(() => (!pictures.length ? "photo" : saved || window.location.hash === CHOOSE ? "choose" : "wall"));
+  const [options, setOptions] = useState(saved?.preview?.options ?? { ...defaults, product: gift?.id ?? defaults.product });
   const change = (patch: Partial<PortraitOptions>) => setOptions((current) => ({ ...current, ...patch }));
   const run = useRef(0);
 
@@ -160,12 +182,12 @@ function Flow({ themeId, guess, gift }: PageProps & { gift?: ReturnType<typeof s
     const stopHanging = () => {
       run.current++;
     };
-    window.addEventListener("popstate", onBack);
+    if (!saved) window.addEventListener("popstate", onBack);
     return () => {
       window.removeEventListener("popstate", onBack);
       stopHanging();
     };
-  }, []);
+  }, [saved]);
 
   async function hang(chosen: string) {
     const mine = ++run.current;
@@ -185,6 +207,29 @@ function Flow({ themeId, guess, gift }: PageProps & { gift?: ReturnType<typeof s
     keepDraft({ photo: chosen, themeId, pictures: made });
   }
 
+  async function save(detail: string) {
+    setAdding(true);
+    setError("");
+    try {
+      const selected = pictures.flatMap((src, i) => options.omitted.includes(i) ? [] : [options.edits[i]?.src ?? src]);
+      const ok = savePortrait({
+        name: theme.name, themeId, detail,
+        scenes: theme.kind === "pack" ? scenes.filter((_, i) => !options.omitted.includes(i)).map((scene) => scene.label) : [],
+        pictures: await Promise.all(selected.slice(0, 4).map(thumbnail)),
+        preview: { sources: pictures, options, expires: saved?.preview?.expires ?? Date.now() + retentionDays * 86400000 },
+      }, saved?.key);
+      if (!ok) throw new Error("Storage unavailable");
+      if (saved) router.replace("/cart");
+      else router.push("/cart");
+    } catch {
+      setError("Couldn’t save this preview. Check your browser storage and try again.");
+    } finally {
+      setAdding(false);
+    }
+  }
+
+  const choices = { options, change, guess, save, adding, error, editing: !!saved };
+
   function choose() {
     window.history.pushState(null, "", CHOOSE);
     setStep("choose");
@@ -197,8 +242,8 @@ function Flow({ themeId, guess, gift }: PageProps & { gift?: ReturnType<typeof s
       {step === "photo" && <PhotoStep gift={gift?.id} theme={theme} photo={photo} onPhoto={hang} />}
       {step === "wall" && <WallReady gift={gift?.name} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"
-        ? <ChooseTiles theme={theme} pictures={pictures} guess={guess} options={options} change={change} />
-        : <ChooseProduct theme={theme} picture={pictures[0]} guess={guess} options={options} change={change} />)}
+        ? <ChooseTiles theme={theme} pictures={pictures} {...choices} />
+        : <ChooseProduct theme={theme} picture={pictures[0]} {...choices} />)}
     </main>
   );
 }

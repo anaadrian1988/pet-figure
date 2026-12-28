@@ -1,12 +1,9 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { use, useState } from "react";
+import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import { itemsFor } from "@/lib/catalogue";
-import { addPortrait } from "@/lib/portraitCart";
-import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES, Options } from "./choices";
@@ -19,13 +16,11 @@ import { PRODUCTS, PRINT_SIZES, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/por
 const named = <T extends string>(id: T) => ({ id, name: id });
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
-export default function ChooseProduct({ theme, picture: source, options, change, guess }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
+export default function ChooseProduct({ theme, picture: source, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
   const picture = options.edits[0]?.src ?? source;
-  const router = useRouter();
   const location = use(guess);
   const country = useCountry(location);
   const { product, printSize, frame, clothesSize, colour } = options;
-  const [adding, setAdding] = useState(false);
 
   const sent = new Set(itemsFor("portrait", country).map((item) => item.id));
   const products = PRODUCTS.filter(({ item }) => sent.has(item));
@@ -35,16 +30,12 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const framed = `${width} × ${height} cm, ${FRAMES[frame].name.toLowerCase()}`;
   const name = PRODUCTS.find(({ id }) => id === product)!.name;
 
-  async function add() {
-    setAdding(true);
-    const options = product === "print" ? framed : clothes ? `${colour.toLowerCase()}, size ${clothesSize}` : "";
-    addPortrait({ themeId: theme.id, name: theme.name, detail: [name, options].filter(Boolean).join(", "), scenes: [], pictures: [await thumbnail(picture)] });
-    router.push("/cart");
-  }
+  const detail = product === "print" ? framed : clothes ? `${colour.toLowerCase()}, size ${clothesSize}` : "";
+  const add = () => save([name, detail].filter(Boolean).join(", "));
 
   return (
     <div className="relative mx-auto max-w-[1032px] px-4 pb-[110px] md:pb-10">
-      <BackToWall />
+      <BackToWall editing={editing} />
       <div className="md:grid md:grid-cols-[54%_1fr] md:items-center md:gap-10">
         {/* The picture keeps its place and size, whatever is chosen. */}
         <div className="relative max-md:-mx-4 max-md:h-[clamp(150px,100svh-449px,103vw)] md:sticky md:top-[92px] md:aspect-square md:self-start">
@@ -89,8 +80,9 @@ export default function ChooseProduct({ theme, picture: source, options, change,
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
           {clothes && <Options title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>
+            {error && <p role="alert" className="mb-2 text-center text-sm font-bold">{error}</p>}
             <PreviewNotice guess={location} available={available} digital={product === "digital"} />
-            <button type="button" disabled={!available || adding} onClick={add} className="photo-button disabled:opacity-60">{!available ? "Gift unavailable" : adding ? "Saving…" : "Save to cart"}</button>
+            <button type="button" disabled={!available || adding} onClick={add} className="photo-button disabled:opacity-60">{!available ? "Gift unavailable" : adding ? "Saving…" : editing ? "Save changes" : "Save to cart"}</button>
           </div>
         </div>
       </div>

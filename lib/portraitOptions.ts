@@ -41,3 +41,17 @@ export function portraitHref(theme?: string, gift?: string, example?: number) {
   if (example) params.set("example", String(example));
   return `/portrait${theme ? "/" + theme : ""}${params.size ? "?" + params : ""}`;
 }
+
+/** Stored data may come from an older app version or another tab. */
+export function validOptions(value: PortraitOptions, count: number) {
+  const validIndex = (index: number) => Number.isInteger(index) && index >= 0 && index < count;
+  return value && PRODUCTS.some(({ id }) => value.product === id) &&
+    PRINT_SIZES.includes(value.printSize) && FRAME_COLOURS.includes(value.frame) &&
+    CLOTHES_SIZES.includes(value.clothesSize) && CLOTHES_COLOURS.includes(value.colour) &&
+    Array.isArray(value.omitted) && value.omitted.every(validIndex) && value.omitted.length < count &&
+    new Set(value.omitted).size === value.omitted.length && value.edits &&
+    Object.entries(value.edits).every(([key, edit]) => validIndex(Number(key)) &&
+      typeof edit?.src === "string" && edit.src.startsWith("data:image/jpeg;") && edit.crop &&
+      [edit.crop.x, edit.crop.y].every((v) => Number.isFinite(v) && v >= 0 && v <= 1) &&
+      Number.isFinite(edit.crop.zoom) && edit.crop.zoom >= 1 && edit.crop.zoom <= 3);
+}
