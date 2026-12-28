@@ -11,7 +11,7 @@ import "./NewDesignPicker.css";
 
 const captions = {
   portrait: ["Go solo or bring the family.", "Digital, prints & more"],
-  storybook: ["Star in your own adventure.", "Digital or printed book"],
+  storybook: ["Read a sample adventure.", "Read a sample story"],
   "action-figure": ["See yourself as a retro toy.", "Digital, sticker or card"],
 };
 

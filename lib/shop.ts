@@ -34,6 +34,7 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     label: "Storybook",
     blurb: "An adventure with you as the hero, page after page.",
     tint: "bg-toy-mint",
+    href: "/storybook",
   },
   {
     id: "action-figure",

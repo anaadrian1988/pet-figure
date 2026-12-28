@@ -145,7 +145,7 @@ export default function Cart({ products, country: guess, today }: { products: Pr
                 <h2 className="mr-auto font-bold">{title}</h2>
                 {format
                   ? <button type="button" aria-haspopup="dialog" onClick={() => add(format)} className={`h-10 px-4 text-[13px] ${outlined}`}>{addLabel}</button>
-                  : <SiteLink href={productHref(shop)} className={`h-10 px-4 text-[13px] ${outlined}`}>{addLabel}</SiteLink>}
+                  : <SiteLink href={productHref(shop)} className={`h-10 px-4 text-[13px] ${outlined}`}>{product === "storybook" ? "Preview" : addLabel}</SiteLink>}
               </section>
             );
             const { each, saved } = priceFor(products[format], quantity);
