@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import { getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
+import AllPortraits from "./AllPortraits";
 import ChooseProduct from "./ChooseProduct";
 import ChooseTiles from "./ChooseTiles";
 import { ThemeRoom } from "./Wall";
@@ -50,14 +51,17 @@ function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: str
 
   return (
     // On phones the picture gives up height first, so everything fits on one screen.
-    <div className="mx-auto flex max-w-[1032px] flex-1 flex-col px-4 text-center max-md:min-h-[calc(100svh-72px)] max-md:flex-none max-md:pb-5 md:pb-10"
+    <div className="mx-auto flex max-w-[1032px] flex-1 flex-col px-4 text-center max-md:min-h-[calc(100svh-72px)] max-md:flex-none max-md:pb-[60px] md:pb-10"
       style={{ "--tint": "var(--color-cream-deep)", "--back": "#b07a00" } as CSSProperties}>
       <Link href="/portrait" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] text-ink/70 hover:text-ink">
         <ArrowLeft size={15} aria-hidden /> All portraits
       </Link>
       <div className="flex flex-1 flex-col md:mt-3 md:grid md:flex-none md:grid-cols-[47%_1fr] md:items-center md:gap-[5%]">
-        <ThemeRoom theme={theme} view="wide" eager sizes="(max-width: 767px) 100vw, 480px"
-          className="w-full rounded-[20px] max-md:h-[clamp(150px,100svh-400px,100vw)] md:aspect-square" />
+        {/* Edge to edge on phones, tall on the web, so it looks like a wall. */}
+        <div className="max-md:-mx-4 md:justify-self-end">
+          <ThemeRoom theme={theme} view="wide" eager sizes="(max-width: 767px) 175vw, 800px" className="h-[clamp(150px,100svh-400px,110vw)] md:hidden" />
+          <ThemeRoom theme={theme} view="tall" eager sizes="(max-width: 767px) 175vw, 800px" className="aspect-[3/4] h-[clamp(440px,100svh-190px,600px)] rounded-[24px] max-md:hidden" />
+        </div>
         <div>
           <h1 className="mt-4 font-display text-[clamp(18px,5.6vw,24px)]/[1.2] md:mt-0 md:text-[32px]/[1.2]">{theme.name}</h1>
           <p className="mt-1 mb-3.5 text-[14px]/[1.4] text-pretty text-[#494640] md:mt-2.5 md:mb-[22px] md:text-[17px]/[1.45]">{theme.line}</p>
@@ -98,6 +102,10 @@ function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: str
             <p>Free preview · No sign-up · <Link href="/privacy" className="-my-2 py-2 underline decoration-[#14141445] underline-offset-4 hover:decoration-current">Privacy</Link></p>
           </div>
         </div>
+      </div>
+      {/* Held at the bottom on phones, as on the action figure's photo page. */}
+      <div className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-10 max-md:bg-cream max-md:pb-[env(safe-area-inset-bottom)] md:mt-7">
+        <AllPortraits label="Try a different portrait" current={theme.id} className="h-11 px-4 text-sm font-bold underline underline-offset-4" />
       </div>
     </div>
   );
