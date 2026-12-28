@@ -28,7 +28,7 @@ type Part = { id: "gift" | "size" | "colour"; title: string; value: string; colu
 function Choice({ chosen, onChoose, children, className = "" }: { chosen: boolean; onChoose: () => void; children: ReactNode; className?: string }) {
   return (
     <button type="button" aria-pressed={chosen} onClick={onChoose}
-      className={`flex min-w-0 flex-col items-center justify-center rounded-[18px] font-bold hover:bg-white-hover aria-pressed:bg-[#ffe98a] md:not-aria-pressed:not-hover:bg-white ${className}`}>
+      className={`flex min-w-0 flex-col items-center justify-center rounded-[18px] font-bold hover:bg-white-hover aria-pressed:bg-chosen md:not-aria-pressed:not-hover:bg-white ${className}`}>
       {children}
     </button>
   );

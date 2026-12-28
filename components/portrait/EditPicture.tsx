@@ -1,7 +1,6 @@
-import { Blend, Check, Columns2, Crop as CropIcon, Frame, Maximize, Pencil, Scan, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
+import { Blend, Columns2, Crop as CropIcon, Frame, Pencil, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { BORDERS, centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
-import { PRODUCTS, TILE_SIZE } from "@/lib/portraitOptions";
 import ProductView from "./ProductView";
 import { FRAMES, SaveGift, type ChoiceProps, type SaveProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
@@ -23,8 +22,13 @@ export default function EditPicture(props: Props) {
   );
 }
 
-const round = "grid size-11 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_4px_#14141415,inset_0_0_0_1px_#14141412] enabled:hover:bg-cream-deep disabled:text-ink/35";
-const choice = "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-1 text-[13px] font-bold shadow-[inset_0_0_0_1px_#14141420] hover:bg-cream-deep aria-pressed:shadow-[inset_0_0_0_2px_var(--color-ink)]";
+const icon = "grid size-11 shrink-0 place-items-center rounded-full enabled:hover:bg-cream-deep disabled:text-ink/35";
+const choice = "flex h-[clamp(44px,6.2dvh,52px)] flex-1 items-center justify-center gap-2 rounded-[18px] bg-white px-1 text-[13.5px] font-bold hover:bg-white-hover aria-pressed:bg-chosen";
+/** Beside the picture, so nothing covers the part being cropped. */
+const beside = "group absolute bottom-3 flex w-[50px] flex-col items-center gap-1 text-[12px]/[1.2] font-bold disabled:text-ink/45 md:bottom-5";
+const besideIcon = "grid size-11 place-items-center rounded-full bg-white group-enabled:group-hover:bg-white-hover group-aria-pressed:bg-ink group-aria-pressed:text-white";
+/** A pack edits one tile at a time, but all its frames match. */
+const scope = "mb-1 text-[12.5px]/[1.3] font-semibold text-ink/70";
 const tools = { Crop: CropIcon, Frame, Effects: Blend, Adjust: SlidersHorizontal };
 type Tool = keyof typeof tools;
 
@@ -43,8 +47,6 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
   const square = !!tile || options.product === "tile";
   const framed = square || options.product === "print";
   const scale = Math.round(zoom * 100);
-  const gift = PRODUCTS.find((gift) => gift.id === options.product)!;
-  const format = square ? `Wall tile · ${TILE_SIZE} cm` : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
 
   function selection() {
     const edits = { ...options.edits };
@@ -74,19 +76,17 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
       if (!loaded || !image.current || cart?.adding) return event.preventDefault();
       change(selection());
     }}>
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h2 className="font-display text-[clamp(14px,4.2vw,20px)] leading-tight md:text-[21px]">{tile ?? "Edit portrait"}</h2>
-          <p className="mt-1 text-xs font-semibold text-ink/70">{format}</p>
-        </div>
-        <div className="flex items-center gap-0.5">
-          <button type="button" aria-label="Undo" title="Undo" className={round} disabled={!editor.canUndo} onClick={editor.undo}><Undo2 size={18} aria-hidden /></button>
-          <button type="button" aria-label="Redo" title="Redo" className={round} disabled={!editor.canRedo} onClick={editor.redo}><Redo2 size={18} aria-hidden /></button>
-        </div>
-        <button type="button" className={round} aria-label="Close" onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
-          <X size={20} aria-hidden />
+      <div className="crop-bar">
+        <button type="button" className={icon} aria-label="Close without saving" onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
+          <X size={23} aria-hidden />
         </button>
-      </header>
+        <div className="flex justify-center gap-2.5">
+          <button type="button" aria-label="Undo" title="Undo" className={icon} disabled={!editor.canUndo} onClick={editor.undo}><Undo2 size={21} aria-hidden /></button>
+          <button type="button" aria-label="Redo" title="Redo" className={icon} disabled={!editor.canRedo} onClick={editor.redo}><Redo2 size={21} aria-hidden /></button>
+        </div>
+        <button type="submit" disabled={!loaded || cart?.adding}
+          className="h-11 justify-self-end rounded-full px-3 text-[16px] font-extrabold enabled:hover:bg-cream-deep disabled:opacity-50">Done</button>
+      </div>
 
       <div className="crop-stage">
         <ProductView options={{ ...options, frame: before ? options.frame : finish }} crop={before ? centered : crop} tile={!!tile} src={src}>
@@ -99,17 +99,24 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
             <span aria-hidden className="crop-guides" />
           </span>
         </ProductView>
+        <button type="button" data-compare aria-pressed={before} disabled={!editor.canReset} onClick={() => setBefore(!before)} className={`${beside} left-1 md:left-4`}>
+          <span className={besideIcon}><Columns2 size={18} aria-hidden /></span>Before
+        </button>
+        <button type="button" disabled={!editor.canReset} onClick={editor.reset} className={`${beside} right-1 md:right-4`}>
+          <span className={besideIcon}><RotateCcw size={18} aria-hidden /></span>Reset
+        </button>
       </div>
 
       <div className="crop-controls">
-        <div role="group" aria-label="Editing tools" className="flex rounded-2xl bg-[#eee8dd] p-1">
+        <h2 className="crop-title">{tile ?? "Edit portrait"}</h2>
+        <div role="group" aria-label="Editing tools" className="grid h-[clamp(54px,7.6dvh,66px)] auto-cols-fr grid-flow-col shadow-[inset_0_-1px_0_#1414141f]">
           {(Object.keys(tools) as Tool[]).map((name) => {
             if (name === "Frame" && !framed) return null;
             const Icon = tools[name];
             return (
               <button key={name} type="button" aria-pressed={name === tool} onClick={() => setTool(name)}
-                className="flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-xs font-bold text-ink/75 hover:text-ink aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-sm">
-                <Icon size={18} aria-hidden />{name}
+                className="flex flex-col items-center justify-center gap-1 text-[13px]/[1.2] font-bold hover:text-toy-red aria-pressed:text-ink aria-pressed:shadow-[inset_0_-3px_0_var(--color-toy-red)]">
+                <Icon size={21} strokeWidth={1.8} aria-hidden />{name}
               </button>
             );
           })}
@@ -118,65 +125,49 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
           {tool === "Effects" && <Effects src={src} editor={editor} />}
           {tool === "Adjust" && <Adjustments editor={editor} />}
           {tool === "Crop" && <>
-            <p id={help} className="text-center text-[13px] font-medium text-ink/75 md:text-left md:text-sm">
+            <p id={help} className="text-center text-[14px]/[1.4] text-ink/70">
               {failed ? <span role="alert">Couldn’t load the preview. Close and try again.</span> : <>
-                <span className="pointer-fine:hidden">Pinch to zoom. </span>
-                <span className="hidden pointer-fine:inline">Scroll to zoom. </span>
-                Drag or tap to centre.
+                Drag the picture to move it. <span className="pointer-fine:hidden">Pinch to zoom.</span>
+                <span className="hidden pointer-fine:inline">Scroll to zoom.</span>
                 <span className="sr-only"> Use plus and minus to zoom, then arrow keys to move.</span>
               </>}
             </p>
-            <div className="flex items-center gap-3">
-              <button type="button" aria-label="Zoom out" className={round} disabled={zoom <= 1} onClick={() => zoomTo(zoom - 0.1)}><Minus size={19} aria-hidden /></button>
+            <div className="flex items-center gap-1">
+              <button type="button" aria-label="Zoom out" className={`${icon} -ml-2`} disabled={zoom <= 1} onClick={() => zoomTo(zoom - 0.1)}><Minus size={20} aria-hidden /></button>
               <input type="range" min="1" max="3" step="0.01" value={zoom} aria-label="Zoom" aria-valuetext={`${scale}%`}
                 className="crop-zoom h-11 min-w-0 flex-1 cursor-pointer" style={{ "--fill": `${(zoom - 1) * 50}%` } as CSSProperties}
                 {...editor.slider} onChange={(event) => zoomTo(event.target.valueAsNumber)} />
-              <button type="button" aria-label="Zoom in" className={round} disabled={zoom >= 3} onClick={() => zoomTo(zoom + 0.1)}><Plus size={19} aria-hidden /></button>
-              <span className="w-12 text-right text-sm font-extrabold tabular-nums" aria-hidden>{scale}%</span>
+              <button type="button" aria-label="Zoom in" className={`${icon} -mr-2`} disabled={zoom >= 3} onClick={() => zoomTo(zoom + 0.1)}><Plus size={20} aria-hidden /></button>
             </div>
             <div className="flex gap-2" role="group" aria-label="Image placement">
-              <button type="button" className={choice} aria-pressed={!fit} onClick={() => editor.change({ ...centered, fit: false })}><Maximize size={16} aria-hidden />Fill</button>
-              <button type="button" className={choice} aria-pressed={fit} onClick={() => editor.change({ ...centered, fit: true })}><Scan size={16} aria-hidden />Fit photo</button>
+              <button type="button" className={choice} aria-pressed={!fit} onClick={() => editor.change({ ...centered, fit: false })}>Fill</button>
+              <button type="button" className={choice} aria-pressed={fit} onClick={() => editor.change({ ...centered, fit: true })}>Fit photo</button>
             </div>
           </>}
           {tool === "Frame" && <>
-            <div role="group" aria-label="Frame finish">
-              <p className="mb-1 text-[13px] font-bold">Frame finish{tile && " · all tiles"}</p>
+            <div role="group" aria-label="Frame colour">
+              {tile && <p className={scope}>Frame, all tiles</p>}
               <div className="flex gap-2">
                 {(["black", "white", "oak"] as const).map((colour) => square && colour === "oak" ? null : (
                   <button key={colour} type="button" className={choice} aria-pressed={finish === colour} onClick={() => editor.change({ finish: colour })}>
-                    <span className={`frame-${colour} size-5 rounded-full bg-(--frame) shadow-[inset_0_0_0_1px_#14141424]`} />{FRAMES[colour].name}
+                    <span className="size-[22px] rounded-full shadow-[inset_0_0_0_1px_#14141433]" style={{ background: FRAMES[colour].colour }} />{FRAMES[colour].name}
                   </button>
                 ))}
               </div>
             </div>
             <div role="group" aria-label="White border">
-              <p className="mb-1 text-[13px] font-bold">White border{tile && " · this tile"}</p>
+              {tile && <p className={scope}>White border, this tile</p>}
               <div className="flex gap-2">
                 {(Object.keys(BORDERS) as (keyof typeof BORDERS)[]).map((name) => (
                   <button key={name} type="button" className={choice} aria-pressed={border === name} onClick={() => editor.change({ border: name })}>
-                    <span className="grid size-5 place-items-center border border-ink/60 bg-white">
-                      <span className="block bg-ink/65" style={{ width: 18 - 100 * BORDERS[name], height: 18 - 100 * BORDERS[name] }} />
-                    </span>{name}
+                    {name === "None" ? "No border" : name}
                   </button>
                 ))}
               </div>
             </div>
           </>}
         </div>
-        <div className="grid gap-1 md:gap-3">
-          <div className="flex items-center gap-2">
-            <button type="button" data-compare aria-pressed={before} disabled={!editor.canReset} onClick={() => setBefore(!before)}
-              className="flex min-h-11 items-center gap-1 rounded-xl px-1.5 text-[13px] font-bold disabled:text-ink/50 aria-pressed:bg-ink aria-pressed:text-white">
-              <Columns2 size={16} aria-hidden />Before
-            </button>
-            <button type="button" className="flex min-h-11 items-center gap-1 px-1.5 text-[13px] font-bold disabled:text-ink/50" disabled={!editor.canReset} onClick={editor.reset}><RotateCcw size={16} aria-hidden />Reset</button>
-            <button type="submit" className={`${choice} ml-auto max-w-[130px] disabled:opacity-50`} disabled={!loaded || cart?.adding}>
-              <Check size={20} strokeWidth={3} aria-hidden />Done
-            </button>
-          </div>
-          {cart && <SaveGift {...cart} loading={!loaded} onSave={saveFromEditor} />}
-        </div>
+        {cart && <SaveGift {...cart} loading={!loaded} onSave={saveFromEditor} />}
       </div>
     </form>
   );

@@ -21,6 +21,8 @@
   --color-toy-yellow-hover: #ffdc2e;
   --color-create-yellow-hover: #ffe559;
   --color-white-hover: #fff1c2;
+  /* The option that is chosen, on the pages where a gift is made */
+  --color-chosen: #ffe98a;
 }
 
 /* `inline`, because next/font sets the font variables on <html>. */

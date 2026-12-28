@@ -30,14 +30,14 @@ export function Effects({ src, editor }: { src: string; editor: Editor }) {
   const { effect: selected } = editor.crop;
   return (
     <>
-      <div role="group" aria-label="Photo effects" className="grid grid-cols-5 gap-2">
+      <div role="group" aria-label="Photo effects" className="grid grid-cols-5 gap-1">
         {EFFECTS.map((effect) => (
           <button type="button" key={effect} aria-pressed={effect === selected}
             onClick={() => editor.change({ effect, strength: 100 })}
-            className="group flex flex-col items-center gap-1.5 rounded-lg text-xs font-semibold aria-pressed:font-extrabold">
+            className="flex flex-col items-center gap-1.5 rounded-2xl p-1.5 text-[12.5px]/[1.2] font-bold hover:bg-white-hover aria-pressed:bg-chosen">
             {/* eslint-disable-next-line @next/next/no-img-element -- same local preview with different colour treatments */}
             <img src={src} alt="" draggable={false} style={{ filter: photoFilter({ effect }) }}
-              className="aspect-square w-full max-w-[clamp(44px,7dvh,78px)] rounded-xl object-cover outline-offset-2 group-hover:outline group-aria-pressed:outline-2 group-aria-pressed:outline-ink" />
+              className="aspect-square w-full max-w-[clamp(40px,7dvh,72px)] rounded-xl object-cover object-[50%_18%]" />
             {effect}
           </button>
         ))}

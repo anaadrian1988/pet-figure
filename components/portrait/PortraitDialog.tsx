@@ -32,7 +32,7 @@ export function PortraitDialog({ label, title, className, children, editor }: {
           if (event.currentTarget.returnValue !== "saved" && window.history.state?.portraitDialog === titleId) window.history.back();
         }}
         onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }}
-        className={`fixed inset-0 m-auto overflow-auto overscroll-contain bg-cream text-left text-ink shadow-xl backdrop:bg-ink/50 backdrop:backdrop-blur-xs ${editor ? "crop-dialog" : "max-h-[94dvh] w-[min(94vw,640px)] rounded-3xl"}`}>
+        className={`fixed inset-0 m-auto overflow-auto overscroll-contain bg-cream text-left text-ink shadow-xl backdrop:bg-ink/50 ${editor ? "crop-dialog" : "max-h-[94dvh] w-[min(94vw,640px)] rounded-3xl backdrop:backdrop-blur-xs"}`}>
         {editor ? open && children : (
         <div className="p-4 pt-2 sm:p-6 sm:pt-3">
           <div className="mb-2 flex items-center justify-between gap-2">
