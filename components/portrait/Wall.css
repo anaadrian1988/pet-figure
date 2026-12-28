@@ -1,3 +1,6 @@
+/* A number, so the view of a room can move closer smoothly. */
+@property --zoom { syntax: "<number>"; inherits: true; initial-value: 1; }
+
 @layer components {
   /* A photo of a room (public/portrait/room.webp). --zoom, --x and --y say which part is on show, so everything on the
      wall is sized in real centimetres: 1 cm is 0.477% of the photo's width. */
@@ -28,6 +31,23 @@
   .shop-wide.shop-pack { --larger: 1.6; --hang: 39%; }
   .shop-tall { --larger: 1.95; --hang: 43%; }
   .shop-tall.shop-pack { --larger: 1.75; --hang: 37%; }
+
+  /* The gift being chosen. The photo is held by the spot where it hangs, above the sofa, so choosing another size
+     moves the view closer or further away around it. --unit keeps the whole gift in view on short screens. */
+  .room-gift {
+    --hang: 41%;
+    --unit: min(1cqw, 1.25cqh);
+    /* Stops short of the edge, where Safari would show it as a thin line under the photo. */
+    background: linear-gradient(#dccbb0, #dccbb0) no-repeat 0 0 / 100% calc(100% - 2px);
+  }
+  .room-gift > img {
+    width: calc(var(--zoom) * 100 * var(--unit));
+    left: calc(50% - var(--zoom) * 50 * var(--unit));
+    top: calc(var(--hang) - var(--zoom) * 55 * var(--unit));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .room-gift { transition: --zoom 350ms ease-out; }
+  }
 
   /* The photo it was made from, taped in the corner */
   .room-photo {

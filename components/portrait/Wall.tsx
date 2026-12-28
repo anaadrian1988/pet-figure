@@ -47,15 +47,15 @@ export function Framed({ picture, width, height, frame, sizes = "240px", eager, 
 type RoomProps = { zoom?: number; x?: number; y?: number; hang?: string; label: string; className?: string; sizes: string; eager?: boolean };
 
 /** Framed pictures on the wall of a real room. All of them have the same size. */
-export function Room({ pictures, width, height, frame, backdrop, columns = columnsFor(pictures.length), zoom, x, y, hang, label, className = "", sizes, pictureSizes = sizes, eager, children }: RoomProps & {
-  pictures: readonly Picture[]; backdrop?: string; width: number; height: number; frame: FrameColour; columns?: number; pictureSizes?: string; children?: ReactNode;
+export function Room({ pictures, width, height, frame, backdrop, columns = columnsFor(pictures.length), quality, zoom, x, y, hang, label, className = "", sizes, pictureSizes = sizes, eager, children }: RoomProps & {
+  pictures: readonly Picture[]; backdrop?: string; width: number; height: number; frame: FrameColour; columns?: number; quality?: 75 | 90; pictureSizes?: string; children?: ReactNode;
 }) {
   const style = { "--zoom": zoom, "--x": x, "--y": y, "--hang": hang } as CSSProperties;
   return (
     <span role="img" aria-label={label} className={`room block ${className}`} style={style}>
       {backdrop
         ? <span className="absolute inset-0"><Image src={backdrop} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} className="object-cover" /></span>
-        : <Image src="/portrait/room.webp" alt="" width={1000} height={1263} sizes={sizes} loading={eager ? "eager" : "lazy"} />}
+        : <Image src="/portrait/room.webp" alt="" width={1824} height={2304} quality={quality} sizes={sizes} loading={eager ? "eager" : "lazy"} />}
       <span className="room-wall" style={{ width: `calc(var(--cm) * ${columns * width + (columns - 1) * 3.4 + 0.1})` }}>
         {pictures.map((picture, i) => <Framed key={i} picture={picture} width={width} height={height} frame={frame} sizes={pictureSizes} eager={eager} />)}
       </span>

@@ -16,6 +16,8 @@ import { PRODUCTS, PRINT_SIZES, TILE_SIZE, type PortraitOptions, CLOTHES_COLOURS
 
 /** The same sizes in every country: only the maker behind them differs. */
 const SIZES = [TILE_SIZE, ...PRINT_SIZES] as const;
+/** The gift hangs at its true size, so the view comes closer for the small ones. */
+const VIEW: Record<(typeof SIZES)[number], number> = { "20 × 20": 3.4, "30 × 40": 2.3, "40 × 60": 1.9, "60 × 80": 1.5 };
 const CLOTH = { White: "#fdfbf6", Black: "#171412" };
 
 /** What can be chosen. Phones show one part at a time, under its tab; tablets and the web show them all. */
@@ -109,8 +111,8 @@ export default function ChooseProduct({ theme, picture: source, options, change,
       className="mx-auto flex max-w-6xl flex-col max-md:min-h-[calc(100svh-58px)] max-md:pb-[calc(114px+env(safe-area-inset-bottom))] md:grid md:grid-cols-[1.35fr_minmax(336px,1fr)] md:gap-7 md:px-6 md:pt-2 md:pb-10 lg:gap-13">
       <div className="relative min-h-[150px] flex-1 md:sticky md:top-[84px] md:h-[clamp(520px,100svh-124px,672px)] md:self-start">
         {framed
-          ? <Room pictures={[{ src: source, crop }]} width={width} height={height} frame={frame} zoom={1.3} x={0.115} y={0.25} hang="39%" eager
-              label={`Your portrait on the wall, ${detail}`} sizes="(max-width: 767px) 130vw, 780px" className="absolute! inset-0 md:rounded-[34px] max-md:[--unit:min(1cqw,1.48cqh)] max-md:[&>img]:top-[calc(39%-58cqw)]" />
+          ? <Room pictures={[{ src: source, crop }]} width={width} height={height} frame={frame} zoom={VIEW[size]} quality={90} eager
+              label={`Your portrait on the wall, ${detail}`} sizes="(max-width: 767px) 190vw, 1200px" className="room-gift absolute! inset-0 md:rounded-[34px]" />
           : <div role="img" aria-label={`Your portrait: ${name}`} className="absolute inset-0 bg-[#efe3cd] md:rounded-[34px]">
               <ProductView src={source} options={options} />
             </div>}

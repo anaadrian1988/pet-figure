@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // Keep the fixed price and cart controls visible in local phone previews.
   devIndicators: false,
   cacheComponents: true,
+  // 90 is for a photo that is shown close up, where 75 smooths its texture away.
+  images: { qualities: [75, 90] },
   // The card compositor reads this font from disk at runtime; make sure it ships with the function.
   outputFileTracingIncludes: {
     "/api/generate": ["./lib/fonts/**/*"],
