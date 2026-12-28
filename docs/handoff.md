@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Astra · Portrait editor and price preview, local only
+
+- Owner likes the editor. Show changes in the in-app browser, using [the local Royal Court sample](http://localhost:3001/portrait/royal-court?sample#choose) → Edit. Keep the product and frame visible through editing, Close-up, cart and My designs. Tile finish applies to the set. Crop, border and effects are per picture.
+- Keep $00 until the owner supplies prices. Done returns to product choices. Save to cart also works directly from Edit. Checkout stays blocked. No paid calls or push.
+- Chrome checks covered eight viewport sizes, gestures, undo, saving and reopening. Type check, full lint and production build passed. Physical phones still need verification. Local dev badge hidden to keep the price visible. Lint skips the generated MediaPipe runtime.
+
 ## 2026-12-28 · Astra · Portrait and gift flow, local only
 
 - Owner approved the new gallery. Keep View all at the top, Close-up, examples off the room photo, keyboard focus and the selected example through upload. Each theme can have its own subjects and display wall (see [portrait artwork](portrait-artwork.md)). Castle and other artwork are for later. Keep the real room for scale.
