@@ -1,0 +1,39 @@
+import { browserStore } from "./browserStore";
+import { MAX_QUANTITY } from "./money";
+
+/**
+ * The portraits in the cart. They live apart from the figure stickers and cards (lib/cart.ts) because they have no
+ * price yet: the checkout stays closed while there is one in the cart (app/cart/actions.ts).
+ */
+export type PortraitItem = {
+  key: string;
+  themeId: string;
+  name: string;
+  /** The choices, as the buyer reads them: "4 tiles, 20 × 20 cm, black frame". */
+  detail: string;
+  /** The scenes of a pack that were kept. */
+  scenes: string[];
+  /** Up to four small copies. */
+  pictures: string[];
+  quantity: number;
+};
+
+const isItem = (item: unknown): item is PortraitItem => {
+  const { key, themeId, name, detail, scenes, pictures, quantity } = (item ?? {}) as Partial<PortraitItem>;
+  return [key, themeId, name, detail].every((text) => typeof text === "string") && Array.isArray(scenes) &&
+    Array.isArray(pictures) && pictures.every((src) => typeof src === "string" && src.startsWith("data:image/")) &&
+    Number.isInteger(quantity) && quantity! > 0 && quantity! <= MAX_QUANTITY;
+};
+
+const EMPTY: PortraitItem[] = [];
+const store = browserStore<PortraitItem[]>("unboxd:portraits:v1", EMPTY, (stored) => (Array.isArray(stored) ? stored.filter(isItem) : EMPTY));
+
+export const usePortraits = store.useValue;
+export const countPortraits = (items: readonly PortraitItem[]) => items.reduce((sum, item) => sum + item.quantity, 0);
+
+export const addPortrait = (item: Omit<PortraitItem, "key" | "quantity">) =>
+  store.write([...store.read(), { ...item, key: crypto.randomUUID(), quantity: 1 }]);
+
+/** A quantity of 0 removes the item. */
+export const setPortraitQuantity = (key: string, quantity: number) =>
+  store.write(store.read().flatMap((item) => (item.key !== key ? [item] : quantity > 0 ? [{ ...item, quantity }] : [])));

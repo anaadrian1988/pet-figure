@@ -6,6 +6,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } 
 import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, Tag, UserRound, X } from "lucide-react";
 import { fadeIn } from "@/lib/fadeIn";
 import { countItems, useCart } from "@/lib/cart";
+import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import "./figure/Biscuit.css";
@@ -301,7 +302,8 @@ function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boo
 export default function SiteHeader({ onCreateGift }: { onCreateGift?: () => void }) {
   const saved = useSavedFigures();
   const cart = useCart();
-  return <HeaderView counts={{ designs: saved?.length ?? 0, cart: countItems(cart ?? []) }} onCreateGift={onCreateGift} />;
+  const portraits = usePortraits();
+  return <HeaderView counts={{ designs: saved?.length ?? 0, cart: countItems(cart ?? []) + countPortraits(portraits ?? []) }} onCreateGift={onCreateGift} />;
 }
 
 export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {

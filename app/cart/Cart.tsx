@@ -15,10 +15,12 @@ import { zoneOf } from "@/lib/countries";
 import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
 import { figureName } from "@/lib/presets";
 import { productHref, SHOP_PRODUCTS, type FigureFormat, type ShopProduct } from "@/lib/shop";
+import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useCountry } from "@/lib/useCountry";
 import { startOrder } from "./actions";
 import AddDesign from "./AddDesign";
 import Parcels from "./Parcels";
+import PortraitRows from "./PortraitRows";
 import "@/components/figure/PackPage.css";
 
 type Products = Record<FigureFormat, Product>;
@@ -36,6 +38,8 @@ const SECTIONS: { title: string; one: string; product: ShopProduct["id"]; format
 
 const outlined = "flex items-center justify-center gap-1.5 rounded-[13px] bg-white font-bold shadow-[inset_0_0_0_1.5px_#14141426] hover:bg-[#fff5dc]";
 const small = "text-[13px] text-[#54504a]";
+const card = "overflow-hidden rounded-[20px] bg-white px-3.5 pb-3 shadow-[0_2px_10px_#14141412] md:px-5 md:pb-4";
+const cardHeader = "flex items-center justify-between gap-2.5 whitespace-nowrap -mx-3.5 px-3.5 py-[9px] md:-mx-5 md:px-5";
 
 /** Look the designs up again when the cart opens: a name may have changed, and unpaid designs expire. */
 function useFreshDesigns(items: CartItem[] | null) {
@@ -76,9 +80,13 @@ function Row({ item, product, each }: { item: CartItem; product: Product; each: 
   );
 }
 
-/** `country` is where the visitor seems to be, and `today` the server's date, for the delivery dates. */
-export default function Cart({ products, country: guess, today }: { products: Products; country: string | null; today: string }) {
+/**
+ * `country` is where the visitor seems to be, and `today` the server's date, for the delivery dates.
+ * `noPrice` stands where a portrait's price will be. While one is in the cart there is no total, and no order.
+ */
+export default function Cart({ products, country: guess, today, noPrice }: { products: Products; country: string | null; today: string; noPrice: string }) {
   const items = useCart();
+  const portraits = usePortraits() ?? [];
   const country = useCountry(guess);
   const [problem, checkout, opening] = useActionState(startOrder, null);
   const expired = useFreshDesigns(items);
@@ -95,7 +103,8 @@ export default function Cart({ products, country: guess, today }: { products: Pr
   };
 
   const inSection = (format?: PrintFormat) => (items ?? []).filter((item) => item.format === format);
-  const count = countItems(items ?? []);
+  const count = countItems(items ?? []) + countPortraits(portraits);
+  const amount = (cents: number) => (portraits.length ? noPrice : formatPrice(cents));
   const lines = SECTIONS.flatMap(({ format }) => (format ? [{ product: products[format], quantity: countItems(inSection(format)) }] : []));
   const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0);
   const shipping = country && shippingFor(lines, zoneOf(country));
@@ -119,6 +128,15 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             const quantity = countItems(rows);
             const shop = SHOP_PRODUCTS.find((p) => p.id === product)!;
             const addLabel = <><Plus size={16} strokeWidth={2.6} aria-hidden /> Add<span className="sr-only"> a {one}</span></>;
+            if (product === "portrait" && portraits.length) return (
+              <section key={title} aria-label={title} className={card}>
+                <div className={`${cardHeader} bg-[#ebe3fb]`}><h2 className="text-[17px] font-extrabold">{title}</h2></div>
+                <PortraitRows items={portraits} price={noPrice} />
+                <SiteLink href="/portrait" className={`mt-1 h-11 w-full text-[14px] ${outlined}`}>
+                  <Plus size={16} strokeWidth={2.6} aria-hidden /> Add another {one}
+                </SiteLink>
+              </section>
+            );
             if (!format || !quantity) return (
               <section key={title} aria-label={title} className="flex items-center gap-3 rounded-[20px] border-[1.5px] border-dashed border-[#1414142b] py-[5px] pr-2 pl-3 md:py-2 md:pr-3 md:pl-5">
                 <Image src={`/home/product-${product}.webp`} alt="" width={88} height={88} className={`size-9 rounded-[10px] object-cover ${shop.tint}`} />
@@ -131,8 +149,8 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             const { each, saved } = priceFor(products[format], quantity);
             const { many } = products[format];
             return (
-              <section key={title} aria-label={title} className="overflow-hidden rounded-[20px] bg-white px-3.5 pb-3 shadow-[0_2px_10px_#14141412] md:px-5 md:pb-4">
-                <div className={`flex items-center justify-between gap-2.5 whitespace-nowrap -mx-3.5 px-3.5 py-[9px] md:-mx-5 md:px-5 ${header}`}>
+              <section key={title} aria-label={title} className={card}>
+                <div className={`${cardHeader} ${header}`}>
                   <h2 className="text-[17px] font-extrabold">{title}</h2>
                   {many && (saved
                     ? <p className="text-[13px] font-bold text-[#1c7a3e]">You save {formatPrice(saved)}</p>
@@ -159,22 +177,23 @@ export default function Cart({ products, country: guess, today }: { products: Pr
           <section aria-label="Order summary" className="rounded-3xl bg-white px-4 py-4 shadow-[0_2px_8px_#1414140d] md:sticky md:top-[92px] md:p-6">
             <h2 className="mb-2.5 text-[17px] font-extrabold">Order summary</h2>
             <dl className="grid gap-2.5 [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-3">
-              <div><dt>{count} {count === 1 ? "item" : "items"}</dt><dd>{formatPrice(subtotal)}</dd></div>
+              <div><dt>{count} {count === 1 ? "item" : "items"}</dt><dd>{amount(subtotal)}</dd></div>
               <div>
                 <dt className="flex flex-wrap items-center gap-x-1.5">Shipping to <CountryButton guess={guess} /></dt>
-                <dd>{shipping ? formatPrice(shipping.cents) : "–"}</dd>
+                <dd>{shipping ? amount(shipping.cents) : "–"}</dd>
               </div>
-              {shipping && (
+              {shipping && shipping.parcels.length > 0 && (
                 <div className="*:w-full"><dd><Parcels parcels={shipping.parcels.map(({ names, days }) => ({ names, dates: deliveryDates(today, days) }))} /></dd></div>
               )}
-              <div className="border-t border-[#1414141f] pt-3 text-[17px] font-extrabold"><dt>{shipping ? "Total" : "Total before shipping"}</dt><dd>{formatPrice(total)}</dd></div>
+              <div className="border-t border-[#1414141f] pt-3 text-[17px] font-extrabold"><dt>{shipping ? "Total" : "Total before shipping"}</dt><dd>{amount(total)}</dd></div>
             </dl>
             <form action={checkout} className={buyBar}>
               <input type="hidden" name="items" value={JSON.stringify((items ?? []).map(({ id, format, quantity }) => ({ id, format, quantity })))} />
+              <input type="hidden" name="portraits" value={countPortraits(portraits)} />
               <input type="hidden" name="country" value={country ?? ""} />
               {problem && <p role="alert" className="mb-2 text-center text-[14px] font-bold text-[#bb1821]">{problem}</p>}
               <button type="submit" disabled={opening} className="photo-button disabled:opacity-60">
-                {opening ? "Opening checkout…" : `Checkout · ${formatPrice(total)}`}
+                {opening ? "Opening checkout…" : `Checkout · ${amount(total)}`}
               </button>
             </form>
             <p className={`mt-3 flex items-center justify-center gap-1.5 text-center ${small}`}><LockKeyhole size={13} aria-hidden /> Secure checkout by Stripe</p>
