@@ -1,18 +1,16 @@
 "use client";
 
-import { GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
-import { Check } from "lucide-react";
 import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
 import { stepTitle } from "@/components/pageTitle";
-import { type ChoiceProps, BackToWall, DeliveryLine, FrameChoice, Options, SaveGift, giftDetail } from "./choices";
+import { type ChoiceProps, BackToWall, DeliveryLine, FrameChoice, Options, SaveGift, giftDetail, option } from "./choices";
 import ProductView, { dimensions } from "./ProductView";
 import EditPicture from "./EditPicture";
 import { Room } from "./Wall";
-import { CloseUp, PortraitDialog } from "./PortraitDialog";
+import { CloseUp } from "./PortraitDialog";
 import { PRODUCTS, PRINT_SIZES, TILE_SIZE, type PortraitOptions, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/portraitOptions";
 
 const named = <T extends string>(id: T) => ({ id, name: id });
@@ -61,26 +59,15 @@ export default function ChooseProduct({ theme, picture: source, options, change,
         </div>
         <div>
           <h1 className={`md:mt-1 ${stepTitle}`}>Make it yours</h1>
-          <PortraitDialog title="Change gift" label={<><strong>{name}</strong><span className="text-sm font-bold underline underline-offset-4">Change gift</span></>}
-            className="mt-3 flex min-h-12 w-full items-center justify-between rounded-[14px] bg-white px-4 shadow-[inset_0_0_0_1px_#14141426] hover:bg-cream-deep md:mt-5">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {products.map((gift) => (
-                <button type="button" key={gift.id} aria-pressed={gift.id === product}
-                  className="relative rounded-2xl bg-white p-2 text-center text-sm font-bold shadow-sm hover:bg-cream-deep aria-pressed:ring-2 aria-pressed:ring-ink"
-                  onClick={(event) => {
-                    change(as(gift.id));
-                    event.currentTarget.closest("dialog")?.close();
-                  }}>
-                  <div className="flex h-[clamp(74px,14dvh,140px)] justify-center py-2">
-                    <ProductView src={source} options={{ ...options, ...as(gift.id) }} thumbnail />
-                  </div>
-                  {gift.name}
-                  <span className="block text-xs font-medium text-ink/70">{gift.id === "print" && "From "}{GIFT_PRICE_PLACEHOLDER}</span>
-                  {gift.id === product && <Check size={18} className="absolute top-2 right-2" aria-hidden />}
-                </button>
-              ))}
-            </div>
-          </PortraitDialog>
+          <div role="group" aria-label="Gift" className="mt-3 grid grid-cols-4 gap-2 md:mt-5">
+            {products.map((gift) => (
+              <button type="button" key={gift.id} aria-pressed={gift.id === product} onClick={() => change(as(gift.id))}
+                className={`${option} text-[12px]/[1.2] max-[350px]:text-[11px]/[1.2] md:text-[13.5px]`}>
+                <span className="mb-1 block h-[30px] w-full md:h-11"><ProductView src={source} options={{ ...options, ...as(gift.id) }} thumbnail /></span>
+                {gift.name}
+              </button>
+            ))}
+          </div>
           {framed && <Options title="Size in cm" options={SIZES} value={tile ? TILE_SIZE : printSize} columns="grid-cols-4"
             onChange={(size) => change(size === TILE_SIZE ? as("tile") : { product: "print", printSize: size })} />}
           {framed && <FrameChoice className="mt-2 md:mt-4" colours={tile ? ["black", "white"] : ["black", "white", "oak"]} value={frame} onChange={(frame) => change({ frame })} />}
