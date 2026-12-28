@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowLeft, ImagePlus } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import AddPhoto, { onPictureButton } from "@/components/AddPhoto";
+import { BackTo } from "@/components/BackLink";
 import SiteHeader from "@/components/SiteHeader";
 import { backToCart, openCart } from "@/lib/cartWindow";
+import { photoProblem } from "@/lib/photoFile";
 import { savePortrait, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { validOptions, defaults, type PortraitOptions } from "@/lib/portraitOptions";
 import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
@@ -18,22 +20,14 @@ import { ThemeRoom } from "./Wall";
 import WallReady from "./WallReady";
 import "@/components/figure/PackPage.css";
 
-const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif";
-const MAX_BYTES = 25 * 1024 * 1024;
 const CHOOSE = "#choose";
 /** Time between two pictures appearing on the wall. */
 const HANGING_MS = 650;
 
-const photoLabel = "cursor-pointer has-focus-visible:rounded-[14px] has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-toy-blue";
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 function Example({ theme, example }: { theme: PortraitTheme; example: number }) {
-  return (
-    <>
-      <ThemeRoom theme={theme} example={example} view="wide" eager sizes="(max-width: 767px) 175vw, 800px" className="h-[clamp(150px,100svh-400px,110vw)] md:hidden" />
-      <ThemeRoom theme={theme} example={example} view="tall" eager sizes="(max-width: 767px) 175vw, 800px" className="aspect-[3/4] h-[clamp(440px,100svh-190px,600px)] rounded-[24px] max-md:hidden" />
-    </>
-  );
+  return <ThemeRoom theme={theme} example={example} view="step" eager sizes="(max-width: 1023px) 210vw, 1060px" className="absolute inset-0" />;
 }
 
 function ChosenExample({ theme }: { theme: PortraitTheme }) {
@@ -44,12 +38,11 @@ function ChosenExample({ theme }: { theme: PortraitTheme }) {
 function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: string | null; onPhoto: (photo: string) => void }) {
   const [error, setError] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
-  const [dragging, setDragging] = useState(false);
 
   async function take(file?: File) {
     if (!file || opening) return;
-    if (!file.type.startsWith("image/")) return setError("Choose a JPG, PNG, WebP or HEIC photo.");
-    if (file.size > MAX_BYTES) return setError("Choose a photo under 25 MB.");
+    const problem = photoProblem(file);
+    if (problem) return setError(problem);
     setError(null);
     setOpening(true);
     try {
@@ -60,74 +53,24 @@ function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: str
     }
   }
 
-  const input = (
-    <input type="file" accept={ACCEPT} className="sr-only" aria-describedby="photo-tips"
-      onChange={(event) => {
-        take(event.target.files?.[0]);
-        event.target.value = "";
-      }} />
-  );
-
   return (
-    // On phones the picture gives up height first, so everything fits on one screen.
-    <div className="mx-auto flex max-w-[1032px] flex-1 flex-col px-4 text-center max-md:min-h-[calc(100svh-72px)] max-md:flex-none max-md:pb-[60px] md:pb-10"
-      style={{ "--tint": "var(--color-cream-deep)", "--back": "#b07a00" } as CSSProperties}>
-      <Link href="/portrait" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] text-ink/70 hover:text-ink">
-        <ArrowLeft size={15} aria-hidden /> All portraits
-      </Link>
-      <div className="flex flex-1 flex-col md:mt-3 md:grid md:flex-none md:grid-cols-[47%_1fr] md:items-center md:gap-[5%]">
-        {/* Edge to edge on phones, tall on the web, so it looks like a wall. */}
-        <div className="max-md:-mx-4 md:justify-self-end">
-          <Suspense fallback={<Example theme={theme} example={0} />}>
-            <ChosenExample theme={theme} />
-          </Suspense>
-        </div>
-        <div>
-          <h1 className="mt-4 font-display text-[clamp(18px,5.6vw,24px)]/[1.2] md:mt-0 md:text-[32px]/[1.2]">{theme.name}</h1>
-          <p className="mt-1 mb-3.5 text-[14px]/[1.4] text-pretty text-[#494640] md:mt-2.5 md:mb-[22px] md:text-[17px]/[1.45]">{theme.line}</p>
-          <div data-dragging={dragging}
-            className="flex flex-col justify-center rounded-[20px] border-2 border-dashed border-(--back) bg-[color-mix(in_srgb,var(--tint)_45%,white)] text-[12px] text-[#494640] hover:bg-[color-mix(in_srgb,var(--tint)_30%,white)] data-[dragging=true]:border-solid data-[dragging=true]:bg-(--tint) md:min-h-[152px] md:text-[14px]"
-            onDragOver={(event) => {
-              event.preventDefault();
-              setDragging(true);
-            }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={(event) => {
-              event.preventDefault();
-              setDragging(false);
-              take(event.dataTransfer.files[0]);
-            }}>
-            {photo ? (
-              <div className="grid grid-cols-[min(24%,96px)_1fr] items-center gap-3.5 p-3 md:p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element -- the visitor's own photo, only in this tab */}
-                <img src={photo} alt="Your selected photo" className="aspect-square w-full rounded-xl object-cover" />
-                <div>
-                  <button type="button" className="photo-button text-[14px]" onClick={() => onPhoto(photo)}>Use this photo</button>
-                  <label className={`flex min-h-11 items-center justify-center gap-[5px] text-[12px] font-[750] ${photoLabel}`}>
-                    <ImagePlus size={16} aria-hidden />Choose another photo{input}
-                  </label>
-                </div>
-              </div>
-            ) : (
-              <label className={`grid flex-1 content-center justify-items-center gap-0.5 p-3 md:p-5 ${photoLabel}`}>
-                <span className="mb-1 grid size-11 place-items-center rounded-full bg-(--back) text-white md:mb-2 md:size-15"><ImagePlus size={26} aria-hidden /></span>
-                <span className="font-display text-[16px]/[1.2] text-ink md:text-[20px]/[1.2]">{dragging ? "Drop it here" : "Add your photo"}</span>
-                <span>{theme.id === "side-by-side" ? "The two of you, faces in focus" : theme.kind === "single" ? "One pet or person, or everyone together" : "One pet or person, face in focus"}</span>
-                {input}
-              </label>
-            )}
-          </div>
-          <div id="photo-tips" className="mt-2.5 text-[12px] text-[#494640] md:mt-3.5 md:text-[14px]">
-            {error && <p role="alert" className="mb-1 text-[13px] font-bold text-[#b8141b]">{error}</p>}
-            <p>Free preview · No sign-up · <Link href="/privacy" className="-my-2 py-2 underline decoration-[#14141445] underline-offset-4 hover:decoration-current">Privacy</Link></p>
-          </div>
-        </div>
-      </div>
-      {/* Held at the bottom on phones, as on the action figure's photo page. */}
-      <div className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-10 max-md:bg-cream max-md:pb-[env(safe-area-inset-bottom)] md:mt-7">
-        <AllPortraits label="Try a different portrait" current={theme.id} className="h-11 px-4 text-sm font-bold underline underline-offset-4" />
-      </div>
-    </div>
+    <AddPhoto
+      picture={<>
+        <Suspense fallback={<Example theme={theme} example={0} />}>
+          <ChosenExample theme={theme} />
+        </Suspense>
+        <AllPortraits label="Try a different portrait" current={theme.id} className={onPictureButton} />
+      </>}
+      back={<BackTo href="/portrait" label="All portraits" />}
+      hint={theme.id === "side-by-side" ? "The two of you, faces in focus" : theme.kind === "single" ? "One pet or person, or everyone together" : "One pet or person, face in focus"}
+      photo={photo ?? undefined}
+      error={error}
+      onFile={take}
+      onUse={() => photo && onPhoto(photo)}
+    >
+      <h1 className="font-display text-[clamp(18px,5.6vw,24px)]/[1.2] md:text-[32px]/[1.2]">{theme.name}</h1>
+      <p className="mt-1 text-[14px]/[1.4] text-pretty text-[#494640] md:mt-2.5 md:text-[17px]/[1.45]">{theme.line}</p>
+    </AddPhoto>
   );
 }
 
@@ -264,7 +207,7 @@ function Flow({ themeId, guess, retentionDays, saved, sample }: PageProps & { sa
 
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <SiteHeader back={step === "choose" && theme.kind !== "pack" && <BackToWall icon editing={!!saved} />} />
+      <SiteHeader back={step === "photo" ? <BackTo icon href="/portrait" label="All portraits" /> : step === "choose" && theme.kind !== "pack" && <BackToWall icon editing={!!saved} />} />
       {step === "photo" && <PhotoStep theme={theme} photo={photo} onPhoto={hang} />}
       {step === "wall" && <WallReady photo={photo} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"

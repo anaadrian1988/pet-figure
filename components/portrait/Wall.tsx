@@ -88,15 +88,15 @@ export function SixWall({ pictures, label, className = "" }: { pictures: readonl
  * A pack always shows four of its pictures; all of them only hang on the finished wall (WallReady).
  */
 export function ThemeRoom({ theme, view, example = 0, className = "", ...room }: {
-  theme: PortraitTheme; view: "wide" | "tall"; example?: number; className?: string; sizes: string; eager?: boolean;
+  theme: PortraitTheme; view: "wide" | "tall" | "step"; example?: number; className?: string; sizes: string; eager?: boolean;
 }) {
   const pack = theme.kind === "pack";
   const picture = theme.examples?.[example];
-  const backdrop = theme.setting?.[view] ?? theme.setting?.wide;
+  const backdrop = theme.setting?.[view === "step" ? "tall" : view] ?? theme.setting?.wide;
   const scenes = scenesOf(theme).slice(0, 4);
   const [width, height] = pack ? [20, 20] : picture?.wide ? [54, 40] : [34, 46];
   return (
-    <Room {...room} backdrop={backdrop} label={`Example of ${theme.name}${picture ? `, ${picture.label}` : ""}`} className={`shop-${view} ${pack ? "shop-pack" : ""} ${className}`}
+    <Room {...room} backdrop={backdrop} label={`Example of ${theme.name}${picture ? `, ${picture.label}` : ""}`} className={`shop-${view} ${pack ? "shop-pack" : picture?.wide ? "shop-landscape" : ""} ${className}`}
       frame={picture?.wide ? "oak" : "black"} width={width} height={height}
       pictureSizes={pack ? "170px" : "(max-width: 767px) 50vw, 320px"}
       pictures={picture ? picture.pictures.map((src) => ({ src })) : scenes.map((scene) => ({ scene }))}>

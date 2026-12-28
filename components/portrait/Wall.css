@@ -31,6 +31,15 @@
   .shop-wide.shop-pack { --larger: 1.6; --hang: 39%; }
   .shop-tall { --larger: 1.95; --hang: 43%; }
   .shop-tall.shop-pack { --larger: 1.75; --hang: 37%; }
+  /* The upload page. Tall and narrow on phones and tablets, so the view is closer, or the photo would end above the bottom. */
+  .shop-step { --zoom: 2.1; --x: .24; --y: .32; --hang: 41%; --unit: min(1cqw, .8cqh); --larger: 1.75; }
+  .shop-step.shop-pack { --larger: 1.5; --hang: 38%; }
+  .shop-step.shop-landscape { --larger: 1.42; }
+  @media (min-width: 1024px) {
+    .shop-step { --zoom: 1.75; --x: .22; --hang: 43%; --unit: min(1cqw, 1cqh); --larger: 1.95; }
+    .shop-step.shop-pack { --larger: 1.75; --hang: 37%; }
+    .shop-step.shop-landscape { --larger: 1.75; }
+  }
 
   /* The gift being chosen. The photo is held by the spot where it hangs, above the sofa, so choosing another size
      moves the view closer or further away around it. --unit keeps the whole gift in view on short screens. */

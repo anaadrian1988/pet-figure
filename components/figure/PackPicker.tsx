@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { X } from "lucide-react";
+import { onPictureButton } from "@/components/AddPhoto";
 import { useHoldPage } from "@/components/useHoldPage";
 import type { PackExamples } from "@/lib/packExamples";
 import { PRESETS } from "@/lib/presets";
@@ -15,11 +16,7 @@ type Props = {
   onChoose: (id: string) => void;
 };
 
-/**
- * "Try a different pack" on the phone upload page, held at the bottom of the screen; longer content fades out behind it.
- * It is fixed, not sticky: Safari moves a sticky one late when its toolbar comes and goes.
- * It opens every pack in the same window as "New design" (NewDesignPicker.css), from the bottom.
- */
+/** "Try a different pack" on the picture of the phone upload page. It opens every pack in the same window as "New design" (NewDesignPicker.css). */
 export default function PackPicker({ current, examples, onChoose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -28,9 +25,9 @@ export default function PackPicker({ current, examples, onChoose }: Props) {
   useHoldPage(dialog);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-10 bg-cream pb-[env(safe-area-inset-bottom)] text-center before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent md:hidden">
+    <div className="md:hidden">
       <button type="button" aria-haspopup="dialog"
-        className="h-11 px-4 text-sm font-bold underline underline-offset-4"
+        className={onPictureButton}
         onClick={() => {
           setOpen(true);
           dialog.current?.showModal();
