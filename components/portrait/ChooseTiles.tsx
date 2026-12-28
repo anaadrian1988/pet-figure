@@ -1,18 +1,24 @@
 "use client";
 
+import Link from "next/link";
+import { itemsFor } from "@/lib/catalogue";
+import { useCountry } from "@/lib/useCountry";
 import { Check, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { use, useState } from "react";
 import { buyBar } from "@/components/buyBar";
 import { addPortrait } from "@/lib/portraitCart";
 import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
-import { type ChoiceProps, BackToWall, FrameChoice, FRAMES } from "./choices";
+import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES } from "./choices";
 import { Framed } from "./Wall";
 
 /** The choice for a pack: every scene large, all of them added from the start, and one tap leaves one out. */
-export default function ChooseTiles({ theme, pictures, options, change }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
+export default function ChooseTiles({ theme, pictures, options, change, guess }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
   const router = useRouter();
+  const location = use(guess);
+  const country = useCountry(location);
+  const available = itemsFor("portrait", country).some(({ id }) => id === "portrait-tile");
   const { omitted, frame } = options;
   const [adding, setAdding] = useState(false);
   const count = pictures.length - omitted.length;
@@ -36,7 +42,7 @@ export default function ChooseTiles({ theme, pictures, options, change }: Choice
   }
 
   return (
-    <div className="relative mx-auto max-w-[860px] px-4 pb-[170px] md:pb-0">
+    <div className="relative mx-auto max-w-[860px] px-4 pb-[205px] md:pb-0">
       <BackToWall />
       <div className="text-center">
         <h1 className="font-display text-[clamp(14px,4.5vw,18px)]/[1.2] max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:grid max-md:h-11 max-md:place-items-center md:text-[30px]/[1.2]"><span>Choose your <span className="text-toy-red">tiles</span></span></h1>
@@ -64,11 +70,14 @@ export default function ChooseTiles({ theme, pictures, options, change }: Choice
       <div className={`${buyBar} md:sticky md:bottom-0 md:z-20 md:-mx-6 md:mt-8 md:bg-cream md:px-6 md:py-4`}>
         <div className="mb-1 flex items-center justify-between md:mb-2">
           <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
-          <p className="text-[14px] font-medium text-[#54504a]">Preview only</p>
+          <span className="text-sm font-bold">{count} selected</span>
         </div>
+        <PreviewNotice guess={location} available={available} />
+        {!available ? <Link className="photo-button" href="/portrait/royal-court">Try a framed print</Link> : (
         <button type="button" disabled={!count || adding} onClick={add} className="photo-button disabled:opacity-40">
           {adding ? "Saving…" : count ? `Save ${tiles} to cart` : "Add a tile"}
         </button>
+        )}
       </div>
     </div>
   );

@@ -2,14 +2,14 @@
 
 import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { use, useState } from "react";
 import { buyBar } from "@/components/buyBar";
 import { itemsFor } from "@/lib/catalogue";
 import { addPortrait } from "@/lib/portraitCart";
 import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
-import { type ChoiceProps, BackToWall, FrameChoice, FRAMES, Options } from "./choices";
+import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES, Options } from "./choices";
 import Mockup from "./Mockup";
 import { Contents, Room } from "./Wall";
 import { CloseUp, PortraitDialog } from "./PortraitDialog";
@@ -18,14 +18,16 @@ import { PRODUCTS, PRINT_SIZES, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/por
 const named = <T extends string>(id: T) => ({ id, name: id });
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
-export default function ChooseProduct({ theme, picture, options, change }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
+export default function ChooseProduct({ theme, picture, options, change, guess }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
   const router = useRouter();
-  const country = useCountry();
+  const location = use(guess);
+  const country = useCountry(location);
   const { product, printSize, frame, clothesSize, colour } = options;
   const [adding, setAdding] = useState(false);
 
   const sent = new Set(itemsFor("portrait", country).map((item) => item.id));
   const products = PRODUCTS.filter(({ item }) => sent.has(item));
+  const available = products.some((gift) => gift.id === product);
   const clothes = product === "tshirt" || product === "hoodie";
   const [width, height] = printSize.split(" × ").map(Number);
   const framed = `${width} × ${height} cm, ${FRAMES[frame].name.toLowerCase()}`;
@@ -84,8 +86,8 @@ export default function ChooseProduct({ theme, picture, options, change }: Choic
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
           {clothes && <Options title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>
-            <p className="mb-2 text-center text-[13px] font-semibold text-ink/75">Preview only · Ordering is unavailable</p>
-            <button type="button" disabled={adding} onClick={add} className="photo-button disabled:opacity-60">{adding ? "Saving…" : "Save to cart"}</button>
+            <PreviewNotice guess={location} available={available} digital={product === "digital"} />
+            <button type="button" disabled={!available || adding} onClick={add} className="photo-button disabled:opacity-60">{!available ? "Gift unavailable" : adding ? "Saving…" : "Save to cart"}</button>
           </div>
         </div>
       </div>

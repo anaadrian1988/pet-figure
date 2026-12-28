@@ -129,7 +129,7 @@ function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: str
 }
 
 /** One theme from photo to cart: add a photo, see it on the wall, choose what to order. */
-export default function PortraitPage({ themeId }: { themeId: string }) {
+export default function PortraitPage({ themeId, guess }: { themeId: string; guess: Promise<string | null> }) {
   const theme = getPortrait(themeId)!;
   const scenes = scenesOf(theme);
   const [photo, setPhoto] = useState(() => getDraft()?.photo ?? null);
@@ -186,8 +186,8 @@ export default function PortraitPage({ themeId }: { themeId: string }) {
       {step === "photo" && <PhotoStep theme={theme} photo={photo} onPhoto={hang} />}
       {step === "wall" && <WallReady theme={theme} pictures={pictures} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"
-        ? <ChooseTiles theme={theme} pictures={pictures} options={options} change={change} />
-        : <ChooseProduct theme={theme} picture={pictures[0]} options={options} change={change} />)}
+        ? <ChooseTiles theme={theme} pictures={pictures} guess={guess} options={options} change={change} />
+        : <ChooseProduct theme={theme} picture={pictures[0]} guess={guess} options={options} change={change} />)}
     </main>
   );
 }

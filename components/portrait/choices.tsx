@@ -1,4 +1,5 @@
 import type { PortraitOptions } from "@/lib/portraitOptions";
+import CountryButton from "@/components/CountryButton";
 import { ArrowLeft } from "lucide-react";
 import type { FrameColour } from "./Wall";
 
@@ -54,6 +55,20 @@ export function FrameChoice({ colours, value, onChange, className = "" }: {
 }
 
 export type ChoiceProps = {
+  guess: Promise<string | null>;
   options: PortraitOptions;
   change: (patch: Partial<PortraitOptions>) => void;
 };
+
+export function PreviewNotice({ guess, available, digital }: { guess: string | null; available: boolean; digital?: boolean }) {
+  return (
+    <div role="status" className="mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75">
+      {digital ? "Preview only · Digital download" : (
+        <>
+          <span>{available ? "Preview only · Ship to" : "No delivery to"}</span>
+          <CountryButton guess={guess} />
+        </>
+      )}
+    </div>
+  );
+}

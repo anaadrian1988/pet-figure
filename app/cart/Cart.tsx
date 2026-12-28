@@ -11,6 +11,7 @@ import QuantityControl from "@/components/QuantityControl";
 import { SiteLink } from "@/components/SiteHeader";
 import { buyBar } from "@/components/buyBar";
 import { countItems, refreshCart, setQuantity, useCart, type CartItem, type PrintFormat } from "@/lib/cart";
+import { itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
 import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
 import { figureName } from "@/lib/presets";
@@ -102,6 +103,9 @@ export default function Cart({ products, country: guess, today }: { products: Pr
   };
 
   const inSection = (format?: PrintFormat) => (items ?? []).filter((item) => item.format === format);
+  const available = new Set(itemsFor("portrait", country).map((item) => item.id));
+  const blockedPreview = portraits.some((item) => item.scenes.length ? !available.has("portrait-tile")
+    : item.detail === "Pillow" && !available.has("portrait-pillow"));
   const count = countItems(items ?? []) + countPortraits(portraits);
   const lines = SECTIONS.flatMap(({ format }) => (format ? [{ product: products[format], quantity: countItems(inSection(format)) }] : []));
   const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0);
@@ -176,6 +180,7 @@ export default function Cart({ products, country: guess, today }: { products: Pr
             <h2 className="text-[17px] font-extrabold">Saved in this browser</h2>
             <p>Portraits are previews only. Prices and delivery dates aren’t available yet.</p>
             <div className="flex flex-wrap items-center gap-2 text-sm">Shipping to <CountryButton guess={guess} /></div>
+            {blockedPreview && <p role="status" className="font-bold">Some saved gifts can’t be shipped here. Choose a framed print or another country.</p>}
             {items?.length ? <p>Remove the previews from your cart to check out your other gifts.</p> : null}
             <SiteLink href="/#products" className={`${outlined} min-h-11`}>Explore more gifts</SiteLink>
           </section>
