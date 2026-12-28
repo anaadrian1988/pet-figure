@@ -66,10 +66,10 @@ export function shippingFor(lines: readonly { product: Product; quantity: number
   return { cents: parcels.reduce((sum, parcel) => sum + parcel.cents, 0), parcels };
 }
 
-const dates = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+const dates = (month: "long" | "short") => new Intl.DateTimeFormat("en-US", { month, day: "numeric", timeZone: "UTC" });
 
-/** When a parcel arrives if it is ordered on `from`, e.g. "January 6 – 9". */
-export function deliveryDates(from: string | Date, [first, last]: [number, number]) {
+/** When a parcel arrives if it is ordered on `from`, e.g. "January 6 – 9", or "Jan 6 – 9" when `short`. */
+export function deliveryDates(from: string | Date, [first, last]: [number, number], short = false) {
   const after = (days: number) => new Date(new Date(from).getTime() + days * 86_400_000);
-  return dates.formatRange(after(first), after(last));
+  return dates(short ? "short" : "long").formatRange(after(first), after(last));
 }

@@ -14,6 +14,7 @@ import { buyBar } from "@/components/buyBar";
 import { countItems, refreshCart, setQuantity, useCart, type CartItem, type PrintFormat } from "@/lib/cart";
 import { itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
+import { portraitParcels, portraitProduct } from "@/lib/delivery";
 import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
 import { figureName } from "@/lib/presets";
 import { productHref, SHOP_PRODUCTS, type FigureFormat, type ShopProduct } from "@/lib/shop";
@@ -106,13 +107,13 @@ export default function Cart({ products, country: guess, today, noPrice }: { pro
 
   const inSection = (format?: PrintFormat) => (items ?? []).filter((item) => item.format === format);
   const available = new Set(itemsFor("portrait", country).map((item) => item.id));
-  const blocked = portraits.some((item) => item.scenes.length ? !available.has("portrait-tile")
-    : item.detail === "Pillow" && !available.has("portrait-pillow"));
+  const blocked = portraits.some((item) => !available.has(portraitProduct(item)));
   const count = countItems(items ?? []) + countPortraits(portraits);
   const amount = (cents: number) => (portraits.length ? noPrice : formatPrice(cents));
   const lines = SECTIONS.flatMap(({ format }) => (format ? [{ product: products[format], quantity: countItems(inSection(format)) }] : []));
   const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0);
   const shipping = country && shippingFor(lines, zoneOf(country));
+  const parcels = shipping ? [...portraitParcels(portraits, zoneOf(country)), ...shipping.parcels] : [];
   const total = subtotal + (shipping ? shipping.cents : 0);
 
   return (
@@ -187,8 +188,8 @@ export default function Cart({ products, country: guess, today, noPrice }: { pro
                 <dd>{shipping ? amount(shipping.cents) : "–"}</dd>
               </div>
               {blocked && <div><dt role="status" className="font-bold">Some gifts can’t be shipped here. Choose a framed print or another country.</dt></div>}
-              {shipping && shipping.parcels.length > 0 && (
-                <div className="*:w-full"><dd><Parcels parcels={shipping.parcels.map(({ names, days }) => ({ names, dates: deliveryDates(today, days) }))} /></dd></div>
+              {parcels.length > 0 && (
+                <div className="*:w-full"><dd><Parcels parcels={parcels.map(({ names, days }) => ({ names, dates: deliveryDates(today, days) }))} /></dd></div>
               )}
               <div className="border-t border-[#1414141f] pt-3 text-[17px] font-extrabold"><dt>{shipping ? "Total" : "Total before shipping"}</dt><dd>{amount(total)}</dd></div>
             </dl>

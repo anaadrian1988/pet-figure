@@ -175,6 +175,7 @@ One item delivered (maker's price plus shipping), in US dollars, before tax and 
 - **The pillow is a star product.** In the US, Printful also makes one cut in the shape of the pet, about $21 delivered for the 10 inch size.
 - **The wall tile leads the portraits.** Mixtiles is reported to make $175 million a year from its stick-on tiles (calcalistech.com). merchOne's tile hangs on magnetic strips that stick to the wall. Several cost little extra to ship: 3 framed tiles about $33 delivered in Europe, 6 about $62. Order a sample before selling it.
 - **The framed print is for single pictures (checked 2026-12-28).** Shops that sell portraits lead with a framed picture, and sell stick-on tiles as something separate. Tiles stay for packs. Still to check: which of the three sizes and frames can be made for Canada.
+- **Delivery dates:** `lib/delivery.ts` holds the days for each portrait product and place. merchOne's are its published times. The others are examples until the accounts exist.
 - **Dropped:** keychains and ornaments. **No memorials:** Unboxd is a happy brand (decided 2026-12-28). **Not now:** magnets, puzzles and playing cards.
 - **Later, maybe:** the funny licence as a real plastic card, €7.90 in Europe and $12 in the US before shipping. Similar cards sell for about $16 to $20 on Etsy.
 - **One list in the code:** `lib/catalogue.ts` holds every product, the places it can be sent to and an on/off switch. The homepage reads from it.

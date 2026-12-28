@@ -1,6 +1,9 @@
 import { Package } from "lucide-react";
 
-const plural: Record<string, string> = { Sticker: "stickers", "Greeting card": "greeting cards" };
+const plural: Record<string, string> = {
+  Sticker: "stickers", "Greeting card": "greeting cards", Card: "cards",
+  "Framed print": "framed prints", "Wall tile": "wall tiles", Pillow: "pillows", Mug: "mugs", "T-shirt": "T-shirts", Hoodie: "hoodies",
+};
 
 /** Which products arrive together, and when. Only an order with several parcels needs the explanation. */
 export default function Parcels({ parcels }: { parcels: { names: string[]; dates: string }[] }) {

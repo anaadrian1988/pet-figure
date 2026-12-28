@@ -8,7 +8,7 @@ import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import type { PortraitTheme } from "@/lib/portraits";
 import { stepTitle } from "@/components/pageTitle";
-import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, SaveGift } from "./choices";
+import { type ChoiceProps, BackToWall, DeliveryLine, FrameChoice, SaveGift } from "./choices";
 import EditPicture from "./EditPicture";
 import { Framed } from "./Wall";
 
@@ -59,7 +59,7 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
           <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
           <span className="text-sm font-bold">{count} selected</span>
         </div>
-        <PreviewNotice guess={location} available={available} />
+        <DeliveryLine guess={location} country={country} item="portrait-tile" available={available} />
         {!available ? <Link className="photo-button" href="/portrait/royal-court">Try a framed print</Link>
           : <SaveGift {...cart} onSave={() => save()} />}
       </div>

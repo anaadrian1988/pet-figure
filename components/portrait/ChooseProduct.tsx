@@ -8,7 +8,7 @@ import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
 import { stepTitle } from "@/components/pageTitle";
-import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, Options, SaveGift, giftDetail } from "./choices";
+import { type ChoiceProps, BackToWall, DeliveryLine, FrameChoice, Options, SaveGift, giftDetail } from "./choices";
 import ProductView from "./ProductView";
 import EditPicture from "./EditPicture";
 import { Room } from "./Wall";
@@ -29,7 +29,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const available = products.some((gift) => gift.id === product);
   const clothes = product === "tshirt" || product === "hoodie";
   const [width, height] = printSize.split(" × ").map(Number);
-  const name = PRODUCTS.find(({ id }) => id === product)!.name;
+  const { name, item } = PRODUCTS.find(({ id }) => id === product)!;
   const detail = giftDetail(options);
   const cart = { available, editing, adding, error };
 
@@ -80,7 +80,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
           {clothes && <Options inline title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>
-            <PreviewNotice guess={location} available={available} digital={product === "digital"} />
+            <DeliveryLine guess={location} country={country} item={item} available={available} />
             <SaveGift {...cart} onSave={() => save()} />
           </div>
         </div>

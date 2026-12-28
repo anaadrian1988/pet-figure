@@ -1,4 +1,8 @@
-import { GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
+import { useState } from "react";
+import type { CatalogueId } from "@/lib/catalogue";
+import { zoneOf, type Country } from "@/lib/countries";
+import { deliveryFor } from "@/lib/delivery";
+import { deliveryDates, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
 import { PRODUCTS, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
@@ -71,13 +75,17 @@ export type ChoiceProps = {
   change: (patch: Partial<PortraitOptions>) => void;
 };
 
-export function PreviewNotice({ guess, available, digital }: { guess: string | null; available: boolean; digital?: boolean }) {
+/** Where the gift goes and when it arrives. `country` is the one chosen, or the `guess`. */
+export function DeliveryLine({ guess, country, item, available }: { guess: string | null; country: Country | null; item: CatalogueId; available: boolean }) {
+  const [today] = useState(() => new Date());
+  const delivery = country && deliveryFor(item, zoneOf(country));
   return (
     <div role="status" className="mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75">
-      {digital ? "Digital download" : (
+      {item === "portrait-digital" ? "Digital download" : (
         <>
-          <span>{available ? "Ship to" : "No delivery to"}</span>
+          <span>{available ? "Delivery to" : "No delivery to"}</span>
           <CountryButton guess={guess} />
+          {delivery && <span className="whitespace-nowrap">{deliveryDates(today, delivery.days, true)}</span>}
         </>
       )}
     </div>
