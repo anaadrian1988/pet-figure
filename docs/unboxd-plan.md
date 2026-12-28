@@ -36,7 +36,23 @@ Cover Star, Big Heads and Holiday can join later. Each theme has six looks, list
   - What we have: the free check in the browser (`lib/detectSubject.ts`) already returns a box for each person or pet, but only the main one is used. Showing them all, and cutting each one out, is still to build.
   - Each person or pet costs one AI picture, so the first one is free and the others follow the same rule as Fun sets.
 - **Finished product pictures:** a room, a mug and so on are made once for the site. Each visitor's picture is then placed into them by our own code, at no cost.
-- **Before building:** a picture test on real photos to choose the AI model, then the page design with the owner.
+- **AI model:** FLUX 3.1 fast ($0.015 a picture) kept faces best for its price in the test on 2026-12-28 (a dog, a cat and a person). FLUX.3 Klein ($0.009) is good for pets but changed the person's face more.
+- **Group photos need a better detector:** in the test, the free one found 2 of the 4 in a group photo and missed the dog.
+- **Next:** the page design with the owner.
+
+#### How we write prompts
+
+From the model maker's guide (docs.bfl.ml) and our own test. The same photo and model gave a dull or a great picture depending only on the words.
+
+1. Describe the whole finished picture, in this order: medium, who it is, pose and expression, clothes, place, light, framing.
+2. Say what must stay the same about this pet or person: markings, eyes, ears, hair, glasses.
+3. Give the subject something to do, with a small joke: a tennis ball as the royal orb, a cat pushing a goblet off the table.
+4. Dress in layers and name the materials and colours. Never a costume on an empty background.
+5. Pets sit like a person but keep a big head, a furry neck and round paws. Without this, paws turn into human hands.
+6. Light the face fully, and leave air above the head so it can be cropped for tiles and mugs.
+7. Say what we want, not what we don't want.
+8. With Klein, let fal expand the prompt (`enable_prompt_expansion`). The maker says results are noticeably weaker without it.
+
 
 ## 2. What is built, and what is not
 
