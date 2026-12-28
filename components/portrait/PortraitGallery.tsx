@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, LayoutGrid, PackageOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -9,7 +9,7 @@ import { Suspense, useState } from "react";
 import { useDragScroll, useSwipe } from "@/components/figure/packShared";
 import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
-import { PORTRAITS, PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
+import { PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
 import { CloseUp } from "./PortraitDialog";
 import { Framed, ThemeRoom } from "./Wall";
@@ -68,13 +68,9 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
             </div>
           </div>
         ) : (
-          <div className="mt-4 flex min-h-11 items-center gap-2 text-[12px] font-semibold max-[350px]:mt-2 md:mt-5 md:min-h-[73px] md:text-[14px]">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cream-deep"><PackageOpen size={21} aria-hidden /></span>
-            <div>
-              <p className="font-bold">Collector series · No. {String(PORTRAITS.indexOf(theme) + 1).padStart(2, "0")}</p>
-              <p className="text-ink/70">{pack ? "Pick your favourite tiles after previewing." : "Try your portrait on different gifts."}</p>
-            </div>
-          </div>
+          <p className="mt-4 flex min-h-11 items-center text-[13px] font-semibold text-ink/70 max-[350px]:mt-2 md:mt-5 md:min-h-[73px] md:text-[14px]">
+            {pack ? "Pick your favourite tiles after previewing." : "Try your portrait on different gifts."}
+          </p>
         )}
         <Link href={portraitHref(theme.id, gift?.id, example)} aria-label={`Create ${theme.name}`}
           className="mt-4 flex h-[52px] max-[350px]:mt-2 items-center justify-center rounded-[14px] bg-create-yellow font-display text-[16px]/none shadow-sm hover:bg-create-yellow-hover md:mt-7 lg:text-[17px]">
