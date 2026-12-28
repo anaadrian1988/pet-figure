@@ -9,13 +9,15 @@ import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
 import { stepTitle } from "@/components/pageTitle";
 import { type ChoiceProps, BackToWall, DeliveryLine, FrameChoice, Options, SaveGift, giftDetail } from "./choices";
-import ProductView from "./ProductView";
+import ProductView, { dimensions } from "./ProductView";
 import EditPicture from "./EditPicture";
 import { Room } from "./Wall";
 import { CloseUp, PortraitDialog } from "./PortraitDialog";
-import { PRODUCTS, PRINT_SIZES, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/portraitOptions";
+import { PRODUCTS, PRINT_SIZES, TILE_SIZE, type PortraitOptions, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/portraitOptions";
 
 const named = <T extends string>(id: T) => ({ id, name: id });
+/** The same sizes in every country: only the maker behind them differs. */
+const SIZES = [named(TILE_SIZE), ...PRINT_SIZES.map(named)];
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
 export default function ChooseProduct({ theme, picture: source, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
@@ -28,7 +30,11 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const products = PRODUCTS.filter(({ item }) => sent.has(item));
   const available = products.some((gift) => gift.id === product);
   const clothes = product === "tshirt" || product === "hoodie";
-  const [width, height] = printSize.split(" × ").map(Number);
+  const tile = product === "tile";
+  const framed = tile || product === "print";
+  const [width, height] = dimensions(options, false);
+  // Tiles have no oak frame.
+  const as = (product: PortraitOptions["product"]) => ({ product, frame: product === "tile" && frame === "oak" ? "black" as const : frame });
   const { name, item } = PRODUCTS.find(({ id }) => id === product)!;
   const detail = giftDetail(options);
   const cart = { available, editing, adding, error };
@@ -39,7 +45,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
       <div className="md:grid md:grid-cols-[54%_1fr] md:items-center md:gap-10">
         {/* The picture keeps its place and size, whatever is chosen. */}
         <div className="relative max-md:-mx-4 max-md:h-[clamp(120px,100svh-449px,103vw)] md:sticky md:top-[92px] md:aspect-square md:self-start">
-          {product === "print"
+          {framed
             ? <Room pictures={[{ src: source, crop }]} width={width} height={height} frame={frame} zoom={1.3} x={0.115} y={0.25} hang="39%" eager
                 label={`Your portrait on the wall, ${detail}`} sizes="(max-width: 767px) 130vw, 720px" className="h-full md:rounded-[24px] max-md:[--unit:min(1cqw,1.48cqh)] max-md:[&>img]:top-[calc(39%-58cqw)]" />
             : <div role="img" aria-label={`Your portrait: ${name}`} className="relative h-full bg-[#efe3cd] md:aspect-square md:rounded-[24px]">
@@ -62,11 +68,11 @@ export default function ChooseProduct({ theme, picture: source, options, change,
                 <button type="button" key={gift.id} aria-pressed={gift.id === product}
                   className="relative rounded-2xl bg-white p-2 text-center text-sm font-bold shadow-sm hover:bg-cream-deep aria-pressed:ring-2 aria-pressed:ring-ink"
                   onClick={(event) => {
-                    change({ product: gift.id });
+                    change(as(gift.id));
                     event.currentTarget.closest("dialog")?.close();
                   }}>
                   <div className="flex h-[clamp(74px,14dvh,140px)] justify-center py-2">
-                    <ProductView src={source} options={{ ...options, product: gift.id }} thumbnail />
+                    <ProductView src={source} options={{ ...options, ...as(gift.id) }} thumbnail />
                   </div>
                   {gift.name}
                   <span className="block text-xs font-medium text-ink/70">{gift.id === "print" && "From "}{GIFT_PRICE_PLACEHOLDER}</span>
@@ -75,8 +81,9 @@ export default function ChooseProduct({ theme, picture: source, options, change,
               ))}
             </div>
           </PortraitDialog>
-          {product === "print" && <Options title="Size in cm" options={PRINT_SIZES.map(named)} value={printSize} onChange={(printSize) => change({ printSize })} columns="grid-cols-3" />}
-          {product === "print" && <FrameChoice className="mt-2 md:mt-4" colours={["black", "white", "oak"]} value={frame} onChange={(frame) => change({ frame })} />}
+          {framed && <Options title="Size in cm" options={SIZES} value={tile ? TILE_SIZE : printSize} columns="grid-cols-4"
+            onChange={(size) => change(size === TILE_SIZE ? as("tile") : { product: "print", printSize: size })} />}
+          {framed && <FrameChoice className="mt-2 md:mt-4" colours={tile ? ["black", "white"] : ["black", "white", "oak"]} value={frame} onChange={(frame) => change({ frame })} />}
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
           {clothes && <Options inline title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>

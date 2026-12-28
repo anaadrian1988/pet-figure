@@ -3,7 +3,7 @@ import type { CatalogueId } from "@/lib/catalogue";
 import { zoneOf, type Country } from "@/lib/countries";
 import { deliveryFor } from "@/lib/delivery";
 import { deliveryDates, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
-import { PRODUCTS, type PortraitOptions } from "@/lib/portraitOptions";
+import { PRODUCTS, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
 import { ArrowLeft } from "lucide-react";
@@ -95,11 +95,11 @@ export function DeliveryLine({ guess, country, item, available }: { guess: strin
 /** Build the cart label from the selection being saved, including pending editor changes. */
 export function giftDetail(options: PortraitOptions, tileCount?: number) {
   const { product, frame, printSize, colour, clothesSize } = options;
-  if (tileCount !== undefined) return `${tileCount} ${tileCount === 1 ? "tile" : "tiles"}, 20 × 20 cm, ${frame} frame`;
+  if (tileCount !== undefined) return `${tileCount} ${tileCount === 1 ? "tile" : "tiles"}, ${TILE_SIZE} cm, ${frame} frame`;
   const name = PRODUCTS.find(({ id }) => id === product)!.name;
-  if (product === "print") {
+  if (product === "print" || product === "tile") {
     const border = options.edits[0]?.crop.border;
-    return `${name}, ${printSize} cm, ${frame} frame` +
+    return `${name}, ${product === "tile" ? TILE_SIZE : printSize} cm, ${frame} frame` +
       (border && border !== "None" ? `, ${border.toLowerCase()} white border` : "");
   }
   if (product === "tshirt" || product === "hoodie") return `${name}, ${colour.toLowerCase()}, size ${clothesSize}`;

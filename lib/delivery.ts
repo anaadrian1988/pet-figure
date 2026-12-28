@@ -24,7 +24,7 @@ const printful: Record<Zone, Delivery> = {
 };
 
 const PORTRAITS: Partial<Record<CatalogueId, Partial<Record<Zone, Delivery>>>> = {
-  "portrait-tile": merchOne,
+  "portrait-tile": { ...merchOne, Canada: { maker: "Prodigi", days: [9, 16] } },
   "portrait-print": { ...merchOne, Canada: printful.Canada },
   "portrait-pillow": { Europe: merchOne.Europe, UK: { maker: "Prodigi", days: [5, 9] }, US: printful.US },
   "portrait-mug": printful,

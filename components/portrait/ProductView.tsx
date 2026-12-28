@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { PortraitItem } from "@/lib/portraitCart";
-import { validOptions, type PortraitOptions } from "@/lib/portraitOptions";
+import { TILE_SIZE, validOptions, type PortraitOptions } from "@/lib/portraitOptions";
 import { BORDERS, railWidth, type Crop } from "@/lib/portraitPictures";
 import { Framed } from "./Wall";
 import Mockup from "./Mockup";
 
 export function dimensions(options: PortraitOptions, tile: boolean) {
-  return tile ? [20, 20] : options.printSize.split(" × ").map(Number);
+  return (tile || options.product === "tile" ? TILE_SIZE : options.printSize).split(" × ").map(Number);
 }
 
 /** Ratio of the source image to the visible opening. Zoom starts at the smallest size that fills it. */
@@ -14,7 +14,7 @@ export function coverRatio(options: PortraitOptions, tile: boolean, border: Crop
   if (tile) return 1;
   const [w, h] = dimensions(options, tile);
   const edges = 2 * railWidth(w) + 2 * w * BORDERS[border ?? "None"];
-  const ratios = { print: (w - edges) / (h - edges), pillow: 1, mug: 92 / 122, tshirt: 64 / 84, hoodie: 64 / 84, digital: 0.75, card: 0.75 };
+  const ratios = { print: (w - edges) / (h - edges), tile: 1, pillow: 1, mug: 92 / 122, tshirt: 64 / 84, hoodie: 64 / 84, digital: 0.75, card: 0.75 };
   return 0.75 / ratios[options.product];
 }
 
@@ -27,7 +27,7 @@ export default function ProductView({ options, tile = false, src, children, thum
   const [width, height] = dimensions(options, tile);
   return (
     <div className="flex size-full items-center justify-center [container-type:size]">
-      {tile || product === "print" ? (
+      {tile || product === "print" || product === "tile" ? (
         <div style={{ "--cm": `min((100cqw - ${gap}px) / ${width}, (100cqh - ${gap}px) / ${height})` } as CSSProperties}>
           <Framed picture={{ src, crop }} width={width} height={height} frame={frame} sizes="640px" eager>{children}</Framed>
         </div>

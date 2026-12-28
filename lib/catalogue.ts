@@ -26,7 +26,7 @@ const WITH_DOWNLOAD = "Includes the digital download";
 /** The ids are stable. Never rename an existing one. */
 const ITEMS = {
   "portrait-digital": { gift: "portrait", name: "Digital download", short: "Digital" },
-  "portrait-tile": { gift: "portrait", name: "Wall tile", note: "Sticks on, no nails needed", sentTo: NOT_CANADA },
+  "portrait-tile": { gift: "portrait", name: "Wall tile", note: "Sticks on, no nails needed", sentTo: EVERYWHERE },
   "portrait-print": { gift: "portrait", name: "Framed print", note: "Black, white or oak", sentTo: EVERYWHERE },
   "portrait-pillow": { gift: "portrait", name: "Pillow", sentTo: NOT_CANADA },
   "portrait-mug": { gift: "portrait", name: "Mug", sentTo: EVERYWHERE },

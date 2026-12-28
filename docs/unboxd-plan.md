@@ -155,7 +155,7 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 
 Agreed on 2026-12-28, after comparing the makers' public prices. This replaces the list of 2026-12-10.
 
-**The rule:** Europe, the UK, the US and Canada get the same products, and the maker behind them can differ per country. An order is made in the buyer's own region. A product that isn't available in a country isn't shown there.
+**The rule:** Europe, the UK, the US and Canada get the same products, and the maker behind them can differ per country. An order is made in the buyer's own region. A product that isn't available in a country isn't shown there. **Sizes are the same in every country** (the owner's rule, 2026-12-28): only the maker differs, never the list a visitor sees.
 
 One item delivered (maker's price plus shipping), in US dollars, before tax and payment fees, at €1 = $1.12:
 
@@ -164,7 +164,7 @@ One item delivered (maker's price plus shipping), in US dollars, before tax and 
 | Greeting card, posted in an envelope | Print.one $3.57 | Print.one $3.57 | Thanks.io $3.04 | Print.one $3.80, sent from Europe |
 | Sticker, 3 inch | Printful $6.38 | Printful $6.38 | Printful $6.83 | Printful $7.39 |
 | Wall print, smallest size, no frame | Printful $12.09 | Printful $12.21 | Printful $11.42 | Printful $12.09 |
-| Wall tile, framed, 20 × 20 cm, sticks on without nails | merchOne $13.15 | merchOne or Prodigi (from £6), shipping to check | merchOne $6.90 or Prodigi, shipping to check | None found |
+| Wall tile, framed, 20 × 20 cm, sticks on without nails | merchOne $13.15 | merchOne or Prodigi (from £6), shipping to check | merchOne $6.90 or Prodigi, shipping to check | Prodigi, same size, ships worldwide, shipping to check |
 | Mug, 11 oz | Printful $11.46 | Printful $11.26 | Printful $12.76 (Teelaunch $9.14) | Printful $14.16 (Gelato $14.79) |
 | T-shirt | Printful $16.98 | Printful $16.84 | Printful $17.17 | Printful $20.87 |
 | Hoodie | Printful $29.33 | Printful $28.88 | Printful $31.35 | Printful $33.03 |
@@ -174,7 +174,12 @@ One item delivered (maker's price plus shipping), in US dollars, before tax and 
 - **Extra items are cheap to ship:** about 5 to 10 cents per sticker at Printful, and €0.99 per pillow at merchOne.
 - **The pillow is a star product.** In the US, Printful also makes one cut in the shape of the pet, about $21 delivered for the 10 inch size.
 - **The wall tile leads the portraits.** Mixtiles is reported to make $175 million a year from its stick-on tiles (calcalistech.com). merchOne's tile hangs on magnetic strips that stick to the wall. Several cost little extra to ship: 3 framed tiles about $33 delivered in Europe, 6 about $62. Order a sample before selling it.
-- **The framed print is for single pictures (checked 2026-12-28).** Shops that sell portraits lead with a framed picture, and sell stick-on tiles as something separate. Tiles stay for packs. Still to check: which of the three sizes and frames can be made for Canada.
+- **The framed print is for single pictures (checked 2026-12-28).** Shops that sell portraits lead with a framed picture, and sell stick-on tiles as something separate. Packs are always tiles. A single picture can also be a 20 × 20 cm tile, its square size (2026-12-28).
+- **Who can make each wall size (makers' public pages, 2026-12-28):**
+  - 20 × 20 tile, black or white: merchOne in Europe, the UK and the US, and Prodigi in all of those plus worldwide.
+  - 30 × 40: merchOne in Europe, the UK and the US, Printful in Canada (black and oak).
+  - 40 × 60: merchOne in Europe, the UK and the US (24 × 16 in). Canada still to confirm.
+  - 60 × 80: merchOne in Europe and the UK. Its largest in the US is 36 × 24 in, so Prodigi makes 60 × 80 there. Canada still to confirm.
 - **Delivery dates:** `lib/delivery.ts` holds the days for each portrait product and place. merchOne's are its published times. The others are examples until the accounts exist.
 - **Dropped:** keychains and ornaments. **No memorials:** Unboxd is a happy brand (decided 2026-12-28). **Not now:** magnets, puzzles and playing cards.
 - **Later, maybe:** the funny licence as a real plastic card, €7.90 in Europe and $12 in the US before shipping. Similar cards sell for about $16 to $20 on Etsy.

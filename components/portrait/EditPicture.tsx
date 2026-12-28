@@ -1,7 +1,7 @@
 import { Blend, Check, Columns2, Crop as CropIcon, Frame, Maximize, Scan, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { BORDERS, centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
-import { PRODUCTS } from "@/lib/portraitOptions";
+import { PRODUCTS, TILE_SIZE } from "@/lib/portraitOptions";
 import ProductView from "./ProductView";
 import { FRAMES, SaveGift, type ChoiceProps, type SaveProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
@@ -40,10 +40,11 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
   const { moving, zoomTo } = editor;
   const { finish, ...crop } = editor.crop;
   const { zoom, fit, border } = crop;
-  const framed = !!tile || options.product === "print";
+  const square = !!tile || options.product === "tile";
+  const framed = square || options.product === "print";
   const scale = Math.round(zoom * 100);
   const gift = PRODUCTS.find((gift) => gift.id === options.product)!;
-  const format = tile ? "Wall tile · 20 × 20 cm" : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
+  const format = square ? `Wall tile · ${TILE_SIZE} cm` : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
 
   function selection() {
     const edits = { ...options.edits };
@@ -142,7 +143,7 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
             <div role="group" aria-label="Frame finish">
               <p className="mb-1 text-[13px] font-bold">Frame finish{tile && " · all tiles"}</p>
               <div className="flex gap-2">
-                {(["black", "white", "oak"] as const).map((colour) => tile && colour === "oak" ? null : (
+                {(["black", "white", "oak"] as const).map((colour) => square && colour === "oak" ? null : (
                   <button key={colour} type="button" className={choice} aria-pressed={finish === colour} onClick={() => editor.change({ finish: colour })}>
                     <span className={`frame-${colour} size-5 rounded-full bg-(--frame) shadow-[inset_0_0_0_1px_#14141424]`} />{FRAMES[colour].name}
                   </button>

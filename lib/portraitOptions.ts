@@ -2,9 +2,10 @@ import { validTone } from "./portraitEffects";
 import { BORDERS, type Crop } from "./portraitPictures";
 import type { CatalogueId } from "./catalogue";
 
-/** Single-picture gifts. Packs use wall tiles instead. */
+/** Single-picture gifts. Packs are always wall tiles. */
 export const PRODUCTS = [
   { id: "print", name: "Framed print", item: "portrait-print" },
+  { id: "tile", name: "Wall tile", item: "portrait-tile" },
   { id: "pillow", name: "Pillow", item: "portrait-pillow" },
   { id: "mug", name: "Mug", item: "portrait-mug" },
   { id: "tshirt", name: "T-shirt", item: "portrait-apparel" },
@@ -13,6 +14,8 @@ export const PRODUCTS = [
   { id: "digital", name: "Digital", item: "portrait-digital" },
 ] as const satisfies readonly { id: string; name: string; item: CatalogueId }[];
 
+/** The square size: a wall tile, in black or white only. */
+export const TILE_SIZE = "20 × 20";
 export const PRINT_SIZES = ["30 × 40", "40 × 60", "60 × 80"] as const;
 export const CLOTHES_SIZES = ["S", "M", "L", "XL", "XXL"] as const;
 export const CLOTHES_COLOURS = ["White", "Black"] as const;
