@@ -5,6 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · A simpler "Pick your portrait"
+
+- **No footer and no row of small pictures (the owner's request):** a first-time visitor should see where to start. One large picture, one wide Create button, and "View all" opens at the category on screen. Don't bring the row back here.
+- The card fills one phone screen (`--stage` in `PortraitGallery.tsx`). Create stays in place between portraits at 402px, and moves a little at 320px and for the two longest names on web.
+- The action figure page still has its row, questions and footer. Changing it the same way is proposed, not agreed.
+- Not tested: Safari and real phones.
+
 ## 2026-12-28 · Claude · Delivery dates and a square size for portraits
 
 - **Sizes are the same in every country (the owner's rule).** Never hide or add one by country: find another maker for it. Who can make each size is in section 4 of `docs/unboxd-plan.md`.
