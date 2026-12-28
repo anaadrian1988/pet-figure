@@ -36,6 +36,16 @@ Any call that costs money (fal or any other image/video/3D/LLM/voice/upscaling A
 
 Every style and product declares its preview level (`lib/styles/types.ts`): 0 template and 2 mockup cost nothing (sharp only); 1 is one personal watermarked image per free try, reused on every product; 3 runs only after a confirmed payment, once per order. Video is always level 3, never a free preview.
 
+## Site copy: write every product as finished
+
+The site is live but not advertised, and the owner only shows it once everything works. So every text a visitor reads, buttons included, describes the finished product.
+
+- **No hedging:** no "coming soon", "not yet", "aren't available yet", "preview only" or "sample", and no button renamed because a step isn't built. Keep the finished label and `$00` until the owner supplies prices.
+- **Say what we do for the visitor**, never excuses or refusals. If a line adds nothing, leave it out.
+- **Address the visitor as "you"**, in words that suit a person as well as a pet. Few jokes.
+- **Safety stays in the code:** an unfinished product still can't be paid for. What isn't built goes in `docs/handoff.md` and to the owner, not on the site.
+- **Don't replace wording the owner has approved.** Propose it first.
+
 ## Styling: Tailwind first, small CSS files where they help
 
 - **Tailwind classes in the component** for ordinary styling: layout, spacing, text, colours, borders, hover, screen sizes. This is the default for anything new.
