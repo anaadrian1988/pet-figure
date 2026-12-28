@@ -5,6 +5,22 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · The site refresh: homepage top, menu, cart, Create and Make it yours
+
+The owner picked every screen on a design canvas first. Build what is drawn, phone first, and show a drawing before any new look.
+
+- **Homepage top:** the owner's own photo with the framed dog and "Your photo", then the three gifts. The gift shelf, its links and `?gift=` are gone at the owner's request. Don't bring them back. `public/home/gift-shelf-one-row.webp` is unused now.
+- **Create a gift** is one red button held at the bottom on phones, until the footer. On web it is still the yellow one in the top bar: a floating one is drawn, not decided.
+- **Menu:** a plain list from the right on phones and tablets, with the delivery country. On web all links are in the bar and there is no menu.
+- **Cart:** a window over the page (`lib/cartWindow.ts`, `CartWindow`, `CartContents`), from the right on tablets and web, from the bottom on phones. `openCart()` opens it. `/cart` stays for coming back from payment and for old links. It has its own step in the browser's history, so test Back after changing it.
+- **`globals.css` must stay the first import in `app/layout.tsx`.** After a component's CSS, the reset wins over every component style.
+- **On web the page behind the cart is darker, without blur** (the owner's choice). Phones keep the blur. The other windows still blur everywhere.
+- **Make it yours** (`ChooseProduct.tsx`): tabs on phones, everything in view on tablets and web, line icons (`GiftIcon.tsx`), and the price inside the button. Phones have an arrow instead of the menu (`back` on `SiteHeader`).
+- **Every size hangs at its true scale.** The view comes closer for small ones (`VIEW`), so don't enlarge the frame itself.
+- **The cart, My designs and the legal pages have an X** that goes back (`lib/backTo.ts`).
+- Each portrait theme gets its own room photo later. Only the finished wall keeps one shared photo.
+- Not tested: Android and real phones. Safari only on a simulated iPhone.
+
 ## 2026-12-28 · Claude · A simpler "Pick your portrait"
 
 - **No footer and no row of small pictures (the owner's request):** a first-time visitor should see where to start. One large picture, one wide Create button, and "View all" opens at the category on screen. Don't bring the row back here.
