@@ -1,5 +1,5 @@
 import { Maximize2, X } from "lucide-react";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "@/components/useHoldPage";
 
 /** Keep the opener mounted for native focus restoration. Only render large previews when requested. */
@@ -11,13 +11,25 @@ export function PortraitDialog({ label, title, className, children }: {
   const [open, setOpen] = useState(false);
   useHoldPage(ref);
 
+  // The phone's Back gesture should dismiss just this view, leaving the underlying step intact.
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = () => ref.current?.close();
+    window.addEventListener("popstate", dismiss);
+    return () => window.removeEventListener("popstate", dismiss);
+  }, [open]);
+
   return (
     <>
       <button type="button" className={className} aria-haspopup="dialog" onClick={() => {
+        window.history.pushState({ portraitDialog: titleId }, "");
         setOpen(true);
         ref.current?.showModal();
       }}>{label}</button>
-      <dialog ref={ref} aria-labelledby={titleId} onClose={() => setOpen(false)}
+      <dialog ref={ref} aria-labelledby={titleId} onClose={() => {
+          setOpen(false);
+          if (window.history.state?.portraitDialog === titleId) window.history.back();
+        }}
         onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }}
         className="fixed inset-0 m-auto max-h-[94dvh] w-[min(94vw,640px)] overflow-auto overscroll-contain rounded-3xl bg-cream text-left text-ink shadow-xl backdrop:bg-ink/50 backdrop:backdrop-blur-xs">
         <div className="p-4 pt-2 sm:p-6 sm:pt-3">
