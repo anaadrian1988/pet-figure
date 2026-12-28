@@ -141,7 +141,27 @@ function RequestedGift(props: PageProps) {
   const gift = shelfGift(params.get("gift"));
   const key = params.get("edit");
   if (key) return <SavedGift {...props} itemKey={key} key={key} />;
+  if (process.env.NODE_ENV === "development" && props.themeId === "royal-court" && params.has("sample")) {
+    return <SampleGift {...props} />;
+  }
   return <Flow key={gift?.id} {...props} gift={gift} />;
+}
+
+/** Local design review using the gallery artwork, without touching the visitor's draft. */
+function SampleGift(props: PageProps) {
+  const [sample, setSample] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/portrait/royal-dog.webp", { signal: controller.signal })
+      .then((response) => response.blob())
+      .then((blob) => readPhoto(new File([blob], "sample.webp", { type: blob.type })))
+      .then(setSample)
+      .catch(() => { if (!controller.signal.aborted) setSample("error"); });
+    return () => controller.abort();
+  }, []);
+  if (!sample) return <p role="status">Opening sample…</p>;
+  if (sample === "error") return <p role="alert">Couldn’t open the gallery sample.</p>;
+  return <Flow {...props} sample={sample} />;
 }
 
 function SavedGift({ itemKey, ...props }: PageProps & { itemKey: string }) {
@@ -158,15 +178,16 @@ function SavedGift({ itemKey, ...props }: PageProps & { itemKey: string }) {
   return <Flow {...props} saved={item} />;
 }
 
-function Flow({ themeId, guess, gift, retentionDays, saved }: PageProps & { gift?: ReturnType<typeof shelfGift>; saved?: PortraitItem }) {
+function Flow({ themeId, guess, gift, retentionDays, saved, sample }: PageProps & { sample?: string; gift?: ReturnType<typeof shelfGift>; saved?: PortraitItem }) {
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
   const theme = getPortrait(themeId)!;
   const scenes = scenesOf(theme);
-  const [photo, setPhoto] = useState(() => getDraft()?.photo ?? null);
+  const [photo, setPhoto] = useState(() => sample ? "/portrait/photo-dog.webp" : getDraft()?.photo ?? null);
   // Coming back from the cart, the pictures are still there.
   const [pictures, setPictures] = useState<string[]>(() => {
+    if (sample) return [sample];
     if (saved?.preview) return [...saved.preview.sources];
     const draft = getDraft();
     return draft?.themeId === themeId ? draft.pictures : [];
