@@ -11,14 +11,14 @@ export default function WallReady({ theme, pictures, total, onChoose, onChangePh
   const pack = theme.kind === "pack";
   const places = Array.from({ length: total }, (_, i) => (pictures[i] ? { src: pictures[i] } : null));
   const label = ready ? `Your ${theme.name} on the wall` : "Empty frames on the wall";
-  const wall = "wall-moment max-md:-mx-4 max-md:w-[calc(100%+32px)] md:rounded-[24px]";
+  const wall = "wall-moment rounded-[18px] max-md:-mx-4 max-md:w-[calc(100%+32px)] md:rounded-[24px]";
 
   return (
     <div className="mx-auto max-w-[1032px] px-4 pb-[110px] text-center md:pb-10">
       <h1 aria-live="polite" className="mt-1 mb-3 font-display text-[clamp(19px,5.7vw,24px)]/[1.2] md:mt-5 md:mb-5 md:text-[34px]/[1.2]">
         {ready ? <>Your {pack ? "wall" : "portrait"} is <span className="text-toy-red">ready</span></> : <>Hanging <span className="text-toy-red">{pack ? "your pictures" : "your portrait"}</span></>}
       </h1>
-      <div className="mx-auto md:max-w-[min(860px,calc((100svh-290px)*4/3))]">
+      <div className="mx-auto max-md:max-w-[max(180px,calc((100svh-266px)*1080/1446-32px))] md:max-w-[min(860px,calc((100svh-290px)*4/3))]">
         {total === 6
           ? <SixWall pictures={places} label={label} className={wall} />
           : <Room pictures={places} label={label} frame="black" width={pack ? 20 : 40} height={pack ? 20 : 53} eager sizes="(max-width: 767px) 135vw, 1160px"
