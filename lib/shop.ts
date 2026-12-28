@@ -27,6 +27,7 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     label: "Portrait",
     blurb: "Royal, superhero or cartoon. Solo, or with the whole family.",
     tint: "bg-toy-lavender",
+    href: "/portrait",
   },
   {
     id: "storybook",

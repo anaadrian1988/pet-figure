@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/portrait/[theme]">): Promise<Metadata> {
   const theme = getPortrait((await params).theme);
   return theme
-    ? { title: `${theme.name} portrait from your photo · Unboxd`, description: `${theme.line}. Free preview, no sign-up.`, robots: { index: false } }
+    ? { title: `${theme.name} portrait from your photo · Unboxd`, description: `${theme.line}. Free preview, no sign-up.` }
     : { title: "Portrait not found · Unboxd" };
 }
 
