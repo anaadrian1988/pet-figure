@@ -5,6 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Four currencies, by delivery country
+
+- **Romania pays in lei, Canada in its dollars, the rest of Europe in euros,** and everyone else, the UK included, in US dollars (`currencyOf` in `lib/money.ts`). Stripe charges the same amount and can convert it for other countries.
+- **Every amount is set by us, never converted:** `money(usd, eur, cad, ron)` in `lib/prices.ts`. A new price needs all four.
+- The server works out the price again from the country, never from an amount sent by the browser. Sales are still counted in US cents for the free budget (`items_cents`).
+- Until the country is known, prices stay empty instead of showing the wrong currency for a moment.
+- A discount code for a fixed amount must be created in Stripe with all four currencies. Percentage codes work as they are.
+- Not tested: a finished payment, Safari and real phones.
+
 ## 2026-12-28 · Claude · Real prices on portrait gifts, with free delivery
 
 - **All prices are in `lib/prices.ts`,** the same in every country. The homepage, Make it yours, Choose your tiles and the cart all read them from there, so change a price only in that file.
@@ -12,7 +21,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - A portrait on a card counts together with figure cards for "3 or more: $1 off each".
 - **Storybooks still show $00:** no price is agreed. Orders with a portrait can't be paid for yet, because there is no maker account (`app/cart/actions.ts`).
 - The owner will check the prices again once the maker accounts exist.
-- Next: euro, Canadian dollar and leu, by country.
+- **Next, agreed in words, not built:** "Wall tile" and "Framed print" confuse people, because both have a frame. The idea is one "Framed print" with four sizes, 20 × 20 marked "No nails". Both kinds stay.
 
 ## 2026-12-28 · Claude · The site refresh: homepage top, menu, cart, Create and Make it yours
 
