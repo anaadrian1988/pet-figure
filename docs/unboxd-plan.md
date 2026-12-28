@@ -1,6 +1,6 @@
 # Unboxd: the plan so far
 
-As of 2026-12-20. Where this file disagrees with `docs/product-v1.md` or the old roadmap prompts, **this file is the current one**. Those two still describe ideas that were dropped (separate Pets / Humans pages, keychains, merchOne as the only maker, "Coming soon" labels).
+As of 2026-12-28. Where this file disagrees with `docs/product-v1.md` or the old roadmap prompts, **this file is the current one**. Those two still describe ideas that were dropped (separate Pets / Humans pages, keychains, merchOne as the only maker, "Coming soon" labels).
 
 ## 1. What Unboxd is
 
@@ -72,24 +72,44 @@ The current download is 896 × 1152 px. Keep the free watermarked preview at tha
 - [ ] Render the box lettering, name and age at the final resolution so they stay sharp. Supply the same watermark-free PNG to digital buyers and with every sticker or greeting card purchase.
 - [ ] Verify the exported dimensions, likeness, fine detail and lettering against the preview. Once verified, agree the wording with the owner and update the checkout description and terms to match the delivered file.
 
-## 4. Merch makers, for both continents
+## 4. Merch products and makers
 
-**The rule:** an order is made in the buyer's own region. Europe is made in Europe, the US is made in the US, and nothing is shipped across the ocean. A product is sold only if it can be made in both.
+Agreed on 2026-12-28, after comparing the makers' public prices. This replaces the list of 2026-12-10.
 
-| Product | Europe | United States |
-|---|---|---|
-| Mug | Prodigi | Prodigi |
-| T-shirt | Prodigi | Prodigi |
-| Hoodie | Prodigi | Prodigi |
-| Card | Prodigi | Prodigi |
-| Printed storybook | Prodigi | Prodigi |
-| Pillow | **merchOne** | Prodigi |
-| Sticker | Prodigi | **Gooten** |
-| Wall print (poster, canvas) | Prodigi or merchOne, to be picked | Prodigi or merchOne, to be picked |
+**The rule:** Europe, the UK, the US and Canada get the same products, and the maker behind them can differ per country. An order is made in the buyer's own region. A product that isn't available in a country isn't shown there.
 
-- Makers were agreed on 2026-12-10. Keychains and ornaments were dropped.
-- This comes from the makers' own web pages. **No account has been opened and no test order has been placed**, so prices, sizes, delivery times and some locations are unconfirmed. The next check is a sandbox quote for one European and one US address.
-- Canada is in the country list since 2026-12-27, with example fees. How buyers in other countries are served is not decided.
+One item delivered (maker's price plus shipping), in US dollars, before tax and payment fees, at €1 = $1.12:
+
+| Product | Europe | UK | US | Canada |
+|---|---|---|---|---|
+| Greeting card, posted in an envelope | Print.one $3.57 | Print.one $3.57 | Thanks.io $3.04 | Print.one $3.80, sent from Europe |
+| Sticker, 3 inch | Printful $6.38 | Printful $6.38 | Printful $6.83 | Printful $7.39 |
+| Wall print, smallest size, no frame | Printful $12.09 | Printful $12.21 | Printful $11.42 | Printful $12.09 |
+| Mug, 11 oz | Printful $11.46 | Printful $11.26 | Printful $12.76 (Teelaunch $9.14) | Printful $14.16 (Gelato $14.79) |
+| T-shirt | Printful $16.98 | Printful $16.84 | Printful $17.17 | Printful $20.87 |
+| Hoodie | Printful $29.33 | Printful $28.88 | Printful $31.35 | Printful $33.03 |
+| Printed storybook, softcover | Gelato, to check | Gelato, to check | Gelato about $14.70 | Gelato about $15.10 |
+| Pillow with filling | merchOne $12.23 (30 cm), $18.67 (standard) | Prodigi, from £9 plus shipping | Printful $24.24 (14 inch) | None found |
+
+- **Extra items are cheap to ship:** about 5 to 10 cents per sticker at Printful, and €0.99 per pillow at merchOne.
+- **The pillow is a star product.** In the US, Printful also makes one cut in the shape of the pet, about $21 delivered for the 10 inch size.
+- **Dropped:** keychains and ornaments. **Not now:** magnets, puzzles, playing cards and single plastic cards (€7.90 to $12 each).
+- `lib/pricing.ts` still names Prodigi and Gooten with example fees. Change it once there are real quotes.
+
+**Check first, with free maker accounts and samples:**
+
+- [ ] Printful lists these products as available in all four places. Confirm where each one is printed, and which ones share a parcel.
+- [ ] Cards for Canada would come from Europe, which breaks the rule above. Find a Canadian maker, or agree the exception.
+- [ ] Pillow in Canada: Art of Where (Montreal) makes covers without filling, $16.50 plus shipping. No automatic ordering found for a site like ours.
+- [ ] How the card looks on arrival: 15 cm square, in an envelope with a window for the address. Check the size and look of the US card too.
+- [ ] UK pillow shipping, storybook prices in Europe and the UK, larger wall prints, and print quality.
+
+### New funny themes
+
+Action figures peaked in spring 2025 (Google Trends), so they stay as one style and **Portrait leads**. These use the same products as the other themes:
+
+- **Funny licence**, for pets and people. Sold as a download, sticker, greeting card and wall print. It must clearly be a joke: an invented office, "Not an identity document", and never a real licence layout, state name or seal.
+- **Wanted poster / mugshot** and **Employee of the Month**.
 
 ## 5. Prices and spending limits
 
@@ -116,7 +136,7 @@ Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:**
 
 **Where the price comes from:** the makers' APIs return it before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Save the "from" price per product and country and refresh it on a schedule. Ask for a fresh quote for the cart.
 
-**Still to decide:** charge shipping separately, or include it and raise the prices. Prodigi's own figures for one card in the EU, Standard shipping: €8.05 now and €4.50 from January 2027, before the card itself. So $4.99 can't include shipping. Check VAT and the sticker rates with real quotes.
+**Still to decide:** charge shipping separately, or include it and raise the prices. The card makers in section 4 include the postage, so $4.99 could cover delivery. The sticker can't: it costs more than $6 delivered. Check VAT with real quotes.
 
 ### Currencies
 
@@ -131,7 +151,6 @@ Agreed on 2026-12-27, to be built together with the cart and shipping. Until the
 **Check first:**
 
 - [ ] In the live Stripe account: which of the four it can pay out to a Romanian company without converting, and the fee for the others. An older list shows leu, euro and US dollar, but not Canadian dollar.
-- [ ] Canada: it can be chosen, with example fees and Prodigi as the maker. Prodigi says it has partners there, but not which products they make. Get a quote for a Canadian address and confirm that stickers and cards are made in Canada, since an order is made in the buyer's own region.
 
 ### More than one: packs and several figures
 
@@ -149,11 +168,11 @@ Asked for on 2026-12-27 and built with the cart, for stickers and cards. Buyers 
 
 - Products from different makers, and large wall prints even from the same maker, arrive separately. The buyer still sees one shipping amount and pays once.
 - With more than one parcel, list what comes in each and when, under the one shipping price: "2 parcels, each sent as soon as it's ready", then "Portraits · January 8–13" and "Stickers and cards · January 6–9". Don't show the price per parcel in the cart, it reads like paying twice. Never name the makers.
-- Build that list from the makers' quotes, because it depends on the country: in the US stickers and cards come from different makers.
+- Build that list from the makers' quotes, because it depends on the country: stickers and cards come from different makers.
 - The order email repeats the list, with a tracking link per parcel. Add a FAQ answer on why an order can come in several parcels.
 - Ask each maker for a quote and add them up. Only after payment, send one order to each maker (from `confirmOrder` in `lib/orders.ts`). Until the accounts exist, the owner gets an email with what to print. If one fails, alert the owner and keep the other going.
 - Prodigi charges the highest first-item rate once and a smaller additional rate for every other item, so more small items cost little extra to ship.
-- Fewer makers means fewer parcels. Prefer Prodigi for wall prints if its quality and price hold up, so Europe is one maker for everything except pillows.
+- Fewer makers means fewer parcels. Printful for most products keeps the others to cards, storybooks and pillows.
 
 ## 6. Next steps, in order
 
