@@ -1,16 +1,17 @@
-import { Crop as CropIcon, RotateCcw } from "lucide-react";
-import { useRef, useState } from "react";
-import { centered, cropPicture, type Crop } from "@/lib/portraitPictures";
+import { Check, Crop as CropIcon, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
+import { useId, useRef, useState, type CSSProperties } from "react";
+import { centered, cropPicture } from "@/lib/portraitPictures";
+import { PRODUCTS } from "@/lib/portraitOptions";
 import type { ChoiceProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
-
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
+import { useCrop } from "./useCrop";
+import "./EditPicture.css";
 
 type Props = Pick<ChoiceProps, "options" | "change"> & { src: string; index: number; tile?: string };
 
 export default function EditPicture(props: Props) {
   return (
-    <PortraitDialog title={props.tile ?? "Adjust portrait"}
+    <PortraitDialog editor title={props.tile ?? "Adjust portrait"}
       label={<><CropIcon size={17} aria-hidden /><span className={props.tile ? "sr-only" : ""}>Adjust<span className="sr-only"> {props.tile ?? "portrait"}</span></span></>}
       className={`absolute flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3 text-[13px] font-bold text-ink shadow-sm hover:bg-cream-deep ${props.tile ? "bottom-0 right-[calc((100%-140px)/2)] w-11 justify-center scroll-mb-[204px]" : "bottom-2.5 left-2.5"}`}>
       <CropForm {...props} />
@@ -18,52 +19,76 @@ export default function EditPicture(props: Props) {
   );
 }
 
-/** Always crop from the first preview, so repeated edits never compound or touch the uploaded file. */
+const round = "grid size-11 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_4px_#14141415,inset_0_0_0_1px_#14141412] enabled:hover:bg-cream-deep disabled:text-ink/35";
+const tool = "flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-[13px] font-bold enabled:hover:bg-cream-deep disabled:text-ink/40";
+
+/** All changes are local to the dialog until Apply. Start every edit from the first preview. */
 function CropForm({ src, options, change, index, tile }: Props) {
   const image = useRef<HTMLImageElement>(null);
-  const start = useRef<{ x: number; y: number; crop: Crop } | null>(null);
-  const [crop, set] = useState(options.edits[index]?.crop ?? centered);
+  const help = useId();
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const { frame, ...editor } = useCrop(options.edits[index]?.crop ?? centered);
+  const { crop, moving, zoomTo } = editor;
   const { zoom, x, y } = crop;
+  const scale = Math.round(zoom * 100);
+  const gift = PRODUCTS.find((gift) => gift.id === options.product)!;
+  const format = tile ? "Wall tile · 20 × 20 cm" : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
+
   return (
-    <form method="dialog" className="mx-auto max-w-[410px]" onSubmit={() => {
+    <form method="dialog" className="crop-form" onKeyDown={editor.onKeyDown} onSubmit={(event) => {
+      if (!loaded || !image.current) return event.preventDefault();
       const edits = { ...options.edits };
       if (zoom === 1) delete edits[index];
-      else edits[index] = { crop, src: cropPicture(image.current!, crop) };
+      else edits[index] = { crop, src: cropPicture(image.current, crop) };
       change({ edits });
     }}>
-      <div className={`relative mx-auto touch-none overflow-hidden rounded-xl select-none ${tile ? "aspect-square max-w-[43dvh]" : "aspect-[3/4] max-w-[32dvh]"} ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
-        onPointerDown={(event) => {
-          if (!event.isPrimary || zoom === 1) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          start.current = { x: event.clientX, y: event.clientY, crop };
-        }}
-        onPointerMove={(event) => {
-          const down = start.current;
-          if (!down || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-          const { width, height } = event.currentTarget.getBoundingClientRect();
-          set({ zoom, x: clamp(down.crop.x - (event.clientX - down.x) / (width * (zoom - 1))),
-            y: clamp(down.crop.y - (event.clientY - down.y) / (height * (zoom - 1))) });
-        }}
-        onLostPointerCapture={() => { start.current = null; }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- local preview doubles as the canvas source */}
-        <img ref={image} alt="Crop preview" src={src} draggable={false} onLoad={() => setLoaded(true)} className="size-full"
-          style={{ transform: `scale(${zoom})`, transformOrigin: `${100 * x}% ${100 * y}%` }} />
-      </div>
-      <p className="my-2 text-center text-[13px]">Zoom in, then drag or use the sliders.</p>
-      {(["zoom", "x", "y"] as const).map((field) => (
-        <label key={field} className="flex min-h-11 items-center gap-3 text-sm font-bold">
-          <span className="w-20">{field === "zoom" ? "Zoom" : field === "x" ? "Horizontal" : "Vertical"}</span>
-          <input type="range" min={field === "zoom" ? 1 : 0} max={field === "zoom" ? 3 : 1} step={0.01}
-            value={crop[field]} disabled={field !== "zoom" && zoom === 1} className="h-10 min-w-0 flex-1 accent-toy-red"
-            onChange={(event) => set({ ...crop, [field]: event.target.valueAsNumber })} />
-        </label>
-      ))}
-      <div className="mt-2 flex items-center gap-4">
-        <button type="button" className="flex min-h-11 items-center gap-2 px-2 text-sm font-bold" onClick={() => set(centered)}>
-          <RotateCcw size={16} aria-hidden /> Reset
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h2 className="font-display text-[clamp(16px,5vw,21px)] leading-tight md:text-[25px]">{tile ?? <>Adjust <span className="text-toy-red">portrait</span></>}</h2>
+          <p className="mt-1 text-[13px] font-semibold text-ink/70">{format}</p>
+        </div>
+        <button type="button" className={round} aria-label="Close" onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
+          <X size={20} aria-hidden />
         </button>
-        <button type="submit" className="photo-button disabled:opacity-50" disabled={!loaded}>Apply crop</button>
+      </header>
+
+      <div className="crop-stage" style={{ "--ratio": tile ? 1 : 0.75 } as CSSProperties}>
+        <div ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={help}
+          className="crop-window touch-none select-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-toy-blue"
+          data-moving={moving} data-zoomed={zoom > 1}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the local preview is also the canvas source */}
+          <img ref={image} alt="Crop preview" src={src} draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
+            className="pointer-events-none size-full" style={{ transform: `scale(${zoom})`, transformOrigin: `${100 * x}% ${100 * y}%` }} />
+          <span aria-hidden className="crop-guides" />
+        </div>
+      </div>
+
+      <div className="crop-controls">
+        <p id={help} className="text-center text-[13px] font-medium text-ink/75 md:text-left md:text-sm">
+          {failed ? <span role="alert">Couldn’t load the preview. Close and try again.</span> : <>
+            <span className="pointer-fine:hidden">Pinch to zoom. </span>
+            <span className="hidden pointer-fine:inline">Scroll to zoom. </span>
+            Drag to move or tap to centre.
+            <span className="sr-only"> Use plus and minus to zoom, then arrow keys to move.</span>
+          </>}
+        </p>
+        <div className="flex items-center gap-3">
+          <button type="button" aria-label="Zoom out" className={round} disabled={zoom <= 1} onClick={() => zoomTo(zoom - 0.1)}><Minus size={19} aria-hidden /></button>
+          <input type="range" min="1" max="3" step="0.01" value={zoom} aria-label="Zoom" aria-valuetext={`${scale}%`}
+            className="crop-zoom h-11 min-w-0 flex-1 cursor-pointer" style={{ "--fill": `${(zoom - 1) * 50}%` } as CSSProperties}
+            {...editor.slider} onChange={(event) => zoomTo(event.target.valueAsNumber)} />
+          <button type="button" aria-label="Zoom in" className={round} disabled={zoom >= 3} onClick={() => zoomTo(zoom + 0.1)}><Plus size={19} aria-hidden /></button>
+          <span className="w-12 text-right text-sm font-extrabold tabular-nums" aria-hidden>{scale}%</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <button type="button" className={tool} disabled={!editor.canUndo} onClick={editor.undo}><Undo2 size={17} aria-hidden />Undo</button>
+          <button type="button" className={tool} disabled={!editor.canRedo} onClick={editor.redo}><Redo2 size={17} aria-hidden />Redo</button>
+          <button type="button" className={tool} disabled={!editor.canReset} onClick={editor.reset}><RotateCcw size={16} aria-hidden />Reset</button>
+        </div>
+        <button type="submit" className="photo-button disabled:opacity-50" disabled={!loaded}>
+          <Check size={20} strokeWidth={3} aria-hidden />Apply crop
+        </button>
       </div>
     </form>
   );

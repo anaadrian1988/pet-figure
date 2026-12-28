@@ -3,8 +3,8 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "@/components/useHoldPage";
 
 /** Keep the opener mounted for native focus restoration. Only render large previews when requested. */
-export function PortraitDialog({ label, title, className, children }: {
-  label: ReactNode; title: string; className: string; children: ReactNode;
+export function PortraitDialog({ label, title, className, children, editor }: {
+  editor?: boolean; label: ReactNode; title: string; className: string; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -26,12 +26,13 @@ export function PortraitDialog({ label, title, className, children }: {
         setOpen(true);
         ref.current?.showModal();
       }}>{label}</button>
-      <dialog ref={ref} aria-labelledby={titleId} onClose={() => {
+      <dialog ref={ref} aria-labelledby={editor ? undefined : titleId} aria-label={editor ? title : undefined} onClose={() => {
           setOpen(false);
           if (window.history.state?.portraitDialog === titleId) window.history.back();
         }}
         onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }}
-        className="fixed inset-0 m-auto max-h-[94dvh] w-[min(94vw,640px)] overflow-auto overscroll-contain rounded-3xl bg-cream text-left text-ink shadow-xl backdrop:bg-ink/50 backdrop:backdrop-blur-xs">
+        className={`fixed inset-0 m-auto overflow-auto overscroll-contain bg-cream text-left text-ink shadow-xl backdrop:bg-ink/50 backdrop:backdrop-blur-xs ${editor ? "crop-dialog" : "max-h-[94dvh] w-[min(94vw,640px)] rounded-3xl"}`}>
+        {editor ? open && children : (
         <div className="p-4 pt-2 sm:p-6 sm:pt-3">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 id={titleId} className="font-display text-lg leading-tight sm:text-2xl">{title}</h2>
@@ -39,6 +40,7 @@ export function PortraitDialog({ label, title, className, children }: {
           </div>
           {open && children}
         </div>
+        )}
       </dialog>
     </>
   );
