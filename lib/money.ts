@@ -6,21 +6,22 @@ export const GIFT_PRICE_PLACEHOLDER = "$00";
 /* Price rules used on the server and in the browser. The prices themselves are in lib/prices.ts. */
 
 /** What buyers pay in, as Stripe writes them. */
-export type Currency = "usd" | "eur" | "cad" | "ron";
+export type Currency = "usd" | "eur" | "gbp" | "cad" | "ron";
 /** One amount in every currency, in its smallest unit: 299 is $2.99. */
 export type Money = Readonly<Record<Currency, number>>;
 
-/** Romania pays in lei, Canada in its dollars and the rest of Europe in euros. Everyone else, the UK included, pays in US dollars. */
+/** Romania pays in lei, the UK in pounds, Canada in its dollars and the rest of Europe in euros. Everyone else pays in US dollars. */
 export function currencyOf(country: Country | null): Currency {
   if (country === "RO") return "ron";
+  if (country === "GB") return "gbp";
   if (country === "CA") return "cad";
   return country && zoneOf(country) === "Europe" ? "eur" : "usd";
 }
 
 const amounts = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const SIGNS = { usd: "$", eur: "€", cad: "CA$" };
+const SIGNS = { usd: "$", eur: "€", gbp: "£", cad: "CA$" };
 
-/** "$2.99", "€2.99", "CA$4.49" or "14.99 lei", and "$24" instead of "$24.00" when `short`. */
+/** "$2.99", "€2.99", "£2.49", "CA$4.49" or "14.99 lei", and "$24" instead of "$24.00" when `short`. */
 export function formatPrice(cents: number, currency: Currency, short = false) {
   const amount = amounts.format(cents / 100).replace(short ? /\.00$/ : "", "");
   return currency === "ron" ? `${amount}\u00a0lei` : SIGNS[currency] + amount;

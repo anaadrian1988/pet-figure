@@ -11,8 +11,8 @@ export const PRICE_AMOUNT = PRICES.digital.usd;
 
 /* ---------------------------------------- Discounts ---------------------------------------- */
 
-/** Three or more stickers, or three or more cards, in any mix of designs: $1, €1, CA$1.50 or 5 lei off each. */
-const MANY_PRINTS = { from: 3, off: money(1, 1, 1.5, 5) };
+/** Three or more stickers, or three or more cards, in any mix of designs: $1, €1, £1, CA$1.50 or 5 lei off each. */
+const MANY_PRINTS = { from: 3, off: money(1, 1, 1, 1.5, 5) };
 
 /* ---------------------------------------- Shipping ----------------------------------------
  * EXAMPLE FEES until the Prodigi and Gooten accounts give real quotes. While this is true, printed products can only
@@ -21,11 +21,11 @@ const MANY_PRINTS = { from: 3, off: money(1, 1, 1.5, 5) };
  */
 export const SHIPPING_IS_EXAMPLE = true;
 
-const UK_FIRST = money(3.9, 3.9, 5.9, 19.9);
-const US_FIRST = money(4.5, 4.5, 6.5, 22.9);
-const FIRST = money(4.9, 4.9, 6.9, 24.9);
-const MORE_STICKERS = money(0.4, 0.4, 0.6, 2);
-const MORE_CARDS = money(0.6, 0.6, 0.9, 3);
+const UK_FIRST = money(3.9, 3.9, 3.2, 5.9, 19.9);
+const US_FIRST = money(4.5, 4.5, 3.7, 6.5, 22.9);
+const FIRST = money(4.9, 4.9, 4, 6.9, 24.9);
+const MORE_STICKERS = money(0.4, 0.4, 0.3, 0.6, 2);
+const MORE_CARDS = money(0.6, 0.6, 0.5, 0.9, 3);
 
 const SHIPPING: Record<"sticker" | "card", Record<Zone, ShippingRate>> = {
   sticker: {
