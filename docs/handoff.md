@@ -9,6 +9,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **No footer and no row of small pictures (the owner's request):** a first-time visitor should see where to start. One large picture, one wide Create button, and "View all" opens at the category on screen. Don't bring the row back here.
 - The card fills one phone screen (`--stage` in `PortraitGallery.tsx`). Create stays in place between portraits at 402px, and moves a little at 320px and for the two longest names on web.
+- **A counter ("2 / 8") shows the place in the category,** a number instead of dots. "Collector series" is gone from portraits and stays on action figures (the owner's decision).
 - The action figure page still has its row, questions and footer. Changing it the same way is proposed, not agreed.
 - Not tested: Safari and real phones.
 
