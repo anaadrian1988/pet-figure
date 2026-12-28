@@ -7,7 +7,6 @@ import { useSearchParams } from "next/navigation";
 import { portraitHref, shelfGift } from "@/lib/portraitOptions";
 import { Suspense, useState } from "react";
 import { useDragScroll, useStrip, useSwipe } from "@/components/figure/packShared";
-import SiteFooter from "@/components/SiteFooter";
 import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
 import { PORTRAITS, PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
@@ -155,7 +154,6 @@ function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
           </div>
         </section>
       </div>
-      <SiteFooter />
     </main>
   );
 }
