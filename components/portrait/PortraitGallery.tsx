@@ -56,9 +56,9 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
           <p className="mt-1.5 text-[13px]/[1.45] font-[550] text-pretty text-[#494640] md:mt-2.5 md:text-[17px]/[1.45]">{theme.line}</p>
         </div>
         {examples.length > 1 ? (
-          <div role="group" aria-label="Examples" className="mt-2 flex items-center justify-between gap-1 text-[13px] font-bold md:mt-4 md:block md:text-sm">
-            See examples
-            <div className="flex max-w-[56vw] gap-1 overflow-x-auto md:mt-1 md:max-w-full md:gap-1.5">
+          <div role="group" aria-label="Examples" className="mt-2 flex items-center justify-between gap-1 text-[13px] max-[350px]:capitalize font-bold md:mt-4 md:block md:text-sm">
+            <span><span className="max-[350px]:hidden">See </span>examples</span>
+            <div className="flex max-w-[60vw] shrink-0 gap-1 overflow-x-auto md:mt-1 md:max-w-full md:gap-1.5">
               {examples.map((item, i) => (
                 <button key={item.photo} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setSelected({ theme: theme.id, index: i })} className="group shrink-0 rounded-xl p-1 focus-visible:-outline-offset-2">
                   <Image src={item.photo} alt="" width={40} height={40} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red md:size-10" />
@@ -131,7 +131,7 @@ function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
                   setShelf(group);
                   reset();
                 }}
-                className="h-11 flex-none rounded-[14px] px-[clamp(8px,2.4vw,20px)] font-display text-[clamp(11px,3.1vw,14px)]/none whitespace-nowrap hover:bg-white aria-pressed:bg-cream-deep aria-pressed:hover:bg-[#fff3d3]">
+                className="h-11 flex-none rounded-[14px] px-[clamp(8px,2.4vw,20px)] max-[350px]:px-[6px] font-display text-[clamp(11px,3.1vw,14px)]/none whitespace-nowrap hover:bg-white aria-pressed:bg-cream-deep aria-pressed:hover:bg-[#fff3d3]">
                 {group.title}
               </button>
             ))}
