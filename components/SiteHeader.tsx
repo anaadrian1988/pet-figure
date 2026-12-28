@@ -107,11 +107,11 @@ export function SiteLink({ href, children, className }: { href: string; children
 }
 
 /** Little retro toy-box mark next to the Unboxd wordmark. */
-export function BrandMark() {
+export function BrandMark({ small }: { small?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <Image src="/brand/logo.svg" alt="Unboxd" width={44} height={44} className="h-11 w-11" />
-      <span className="font-display text-xl tracking-tight sm:text-[22px]">
+      <Image src="/brand/logo.svg" alt="Unboxd" width={44} height={44} className={`size-11 ${small ? "max-md:size-[30px]" : ""}`} />
+      <span className={`font-display text-xl tracking-tight sm:text-[22px] ${small ? "max-md:text-[18px]" : ""}`}>
         Un<span className="text-toy-red">boxd</span>
       </span>
     </span>
@@ -317,17 +317,19 @@ function MenuPanel({ id, designs, open, country, onCreateGift, onCountry }: {
   );
 }
 
-export default function SiteHeader({ onCreateGift }: { onCreateGift?: () => void }) {
+/** `back` is an arrow for the steps of making a gift. Phones show it in place of the menu, with a lower bar. */
+export default function SiteHeader({ onCreateGift, back }: { onCreateGift?: () => void; back?: React.ReactNode }) {
   const saved = useSavedFigures();
   const cart = useCart();
   const portraits = usePortraits();
-  return <HeaderView counts={{ designs: saved?.length ?? 0, cart: countItems(cart ?? []) + countPortraits(portraits ?? []) }} onCreateGift={onCreateGift} />;
+  return <HeaderView counts={{ designs: saved?.length ?? 0, cart: countItems(cart ?? []) + countPortraits(portraits ?? []) }} onCreateGift={onCreateGift} back={back} />;
 }
 
-export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
+export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }: {
   counts: Counts;
   initiallyOpen?: boolean;
   onCreateGift?: () => void;
+  back?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(initiallyOpen);
   const { bar, away, atTop, pastGifts, atFooter } = useBarPosition(!!onCreateGift);
@@ -364,7 +366,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
     : (atTop ? "border-b border-transparent" : "border-b border-ink/15");
 
   return (
-    <div className="site-header h-[72px] shrink-0 sm:h-[76px]">
+    <div className={`site-header h-[72px] shrink-0 sm:h-[76px] ${back ? "max-md:h-[58px]" : ""}`}>
       <div ref={shade} className="nav-shade lg:hidden" data-open={open} aria-hidden onClick={close} suppressHydrationWarning />
       <div
         ref={bar}
@@ -388,9 +390,11 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && !event.relatedTarget.closest("dialog")) close();
         }}
       >
-        <header className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-4 sm:h-[76px] sm:px-6">
-          <Link href="/" aria-label="Unboxd home" className="flex shrink-0">
-            <BrandMark />
+        <header className={`mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-4 sm:h-[76px] sm:px-6 ${
+          back ? "max-md:grid max-md:h-[58px] max-md:grid-cols-[44px_1fr_44px] max-md:gap-0 max-md:px-2" : ""}`}>
+          {back && <div className="md:hidden">{back}</div>}
+          <Link href="/" aria-label="Unboxd home" className={`flex shrink-0 ${back ? "max-md:justify-self-center" : ""}`}>
+            <BrandMark small={!!back} />
           </Link>
           <nav aria-label="Main" className="flex flex-1 items-center justify-end gap-1.5 text-[15px] font-bold tracking-[-.02em] sm:gap-4 lg:gap-6">
             <div className="mr-auto ml-6 flex gap-6 max-lg:hidden">
@@ -405,7 +409,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
             <DesignsLink designs={counts.designs} className={`${barLink} max-lg:hidden`}>My designs</DesignsLink>
             <button type="button" className={`${barLink} pointer-events-none max-lg:hidden`} disabled>Sign in</button>
             <CartLink cart={counts.cart} />
-            <button type="button" className="nav-toggle -mr-2.5 lg:hidden" ref={toggle}
+            <button type="button" className={`nav-toggle -mr-2.5 lg:hidden ${back ? "max-md:hidden" : ""}`} ref={toggle}
               aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
               aria-controls={panelId} {...toggleEvents} suppressHydrationWarning>
               <Menu size={23} aria-hidden />

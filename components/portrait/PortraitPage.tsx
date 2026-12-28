@@ -11,7 +11,7 @@ import { validOptions, defaults, type PortraitOptions } from "@/lib/portraitOpti
 import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
-import { giftDetail } from "./choices";
+import { BackToWall, giftDetail } from "./choices";
 import ChooseProduct from "./ChooseProduct";
 import ChooseTiles from "./ChooseTiles";
 import { ThemeRoom } from "./Wall";
@@ -264,7 +264,7 @@ function Flow({ themeId, guess, retentionDays, saved, sample }: PageProps & { sa
 
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <SiteHeader />
+      <SiteHeader back={step === "choose" && theme.kind !== "pack" && <BackToWall icon editing={!!saved} />} />
       {step === "photo" && <PhotoStep theme={theme} photo={photo} onPhoto={hang} />}
       {step === "wall" && <WallReady photo={photo} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"

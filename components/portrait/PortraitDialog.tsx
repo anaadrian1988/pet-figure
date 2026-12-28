@@ -51,7 +51,7 @@ export function CloseUp({ title, children, showLabel }: { title: string; childre
   return (
     <PortraitDialog title={title}
       label={<><Maximize2 size={17} aria-hidden /><span className={showLabel ? "" : "max-sm:sr-only"}>Close-up</span></>}
-      className="absolute right-2.5 bottom-2.5 flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3.5 text-[13px] font-bold text-ink shadow-sm hover:bg-cream-deep">
+      className="absolute right-3 bottom-3 flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-bold text-ink shadow-sm hover:bg-cream-deep">
       {children}
     </PortraitDialog>
   );

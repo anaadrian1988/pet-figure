@@ -16,40 +16,20 @@ export const FRAMES: Record<FrameColour, { name: string; colour: string }> = {
   oak: { name: "Oak", colour: "#bd9362" },
 };
 
-/** Back to the wall, the same way as the phone's own back gesture. */
-export function BackToWall({ editing }: { editing: boolean }) {
+/** Back to the wall, the same way as the phone's own back gesture. In the top bar it is only the arrow (`icon`). */
+export function BackToWall({ editing, icon }: { editing: boolean; icon?: boolean }) {
+  const place = icon ? "grid size-11 place-items-center" : "inline-flex min-h-11 items-center gap-1.5 text-[14px]";
+  const arrow = <ArrowLeft size={icon ? 23 : 15} aria-hidden />;
   if (editing) return (
     <Link href="/cart" replace onNavigate={(event) => { if (backToCart()) event.preventDefault(); }}
-      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">
-      <ArrowLeft size={15} aria-hidden /> Cart
+      className={`${place} font-bold`}>
+      {arrow} <span className={icon ? "sr-only" : ""}>{icon ? "Back to cart" : "Cart"}</span>
     </Link>
   );
   return (
-    <button type="button" onClick={() => window.history.back()} className="inline-flex min-h-11 items-center gap-1.5 text-[14px] text-ink/70 hover:text-ink">
-      <ArrowLeft size={15} aria-hidden /> Back
+    <button type="button" onClick={() => window.history.back()} className={`${place} ${icon ? "" : "text-ink/70 hover:text-ink"}`}>
+      {arrow} <span className={icon ? "sr-only" : ""}>Back</span>
     </button>
-  );
-}
-
-/** One choice among several, all in view. */
-export const option = "grid min-h-11 content-center justify-items-center rounded-[12px] bg-white px-1 py-1.5 font-bold shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] aria-pressed:shadow-[inset_0_0_0_2px_var(--color-ink)]";
-
-/** A row of choices where one is always on. */
-export function Options<T extends string>({ title, options, value, onChange, columns, inline }: {
-  title: string; options: readonly { id: T; name: string }[]; value: T; onChange: (value: T) => void; columns: string; inline?: boolean;
-}) {
-  return (
-    <div role="group" aria-label={title} className={`mt-2 md:mt-4 ${inline ? "flex items-center gap-4" : ""}`}>
-      <p className={`text-[14px] font-bold ${inline ? "" : "mb-1.5"}`}>{title}</p>
-      <div className={`grid flex-1 gap-2 ${columns}`}>
-        {options.map(({ id, name }) => (
-          <button key={id} type="button" aria-pressed={id === value} onClick={() => onChange(id)}
-            className={`${option} text-[13.5px]/[1.3] whitespace-nowrap`}>
-            {name}
-          </button>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -81,11 +61,13 @@ export type ChoiceProps = {
 };
 
 /** Where the gift goes and when it arrives. `country` is the one chosen, or the `guess`. */
-export function DeliveryLine({ guess, country, item, available }: { guess: string | null; country: Country | null; item: CatalogueId; available: boolean }) {
+export function DeliveryLine({ guess, country, item, available, className = "" }: {
+  guess: string | null; country: Country | null; item: CatalogueId; available: boolean; className?: string;
+}) {
   const [today] = useState(() => new Date());
   const delivery = country && deliveryFor(item, zoneOf(country));
   return (
-    <div role="status" className="mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75">
+    <div role="status" className={`mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75 ${className}`}>
       {item === "portrait-digital" ? "Digital download" : (
         <>
           <span>{available ? "Delivery to" : "No delivery to"}</span>

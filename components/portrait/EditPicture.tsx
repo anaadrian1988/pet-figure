@@ -1,4 +1,4 @@
-import { Blend, Check, Columns2, Crop as CropIcon, Frame, Maximize, Scan, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
+import { Blend, Check, Columns2, Crop as CropIcon, Frame, Maximize, Pencil, Scan, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { BORDERS, centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
 import { PRODUCTS, TILE_SIZE } from "@/lib/portraitOptions";
@@ -16,8 +16,8 @@ type Props = Pick<ChoiceProps, "options" | "change" | "save"> & {
 export default function EditPicture(props: Props) {
   return (
     <PortraitDialog editor title={props.tile ?? "Edit portrait"}
-      label={<><SlidersHorizontal size={17} aria-hidden /><span className={props.tile ? "sr-only" : ""}>Edit<span className="sr-only"> {props.tile ?? "portrait"}</span></span></>}
-      className={`absolute flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3 text-[13px] font-bold text-ink shadow-sm hover:bg-cream-deep ${props.tile ? "bottom-0 right-[calc((100%-140px)/2)] w-11 justify-center scroll-mb-[204px]" : "bottom-2.5 left-2.5"}`}>
+      label={<><Pencil size={17} aria-hidden /><span className={props.tile ? "sr-only" : ""}>Edit<span className="sr-only"> {props.tile ?? "portrait"}</span></span></>}
+      className={`absolute flex h-11 items-center gap-2 bg-white text-[14px] font-bold text-ink shadow-sm hover:bg-cream-deep ${props.tile ? "bottom-0 right-[calc((100%-140px)/2)] w-11 justify-center rounded-[14px] scroll-mb-[204px]" : "bottom-3 left-3 rounded-full px-4"}`}>
       <CropForm {...props} />
     </PortraitDialog>
   );

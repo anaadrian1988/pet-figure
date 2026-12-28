@@ -1,0 +1,21 @@
+import type { PortraitOptions } from "@/lib/portraitOptions";
+
+/** One line drawing for each gift, in the style of the site's other icons. */
+const DRAWINGS: Record<PortraitOptions["product"], string> = {
+  print: "M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM8 6h8v12H8z",
+  tile: "M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM3 16l5-5 4 4 3-3 6 6",
+  pillow: "M4 4c5 2 11 2 16 0-2 5-2 11 0 16-5-2-11-2-16 0 2-5 2-11 0-16z",
+  mug: "M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z",
+  tshirt: "M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z",
+  hoodie: "M8 3.5 4 6 2.5 18H6v3h12v-3h3.5L20 6l-4-2.5M8 3.5C8 8 16 8 16 3.5 14 1.5 10 1.5 8 3.5zM9 16h6",
+  card: "M12 4v16M12 4l9 2v12l-9 2-9-2V6z",
+  digital: "M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5",
+};
+
+export default function GiftIcon({ gift, size = 26 }: { gift: PortraitOptions["product"]; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden>
+      <path d={DRAWINGS[gift]} />
+    </svg>
+  );
+}
