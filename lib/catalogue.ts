@@ -27,7 +27,7 @@ const WITH_DOWNLOAD = "Includes the digital download";
 const ITEMS = {
   "portrait-digital": { gift: "portrait", name: "Digital download", short: "Digital" },
   "portrait-tile": { gift: "portrait", name: "Wall tile", note: "Sticks on, no nails needed", sentTo: NOT_CANADA },
-  "portrait-print": { gift: "portrait", name: "Wall print", note: "Framed or unframed", sentTo: EVERYWHERE },
+  "portrait-print": { gift: "portrait", name: "Framed print", note: "Black, white or oak", sentTo: EVERYWHERE },
   "portrait-pillow": { gift: "portrait", name: "Pillow", sentTo: NOT_CANADA },
   "portrait-mug": { gift: "portrait", name: "Mug", sentTo: EVERYWHERE },
   "portrait-apparel": { gift: "portrait", name: "Apparel", sentTo: EVERYWHERE },

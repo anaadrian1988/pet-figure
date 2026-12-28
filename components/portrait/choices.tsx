@@ -18,7 +18,7 @@ export function BackToWall() {
 
 /** A row of choices where one is always on. */
 export function Options<T extends string>({ title, options, value, onChange, columns }: {
-  title: string; options: readonly { id: T; name: string; note?: string }[]; value: T; onChange: (value: T) => void; columns: string;
+  title: string; options: readonly { id: T; name: string; note?: string; wide?: boolean }[]; value: T; onChange: (value: T) => void; columns: string;
 }) {
   return (
     <fieldset className="mt-4">
@@ -26,7 +26,7 @@ export function Options<T extends string>({ title, options, value, onChange, col
       <div className={`grid gap-2 ${columns}`}>
         {options.map((option) => (
           <button key={option.id} type="button" aria-pressed={option.id === value} onClick={() => onChange(option.id)}
-            className="grid min-h-11 content-center justify-items-center rounded-[12px] bg-white px-1 py-1.5 text-[13.5px]/[1.3] font-bold whitespace-nowrap shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] aria-pressed:shadow-[inset_0_0_0_2px_var(--color-ink)]">
+            className={`${option.wide ? "col-span-2 " : ""}grid min-h-11 content-center justify-items-center rounded-[12px] bg-white px-1 py-1.5 text-[13.5px]/[1.3] font-bold whitespace-nowrap shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] aria-pressed:shadow-[inset_0_0_0_2px_var(--color-ink)]`}>
             {option.name}
             {option.note && <span className="text-[12px] font-medium text-[#54504a]">{option.note}</span>}
           </button>
