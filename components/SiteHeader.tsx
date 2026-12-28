@@ -165,7 +165,6 @@ function Count({ value }: { value: number }) {
 }
 
 type Counts = { designs: number; cart: number };
-type GiftAction = { visible: boolean; open: () => void };
 
 /** A tap that stops momentum scrolling can end without a browser click. */
 function useMenuToggle(toggle: () => void) {
@@ -235,42 +234,40 @@ function useStillPage(open: boolean, panelId: string) {
   return shade;
 }
 
-function AccountLinks({ designs, cart, giftAction }: Counts & { giftAction?: GiftAction }) {
+/** In the top bar on every screen, so it is never behind the menu. */
+function CartLink({ cart }: { cart: number }) {
   return (
-    <>
-      <Link href="/my-designs" className="nav-designs"
-        onNavigate={() => {
-          if (window.location.pathname === "/my-designs") {
-            document.getElementById("my-designs-title")?.focus({ preventScroll: true });
-            window.scrollTo({ top: 0 });
-          }
-        }}
-        aria-label={designs ? `My designs, ${designs} saved` : "My designs"}>
-        <span className="nav-icon"><Images aria-hidden size={19} /><Count value={designs} /></span>
-        My designs
-      </Link>
-      {giftAction && (
-        <button type="button" className="nav-create" data-visible={giftAction.visible}
-          aria-haspopup="dialog" aria-label="Create a gift" onClick={giftAction.open}>
-          Create a gift
-        </button>
-      )}
-      <Link href="/cart" className="nav-cart"
-        aria-label={cart ? `Cart, ${cart} ${cart === 1 ? "item" : "items"}` : "Cart"}>
-        <span className="nav-icon"><ShoppingBag aria-hidden size={20} /><Count value={cart} /></span>
-        <span className="nav-cart-label">Cart</span>
-      </Link>
-      <button type="button" className="nav-sign-in" disabled>
-        <UserRound aria-hidden size={18} /> Sign in
-      </button>
-    </>
+    <Link href="/cart" className="nav-cart"
+      aria-label={cart ? `Cart, ${cart} ${cart === 1 ? "item" : "items"}` : "Cart"}>
+      <span className="nav-icon"><ShoppingBag aria-hidden size={20} /><Count value={cart} /></span>
+    </Link>
   );
 }
 
-function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boolean }) {
+function DesignsLink({ designs, className }: { designs: number; className: string }) {
+  return (
+    <Link href="/my-designs" className={className}
+      onNavigate={() => {
+        if (window.location.pathname === "/my-designs") {
+          document.getElementById("my-designs-title")?.focus({ preventScroll: true });
+          window.scrollTo({ top: 0 });
+        }
+      }}
+      aria-label={designs ? `My designs, ${designs} saved` : "My designs"}>
+      <span className="nav-icon"><Images aria-hidden size={19} /><Count value={designs} /></span>
+      My designs
+    </Link>
+  );
+}
+
+function MenuPanel({ id, designs, open }: { id: string; designs: number; open: boolean }) {
   return (
     <div id={id} className="nav-panel" data-open={open} tabIndex={-1} suppressHydrationWarning>
-      <div className="nav-mobile-account"><AccountLinks {...counts} /></div>
+      <div className="nav-mobile-account">
+        <DesignsLink designs={designs} className="nav-designs" />
+        <SiteLink href="/contact" className="nav-support"><Headphones size={20} aria-hidden /> Support</SiteLink>
+        <button type="button" className="nav-sign-in" disabled><UserRound aria-hidden size={18} /> Sign in</button>
+      </div>
       <p className="nav-title">Create a <span>gift</span></p>
       <div className="nav-gifts">
         {SHOP_PRODUCTS.map((product) => {
@@ -293,7 +290,8 @@ function MenuPanel({ id, counts, open }: { id: string; counts: Counts; open: boo
       </div>
       <div className="nav-help">
         {HELP_LINKS.map(({ href, label, Icon }) => (
-          <SiteLink key={href} href={href}>
+          // Phones and tablets have Support at the top of the menu.
+          <SiteLink key={href} href={href} className={href === "/contact" ? "max-lg:hidden" : undefined}>
             <Icon size={19} aria-hidden /> {label}
           </SiteLink>
         ))}
@@ -368,7 +366,17 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
             <div className="nav-desktop">
               <SiteLink className="nav-gifts-link" href="/#products">Gifts</SiteLink>
               <SiteLink className="nav-gifts-link" href="/#pricing">Pricing</SiteLink>
-              <AccountLinks {...counts} giftAction={giftAction} />
+              <DesignsLink designs={counts.designs} className="nav-designs" />
+              {giftAction && (
+                <button type="button" className="nav-create" data-visible={giftAction.visible}
+                  aria-haspopup="dialog" onClick={giftAction.open}>
+                  Create a gift
+                </button>
+              )}
+              <button type="button" className="nav-sign-in" disabled>
+                <UserRound aria-hidden size={18} /> Sign in
+              </button>
+              <CartLink cart={counts.cart} />
             </div>
             <div className="nav-anchor">
               <button type="button" className="nav-toggle" ref={toggle}
@@ -377,7 +385,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
                 <Menu size={22} aria-hidden />
                 <X size={19} aria-hidden />
               </button>
-              <MenuPanel id={panelId} counts={counts} open={open} />
+              <MenuPanel id={panelId} designs={counts.designs} open={open} />
             </div>
           </nav>
         </header>
