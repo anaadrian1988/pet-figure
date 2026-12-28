@@ -9,7 +9,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 The owner picked every screen on a design canvas first. Build what is drawn, phone first, and show a drawing before any new look.
 
-- **Homepage top:** the owner's own photo with the framed dog and "Your photo", then the three gifts. The gift shelf, its links and `?gift=` are gone at the owner's request. Don't bring them back. `public/home/gift-shelf-one-row.webp` is unused now.
+- **Homepage top:** one finished picture by the owner (`public/home/hero-royal-dog.webp`), then the three gifts. The portrait, the photo and the light are all in the picture, so nothing is drawn on top, and there is no "Your photo" label (the owner's choice). Later the owner will have more of these and wants to swipe between them: make each one with the same framing. The gift shelf, its links and `?gift=` are gone at the owner's request. Don't bring them back. `public/home/gift-shelf-one-row.webp` is unused now.
 - **Create a gift** is one red button held at the bottom on phones, until the footer. On web it is still the yellow one in the top bar: a floating one is drawn, not decided.
 - **Menu:** a plain list from the right on phones and tablets, with the delivery country. On web all links are in the bar and there is no menu.
 - **Cart:** a window over the page (`lib/cartWindow.ts`, `CartWindow`, `CartContents`), from the right on tablets and web, from the bottom on phones. `openCart()` opens it. `/cart` stays for coming back from payment and for old links. It has its own step in the browser's history, so test Back after changing it.
