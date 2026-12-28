@@ -28,3 +28,14 @@ export type PortraitOptions = {
 export const defaults: PortraitOptions = {
   product: "print", printSize: "40 × 60", frame: "black", clothesSize: "M", colour: "White", omitted: [],
 };
+
+export function shelfGift(id: string | null) {
+  return PRODUCTS.find((gift) => gift.id === id && ["mug", "pillow", "tshirt"].includes(gift.id));
+}
+
+export function portraitHref(theme?: string, gift?: string, example?: number) {
+  const params = new URLSearchParams();
+  if (gift) params.set("gift", gift);
+  if (example) params.set("example", String(example));
+  return `/portrait${theme ? "/" + theme : ""}${params.size ? "?" + params : ""}`;
+}

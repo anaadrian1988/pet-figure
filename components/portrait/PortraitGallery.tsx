@@ -3,7 +3,9 @@
 import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { portraitHref, shelfGift } from "@/lib/portraitOptions";
+import { Suspense, useState } from "react";
 import { useDragScroll, useStrip, useSwipe } from "@/components/figure/packShared";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -14,7 +16,7 @@ import { Contents, ThemeRoom } from "./Wall";
 import "@/components/figure/CollectorCard.css";
 
 /** The chosen theme, large: its example on the wall, its name and Create. */
-function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: number) => void }) {
+function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift>; theme: PortraitTheme; onStep: (step: number) => void }) {
   const [selected, setSelected] = useState({ theme: theme.id, index: 0 });
   const example = selected.theme === theme.id ? selected.index : 0;
   const swipe = useSwipe(onStep);
@@ -48,7 +50,7 @@ function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: num
       <div className="relative px-3.5 py-2.5 md:py-4 md:pr-[60px] md:pl-5 lg:pl-9">
         <div aria-live="polite" aria-atomic="true">
           <p className="text-[clamp(9px,2.6vw,10px)] font-extrabold tracking-[.02em] text-[#6a4bb0] uppercase max-md:pr-[98px] md:text-[11px] lg:text-[13px]">
-            {pack ? `${theme.scenes.length} tiles` : "Framed print"} · {subject}
+            {pack ? `${theme.scenes.length} tiles` : gift?.name ?? "Framed print"} · {subject}
           </p>
           <h2 className={`mt-0.5 min-h-8 max-md:pr-[98px] font-display text-balance leading-[1.15] md:mt-2.5 md:text-[clamp(28px,3.2vw,40px)] ${theme.short ? "text-[16px]" : "text-[clamp(16px,5.25vw,24px)]"}`}>{theme.name}</h2>
           <p className="mt-1.5 text-[13px]/[1.45] font-[550] text-pretty text-[#494640] md:mt-2.5 md:text-[17px]/[1.45]">{theme.line}</p>
@@ -65,7 +67,7 @@ function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: num
             </div>
           </div>
         )}
-        <Link href={`/portrait/${theme.id}${example ? `?example=${example}` : ""}`} aria-label={`Create ${theme.name}`}
+        <Link href={portraitHref(theme.id, gift?.id, example)} aria-label={`Create ${theme.name}`}
           className="absolute top-2.5 right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-4 font-display text-[14px]/none shadow-sm hover:bg-create-yellow-hover md:static md:mt-[22px] md:h-[52px] md:w-full lg:text-[17px]">
           Create<span className="max-md:hidden">&nbsp;portrait</span>
         </Link>
@@ -83,8 +85,17 @@ function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: num
 
 /** Pick your portrait: one theme large, the others in a row under it, and every theme in a window. The same pattern as Pick your action figure. */
 export default function PortraitGallery() {
+  return <Suspense fallback={<Gallery />}><ShelfGallery /></Suspense>;
+}
+
+function ShelfGallery() {
+  const gift = shelfGift(useSearchParams().get("gift"));
+  return <Gallery key={gift?.id} gift={gift} />;
+}
+
+function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
   const [shelf, setShelf] = useState(PORTRAIT_SHELVES[0]);
-  const { themes } = shelf;
+  const themes = shelf.themes.filter((item) => !gift || item.kind === "single");
   const { index, row, select, reset, onKeyDown } = useStrip(themes.length, shelf.id);
   const tabs = useDragScroll<HTMLDivElement>();
   const theme = themes[index];
@@ -94,12 +105,12 @@ export default function PortraitGallery() {
       <SiteHeader />
       <div className="mx-auto max-w-[1032px] px-4 pt-3 pb-10">
         <div className="grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-1">
-          <AllPortraits label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
+          <AllPortraits gift={gift?.id} label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
             className="col-start-2 row-span-2 flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3 text-[13px] font-bold shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] md:px-4 md:text-sm" />
           <h1 className="font-display col-start-1 row-start-1 text-[clamp(17px,5.25vw,38px)] leading-tight">
             Pick your <span className="text-toy-red">portrait</span>
           </h1>
-          <p className="text-[13px] font-medium text-ink/75 sm:text-base">Free preview · No sign-up</p>
+          <p className="text-[13px] font-medium text-ink/75 sm:text-base">{gift ? `${gift.name} · Free preview` : "Free preview · No sign-up"}</p>
         </div>
 
         <section aria-label="Choose a portrait" className="pack-picker">
@@ -118,7 +129,7 @@ export default function PortraitGallery() {
             ))}
           </div>
 
-          <Spotlight theme={theme} onStep={(step) => select(index + step)} />
+          <Spotlight gift={gift} theme={theme} onStep={(step) => select(index + step)} />
 
           <div className="pack-rail">
             <div ref={row} role="radiogroup" aria-label={`${shelf.title} portraits`} className="pack-strip" onKeyDown={onKeyDown}>
