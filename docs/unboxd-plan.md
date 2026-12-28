@@ -73,6 +73,12 @@ Royal Court gets real pictures first; the others use placeholders until their pr
 - **People stay covered:** prompts ask for closed, high-collared clothes, and every theme with people is checked for it. In the test, the AI lowered necklines on its own.
 - **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
 - **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
+- **Each gift has its own choices (the owner, 2026-12-28).** A mug, T-shirt or pillow needs more steps than a tile, which only has a frame colour, a border and the number of tiles. On "Make it yours" every choice is a tab beside Gift, so each gift can have its own. Built: size and frame for prints and tiles, size and colour (white or black) for clothes. The rest is decided when each maker is connected, from what it really offers in every region:
+  - Mug: picture on one side, both sides or all around, colour of the inside and handle, size.
+  - T-shirt and hoodie: more colours, cuts for women, men and children, picture with its background or cut out, on the front or the back.
+  - Pillow: size, picture on one or both sides, colour of the back.
+  - Card: the message inside.
+  - Something is always chosen already, so a visitor in a hurry can go straight to the cart. The price follows the choices.
 - **Group photos** (owner's idea, 2026-12-28): one photo with several people and pets. We find each one, the visitor taps who stays in, and each gets a picture in the same theme, ready as a set of wall tiles. Or all of them together in one picture: tested once on 2026-12-28 with three adults and a dog, and all four stayed recognisable. The prompt follows who each one is (person, dog, cat and so on), and the visitor can correct a wrong guess.
   - What we have: the free check in the browser (`lib/detectSubject.ts`) already returns a box for each person or pet, but only the main one is used. Showing them all, and cutting each one out, is still to build.
   - Each person or pet costs one AI picture, and counts as one free try.
