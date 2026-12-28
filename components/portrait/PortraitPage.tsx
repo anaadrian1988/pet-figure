@@ -35,7 +35,7 @@ function Example({ theme, example }: { theme: PortraitTheme; example: number }) 
 
 function ChosenExample({ theme }: { theme: PortraitTheme }) {
   const index = Number(useSearchParams().get("example"));
-  return <Example theme={theme} example={theme.kind === "single" && theme.examples?.[index] ? index : 0} />;
+  return <Example theme={theme} example={theme.examples?.[index] ? index : 0} />;
 }
 
 function PhotoStep({ theme, photo, onPhoto, gift }: { gift?: string; theme: PortraitTheme; photo: string | null; onPhoto: (photo: string) => void }) {

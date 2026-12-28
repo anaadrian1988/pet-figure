@@ -41,13 +41,15 @@ export function Framed({ picture, width, height, frame, sizes = "240px", eager }
 type RoomProps = { zoom?: number; x?: number; y?: number; hang?: string; label: string; className?: string; sizes: string; eager?: boolean };
 
 /** Framed pictures on the wall of a real room. All of them have the same size. */
-export function Room({ pictures, width, height, frame, columns = columnsFor(pictures.length), zoom, x, y, hang, label, className = "", sizes, pictureSizes = sizes, eager, children }: RoomProps & {
-  pictures: readonly Picture[]; width: number; height: number; frame: FrameColour; columns?: number; pictureSizes?: string; children?: ReactNode;
+export function Room({ pictures, width, height, frame, backdrop, columns = columnsFor(pictures.length), zoom, x, y, hang, label, className = "", sizes, pictureSizes = sizes, eager, children }: RoomProps & {
+  pictures: readonly Picture[]; backdrop?: string; width: number; height: number; frame: FrameColour; columns?: number; pictureSizes?: string; children?: ReactNode;
 }) {
   const style = { "--zoom": zoom, "--x": x, "--y": y, "--hang": hang } as CSSProperties;
   return (
     <span role="img" aria-label={label} className={`room block ${className}`} style={style}>
-      <Image src="/portrait/room.webp" alt="" width={1000} height={1263} sizes={sizes} loading={eager ? "eager" : "lazy"} />
+      {backdrop
+        ? <span className="absolute inset-0"><Image src={backdrop} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} className="object-cover" /></span>
+        : <Image src="/portrait/room.webp" alt="" width={1000} height={1263} sizes={sizes} loading={eager ? "eager" : "lazy"} />}
       <span className="room-wall" style={{ width: `calc(var(--cm) * ${columns * width + (columns - 1) * 3.4 + 0.1})` }}>
         {pictures.map((picture, i) => <Framed key={i} picture={picture} width={width} height={height} frame={frame} sizes={pictureSizes} eager={eager} />)}
       </span>
@@ -83,14 +85,15 @@ export function ThemeRoom({ theme, view, example = 0, className = "", ...room }:
   theme: PortraitTheme; view: "wide" | "tall" | "thumb"; example?: number; className?: string; sizes: string; eager?: boolean;
 }) {
   const pack = theme.kind === "pack";
-  const picture = pack ? undefined : theme.examples?.[example];
+  const picture = theme.examples?.[example];
+  const backdrop = theme.setting?.[view] ?? theme.setting?.wide;
   const scenes = scenesOf(theme).slice(0, 4);
   const [width, height] = pack ? [20, 20] : picture?.wide ? [54, 40] : [34, 46];
   return (
-    <Room {...room} label={`Example of ${theme.name}`} className={`shop-${view} ${pack ? "shop-pack" : ""} ${className}`}
+    <Room {...room} backdrop={backdrop} label={`Example of ${theme.name}${picture ? `, ${picture.label}` : ""}`} className={`shop-${view} ${pack ? "shop-pack" : ""} ${className}`}
       frame={picture?.wide ? "oak" : "black"} width={width} height={height}
       pictureSizes={view === "thumb" ? "120px" : pack ? "170px" : "(max-width: 767px) 50vw, 320px"}
-      pictures={picture ? [picture] : scenes.map((scene) => ({ scene }))}>
+      pictures={picture ? picture.pictures.map((src) => ({ src })) : scenes.map((scene) => ({ scene }))}>
       {view !== "thumb" && (
         <span className="room-photo" aria-hidden>
           <Image src={picture?.photo ?? "/portrait/photo-dog.webp"} alt="" width={320} height={320} sizes="104px" loading={room.eager ? "eager" : "lazy"} />

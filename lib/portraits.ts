@@ -11,7 +11,10 @@ export type PortraitGroup = "dress-up" | "art" | "real-photo" | "fun";
 export type PortraitScene = { label: string; emoji: string; tint: string };
 
 /** `photo` is the photo it was made from, shown beside it. */
-export type PortraitExample = { src: string; label: string; photo: string; wide?: boolean };
+type Subject = { label: string; photo: string };
+type SingleExample = Subject & { pictures: readonly [string]; wide?: boolean };
+type PackExample = Subject & { pictures: readonly [string, string, string, string]; wide?: never };
+export type Setting = { wide: string; tall?: string; thumb?: string };
 
 type Common = {
   /** Stable ID, also the address of its page. Never rename an existing one. */
@@ -23,31 +26,33 @@ type Common = {
   group: PortraitGroup;
   /** Who it suits, as the buyer reads it. */
   suits: string;
+  /** A styled display wall in the picker only. The buyer’s wall stays in the real room. */
+  setting?: Setting;
 };
 
 export type PortraitTheme = Common & (
   /** One picture in one large frame, of one pet or person, or of everyone together. */
-  | { kind: "single"; scene: PortraitScene; examples?: readonly PortraitExample[] }
+  | { kind: "single"; scene: PortraitScene; examples?: readonly SingleExample[] }
   /** One pet or person in several scenes (at least four), hung together as wall tiles. */
-  | { kind: "pack"; scenes: readonly PortraitScene[] }
+  | { kind: "pack"; scenes: readonly PortraitScene[]; examples?: readonly PackExample[] }
 );
 
 const EVERYONE = "Pets, people, groups";
 const PETS_AND_PEOPLE = "Pets, people";
 
-const single = (id: string, name: string, line: string, group: PortraitGroup, emoji: string, tint: string, more: { suits?: string; examples?: readonly PortraitExample[] } = {}): PortraitTheme =>
+const single = (id: string, name: string, line: string, group: PortraitGroup, emoji: string, tint: string, more: { suits?: string; setting?: Setting; examples?: readonly SingleExample[] } = {}): PortraitTheme =>
   ({ kind: "single", id, name, line, group, suits: EVERYONE, scene: { label: name, emoji, tint }, ...more });
 
-const pack = (id: string, name: string, line: string, group: PortraitGroup, suits: string, scenes: readonly (readonly [label: string, emoji: string, tint: string])[], short?: string): PortraitTheme =>
-  ({ kind: "pack", id, name, short, line, group, suits, scenes: scenes.map(([label, emoji, tint]) => ({ label, emoji, tint })) });
+const pack = (id: string, name: string, line: string, group: PortraitGroup, suits: string, scenes: readonly (readonly [label: string, emoji: string, tint: string])[], more: { short?: string; setting?: Setting; examples?: readonly PackExample[] } = {}): PortraitTheme =>
+  ({ kind: "pack", id, name, ...more, line, group, suits, scenes: scenes.map(([label, emoji, tint]) => ({ label, emoji, tint })) });
 
 export const PORTRAITS: readonly PortraitTheme[] = [
   single("royal-court", "Royal Court", "Velvet, ermine and a very serious face", "dress-up", "👑", "#8f3b3b", {
     examples: [
-      { src: "/portrait/royal-dog.webp", label: "A dog", photo: "/portrait/photo-dog.webp" },
-      { src: "/portrait/royal-cat.webp", label: "A cat", photo: "/portrait/photo-cat.webp" },
-      { src: "/portrait/royal-person.webp", label: "A person", photo: "/portrait/photo-person.webp" },
-      { src: "/portrait/royal-group.webp", label: "All together", photo: "/portrait/photo-group.webp", wide: true },
+      { pictures: ["/portrait/royal-dog.webp"], label: "A dog", photo: "/portrait/photo-dog.webp" },
+      { pictures: ["/portrait/royal-cat.webp"], label: "A cat", photo: "/portrait/photo-cat.webp" },
+      { pictures: ["/portrait/royal-person.webp"], label: "A person", photo: "/portrait/photo-person.webp" },
+      { pictures: ["/portrait/royal-group.webp"], label: "All together", photo: "/portrait/photo-group.webp", wide: true },
     ],
   }),
   pack("palace-life", "Palace Life", "A normal day for the king", "dress-up", PETS_AND_PEOPLE, [
@@ -100,7 +105,7 @@ export const PORTRAITS: readonly PortraitTheme[] = [
   pack("employee-of-the-month", "Employee of the Month", "Six jobs, no training", "fun", PETS_AND_PEOPLE, [
     ["Head of Security", "🔦", "#5a6b86"], ["Chief Nap Officer", "💤", "#b9c8ee"], ["Treat tester", "🦴", "#f3cf8f"],
     ["Post inspector", "📦", "#d3a677"], ["Head chef", "👨‍🍳", "#c6ebd4"], ["Boss on a call", "📞", "#f9bfb6"],
-  ], "Employee"),
+  ], { short: "Employee" }),
   pack("official-papers", "Official Papers", "Finally, some proper ID", "fun", PETS_AND_PEOPLE, [
     ["Passport", "🛂", "#b0606c"], ["Driving licence", "🚗", "#9fc6e8"], ["Diploma in naps", "🎓", "#f0e2bd"], ["Library card", "📚", "#a9cfa5"],
   ]),

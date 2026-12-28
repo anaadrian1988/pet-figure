@@ -20,7 +20,7 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
   const [selected, setSelected] = useState({ theme: theme.id, index: 0 });
   const example = selected.theme === theme.id ? selected.index : 0;
   const swipe = useSwipe(onStep);
-  const examples = theme.kind === "single" ? theme.examples ?? [] : [];
+  const examples = theme.examples ?? [];
   const picture = examples[example];
   const pack = theme.kind === "pack";
   const subject = pack ? (theme.suits === "Pets, people" ? "One pet or person" : theme.suits === "Pets" ? "One pet" : "One person")
@@ -35,11 +35,11 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
         </div>
         <CloseUp title={theme.name}>
           <div className={pack ? "grid grid-cols-2 gap-3" : "mx-auto max-w-[52dvh]"}>
-            {scenesOf(theme).slice(0, 4).map((scene) => (
+            {scenesOf(theme).slice(0, 4).map((scene, i) => (
               <div key={scene.label}>
-                <div role="img" aria-label={picture?.label ?? scene.label}
+                <div role="img" aria-label={pack ? scene.label : picture?.label ?? scene.label}
                   className={`relative overflow-hidden rounded-xl ${pack ? "aspect-square" : picture?.wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}>
-                  <Contents picture={picture ?? { scene }} sizes="(max-width: 640px) 94vw, 640px" eager />
+                  <Contents picture={picture ? { src: picture.pictures[i] } : { scene }} sizes="(max-width: 640px) 94vw, 640px" eager />
                 </div>
                 {pack && <p className="mt-1 text-center text-sm font-bold">{scene.label}</p>}
               </div>
@@ -58,9 +58,9 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
         {examples.length > 1 && (
           <div role="group" aria-label="Examples" className="mt-2 flex items-center justify-between gap-1 text-[13px] font-bold md:mt-4 md:block md:text-sm">
             See examples
-            <div className="flex gap-1 md:mt-1.5 md:gap-1.5">
+            <div className="flex max-w-[56vw] gap-1 overflow-x-auto md:mt-1 md:max-w-full md:gap-1.5">
               {examples.map((item, i) => (
-                <button key={item.src} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setSelected({ theme: theme.id, index: i })} className="group rounded-xl p-1">
+                <button key={item.photo} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setSelected({ theme: theme.id, index: i })} className="group shrink-0 rounded-xl p-1 focus-visible:-outline-offset-2">
                   <Image src={item.photo} alt="" width={40} height={40} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red md:size-10" />
                 </button>
               ))}
