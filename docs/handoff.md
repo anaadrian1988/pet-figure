@@ -18,6 +18,7 @@ The owner picked every screen on a design canvas first. Build what is drawn, pho
 - **Make it yours** (`ChooseProduct.tsx`): tabs on phones, everything in view on tablets and web, line icons (`GiftIcon.tsx`), and the price inside the button. Phones have an arrow instead of the menu (`back` on `SiteHeader`).
 - **Every size hangs at its true scale.** The view comes closer for small ones (`VIEW`), so don't enlarge the frame itself.
 - **The cart, My designs and the legal pages have an X** that goes back (`lib/backTo.ts`).
+- **Prices agreed, not on the site yet:** one price in every country, with free delivery inside it. The list is in `docs/unboxd-plan.md`, section 5. Keep $00 until the owner asks.
 - Each portrait theme gets its own room photo later. Only the finished wall keeps one shared photo.
 - Not tested: Android and real phones. Safari only on a simulated iPhone.
 

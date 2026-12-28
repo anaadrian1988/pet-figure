@@ -203,10 +203,32 @@ Action figures peaked in spring 2025 (Google Trends), so they stay as one style 
 
 ## 5. Prices and spending limits
 
-- **Prices set** (all in `lib/pricing.ts`, US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. The sticker stays at $3.99 because the products are sold as affordable (decided 2026-12-27). A small increase can be considered once there are sales. Sticker and card are shown but can't be bought until the cart is built. Everything else is still to be decided.
+- **Prices set** (all in `lib/pricing.ts`, US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. The sticker stays at $3.99 because the products are sold as affordable (decided 2026-12-27). A small increase can be considered once there are sales. Portrait gifts: see the next part.
 - Free previews: a hidden limit of 10 per visitor per day, $3 of free previews per day for the whole site plus 20% of that day's sales, and a hard stop at $25 per day for all AI spending.
 - One free picture per try, shown on every product. Never a new AI picture per product before payment.
 - Video is only ever a paid extra after purchase.
+
+### One price everywhere, with free delivery
+
+Agreed on 2026-12-28. The site still shows $00 until the owner asks for these to go live.
+
+| Product | Price, delivery included |
+|---|---|
+| Wall tile 20 × 20 | $24 |
+| Set of 6 wall tiles | $108 ($18 each) |
+| Framed print 30 × 40 | $49 |
+| Framed print 40 × 60 | $79 |
+| Framed print 60 × 80 | $99 |
+| Pillow 40 × 40 | $39 |
+| Mug | $24 |
+| T-shirt | $34 |
+| Hoodie | $59 |
+
+- **The same price in every country.** The country decides what can be bought, when it arrives and the currency, never a different price. Each item is made in the buyer's own region, so our cost with delivery is close everywhere, and the tax inside European prices is about as much as the higher delivery to the US and Canada.
+- **Delivery is free, except when an order has only stickers or cards.** Their prices stay $3.99 and $4.99, with delivery added.
+- **Show "Free delivery" from the start,** beside the price and the date, and again in the cart. Not only after the address.
+- Euro, Canadian dollar and leu get their own round amounts at about the same level (see "Currencies").
+- **Check before selling:** what merchOne and Prodigi charge to deliver wall products in the UK, the US and Canada, tax with the accountant, and the prices for 4 and 5 tiles, the other pillow sizes and the printed storybook.
 
 ### Protection before going live
 
@@ -244,24 +266,24 @@ Asked for on 2026-12-28, from the owner's own research, compared with what is bu
 
 Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:** product prices, discounts and shipping per maker and zone (Europe, UK, US, Canada) are all in `lib/pricing.ts`. While `SHIPPING_IS_EXAMPLE` is true there, printed products can only be ordered in Stripe's test mode.
 
-1. **Results page, printed products only.** "Shipping to [flag] **Germany** ▾ from $X". The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
+1. **Results page, printed products only.** "Delivery to [flag] **Germany** ▾" with the dates, and "Free" for portrait gifts. The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
 2. **Country list.** Searchable, with a flag and the full name, and only countries we deliver to. Flags are small images, because Chrome on Windows doesn't show flag emojis.
-3. **Cart.** Shipping for the chosen country, delivery dates and the full total, before payment. Use "Shipping" for the price and "Delivery" for the date.
+3. **Cart.** Free delivery, or the fee when there are only stickers or cards, with the dates and the full total, before payment. Use "Shipping" for the price and "Delivery" for the date.
 4. **Checkout.** Accept only an address in the country chosen in the cart, so a VPN or a wrong guess can't change what is paid. Stripe's hosted page can't change shipping once the address is typed.
 
 **Choosing the country**, agreed on 2026-12-28:
 
 - **No message on arrival, and no surprise at checkout.** Guess the country silently and show it where buyers choose a product. Previews and downloads work the same everywhere.
-- The results page shows only the products we deliver to that country. Changing the country there updates products, prices and delivery dates. *(To build)*
+- The results page shows only the products we deliver to that country. Changing the country there updates products, currency and delivery dates. *(To build)*
 - If the country is changed in the cart and an item isn't available there, say so on that item at once, before payment. *(To build; agree the wording with the owner)*
 - Ask only when there is no guess, on the same shipping line. *(Built)*
-- With the four currencies, homepage prices depend on the country too. Then add a small flag button in the footer and the phone menu, after showing the owner.
+- With the four currencies, the country sets the currency on the homepage too. Then add a small flag button in the footer and the phone menu, after showing the owner.
 - The homepage pricing has the same "Shipping to" line, and lists only what we can send to that country. *(Built)*
 - Why: in Baymard's tests, people took country pop-ups for ads and closed them unread (baymard.com/blog/ecommerce-homepage-ux).
 
 **Where the price comes from:** the makers' APIs return it before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Save the "from" price per product and country and refresh it on a schedule. Ask for a fresh quote for the cart.
 
-**Still to decide:** charge shipping separately, or include it and raise the prices. The card makers in section 4 include the postage, so $4.99 could cover delivery. The sticker can't: it costs more than $6 delivered. Check VAT with real quotes.
+**Decided on 2026-12-28:** delivery is inside the price of every portrait gift (see "One price everywhere, with free delivery"). Makers' quotes are for checking our costs, not for changing what a buyer sees.
 
 ### Currencies
 
