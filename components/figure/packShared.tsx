@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type PointerEventHandler } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEventHandler } from "react";
 
 /** Manual swiping for a single example, leaving page scrolling to the browser. */
 export function useSwipe(change: (step: number) => void) {
@@ -131,4 +131,64 @@ export function useDragScroll<T extends HTMLElement>({ previewMomentum = false }
     };
   }, [previewMomentum]);
   return ref;
+}
+
+/**
+ * The scrolling row of choices under the big picture (Pick your action figure, Pick your portrait): which one is chosen,
+ * the arrow keys, and the fades at its ends. `shelf` is the open tab: call `reset` when it changes.
+ */
+export function useStrip(count: number, shelf: string) {
+  const [index, setIndex] = useState(0);
+  const row = useDragScroll<HTMLDivElement>({ previewMomentum: true });
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el?.firstElementChild || !el.lastElementChild) return;
+    // Only the two ends affect the fades. Labels scroll with their artwork.
+    const first = el.firstElementChild;
+    const last = el.lastElementChild;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        el.toggleAttribute(target === first ? "data-more-left" : "data-more-right", intersectionRatio < 0.98);
+      }
+    }, { root: el, threshold: 0.98 });
+    observer.observe(first);
+    observer.observe(last);
+    return () => observer.disconnect();
+  }, [row, shelf]);
+
+  function select(next: number) {
+    const position = (next + count) % count;
+    setIndex(position);
+    const el = row.current;
+    if (!el) return;
+    const card = el.children[position].getBoundingClientRect();
+    const bounds = el.getBoundingClientRect();
+    if (card.left < bounds.left - 1 || card.right > bounds.right + 1) {
+      const inset = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+      const left = inset > 0 && card.right > bounds.right
+        ? card.right - bounds.right + inset
+        : card.left - bounds.left - inset;
+      el.scrollBy({ left });
+    }
+  }
+
+  function reset() {
+    setIndex(0);
+    row.current?.scrollTo({ left: 0, behavior: "instant" });
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    const keys: Record<string, number> = {
+      ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
+      Home: 0, End: count - 1,
+    };
+    const next = keys[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(next);
+    row.current?.querySelectorAll("button")[(next + count) % count].focus({ preventScroll: true });
+  }
+
+  return { index, row, select, reset, onKeyDown };
 }

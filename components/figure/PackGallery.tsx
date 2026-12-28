@@ -2,11 +2,11 @@
 
 import type { PackExamples } from "@/lib/packExamples";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CollectorCard, { boxes, PackArtwork } from "./CollectorCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { useDragScroll, useSwipe } from "@/components/figure/packShared";
+import { useStrip, useSwipe } from "@/components/figure/packShared";
 import Faq from "@/components/Faq";
 import { POPULAR_PACK_IDS, PRESETS, type PackCategory } from "@/lib/presets";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -59,45 +59,12 @@ type GalleryProps = { examples: PackExamples };
 
 function PackPicker({ examples }: GalleryProps) {
   const [shelf, setShelf] = useState(SHELVES[0]);
-  const [index, setIndex] = useState(0);
-  const row = useDragScroll<HTMLDivElement>({ previewMomentum: true });
-  const swipe = useSwipe((step) => select(index + step));
   const { packs } = shelf;
+  const { index, row, select, reset, onKeyDown } = useStrip(packs.length, shelf.id);
+  const swipe = useSwipe((step) => select(index + step));
   const pack = packs[index];
   const example = examples[pack.id];
   const [number, colour, description] = boxes[pack.id];
-
-  useEffect(() => {
-    const el = row.current;
-    if (!el?.firstElementChild || !el.lastElementChild) return;
-    // Only the two ends affect the fades. Labels scroll with their artwork.
-    const first = el.firstElementChild;
-    const last = el.lastElementChild;
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, intersectionRatio } of entries) {
-        el.toggleAttribute(target === first ? "data-more-left" : "data-more-right", intersectionRatio < 0.98);
-      }
-    }, { root: el, threshold: 0.98 });
-    observer.observe(first);
-    observer.observe(last);
-    return () => observer.disconnect();
-  }, [row, shelf]);
-
-  function select(next: number) {
-    const position = (next + packs.length) % packs.length;
-    setIndex(position);
-    const el = row.current;
-    if (!el) return;
-    const card = el.children[position].getBoundingClientRect();
-    const bounds = el.getBoundingClientRect();
-    if (card.left < bounds.left - 1 || card.right > bounds.right + 1) {
-      const inset = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
-      const left = inset > 0 && card.right > bounds.right
-        ? card.right - bounds.right + inset
-        : card.left - bounds.left - inset;
-      el.scrollBy({ left });
-    }
-  }
 
   return (
     <section aria-label="Choose a pack" className="pack-picker">
@@ -111,8 +78,7 @@ function PackPicker({ examples }: GalleryProps) {
             onClick={() => {
               if (group.id === shelf.id) return;
               setShelf(group);
-              setIndex(0);
-              row.current?.scrollTo({ left: 0, behavior: "instant" });
+              reset();
             }}
           >
             {group.title}
@@ -159,17 +125,7 @@ function PackPicker({ examples }: GalleryProps) {
           role="radiogroup"
           aria-label={`${shelf.title} packs`}
           className="pack-strip"
-          onKeyDown={(event) => {
-            const keys: Record<string, number> = {
-              ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
-              Home: 0, End: packs.length - 1,
-            };
-            const next = keys[event.key];
-            if (next === undefined) return;
-            event.preventDefault();
-            select(next);
-            row.current?.querySelectorAll("button")[(next + packs.length) % packs.length].focus({ preventScroll: true });
-          }}
+          onKeyDown={onKeyDown}
         >
           {packs.map((item, i) => (
             <button
