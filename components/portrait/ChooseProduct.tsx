@@ -38,7 +38,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
       <BackToWall editing={editing} />
       <div className="md:grid md:grid-cols-[54%_1fr] md:items-center md:gap-10">
         {/* The picture keeps its place and size, whatever is chosen. */}
-        <div className="relative max-md:-mx-4 max-md:h-[clamp(150px,100svh-449px,103vw)] md:sticky md:top-[92px] md:aspect-square md:self-start">
+        <div className="relative max-md:-mx-4 max-md:h-[clamp(120px,100svh-449px,103vw)] md:sticky md:top-[92px] md:aspect-square md:self-start">
           {product === "print"
             ? <Room pictures={[{ src: picture }]} width={width} height={height} frame={frame} zoom={1.3} x={0.115} y={0.25} hang="39%" eager
                 label={`Your portrait on the wall, ${framed}`} sizes="(max-width: 767px) 130vw, 720px" className="h-full md:rounded-[24px] max-md:[--unit:min(1cqw,1.48cqh)] max-md:[&>img]:top-[calc(39%-58cqw)]" />
@@ -78,7 +78,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
           {product === "print" && <Options title="Size in cm" options={PRINT_SIZES.map(named)} value={printSize} onChange={(printSize) => change({ printSize })} columns="grid-cols-3" />}
           {product === "print" && <FrameChoice className="mt-2 md:mt-4" colours={["black", "white", "oak"]} value={frame} onChange={(frame) => change({ frame })} />}
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
-          {clothes && <Options title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
+          {clothes && <Options inline title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>
             {error && <p role="alert" className="mb-2 text-center text-sm font-bold">{error}</p>}
             <PreviewNotice guess={location} available={available} digital={product === "digital"} />
