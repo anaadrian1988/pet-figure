@@ -10,11 +10,29 @@ The site is organised by product. Nobody has to say whether the photo is a pet o
 
 | Product | Themes | Can be bought as |
 |---|---|---|
-| **Portrait** | Royal Court, Hero Squad, Toon Town, The Gallery, Cover Star (everyone); Splash Day (pets only); Big Heads (people only); Holiday in season. Six looks each. | Digital, wall print in several sizes, mug, T-shirt, hoodie, pillow, card |
+| **Portrait** | Four groups, see "Portrait v1" below. First: Real photo, Royal Court, The Gallery, Splash Day | Digital, wall print in several sizes, mug, T-shirt, hoodie, pillow, card |
 | **Storybook** | Still to be agreed (15 to 20 stories wanted) | Digital book, printed book |
 | **Action figure** | 39 packs | Digital, sticker, card |
 
 **The flow for every product:** pick a theme from a gallery of previews → the theme's own page, with only a photo uploader → the free preview starts by itself → result page → choose what to buy it on → cart → pay.
+
+### Portrait v1
+
+Agreed on 2026-12-28. The themes sit in the same gallery as the action figure packs, in four groups:
+
+| Group | What it is | Themes |
+|---|---|---|
+| **Real photo** | The same pet or person, cleaned up, no costume | Studio background, black and white, close-up, colour background, with your name |
+| **Dress up** | Costumes | Royal Court (first), Hero Squad |
+| **Art styles** | Drawn or painted | The Gallery (first), Toon Town |
+| **Fun sets** | Six scenes from one photo, ideal for wall tiles | Splash Day (first, pets only), then the wanted poster, Employee of the Month and licence |
+
+Cover Star, Big Heads and Holiday can join later. Each theme has six looks, listed in `docs/product-v1.md`.
+
+- **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
+- **Fun sets:** the first picture is free, and the others are added one by one from the same photo. Each one counts as a free try.
+- **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour, white border. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
+- **Before building:** a picture test on real photos to choose the AI model, then the page design with the owner.
 
 ## 2. What is built, and what is not
 
