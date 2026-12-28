@@ -1,4 +1,5 @@
-import type { PortraitOptions } from "@/lib/portraitOptions";
+import { GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
+import { PRODUCTS, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
 import { ArrowLeft } from "lucide-react";
@@ -65,7 +66,7 @@ export type ChoiceProps = {
   editing: boolean;
   adding: boolean;
   error: string;
-  save: (detail: string) => void;
+  save: (selection?: PortraitOptions, onSaved?: () => void) => void;
   options: PortraitOptions;
   change: (patch: Partial<PortraitOptions>) => void;
 };
@@ -73,12 +74,52 @@ export type ChoiceProps = {
 export function PreviewNotice({ guess, available, digital }: { guess: string | null; available: boolean; digital?: boolean }) {
   return (
     <div role="status" className="mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75">
-      {digital ? "Preview only · Digital download" : (
+      {digital ? "Digital download" : (
         <>
-          <span>{available ? "Preview only · Ship to" : "No delivery to"}</span>
+          <span>{available ? "Ship to" : "No delivery to"}</span>
           <CountryButton guess={guess} />
         </>
       )}
+    </div>
+  );
+}
+
+/** Build the cart label from the selection being saved, including pending editor changes. */
+export function giftDetail(options: PortraitOptions, tileCount?: number) {
+  const { product, frame, printSize, colour, clothesSize } = options;
+  if (tileCount !== undefined) return `${tileCount} ${tileCount === 1 ? "tile" : "tiles"}, 20 × 20 cm, ${frame} frame`;
+  const name = PRODUCTS.find(({ id }) => id === product)!.name;
+  if (product === "print") {
+    const border = options.edits[0]?.crop.border;
+    return `${name}, ${printSize} cm, ${frame} frame` +
+      (border && border !== "None" ? `, ${border.toLowerCase()} white border` : "");
+  }
+  if (product === "tshirt" || product === "hoodie") return `${name}, ${colour.toLowerCase()}, size ${clothesSize}`;
+  return name;
+}
+
+export type SaveProps = Pick<ChoiceProps, "editing" | "adding" | "error"> & {
+  available: boolean; loading?: boolean; count?: number; onSave: () => void;
+};
+
+export function SaveGift({ available, loading, count, onSave, editing, adding, error }: SaveProps) {
+  const enabled = available && count !== 0;
+  const label = count === undefined ? "Save to cart" : `Save ${count} ${count === 1 ? "tile" : "tiles"} to cart`;
+  return (
+    <div>
+      {error && <p role="alert" className="mb-1 text-center text-sm font-bold">{error}</p>}
+      <div className="flex items-center gap-3">
+        {enabled && (
+          <span className="grid min-w-14 justify-items-start" aria-live="polite">
+            <span className="text-xs font-semibold text-ink/70">Preview</span>
+            <strong className="text-[22px] leading-tight tabular-nums">{GIFT_PRICE_PLACEHOLDER}</strong>
+          </span>
+        )}
+        <button type="button" disabled={!enabled || adding || loading} onClick={onSave}
+          className="photo-button min-w-0 flex-1 text-balance disabled:opacity-50 max-[379px]:text-[14px]">
+          {!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}
+        </button>
+      </div>
     </div>
   );
 }

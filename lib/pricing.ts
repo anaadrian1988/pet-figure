@@ -11,8 +11,7 @@ export { formatPrice, PRICE_CURRENCY };
  * the daily email's revenue and the free-preview budget. To change a price, edit it here and deploy.
  */
 
-// Homepage mockup only. Never use a display placeholder as a checkout amount.
-export const GIFT_PRICE_PLACEHOLDER = "$00";
+export { GIFT_PRICE_PLACEHOLDER } from "./money";
 
 export const PRICES_CENTS = {
   digital: 299,

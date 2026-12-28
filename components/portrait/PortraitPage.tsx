@@ -10,6 +10,7 @@ import { validOptions, portraitHref, shelfGift, defaults, type PortraitOptions }
 import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
+import { giftDetail } from "./choices";
 import ChooseProduct from "./ChooseProduct";
 import ChooseTiles from "./ChooseTiles";
 import { ThemeRoom } from "./Wall";
@@ -228,19 +229,22 @@ function Flow({ themeId, guess, gift, retentionDays, saved, sample }: PageProps 
     keepDraft({ photo: chosen, themeId, pictures: made });
   }
 
-  async function save(detail: string) {
+  async function save(fromEditor?: PortraitOptions, onSaved?: () => void) {
+    const selection = fromEditor ?? options;
+    if (adding) return;
     setAdding(true);
     setError("");
     try {
-      const selected = pictures.flatMap((src, i) => options.omitted.includes(i) ? [] : [options.edits[i]?.src ?? src]);
+      const selected = pictures.flatMap((src, i) => selection.omitted.includes(i) ? [] : [selection.edits[i]?.src ?? src]);
       const ok = savePortrait({
-        name: theme.name, themeId, detail,
-        scenes: theme.kind === "pack" ? scenes.filter((_, i) => !options.omitted.includes(i)).map((scene) => scene.label) : [],
+        name: theme.name, themeId, detail: giftDetail(selection, theme.kind === "pack" ? selected.length : undefined),
+        scenes: theme.kind === "pack" ? scenes.filter((_, i) => !selection.omitted.includes(i)).map((scene) => scene.label) : [],
         pictures: await Promise.all(selected.slice(0, 4).map(thumbnail)),
-        preview: { sources: pictures, options, expires: saved?.preview?.expires ?? Date.now() + retentionDays * 86400000 },
+        preview: { sources: pictures, options: selection, expires: saved?.preview?.expires ?? Date.now() + retentionDays * 86400000 },
       }, saved?.key);
       if (!ok) throw new Error("Storage unavailable");
-      if (saved) router.replace("/cart");
+      onSaved?.();
+      if (saved || fromEditor) router.replace("/cart");
       else router.push("/cart");
     } catch {
       setError("Couldn’t save this preview. Check your browser storage and try again.");

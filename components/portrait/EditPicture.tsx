@@ -3,13 +3,15 @@ import { useId, useRef, useState, type CSSProperties } from "react";
 import { BORDERS, centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
 import { PRODUCTS } from "@/lib/portraitOptions";
 import ProductView from "./ProductView";
-import { FRAMES, type ChoiceProps } from "./choices";
+import { FRAMES, SaveGift, type ChoiceProps, type SaveProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
 import { Adjustments, Effects } from "./ColourTools";
 import { useCrop } from "./useCrop";
 import "./EditPicture.css";
 
-type Props = Pick<ChoiceProps, "options" | "change"> & { src: string; index: number; tile?: string };
+type Props = Pick<ChoiceProps, "options" | "change" | "save"> & {
+  src: string; index: number; tile?: string; cart?: Omit<SaveProps, "onSave">;
+};
 
 export default function EditPicture(props: Props) {
   return (
@@ -26,8 +28,8 @@ const choice = "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded
 const tools = { Crop: CropIcon, Frame, Effects: Blend, Adjust: SlidersHorizontal };
 type Tool = keyof typeof tools;
 
-/** All changes are local to the dialog until Done. Start every edit from the first preview. */
-function CropForm({ src, options, change, index, tile }: Props) {
+/** All changes are local to the dialog until Done or Save to cart. Start every edit from the first preview. */
+function CropForm({ src, options, change, index, tile, cart, save }: Props) {
   const image = useRef<HTMLImageElement>(null);
   const help = useId();
   const [loaded, setLoaded] = useState(false);
@@ -43,6 +45,24 @@ function CropForm({ src, options, change, index, tile }: Props) {
   const gift = PRODUCTS.find((gift) => gift.id === options.product)!;
   const format = tile ? "Wall tile · 20 × 20 cm" : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
 
+  function selection() {
+    const edits = { ...options.edits };
+    if (!editor.canReset) delete edits[index];
+    else edits[index] = { crop, src: cropPicture(image.current!, crop) };
+    return { ...options, edits, frame: finish };
+  }
+
+  function saveFromEditor() {
+    const dialog = image.current?.closest("dialog");
+    if (!dialog || !loaded) return;
+    const pending = selection();
+    save(pending, () => {
+      // A cached page can keep an invisible modal active over the cart.
+      change(pending);
+      dialog.close("saved");
+    });
+  }
+
   return (
     <form method="dialog" className="crop-form" onPointerDownCapture={(event) => {
       if (!(event.target as Element).closest("[data-compare]")) setBefore(false);
@@ -50,11 +70,8 @@ function CropForm({ src, options, change, index, tile }: Props) {
       if (!(event.target as Element).closest("[data-compare]")) setBefore(false);
       editor.onKeyDown(event);
     }} onSubmit={(event) => {
-      if (!loaded || !image.current) return event.preventDefault();
-      const edits = { ...options.edits };
-      if (!editor.canReset) delete edits[index];
-      else edits[index] = { crop, src: cropPicture(image.current, crop) };
-      change({ edits, frame: finish });
+      if (!loaded || !image.current || cart?.adding) return event.preventDefault();
+      change(selection());
     }}>
       <header className="flex items-center justify-between gap-2">
         <div>
@@ -146,15 +163,18 @@ function CropForm({ src, options, change, index, tile }: Props) {
             </div>
           </>}
         </div>
-        <div className="flex items-center gap-2">
-          <button type="button" data-compare aria-pressed={before} disabled={!editor.canReset} onClick={() => setBefore(!before)}
-            className="flex min-h-11 items-center gap-1 rounded-xl px-1.5 text-[13px] font-bold disabled:text-ink/50 aria-pressed:bg-ink aria-pressed:text-white">
-            <Columns2 size={16} aria-hidden />Before
-          </button>
-          <button type="button" className="flex min-h-11 items-center gap-1 px-1.5 text-[13px] font-bold disabled:text-ink/50" disabled={!editor.canReset} onClick={editor.reset}><RotateCcw size={16} aria-hidden />Reset</button>
-          <button type="submit" className="photo-button disabled:opacity-50" disabled={!loaded}>
-            <Check size={20} strokeWidth={3} aria-hidden />Done
-          </button>
+        <div className="grid gap-1 md:gap-3">
+          <div className="flex items-center gap-2">
+            <button type="button" data-compare aria-pressed={before} disabled={!editor.canReset} onClick={() => setBefore(!before)}
+              className="flex min-h-11 items-center gap-1 rounded-xl px-1.5 text-[13px] font-bold disabled:text-ink/50 aria-pressed:bg-ink aria-pressed:text-white">
+              <Columns2 size={16} aria-hidden />Before
+            </button>
+            <button type="button" className="flex min-h-11 items-center gap-1 px-1.5 text-[13px] font-bold disabled:text-ink/50" disabled={!editor.canReset} onClick={editor.reset}><RotateCcw size={16} aria-hidden />Reset</button>
+            <button type="submit" className={`${choice} ml-auto max-w-[130px] disabled:opacity-50`} disabled={!loaded || cart?.adding}>
+              <Check size={20} strokeWidth={3} aria-hidden />Done
+            </button>
+          </div>
+          {cart && <SaveGift {...cart} loading={!loaded} onSave={saveFromEditor} />}
         </div>
       </div>
     </form>

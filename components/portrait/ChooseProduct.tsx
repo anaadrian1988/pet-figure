@@ -1,12 +1,13 @@
 "use client";
 
+import { GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
 import { Check } from "lucide-react";
 import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
-import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES, Options } from "./choices";
+import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, Options, SaveGift, giftDetail } from "./choices";
 import ProductView from "./ProductView";
 import EditPicture from "./EditPicture";
 import { Room } from "./Wall";
@@ -27,12 +28,9 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const available = products.some((gift) => gift.id === product);
   const clothes = product === "tshirt" || product === "hoodie";
   const [width, height] = printSize.split(" × ").map(Number);
-  const border = crop?.border && crop.border !== "None" ? `, ${crop.border.toLowerCase()} white border` : "";
-  const framed = `${width} × ${height} cm, ${FRAMES[frame].name.toLowerCase()} frame${border}`;
   const name = PRODUCTS.find(({ id }) => id === product)!.name;
-
-  const detail = product === "print" ? framed : clothes ? `${colour.toLowerCase()}, size ${clothesSize}` : "";
-  const add = () => save([name, detail].filter(Boolean).join(", "));
+  const detail = giftDetail(options);
+  const cart = { available, editing, adding, error };
 
   return (
     <div className="relative mx-auto max-w-[1032px] px-4 pb-[110px] md:pb-10">
@@ -42,16 +40,16 @@ export default function ChooseProduct({ theme, picture: source, options, change,
         <div className="relative max-md:-mx-4 max-md:h-[clamp(120px,100svh-449px,103vw)] md:sticky md:top-[92px] md:aspect-square md:self-start">
           {product === "print"
             ? <Room pictures={[{ src: source, crop }]} width={width} height={height} frame={frame} zoom={1.3} x={0.115} y={0.25} hang="39%" eager
-                label={`Your portrait on the wall, ${framed}`} sizes="(max-width: 767px) 130vw, 720px" className="h-full md:rounded-[24px] max-md:[--unit:min(1cqw,1.48cqh)] max-md:[&>img]:top-[calc(39%-58cqw)]" />
+                label={`Your portrait on the wall, ${detail}`} sizes="(max-width: 767px) 130vw, 720px" className="h-full md:rounded-[24px] max-md:[--unit:min(1cqw,1.48cqh)] max-md:[&>img]:top-[calc(39%-58cqw)]" />
             : <div role="img" aria-label={`Your portrait: ${name}`} className="relative h-full bg-[#efe3cd] md:aspect-square md:rounded-[24px]">
                 <ProductView src={source} options={options} />
               </div>}
-          <EditPicture src={source} index={0} options={options} change={change} />
+          <EditPicture src={source} index={0} cart={cart} save={save} options={options} change={change} />
           <CloseUp title={theme.name} showLabel>
             <div className="h-[min(68dvh,680px)] rounded-2xl bg-[#e6dfd3]">
               <ProductView src={source} options={options} />
             </div>
-            <p className="mt-3 text-center text-sm font-bold">{name}{detail && ` · ${detail}`}</p>
+            <p className="mt-3 text-center text-sm font-bold">{detail}</p>
           </CloseUp>
         </div>
         <div>
@@ -70,6 +68,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
                     <ProductView src={source} options={{ ...options, product: gift.id }} thumbnail />
                   </div>
                   {gift.name}
+                  <span className="block text-xs font-medium text-ink/70">{gift.id === "print" && "From "}{GIFT_PRICE_PLACEHOLDER}</span>
                   {gift.id === product && <Check size={18} className="absolute top-2 right-2" aria-hidden />}
                 </button>
               ))}
@@ -80,9 +79,8 @@ export default function ChooseProduct({ theme, picture: source, options, change,
           {clothes && <Options title="Size" options={CLOTHES_SIZES.map(named)} value={clothesSize} onChange={(clothesSize) => change({ clothesSize })} columns="grid-cols-5" />}
           {clothes && <Options inline title="Colour" options={CLOTHES_COLOURS.map(named)} value={colour} onChange={(colour) => change({ colour })} columns="grid-cols-2" />}
           <div className={`${buyBar} md:mt-7`}>
-            {error && <p role="alert" className="mb-2 text-center text-sm font-bold">{error}</p>}
             <PreviewNotice guess={location} available={available} digital={product === "digital"} />
-            <button type="button" disabled={!available || adding} onClick={add} className="photo-button disabled:opacity-60">{!available ? "Gift unavailable" : adding ? "Saving…" : editing ? "Save changes" : "Save to cart"}</button>
+            <SaveGift {...cart} onSave={() => save()} />
           </div>
         </div>
       </div>

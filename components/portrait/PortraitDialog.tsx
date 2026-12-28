@@ -24,11 +24,12 @@ export function PortraitDialog({ label, title, className, children, editor }: {
       <button type="button" className={className} aria-haspopup="dialog" onClick={() => {
         window.history.pushState({ portraitDialog: titleId }, "");
         setOpen(true);
+        if (ref.current) ref.current.returnValue = "";
         ref.current?.showModal();
       }}>{label}</button>
-      <dialog ref={ref} aria-labelledby={editor ? undefined : titleId} aria-label={editor ? title : undefined} onClose={() => {
+      <dialog ref={ref} aria-labelledby={editor ? undefined : titleId} aria-label={editor ? title : undefined} onClose={(event) => {
           setOpen(false);
-          if (window.history.state?.portraitDialog === titleId) window.history.back();
+          if (event.currentTarget.returnValue !== "saved" && window.history.state?.portraitDialog === titleId) window.history.back();
         }}
         onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }}
         className={`fixed inset-0 m-auto overflow-auto overscroll-contain bg-cream text-left text-ink shadow-xl backdrop:bg-ink/50 backdrop:backdrop-blur-xs ${editor ? "crop-dialog" : "max-h-[94dvh] w-[min(94vw,640px)] rounded-3xl"}`}>

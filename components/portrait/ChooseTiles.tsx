@@ -7,7 +7,7 @@ import { Check, Plus } from "lucide-react";
 import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import type { PortraitTheme } from "@/lib/portraits";
-import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES } from "./choices";
+import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, SaveGift } from "./choices";
 import EditPicture from "./EditPicture";
 import { Framed } from "./Wall";
 
@@ -19,13 +19,12 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
   const available = itemsFor("portrait", country).some(({ id }) => id === "portrait-tile");
   const { omitted, frame } = options;
   const count = sources.length - omitted.length;
-  const tiles = `${count} ${count === 1 ? "tile" : "tiles"}`;
 
   const toggle = (i: number) => change({
     omitted: omitted.includes(i) ? omitted.filter((index) => index !== i) : [...omitted, i],
   });
 
-  const add = () => save(`${tiles}, 20 × 20 cm, ${FRAMES[frame].name.toLowerCase()} frame`);
+  const cart = { available, count, editing, adding, error };
 
   return (
     <div className="relative mx-auto max-w-[860px] px-4 pb-[205px] md:pb-0">
@@ -49,7 +48,7 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
                   {added ? <><Check size={15} strokeWidth={3} aria-hidden /> Added</> : <><Plus size={15} strokeWidth={3} aria-hidden /> Add</>}
                 </span>
               </button>
-              <EditPicture src={sources[i]} index={i} tile={theme.scenes[i].label} options={options} change={change} />
+              <EditPicture src={sources[i]} index={i} cart={added ? cart : undefined} save={save} tile={theme.scenes[i].label} options={options} change={change} />
             </li>
           );
         })}
@@ -59,13 +58,9 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
           <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
           <span className="text-sm font-bold">{count} selected</span>
         </div>
-        {error && <p role="alert" className="mb-2 text-center text-sm font-bold">{error}</p>}
         <PreviewNotice guess={location} available={available} />
-        {!available ? <Link className="photo-button" href="/portrait/royal-court">Try a framed print</Link> : (
-          <button type="button" disabled={!count || adding} onClick={add} className="photo-button disabled:opacity-40">
-            {adding ? "Saving…" : count ? editing ? "Save changes" : `Save ${tiles} to cart` : "Add a tile"}
-          </button>
-        )}
+        {!available ? <Link className="photo-button" href="/portrait/royal-court">Try a framed print</Link>
+          : <SaveGift {...cart} onSave={() => save()} />}
       </div>
     </div>
   );
