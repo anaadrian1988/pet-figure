@@ -1,27 +1,18 @@
 import "server-only";
 import type { Zone } from "./countries";
-import { formatPrice, PRICE_CURRENCY, type Product, type ShippingRate } from "./money";
-import { PRICES_CENTS } from "./prices";
+import type { Product, ShippingRate } from "./money";
+import { money, PRICES } from "./prices";
 import type { FigureFormat } from "./shop";
 
-export { formatPrice, PRICE_CURRENCY, PRICES_CENTS };
+/** The discounts and shipping fees. The prices are in lib/prices.ts, which the browser reads too. */
 
-/**
- * The discounts and shipping fees, in cents. The prices are in lib/prices.ts, which the browser reads too.
- * The digital download price is also the amount Stripe charges, and it feeds the terms page,
- * the daily email's revenue and the free-preview budget.
- */
-
-export { GIFT_PRICE_PLACEHOLDER } from "./money";
-
-/** The digital download (unlock) price: shown on the pages and charged by Stripe. */
-export const PRICE_AMOUNT = PRICES_CENTS.digital;
-export const PRICE_LABEL = formatPrice(PRICE_AMOUNT);
+/** The digital download in US cents, for the daily email's revenue and the free-preview budget. */
+export const PRICE_AMOUNT = PRICES.digital.usd;
 
 /* ---------------------------------------- Discounts ---------------------------------------- */
 
-/** Three or more stickers, or three or more cards, in any mix of designs: $1 off each. */
-const MANY_PRINTS = { from: 3, off: 100 };
+/** Three or more stickers, or three or more cards, in any mix of designs: $1, €1, CA$1.50 or 5 lei off each. */
+const MANY_PRINTS = { from: 3, off: money(1, 1, 1.5, 5) };
 
 /* ---------------------------------------- Shipping ----------------------------------------
  * EXAMPLE FEES until the Prodigi and Gooten accounts give real quotes. While this is true, printed products can only
@@ -30,18 +21,24 @@ const MANY_PRINTS = { from: 3, off: 100 };
  */
 export const SHIPPING_IS_EXAMPLE = true;
 
+const UK_FIRST = money(3.9, 3.9, 5.9, 19.9);
+const US_FIRST = money(4.5, 4.5, 6.5, 22.9);
+const FIRST = money(4.9, 4.9, 6.9, 24.9);
+const MORE_STICKERS = money(0.4, 0.4, 0.6, 2);
+const MORE_CARDS = money(0.6, 0.6, 0.9, 3);
+
 const SHIPPING: Record<"sticker" | "card", Record<Zone, ShippingRate>> = {
   sticker: {
-    Europe: { maker: "Prodigi", first: 490, more: 40, days: [7, 12] },
-    UK: { maker: "Prodigi", first: 390, more: 40, days: [5, 9] },
-    US: { maker: "Gooten", first: 450, more: 40, days: [6, 11] },
-    Canada: { maker: "Prodigi", first: 490, more: 40, days: [7, 12] },
+    Europe: { maker: "Prodigi", first: FIRST, more: MORE_STICKERS, days: [7, 12] },
+    UK: { maker: "Prodigi", first: UK_FIRST, more: MORE_STICKERS, days: [5, 9] },
+    US: { maker: "Gooten", first: US_FIRST, more: MORE_STICKERS, days: [6, 11] },
+    Canada: { maker: "Prodigi", first: FIRST, more: MORE_STICKERS, days: [7, 12] },
   },
   card: {
-    Europe: { maker: "Prodigi", first: 490, more: 60, days: [7, 12] },
-    UK: { maker: "Prodigi", first: 390, more: 60, days: [5, 9] },
-    US: { maker: "Prodigi", first: 490, more: 60, days: [7, 12] },
-    Canada: { maker: "Prodigi", first: 490, more: 60, days: [7, 12] },
+    Europe: { maker: "Prodigi", first: FIRST, more: MORE_CARDS, days: [7, 12] },
+    UK: { maker: "Prodigi", first: UK_FIRST, more: MORE_CARDS, days: [5, 9] },
+    US: { maker: "Prodigi", first: FIRST, more: MORE_CARDS, days: [7, 12] },
+    Canada: { maker: "Prodigi", first: FIRST, more: MORE_CARDS, days: [7, 12] },
   },
 };
 
@@ -53,15 +50,14 @@ const printDetail = "Free digital download included";
 
 const print = (name: string, id: keyof typeof SHIPPING): Product => ({
   name,
-  cents: PRICES_CENTS[id],
-  price: formatPrice(PRICES_CENTS[id]),
+  price: PRICES[id],
   detail: printDetail,
   many: MANY_PRINTS,
   shipping: SHIPPING[id],
 });
 
 export const figureProducts: Record<FigureFormat, Product> = {
-  Digital: { name: "Digital download", cents: PRICE_AMOUNT, price: PRICE_LABEL, detail: "PNG file, no watermark" },
+  Digital: { name: "Digital download", price: PRICES.digital, detail: "PNG file, no watermark" },
   Sticker: print("Sticker", "sticker"),
   Card: print("Greeting card", "card"),
 };

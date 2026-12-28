@@ -13,10 +13,10 @@ import { countItems, refreshCart, setQuantity, useCart, type CartItem, type Prin
 import { hasFreeDelivery, itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
 import { portraitParcels, portraitProduct } from "@/lib/delivery";
-import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
+import { currencyOf, deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
 import { countPortraits, editHref, setPortraitQuantity, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { figureName } from "@/lib/presets";
-import { portraitCents } from "@/lib/prices";
+import { portraitPrice } from "@/lib/prices";
 import type { FigureFormat } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
 import { startOrder } from "./actions";
@@ -75,12 +75,14 @@ function Gift({ picture, title, detail, price, quantity, onQuantity, edit }: {
 
 /**
  * What is in the cart, with the total and the checkout below it. The same in the window over the page and on /cart.
- * `guess` is where the visitor seems to be, and `today` the server's date for the delivery dates, when a server sent the page.
+ * `guess` is where the visitor seems to be (`known` is false while that is being asked, so no price shows in the wrong currency), and `today` the server's date for the delivery dates, when a server sent the page.
  */
-export default function CartContents({ products, guess, today }: { products: Products; guess: string | null; today?: string }) {
+export default function CartContents({ products, guess, known = true, today }: { products: Products; guess: string | null; known?: boolean; today?: string }) {
   const items = useCart();
   const portraits = usePortraits() ?? [];
   const country = useCountry(guess);
+  const currency = currencyOf(country);
+  const show = (cents: number, short = false) => (known || country ? formatPrice(cents, currency, short) : "\u00a0");
   const [now] = useState(() => today ?? new Date().toISOString());
   const [problem, checkout, opening] = useActionState(startOrder, null);
   const expired = useFreshDesigns(items);
@@ -110,16 +112,16 @@ export default function CartContents({ products, guess, today }: { products: Pro
   const lines = figures.map((line) => (line.format === "Card" ? { ...line, quantity: line.quantity + portraitCards } : line));
   const eachOf = (format: PrintFormat) => {
     const { product, quantity } = lines.find((line) => line.format === format)!;
-    return priceFor(product, quantity).each;
+    return priceFor(product, quantity, currency).each;
   };
-  const portraitEach = (item: PortraitItem) => (isCard(item) ? eachOf("Card") : portraitCents(item.detail, item.scenes.length));
-  const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0) +
+  const portraitEach = (item: PortraitItem) => (isCard(item) ? eachOf("Card") : portraitPrice(item.detail, currency, item.scenes.length));
+  const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity, currency).total, 0) +
     portraits.reduce((sum, item) => sum + (isCard(item) ? 0 : portraitEach(item) * item.quantity), 0);
   // Free for the whole order, unless it has only stickers and cards. Nothing until there is a country to send those to.
   const free = portraits.some((item) => hasFreeDelivery(portraitProduct(item)));
   const zone = country && zoneOf(country);
-  const parcels = zone ? [...portraitParcels(portraits, zone), ...shippingFor(figures, zone).parcels] : [];
-  const delivery = free ? 0 : zone && shippingFor(lines, zone).cents;
+  const parcels = zone ? [...portraitParcels(portraits, zone), ...shippingFor(figures, zone, currency).parcels] : [];
+  const delivery = free ? 0 : zone && shippingFor(lines, zone, currency).cents;
   const total = subtotal + (delivery ?? 0);
   const download = !!country && !parcels.length && !blocked;
 
@@ -140,7 +142,7 @@ export default function CartContents({ products, guess, today }: { products: Pro
                   const [title, ...choices] = item.detail.split(", ");
                   return (
                     <Gift key={item.key} title={title} detail={[item.name, choices.join(", ")].filter(Boolean).join(" · ")}
-                      price={formatPrice(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
+                      price={show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
                       edit={item.preview && editHref(item)} picture={<SavedProduct item={item} />} />
                   );
                 })}
@@ -148,11 +150,11 @@ export default function CartContents({ products, guess, today }: { products: Pro
                   const product = products[print.format];
                   const rows = (items ?? []).filter((item) => item.format === print.format);
                   const all = lines.find((line) => line.format === print.format)!.quantity;
-                  const { each, saved } = priceFor(product, all);
+                  const { each, saved } = priceFor(product, all, currency);
                   return rows.length > 0 && [
                     ...rows.map((item) => (
-                      <Gift key={item.id + print.format} title={product.name} detail={item.quantity > 1 ? `${item.name} · ${formatPrice(each)} each` : item.name}
-                        price={formatPrice(each * item.quantity)} quantity={item.quantity} onQuantity={(quantity) => setQuantity(item, quantity)}
+                      <Gift key={item.id + print.format} title={product.name} detail={item.quantity > 1 ? `${item.name} · ${show(each)} each` : item.name}
+                        price={show(each * item.quantity)} quantity={item.quantity} onQuantity={(quantity) => setQuantity(item, quantity)}
                         edit={`/result/${item.id}`}
                         picture={
                           <span className="grid size-full place-items-center bg-toy-sky">
@@ -163,8 +165,8 @@ export default function CartContents({ products, guess, today }: { products: Pro
                     )),
                     <li key={print.format} className="flex items-center justify-between gap-3 border-b border-ink/10 py-0.5 text-[13.5px]">
                       {product.many && (saved
-                        ? <span className="font-bold text-[#1c7a3e]">You save {formatPrice(saved)}</span>
-                        : <span className="text-ink/70">Add {product.many.from - all} more: {formatPrice(product.many.off, true)} off each</span>)}
+                        ? <span className="font-bold text-[#1c7a3e]">You save {show(saved)}</span>
+                        : <span className="text-ink/70">Add {product.many.from - all} more: {show(product.many.off[currency], true)} off each</span>)}
                       <button type="button" aria-haspopup="dialog" onClick={() => add(print)} className={`ml-auto ${underlined}`}>Add a {print.one}</button>
                     </li>,
                   ];
@@ -174,8 +176,8 @@ export default function CartContents({ products, guess, today }: { products: Pro
                 <Plus size={19} aria-hidden /> Add another gift
               </button>
               <dl className="grid gap-1.5 border-t border-ink/10 pt-3 text-[14px] text-ink/70 [&>div]:flex [&>div]:justify-between [&>div]:gap-3">
-                <div><dt>{count} {count === 1 ? "gift" : "gifts"}</dt><dd>{formatPrice(subtotal)}</dd></div>
-                {!download && <div><dt>Delivery</dt><dd>{free ? "Free" : delivery === null ? "–" : formatPrice(delivery)}</dd></div>}
+                <div><dt>{count} {count === 1 ? "gift" : "gifts"}</dt><dd>{show(subtotal)}</dd></div>
+                {!download && <div><dt>Delivery</dt><dd>{free ? "Free" : delivery === null ? "–" : show(delivery)}</dd></div>}
               </dl>
               {parcels.length > 1 && (
                 <div className="mt-3"><Parcels parcels={parcels.map(({ names, days }) => ({ names, dates: deliveryDates(now, days, true) }))} /></div>
@@ -196,7 +198,7 @@ export default function CartContents({ products, guess, today }: { products: Pro
       {count > 0 && (
         <div className="sticky bottom-0 flex-none bg-cream px-5 pt-1 pb-[max(18px,env(safe-area-inset-bottom))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent sm:px-[30px] sm:pb-[30px]">
           {blocked && <p role="status" className="mb-2 text-[14px] font-bold">Some gifts can’t be shipped here. Choose a framed print or another country.</p>}
-          <p className="flex justify-between gap-3 text-lg/[1.3] font-extrabold">{delivery === null ? "Total before shipping" : "Total"} <span>{formatPrice(total)}</span></p>
+          <p className="flex justify-between gap-3 text-lg/[1.3] font-extrabold">{delivery === null ? "Total before shipping" : "Total"} <span>{show(total)}</span></p>
           <div className="mt-1 mb-3.5 flex flex-wrap items-center gap-x-1.5 text-[14px]/[1.5] font-medium text-ink/70">
             {download ? "Digital download" : (
               <>

@@ -1,6 +1,6 @@
 import "server-only";
 import { CARD_HEIGHT, CARD_WIDTH, composeCard } from "@/lib/composeCard";
-import { PRICE_AMOUNT, PRICE_CURRENCY, PRICE_LABEL } from "@/lib/pricing";
+import { PRICES } from "@/lib/prices";
 import type { Product } from "./types";
 
 /** Today's product: the boxed figure card as an HD PNG download. */
@@ -12,7 +12,7 @@ export const digitalCard: Product = {
   // The card layout is drawn with sharp on the style's image: no extra API cost.
   previewLevel: 2,
   afterPaymentCostCents: 0,
-  price: { amount: PRICE_AMOUNT, currency: PRICE_CURRENCY, label: PRICE_LABEL },
+  price: PRICES.digital,
 
   async prepare({ art, name, option, ageLabel, occasion }) {
     const age = occasion?.card?.age;

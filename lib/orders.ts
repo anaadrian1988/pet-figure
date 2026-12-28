@@ -4,9 +4,9 @@ import { sendAdminEmail } from "@/lib/alerts";
 import { COUNTRIES, zoneOf, type Country } from "@/lib/countries";
 import { sendOrderEmail } from "@/lib/email";
 import { lockPaid, recordSale } from "@/lib/guard";
-import { deliveryDates, MAX_QUANTITY, priceFor, shippingFor } from "@/lib/money";
+import { currencyOf, deliveryDates, MAX_QUANTITY, priceFor, shippingFor, type Currency } from "@/lib/money";
 import { figureName } from "@/lib/presets";
-import { figureProducts, PRICE_CURRENCY } from "@/lib/pricing";
+import { figureProducts } from "@/lib/pricing";
 import { isPrintFormat, type PrintFormat } from "@/lib/shop";
 import { stripe } from "@/lib/stripe";
 import { supabaseAdmin, type Generation } from "@/lib/supabase";
@@ -43,15 +43,15 @@ async function getDesigns(lines: readonly OrderLine[]) {
 }
 
 /** What an order costs, with the discount for several of one product and shipping to the chosen country. */
-function priceOrder(lines: readonly OrderLine[], country: Country) {
+function priceOrder(lines: readonly OrderLine[], country: Country, currency: Currency) {
   const formats = [...new Set(lines.map((line) => line.format))].map((format) => {
     const quantity = lines.reduce((sum, line) => sum + (line.format === format ? line.quantity : 0), 0);
-    return { format, product: figureProducts[format], quantity, ...priceFor(figureProducts[format], quantity) };
+    return { format, product: figureProducts[format], quantity, ...priceFor(figureProducts[format], quantity, currency) };
   });
   return {
     each: Object.fromEntries(formats.map(({ format, each }) => [format, each])) as Record<PrintFormat, number>,
     items: formats.reduce((sum, { total }) => sum + total, 0),
-    shipping: shippingFor(formats, zoneOf(country)),
+    shipping: shippingFor(formats, zoneOf(country), currency),
   };
 }
 
@@ -59,10 +59,11 @@ function priceOrder(lines: readonly OrderLine[], country: Country) {
 export async function createOrderCheckout(lines: OrderLine[], country: Country, site: string): Promise<string | null> {
   const designs = await getDesigns(lines);
   if (lines.some((line) => !designs.has(line.id))) return null;
-  const { each, items, shipping } = priceOrder(lines, country);
+  const currency = currencyOf(country);
+  const { each, shipping } = priceOrder(lines, country, currency);
   const days = shipping.parcels.map((parcel) => parcel.days);
 
-  const metadata: Record<string, string> = { cart: String(lines.length), country, items_cents: String(items) };
+  const metadata: Record<string, string> = { cart: String(lines.length), country, items_cents: String(priceOrder(lines, country, "usd").items) };
   lines.forEach((line, i) => { metadata[`line_${i}`] = `${line.id} ${line.format} ${line.quantity}`; });
 
   const session = await stripe().checkout.sessions.create({
@@ -72,7 +73,7 @@ export async function createOrderCheckout(lines: OrderLine[], country: Country, 
       return {
         quantity: line.quantity,
         price_data: {
-          currency: PRICE_CURRENCY,
+          currency,
           unit_amount: each[line.format],
           product_data: {
             name: `${figureName(design.pet_name, design.preset)} · ${figureProducts[line.format].name}`,
@@ -88,7 +89,7 @@ export async function createOrderCheckout(lines: OrderLine[], country: Country, 
       shipping_rate_data: {
         type: "fixed_amount",
         display_name: shipping.parcels.length > 1 ? `Shipping, ${shipping.parcels.length} parcels` : "Shipping",
-        fixed_amount: { amount: shipping.cents, currency: PRICE_CURRENCY },
+        fixed_amount: { amount: shipping.cents, currency },
         delivery_estimate: {
           minimum: { unit: "day", value: Math.min(...days.map(([first]) => first)) },
           maximum: { unit: "day", value: Math.max(...days.map(([, last]) => last)) },
@@ -145,12 +146,12 @@ export async function confirmOrder(session: Stripe.Checkout.Session): Promise<Pl
         previewUrl: design?.preview_url ?? "",
       };
     }),
-    parcels: priceOrder(lines, country).shipping.parcels.map(({ names, days }) => ({ names, dates: deliveryDates(paidOn, days) })),
+    parcels: priceOrder(lines, country, currencyOf(country)).shipping.parcels.map(({ names, days }) => ({ names, dates: deliveryDates(paidOn, days) })),
     email: session.customer_details?.email ?? null,
   };
 
   if (await lockPaid("cart-order", session.id)) {
-    // Our list price without shipping, not the converted amount Stripe shows abroad.
+    // In US cents without shipping, whatever currency was paid, because the free budget is counted in dollars.
     await recordSale(Number(metadata.items_cents));
     if (order.email) await sendOrderEmail({ to: order.email, orderId: session.id, order });
     const summary = order.lines.map((line) => `${line.quantity} × ${line.product}, ${line.name}: ${line.id}`);

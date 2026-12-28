@@ -2,7 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { Redis } from "@upstash/redis";
 import { readSpend, type FeatureSpend } from "@/lib/guard";
-import { PRICE_AMOUNT, PRICE_CURRENCY } from "@/lib/pricing";
+import { PRICE_AMOUNT } from "@/lib/pricing";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export type SourceStats = { label: string; previews: number; paid: number };
@@ -83,7 +83,7 @@ export async function getDayStats(day: string): Promise<DayStats> {
     bySource.set(hash, s);
   }
 
-  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: PRICE_CURRENCY.toUpperCase() });
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   return {
     day,
     previews,

@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { getGeneration } from "@/lib/supabase";
 import { getProduct } from "@/lib/products";
 import { getStyle } from "@/lib/styles";
+import { asCountry } from "@/lib/countries";
+import { currencyOf, formatPrice } from "@/lib/money";
 import { figureProducts } from "@/lib/pricing";
 import SavedFigureExperience from "@/components/figure/SavedFigureExperience";
 import { startCheckout } from "./actions";
@@ -68,7 +70,9 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
   const style = getStyle(gen.style);
   const preset = style?.getOption(gen.preset);
   const name = figureName(gen.pet_name, gen.preset);
-  const price = getProduct()?.price.label;
+  const country = asCountry(visitorCountry(requestHeaders, override));
+  const currency = currencyOf(country);
+  const price = formatPrice(getProduct()!.price[currency], currency);
   const justPaid = sp.checkout === "success";
 
   // Coming back from Stripe: confirm the session directly so the unlock doesn't wait on the webhook.
@@ -184,6 +188,7 @@ async function Result({ params, searchParams }: PageProps<"/result/[id]">) {
 
               <form action={startCheckout} className="mt-6">
                 <input type="hidden" name="id" value={gen.id} />
+                <input type="hidden" name="country" value={country ?? ""} />
                 <button
                   type="submit"
                   className="btn-tint cursor-paw w-full rounded-2xl border-[0.5px] border-ink bg-toy-red px-6 py-4 font-display text-lg text-white"

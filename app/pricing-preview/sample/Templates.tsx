@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import GiftPricing, { looks } from "@/components/home/GiftPricing";
 import { itemsFor } from "@/lib/catalogue";
 import { formatPrice, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
-import { CATALOGUE_CENTS } from "@/lib/prices";
+import { CATALOGUE_PRICES } from "@/lib/prices";
 import { SHOP_PRODUCTS } from "@/lib/shop";
 
 const noGuess = Promise.resolve(null);
@@ -30,11 +30,11 @@ export default function Templates() {
             <dl className="price-items" aria-label="Prices">
               {itemsFor(product.id).map(({ id, name }) => {
                 const [Icon, colour] = looks[id];
-                const cents = CATALOGUE_CENTS[id];
+                const price = CATALOGUE_PRICES[id];
                 return (
                   <div key={id}>
                     <dt><span className={`price-icon ${colour}`}><Icon aria-hidden /></span><span>{name}</span></dt>
-                    <dd>{cents ? formatPrice(cents, true) : GIFT_PRICE_PLACEHOLDER}</dd>
+                    <dd>{price ? formatPrice(price.usd, "usd", true) : GIFT_PRICE_PLACEHOLDER}</dd>
                   </div>
                 );
               })}

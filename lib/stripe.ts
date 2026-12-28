@@ -40,8 +40,8 @@ export async function markPaidFromSession(session: Stripe.Checkout.Session): Pro
   if (!updated) return false;
 
   // Only the call that actually unlocked the figure counts the sale; its revenue raises today's
-  // free budget. Counted at our list price (not the converted amount Stripe shows abroad).
-  await recordSale(getProduct()?.price.amount ?? PRICE_AMOUNT);
+  // free budget. Counted at our US dollar price, whatever currency was paid.
+  await recordSale(getProduct()?.price.usd ?? PRICE_AMOUNT);
 
   const email = session.customer_details?.email ?? session.customer_email;
   if (email) {

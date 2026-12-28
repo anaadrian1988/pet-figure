@@ -21,7 +21,7 @@ export default function CartWindow({ products }: { products: Products }) {
   const [open, setOpen] = useState(false);
   /** Counts the openings, so each one starts fresh. */
   const [visit, setVisit] = useState(0);
-  const { country } = useCountryOnce(open);
+  const { country, known } = useCountryOnce(open);
   useHoldPage(dialog);
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function CartWindow({ products }: { products: Products }) {
           <X size={23} aria-hidden />
         </button>
       </div>
-      {visit > 0 && <CartContents key={visit} products={products} guess={country} />}
+      {visit > 0 && <CartContents key={visit} products={products} guess={country} known={known} />}
     </dialog>
   );
 }

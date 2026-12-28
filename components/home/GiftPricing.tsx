@@ -10,8 +10,8 @@ import {
 import CountryButton from "@/components/CountryButton";
 import Reveal from "@/components/home/Reveal";
 import { itemsFor, type CatalogueId, type CatalogueItem } from "@/lib/catalogue";
-import { formatPrice, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
-import { CATALOGUE_CENTS } from "@/lib/prices";
+import { currencyOf, formatPrice, GIFT_PRICE_PLACEHOLDER, type Currency } from "@/lib/money";
+import { CATALOGUE_PRICES } from "@/lib/prices";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
 
@@ -49,17 +49,19 @@ const deliveries: Record<ShopProduct["id"], string> = {
 };
 
 function PricesHere({ gift, guess }: { gift: ShopProduct["id"]; guess: Guess }) {
-  return <Prices items={itemsFor(gift, useCountry(use(guess)))} />;
+  const country = useCountry(use(guess));
+  return <Prices items={itemsFor(gift, country)} currency={currencyOf(country)} />;
 }
 
-function Prices({ items }: { items: CatalogueItem[] }) {
+/** Without a currency the amounts stay empty, until the country is known. */
+function Prices({ items, currency }: { items: CatalogueItem[]; currency?: Currency }) {
   // Seven rows need to sit closer together than two or three.
   const long = items.length > 3;
   return (
     <dl aria-label="Prices">
       {items.map(({ id, name, note }) => {
         const [Icon, colour] = looks[id];
-        const cents = CATALOGUE_CENTS[id];
+        const price = CATALOGUE_PRICES[id];
         return (
           <div key={id} className={`flex items-center justify-between border-[#30190018] not-first:border-t gap-2.5 text-sm/[1.4] font-extrabold min-[701px]:gap-3.5 min-[701px]:text-base/[1.4] ${long ? "py-2" : "py-3 min-[701px]:py-3.5"}`}>
             <dt className="flex items-center gap-2.5 min-[701px]:gap-3.5">
@@ -72,7 +74,7 @@ function Prices({ items }: { items: CatalogueItem[] }) {
                 {note && <small className="mt-0.5 block text-[11.5px] font-medium text-[#685e52] min-[701px]:text-[13px]">{note}</small>}
               </span>
             </dt>
-            <dd className="font-display text-base/[1.2] font-normal tracking-[-.02em] whitespace-nowrap tabular-nums min-[701px]:text-xl/[1.2]">{cents ? formatPrice(cents, true) : GIFT_PRICE_PLACEHOLDER}</dd>
+            <dd className="font-display text-base/[1.2] font-normal tracking-[-.02em] whitespace-nowrap tabular-nums min-[701px]:text-xl/[1.2]">{!price ? GIFT_PRICE_PLACEHOLDER : currency && formatPrice(price[currency], currency, true)}</dd>
           </div>
         );
       })}

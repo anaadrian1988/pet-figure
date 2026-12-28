@@ -2,7 +2,7 @@ import { useState } from "react";
 import { hasFreeDelivery, type CatalogueId } from "@/lib/catalogue";
 import { zoneOf, type Country } from "@/lib/countries";
 import { deliveryFor } from "@/lib/delivery";
-import { deliveryDates, formatPrice } from "@/lib/money";
+import { deliveryDates } from "@/lib/money";
 import { PRODUCTS, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
@@ -94,10 +94,10 @@ export function giftDetail(options: PortraitOptions, tileCount?: number) {
 }
 
 export type SaveProps = Pick<ChoiceProps, "editing" | "adding" | "error"> & {
-  available: boolean; loading?: boolean; count?: number; cents: number; onSave: () => void;
+  available: boolean; loading?: boolean; count?: number; price: string; onSave: () => void;
 };
 
-export function SaveGift({ available, loading, count, cents, onSave, editing, adding, error }: SaveProps) {
+export function SaveGift({ available, loading, count, price, onSave, editing, adding, error }: SaveProps) {
   const enabled = available && count !== 0;
   const label = count === undefined ? "Save to cart" : `Save ${count} ${count === 1 ? "tile" : "tiles"} to cart`;
   return (
@@ -106,7 +106,7 @@ export function SaveGift({ available, loading, count, cents, onSave, editing, ad
       <button type="button" disabled={!enabled || adding || loading} onClick={onSave}
         className={`photo-button rounded-full px-6 disabled:opacity-50 max-[379px]:text-[14px] ${enabled ? "justify-between" : ""}`}>
         <span>{!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}</span>
-        {enabled && <span className="font-sans text-[18px] font-extrabold tabular-nums">{formatPrice(cents, true)}</span>}
+        {enabled && <span className="font-sans text-[18px] font-extrabold tabular-nums">{price}</span>}
       </button>
     </div>
   );

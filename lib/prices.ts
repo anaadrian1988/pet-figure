@@ -1,48 +1,68 @@
 import type { CatalogueId } from "./catalogue";
+import type { Currency, Money } from "./money";
 import { PRINT_SIZES, PRODUCTS, type PortraitOptions } from "./portraitOptions";
 
+/** One amount for each currency, always in this order: US dollar, euro, Canadian dollar, Romanian leu. */
+export const money = (usd: number, eur: number, cad: number, ron: number): Money => {
+  const smallestUnit = (amount: number) => Math.round(amount * 100);
+  return { usd: smallestUnit(usd), eur: smallestUnit(eur), cad: smallestUnit(cad), ron: smallestUnit(ron) };
+};
+
 /**
- * Every price on the site, in cents (299 = $2.99), the same in every country. To change one, edit it here and deploy.
+ * Every price on the site. We set the amount in each currency ourselves, all at about the same level, and the delivery
+ * country decides which one a buyer sees and pays (currencyOf in lib/money.ts). To change a price, edit it here and deploy.
  * Discounts on stickers and cards, and what delivery costs when it isn't free, are in lib/pricing.ts.
  */
-export const PRICES_CENTS = {
-  digital: 299,
-  sticker: 399,
-  card: 499,
+export const PRICES = {
+  digital: money(2.99, 2.99, 4.49, 14.99),
+  sticker: money(3.99, 3.99, 5.99, 19.99),
+  card: money(4.99, 4.99, 6.99, 24.99),
 } as const;
 
 /** Portrait gifts, with delivery included (agreed 2026-12-28, section 5 of docs/unboxd-plan.md). A card pays delivery. */
-const PORTRAIT_CENTS: Record<Exclude<PortraitOptions["product"], "print" | "tile">, number> = {
-  pillow: 3900, mug: 2400, tshirt: 3400, hoodie: 5900, card: PRICES_CENTS.card, digital: PRICES_CENTS.digital,
+const PORTRAITS: Record<Exclude<PortraitOptions["product"], "print" | "tile">, Money> = {
+  pillow: money(39, 39, 55, 199),
+  mug: money(24, 24, 34, 119),
+  tshirt: money(34, 34, 49, 169),
+  hoodie: money(59, 59, 85, 299),
+  card: PRICES.card,
+  digital: PRICES.digital,
 };
-const FRAMED_CENTS: Record<PortraitOptions["printSize"], number> = { "30 × 40": 4900, "40 × 60": 7900, "60 × 80": 9900 };
+const FRAMED: Record<PortraitOptions["printSize"], Money> = {
+  "30 × 40": money(49, 49, 69, 249),
+  "40 × 60": money(79, 79, 115, 399),
+  "60 × 80": money(99, 99, 139, 499),
+};
 /** Each tile, when buying one, two, three… Six or more cost the last amount each. */
-const TILE_CENTS = [2400, 2200, 2100, 2000, 1900, 1800];
+const TILES = [
+  money(24, 24, 34, 119), money(22, 22, 32, 110), money(21, 21, 30, 105),
+  money(20, 20, 29, 99), money(19, 19, 27, 95), money(18, 18, 26, 90),
+];
 
-export const tilesCents = (count: number) => count * TILE_CENTS[Math.min(Math.max(count, 1), TILE_CENTS.length) - 1];
+export const tilesPrice = (count: number, currency: Currency) => count * TILES[Math.min(Math.max(count, 1), TILES.length) - 1][currency];
 
 /**
  * What a portrait costs, from its description ("Framed print, 40 × 60 cm, black frame") and, for a pack, its number of
  * tiles. The button that saves it and the cart both ask here, so they always show the same price.
  */
-export function portraitCents(detail: string, tiles = 0) {
-  if (tiles) return tilesCents(tiles);
+export function portraitPrice(detail: string, currency: Currency, tiles = 0) {
+  if (tiles) return tilesPrice(tiles, currency);
   const id = PRODUCTS.find(({ name }) => detail.startsWith(name))?.id ?? "print";
-  if (id === "tile") return tilesCents(1);
-  if (id === "print") return FRAMED_CENTS[PRINT_SIZES.find((size) => detail.includes(size)) ?? "40 × 60"];
-  return PORTRAIT_CENTS[id];
+  if (id === "tile") return tilesPrice(1, currency);
+  if (id === "print") return FRAMED[PRINT_SIZES.find((size) => detail.includes(size)) ?? "40 × 60"][currency];
+  return PORTRAITS[id][currency];
 }
 
 /** The homepage's price list: the lowest price of each product. Nothing yet for the storybooks. */
-export const CATALOGUE_CENTS: Partial<Record<CatalogueId, number>> = {
-  "portrait-digital": PORTRAIT_CENTS.digital,
-  "portrait-tile": tilesCents(1),
-  "portrait-print": FRAMED_CENTS["30 × 40"],
-  "portrait-pillow": PORTRAIT_CENTS.pillow,
-  "portrait-mug": PORTRAIT_CENTS.mug,
-  "portrait-apparel": PORTRAIT_CENTS.tshirt,
-  "portrait-card": PORTRAIT_CENTS.card,
-  "figure-digital": PRICES_CENTS.digital,
-  "figure-sticker": PRICES_CENTS.sticker,
-  "figure-card": PRICES_CENTS.card,
+export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money>> = {
+  "portrait-digital": PORTRAITS.digital,
+  "portrait-tile": TILES[0],
+  "portrait-print": FRAMED["30 × 40"],
+  "portrait-pillow": PORTRAITS.pillow,
+  "portrait-mug": PORTRAITS.mug,
+  "portrait-apparel": PORTRAITS.tshirt,
+  "portrait-card": PORTRAITS.card,
+  "figure-digital": PRICES.digital,
+  "figure-sticker": PRICES.sticker,
+  "figure-card": PRICES.card,
 };

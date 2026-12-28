@@ -1,3 +1,4 @@
+import type { Money } from "@/lib/money";
 import type { Occasion } from "@/lib/occasions";
 import type { ImageKind, PreviewLevel, StyleOption } from "@/lib/styles";
 
@@ -17,15 +18,6 @@ export type PrepareInput = {
   occasion?: Occasion;
 };
 
-export type Price = {
-  /** Smallest currency unit (cents). */
-  amount: number;
-  /** Lower-case ISO code, as Stripe expects. */
-  currency: string;
-  /** Human-readable, e.g. "$2.99". */
-  label: string;
-};
-
 /** Something we sell: a digital file now, printed items later. */
 export type Product = {
   /** Stable ID. Never rename an existing one. */
@@ -38,7 +30,7 @@ export type Product = {
   previewLevel: PreviewLevel;
   /** Estimated paid-API cost in cents to make the product after payment (0 if sharp only). */
   afterPaymentCostCents: number;
-  price: Price;
+  price: Money;
   /** Builds the clean file the buyer gets and the watermarked preview shown before buying. */
   prepare(input: PrepareInput): Promise<{ full: PreparedFile; preview: PreparedFile }>;
   /** Line shown in Stripe Checkout. */

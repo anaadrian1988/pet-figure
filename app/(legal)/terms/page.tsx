@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal";
-import { PRICE_LABEL } from "@/lib/pricing";
+import { formatPrice } from "@/lib/money";
+import { PRICES } from "@/lib/prices";
 
 export const metadata: Metadata = { title: "Terms · Unboxd" };
 
 export default function TermsPage() {
+  const { digital } = PRICES;
   return (
     <>
       <h1>Terms of service</h1>
@@ -24,7 +26,8 @@ export default function TermsPage() {
       </p>
       <p>
         An action figure is a picture of a toy in its box, not a physical toy. Its digital download is a PNG file of 896×1152
-        pixels without a watermark and costs {PRICE_LABEL}, a one-time payment.
+        pixels without a watermark and costs {formatPrice(digital.usd, "usd")}, {formatPrice(digital.eur, "eur")}, {formatPrice(digital.cad, "cad")} or{" "}
+        {formatPrice(digital.ron, "ron")}, depending on your country. It is a one-time payment.
       </p>
       <p>
         Designs are made by an AI image model, so every result is unique and may not look exactly like the pet or person in your

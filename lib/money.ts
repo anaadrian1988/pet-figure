@@ -1,17 +1,29 @@
-import type { Zone } from "./countries";
+import { zoneOf, type Country, type Zone } from "./countries";
 
 /** Shown for a gift that has no price in lib/prices.ts. Never a checkout amount. */
 export const GIFT_PRICE_PLACEHOLDER = "$00";
 
-/** Price rules used on the server and in the browser. The prices themselves are in lib/prices.ts. */
-export const PRICE_CURRENCY = "usd";
+/* Price rules used on the server and in the browser. The prices themselves are in lib/prices.ts. */
 
-const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: PRICE_CURRENCY.toUpperCase() });
+/** What buyers pay in, as Stripe writes them. */
+export type Currency = "usd" | "eur" | "cad" | "ron";
+/** One amount in every currency, in its smallest unit: 299 is $2.99. */
+export type Money = Readonly<Record<Currency, number>>;
 
-/** Human-readable price, e.g. 299 → "$2.99", and "$1" instead of "$1.00" when `short`. */
-export function formatPrice(cents: number, short = false) {
-  const price = currency.format(cents / 100);
-  return short ? price.replace(/\.00$/, "") : price;
+/** Romania pays in lei, Canada in its dollars and the rest of Europe in euros. Everyone else, the UK included, pays in US dollars. */
+export function currencyOf(country: Country | null): Currency {
+  if (country === "RO") return "ron";
+  if (country === "CA") return "cad";
+  return country && zoneOf(country) === "Europe" ? "eur" : "usd";
+}
+
+const amounts = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const SIGNS = { usd: "$", eur: "€", cad: "CA$" };
+
+/** "$2.99", "€2.99", "CA$4.49" or "14.99 lei", and "$24" instead of "$24.00" when `short`. */
+export function formatPrice(cents: number, currency: Currency, short = false) {
+  const amount = amounts.format(cents / 100).replace(short ? /\.00$/ : "", "");
+  return currency === "ron" ? `${amount}\u00a0lei` : SIGNS[currency] + amount;
 }
 
 /** The most of one design a buyer can order at once. */
@@ -19,28 +31,28 @@ export const MAX_QUANTITY = 50;
 
 export type Product = {
   name: string;
-  price: string;
-  cents: number;
+  price: Money;
   detail: string;
-  /** Buying at least `from` of this product, in any mix of designs, takes `off` cents from each. */
-  many?: { from: number; off: number };
+  /** Buying at least `from` of this product, in any mix of designs, takes `off` from each. */
+  many?: { from: number; off: Money };
   /** Printed products: who makes it for each zone, and what shipping costs. */
   shipping?: Record<Zone, ShippingRate>;
 };
 
 export type ShippingRate = {
   maker: "Prodigi" | "Gooten";
-  /** Cents for the first one in a parcel, and for each one after it. */
-  first: number;
-  more: number;
+  /** For the first one in a parcel, and for each one after it. */
+  first: Money;
+  more: Money;
   /** Earliest and latest delivery, in days after the order. */
   days: [number, number];
 };
 
 /** The price of one when buying this many, and what that saves on all of them. */
-export function priceFor({ cents, many }: Product, quantity: number) {
-  const off = many && quantity >= many.from ? many.off : 0;
-  return { each: cents - off, total: (cents - off) * quantity, saved: off * quantity };
+export function priceFor({ price, many }: Product, quantity: number, currency: Currency) {
+  const off = many && quantity >= many.from ? many.off[currency] : 0;
+  const each = price[currency] - off;
+  return { each, total: each * quantity, saved: off * quantity };
 }
 
 export type Parcel = { names: string[]; cents: number; days: [number, number] };
@@ -49,17 +61,17 @@ export type Parcel = { names: string[]; cents: number; days: [number, number] };
  * Shipping for a whole order. Everything from one maker travels in one parcel and is charged like Prodigi does:
  * the highest first-item rate once, then the smaller rate for every other item.
  */
-export function shippingFor(lines: readonly { product: Product; quantity: number }[], zone: Zone): { cents: number; parcels: Parcel[] } {
+export function shippingFor(lines: readonly { product: Product; quantity: number }[], zone: Zone, currency: Currency): { cents: number; parcels: Parcel[] } {
   const byMaker = new Map<string, { name: string; quantity: number; rate: ShippingRate }[]>();
   for (const { product, quantity } of lines) {
     const rate = product.shipping?.[zone];
     if (rate && quantity > 0) byMaker.set(rate.maker, [...(byMaker.get(rate.maker) ?? []), { name: product.name, quantity, rate }]);
   }
   const parcels = [...byMaker.values()].map((group): Parcel => {
-    const first = group.reduce((a, b) => (b.rate.first > a.rate.first ? b : a));
+    const first = group.reduce((a, b) => (b.rate.first[currency] > a.rate.first[currency] ? b : a));
     return {
       names: group.map((line) => line.name),
-      cents: group.reduce((sum, line) => sum + line.quantity * line.rate.more, first.rate.first - first.rate.more),
+      cents: group.reduce((sum, line) => sum + line.quantity * line.rate.more[currency], first.rate.first[currency] - first.rate.more[currency]),
       days: [Math.max(...group.map((line) => line.rate.days[0])), Math.max(...group.map((line) => line.rate.days[1]))],
     };
   });

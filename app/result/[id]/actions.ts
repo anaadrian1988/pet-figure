@@ -8,6 +8,8 @@ import { stripe } from "@/lib/stripe";
 import { getProduct } from "@/lib/products";
 import { showWithdrawalNotice } from "@/lib/region";
 import { figureName } from "@/lib/presets";
+import { asCountry } from "@/lib/countries";
+import { currencyOf } from "@/lib/money";
 
 /** Creates a Stripe Checkout Session tied to this generation and redirects to it. */
 export async function startCheckout(formData: FormData) {
@@ -22,13 +24,15 @@ export async function startCheckout(formData: FormData) {
   // written confirmation in their unlock email.
   const euNotice = showWithdrawalNotice(await headers());
 
+  // The country the page showed the price for.
+  const currency = currencyOf(asCountry(formData.get("country")));
   const site = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
   const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = {
     quantity: 1,
     price_data: {
-      currency: product.price.currency,
-      unit_amount: product.price.amount,
+      currency,
+      unit_amount: product.price[currency],
       product_data: {
         ...product.checkout(figureName(gen.pet_name, gen.preset)),
         images: [gen.preview_url],
@@ -45,7 +49,7 @@ export async function startCheckout(formData: FormData) {
     success_url: `${site}/result/${id}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/result/${id}`,
     allow_promotion_codes: true,
-    // Lets buyers outside the US pay in their own currency (Stripe converts from USD).
+    // Where we have no price of our own, buyers can still pay in their currency (Stripe converts it).
     adaptive_pricing: { enabled: true },
   });
 

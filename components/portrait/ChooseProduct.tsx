@@ -5,7 +5,8 @@ import { buyBar } from "@/components/buyBar";
 import { pageTitle } from "@/components/pageTitle";
 import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
-import { portraitCents } from "@/lib/prices";
+import { currencyOf, formatPrice } from "@/lib/money";
+import { portraitPrice } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 import { type ChoiceProps, BackToWall, DeliveryLine, FRAMES, SaveGift, giftDetail } from "./choices";
 import GiftIcon from "./GiftIcon";
@@ -57,7 +58,8 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const as = (product: PortraitOptions["product"]) => ({ product, frame: product === "tile" && frame === "oak" ? "black" as const : frame });
   const { name, item } = PRODUCTS.find(({ id }) => id === product)!;
   const detail = giftDetail(options);
-  const cart = { available, cents: portraitCents(detail), editing, adding, error };
+  const currency = currencyOf(country);
+  const cart = { available, price: formatPrice(portraitPrice(detail, currency), currency, true), editing, adding, error };
 
   const parts: Part[] = [{
     id: "gift", title: "Gift", value: name, columns: "grid-cols-4",
