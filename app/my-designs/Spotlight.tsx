@@ -1,5 +1,6 @@
 "use client";
 
+import ClosePage from "@/components/ClosePage";
 import { pageTitle } from "@/components/pageTitle";
 import { SavedProduct } from "@/components/portrait/ProductView";
 import { useRef, useState } from "react";
@@ -210,9 +211,12 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
             </button>}
           </p>
         </div>
-        <button type="button" className="designs-create" aria-haspopup="dialog" onClick={openPicker}>
-          <Plus size={17} aria-hidden /> New design
-        </button>
+        <div className="flex items-center gap-2 md:gap-3">
+          <button type="button" className="designs-create" aria-haspopup="dialog" onClick={openPicker}>
+            <Plus size={17} aria-hidden /> <span>New<span className="max-[350px]:sr-only"> design</span></span>
+          </button>
+          <ClosePage />
+        </div>
       </div>
       <NewDesignPicker dialog={picker} />
       {!preview && portraits.length > 0 && (

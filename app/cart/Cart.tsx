@@ -7,6 +7,7 @@ import type { FigureSummary } from "@/app/api/figures/route";
 import CountryButton from "@/components/CountryButton";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import PurchaseInfo from "@/components/PurchaseInfo";
+import ClosePage from "@/components/ClosePage";
 import { pageTitle } from "@/components/pageTitle";
 import QuantityControl from "@/components/QuantityControl";
 import { SiteLink } from "@/components/SiteHeader";
@@ -117,16 +118,19 @@ export default function Cart({ products, country: guess, today, noPrice }: { pro
   const total = subtotal + (shipping ? shipping.cents : 0);
 
   return (
-    <div className={`mx-auto w-full max-w-[1032px] px-4 pt-1 text-[15px]/[1.45] font-medium ${count ? "pb-[96px] md:pb-10" : "pb-10"} md:w-[calc(100%-48px)] md:px-0 md:pt-[30px]`}>
-      <h1 className={`flex items-baseline gap-2 max-md:mx-1 max-md:mt-1 ${pageTitle}`}>
-        Your cart {count > 0 && <span className="font-sans text-[13px] font-semibold tracking-normal text-[#54504a] md:text-[15px]">{count} {count === 1 ? "item" : "items"}</span>}
-      </h1>
+    <div className={`mx-auto w-full max-w-[1032px] px-4 text-[15px]/[1.45] font-medium ${count ? "pb-[96px] md:pb-10" : "pb-10"} md:w-[calc(100%-48px)] md:px-0 md:pt-[30px]`}>
+      <div className="flex items-center justify-between md:-my-[9px]">
+        <h1 className={`flex items-baseline gap-2 max-md:mx-1 ${pageTitle}`}>
+          Your cart {count > 0 && <span className="font-sans text-[13px] font-semibold tracking-normal text-[#54504a] md:text-[15px]">{count} {count === 1 ? "item" : "items"}</span>}
+        </h1>
+        <ClosePage />
+      </div>
       {expired > 0 && (
         <p role="status" className="mt-3 rounded-[13px] bg-cream-deep px-4 py-2.5 text-[14px]">
           {expired === 1 ? "A design has expired and left your cart." : `${expired} designs have expired and left your cart.`} Make it again with the same photo to order it.
         </p>
       )}
-      <div className="mt-2.5 grid items-start gap-3 md:mt-5 md:grid-cols-[minmax(0,1fr)_340px] md:gap-6 lg:gap-10">
+      <div className="mt-1 grid items-start gap-3 md:mt-5 md:grid-cols-[minmax(0,1fr)_340px] md:gap-6 lg:gap-10">
         <div className="grid gap-2 md:gap-3">
           {SECTIONS.map(({ title, one, product, format, header }) => {
             const rows = inSection(format);
