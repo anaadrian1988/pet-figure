@@ -1,0 +1,77 @@
+@layer components {
+  /* A photo of a room (public/portrait/room.webp). --zoom, --x and --y say which part is on show, so everything on the
+     wall is sized in real centimetres: 1 cm is 0.477% of the photo's width. */
+  .room { --zoom: 1; --x: 0; --y: .1; position: relative; overflow: hidden; container-type: size; background: #dccbb0; }
+  .room > img {
+    position: absolute;
+    max-width: none;
+    width: calc(var(--zoom) * 100cqw);
+    left: calc(var(--zoom) * var(--x) * -100cqw);
+    top: calc(var(--zoom) * var(--y) * -100cqw);
+  }
+  .room-wall {
+    --cm: calc(var(--zoom) * var(--larger, 1) * .477 * var(--unit, 1cqw));
+    position: absolute;
+    left: 50%;
+    top: var(--hang, 40%);
+    translate: -50% -50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--cm) * 3.4);
+  }
+
+  /* A thin flat frame. On the wall the window is on the left, so the shadow falls to the right. */
+  .portrait-frame {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    border: max(1.5px, calc(var(--cm) * .8)) solid var(--frame);
+    background: #fdfcf9;
+    box-shadow: 0 1px 2px #3a240e33, 0 6px 14px #3a240e2e;
+  }
+  .room-wall .portrait-frame {
+    box-shadow:
+      calc(var(--cm) * .5) calc(var(--cm) * .35) calc(var(--cm) * .4) #6b4a2b52,
+      calc(var(--cm) * 1.6) calc(var(--cm) * 1.2) calc(var(--cm) * 1.6) #6b4a2b66;
+  }
+  .portrait-frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 1px 1px 3px #0000004d; }
+  .frame-black { --frame: #171412; }
+  .frame-white { --frame: #f3efe8; }
+  .frame-oak { --frame: #bd9362; }
+
+  /* A placeholder picture: a colour, the example pet and an emoji. */
+  .portrait-placeholder { position: absolute; inset: 0; container-type: inline-size; }
+  .portrait-placeholder img { position: absolute; bottom: 0; left: 10%; width: 80%; height: 84%; object-fit: cover; object-position: 50% 0; }
+  .portrait-placeholder span { position: absolute; right: 5%; bottom: 5%; font-size: 30cqw; line-height: 1; }
+
+  /* A photo with six empty frames already in it. The pictures lie under the photo, so its own light falls on them.
+     The numbers are the places of the frames, in % of the photo. */
+  .six-wall {
+    --left: 10.27%; --top: 18.67%; --w: 22.77%; --h: 17.17%; --col: 28.37%; --row: 21.31%;
+    position: relative;
+    aspect-ratio: 1080 / 1446;
+    overflow: hidden;
+    isolation: isolate;
+    background: white;
+  }
+  .six-wall > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
+  .six-wall-tile {
+    position: absolute;
+    left: calc(var(--left) + var(--column) * var(--col));
+    top: calc(var(--top) + var(--line) * var(--row));
+    width: var(--w);
+    height: var(--h);
+    object-fit: cover;
+    background: #fff8ea;
+  }
+  @media (min-width: 768px) {
+    .six-wall { --left: 23.45%; --top: 18.07%; --w: 15.25%; --h: 20.4%; --col: 18.9%; --row: 25.33%; aspect-ratio: 4 / 3; }
+  }
+
+  /* A picture appearing in its frame, only in the big moment (WallReady) */
+  @media (prefers-reduced-motion: no-preference) {
+    .wall-moment .portrait-arrive { animation: portrait-arrive 500ms ease-out; }
+  }
+  @keyframes portrait-arrive { from { opacity: 0; } }
+}
