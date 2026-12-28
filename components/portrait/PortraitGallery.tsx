@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid, PackageOpen } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -9,7 +9,7 @@ import { Suspense, useState } from "react";
 import { useDragScroll, useStrip, useSwipe } from "@/components/figure/packShared";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
+import { PORTRAITS, PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
 import { CloseUp } from "./PortraitDialog";
 import { Contents, ThemeRoom } from "./Wall";
@@ -55,7 +55,7 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
           <h2 className={`mt-0.5 min-h-8 max-md:pr-[98px] font-display text-balance leading-[1.15] md:mt-2.5 md:text-[clamp(28px,3.2vw,40px)] ${theme.short ? "text-[16px]" : "text-[clamp(16px,5.25vw,24px)]"}`}>{theme.name}</h2>
           <p className="mt-1.5 text-[13px]/[1.45] font-[550] text-pretty text-[#494640] md:mt-2.5 md:text-[17px]/[1.45]">{theme.line}</p>
         </div>
-        {examples.length > 1 && (
+        {examples.length > 1 ? (
           <div role="group" aria-label="Examples" className="mt-2 flex items-center justify-between gap-1 text-[13px] font-bold md:mt-4 md:block md:text-sm">
             See examples
             <div className="flex max-w-[56vw] gap-1 overflow-x-auto md:mt-1 md:max-w-full md:gap-1.5">
@@ -64,6 +64,14 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
                   <Image src={item.photo} alt="" width={40} height={40} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red md:size-10" />
                 </button>
               ))}
+            </div>
+          </div>
+        ) : (
+          <div className="mt-2 flex min-h-11 items-center gap-2 text-[12px] font-semibold md:mt-4 md:min-h-[73px] md:text-[14px]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cream-deep"><PackageOpen size={21} aria-hidden /></span>
+            <div>
+              <p className="font-bold">Collector series · No. {String(PORTRAITS.indexOf(theme) + 1).padStart(2, "0")}</p>
+              <p className="text-ink/70">{pack ? "Pick your favourite tiles after previewing." : "Try your portrait on different gifts."}</p>
             </div>
           </div>
         )}
