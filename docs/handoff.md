@@ -5,6 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Terms, Privacy, Refunds and Support open on top
+
+- **They open on top of whatever the visitor is looking at, and the X or Back only closes them.** The owner's rule: nothing underneath may reload, move or play its entrance again. Don't turn them back into pages that a link goes to.
+- **`components/legal/LegalWindow.tsx`** (in `app/layout.tsx`) catches every plain click on a link to one of them, anywhere on the site. So a new link is just `<Link href="/terms">`, without `target="_blank"`. The list is `LEGAL_PAGES` in `lib/legal.ts`; the texts are in `components/legal/`.
+- **The addresses still work on their own** (`/terms` and so on, `LegalPage.tsx`), for a visitor from a search or an email, with the menu and the footer.
+- **Going back to any page shows it at once where it was left** (`lib/pageReturn.ts`, set by `PageFade`): no glide down from the top, no entrance, no bar sliding in. Something new that moves when a page appears should ask `isReturn()` first.
+- Test such things from the cart over a scrolled homepage, and on localhost too. Old cached styles there showed the owner a bug that was already fixed: stop `next dev`, delete `.next/dev/cache`, start it again.
+- Not tested: Android and real phones.
+
 ## 2026-12-28 · Claude · The action figure page and "Add your photo" in the new look
 
 - **Action figure page** (`FigureExperience.tsx`): the same parts as the portrait's Make it yours. `ChoiceTabs.tsx` holds the tabs and `PriceButton.tsx` the red button with the price; use them for every product. Rays, confetti, swiping, the name on the box and the discount work as before. "Add to cart" is now "Save to cart".
