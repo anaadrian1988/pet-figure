@@ -7,7 +7,7 @@ import { markReturn } from "@/lib/pageReturn";
 
 /**
  * Fades in a page opened from a link. The top bar stays still. Going back or forward is instant, and shows the page
- * where the visitor left it.
+ * where the visitor left it. So is a link that the page handles itself, like the tabs of the legal texts.
  * The homepage has its own entrance (hero-rise, and useSectionEntrance in SiteHeader).
  */
 export default function PageFade() {
@@ -19,7 +19,7 @@ export default function PageFade() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
-      clicked.current = link ? link.pathname : "";
+      clicked.current = link && !event.defaultPrevented ? link.pathname : "";
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

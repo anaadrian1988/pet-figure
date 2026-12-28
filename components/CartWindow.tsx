@@ -69,9 +69,9 @@ export default function CartWindow({ products }: { products: Products }) {
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) return event.currentTarget.close();
-        // Following a link leaves the cart. Its step in the history stays, to come back to.
+        // Following a link leaves the cart. Its step in the history stays, to come back to. A legal text opens on top of it.
         const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
-        if (link && !link.target && !event.metaKey && !event.ctrlKey && !event.shiftKey) event.currentTarget.close("left");
+        if (link && !event.defaultPrevented && !link.target && !event.metaKey && !event.ctrlKey && !event.shiftKey) event.currentTarget.close("left");
       }}>
       <div className="flex flex-none items-center justify-between px-5 pt-3 pb-1 sm:px-[30px] sm:pt-5">
         <h2 ref={title} tabIndex={-1} id="cart-title" className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none sm:text-[22px]/[1.2]">Your cart</h2>

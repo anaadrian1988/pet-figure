@@ -7,7 +7,9 @@ import "./globals.css";
 import CartWindow from "@/components/CartWindow";
 import EarlyMenu from "@/components/EarlyMenu";
 import FreshStart from "@/components/FreshStart";
+import LegalWindow from "@/components/legal/LegalWindow";
 import PageFade from "@/components/PageFade";
+import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 import { figureProducts } from "@/lib/pricing";
 
 const bungee = Bungee({ variable: "--font-bungee", weight: "400", subsets: ["latin"] });
@@ -31,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <FreshStart />
         {children}
         <CartWindow products={figureProducts} />
+        <LegalWindow retentionDays={UNPAID_RETENTION_DAYS} />
         {/* Reading the address on pages like /result/[id] has to wait for the request. */}
         <Suspense><PageFade /></Suspense>
         <Analytics />

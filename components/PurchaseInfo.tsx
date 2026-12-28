@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { LEGAL } from "@/lib/legal";
 
-/** Keep seller details beside the offer. Opening a policy must not discard the preview. `quiet` suits the offer beside a preview. */
+/** Keep seller details beside the offer. A policy opens on top of it (LegalWindow). `quiet` suits the offer beside a preview. */
 export default function PurchaseInfo({ quiet = false }: { quiet?: boolean }) {
   const details = [
     LEGAL.companyName,
@@ -20,10 +21,10 @@ export default function PurchaseInfo({ quiet = false }: { quiet?: boolean }) {
           ["Privacy", "/privacy"],
           ["Refunds", "/refunds"],
         ].map(([label, href]) => (
-          <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+          <Link key={href} href={href}
             className={`inline-flex min-h-11 items-center underline underline-offset-4 ${quiet ? "font-medium decoration-[#14141445] hover:decoration-current" : ""}`}>
-            {label}<span className="sr-only"> (opens in a new tab)</span>
-          </a>
+            {label}
+          </Link>
         ))}
       </nav>
     </div>

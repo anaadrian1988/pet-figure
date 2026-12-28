@@ -1,0 +1,29 @@
+@layer components {
+  .legal-window {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+  }
+  .legal-window[open] { opacity: 1; }
+  .legal-window::backdrop { background: none; }
+  /* One scrollbar, with the place of the page's own kept free so that nothing moves. */
+  html:has(.legal-window[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  @media (prefers-reduced-motion: no-preference) {
+    .legal-window { transition: opacity 200ms ease-out, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+    @starting-style {
+      .legal-window[open] { opacity: 0; }
+    }
+  }
+}
