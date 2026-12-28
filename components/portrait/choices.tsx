@@ -121,18 +121,11 @@ export function SaveGift({ available, loading, count, onSave, editing, adding, e
   return (
     <div>
       {error && <p role="alert" className="mb-1 text-center text-sm font-bold">{error}</p>}
-      <div className="flex items-center gap-3">
-        {enabled && (
-          <span className="grid min-w-14 justify-items-start" aria-live="polite">
-            <span className="text-xs font-semibold text-ink/70">Preview</span>
-            <strong className="text-[22px] leading-tight tabular-nums">{GIFT_PRICE_PLACEHOLDER}</strong>
-          </span>
-        )}
-        <button type="button" disabled={!enabled || adding || loading} onClick={onSave}
-          className="photo-button min-w-0 flex-1 text-balance disabled:opacity-50 max-[379px]:text-[14px]">
-          {!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}
-        </button>
-      </div>
+      <button type="button" disabled={!enabled || adding || loading} onClick={onSave}
+        className={`photo-button rounded-full px-6 disabled:opacity-50 max-[379px]:text-[14px] ${enabled ? "justify-between" : ""}`}>
+        <span>{!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}</span>
+        {enabled && <span className="font-sans text-[18px] font-extrabold tabular-nums">{GIFT_PRICE_PLACEHOLDER}</span>}
+      </button>
     </div>
   );
 }
