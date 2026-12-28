@@ -54,8 +54,14 @@ The four groups were agreed on 2026-12-28. The list below is proposed and waits 
 
 Royal Court gets real pictures first; the others use placeholders until their prompts are written.
 
-- **Path of a single picture:** window, "One each" or "All together", photo, who is in it, one free preview, what to put it on, size and frame, cart.
-- **Path of a pack:** window with all its scenes, photo, free previews of every scene, keep the favourites, the tiles together on the wall (order, how they hang, frame), adjust one tile if wanted, cart. Nobody has to buy the whole pack: the price is per tile and drops with more tiles.
+- **Path of a single picture:** window, "One each" or "All together", photo, who is in it, one free preview that opens in the editor, cart.
+- **Path of a pack:** window with all its scenes, photo, free previews of every scene in the editor (keep the favourites, choose how they hang and the frame, tap a tile to crop it), cart. Nobody has to buy the whole pack: the price is per tile and drops with more tiles.
+- **The preview is the editor** (owner, 2026-12-28; the design is proposed): no sunburst or confetti, those belong to the action figure. The picture sits in its frame on a plain light grey stage, where black and white frames both stand out.
+  - While the picture is being made, the empty frame is already in place, and the picture then fades into it. Nothing moves.
+  - One screen on phones: stage on top, one row of choices under it, four tools (Product, Size, Frame, Crop; for a pack Scenes, Layout, Frame, Product), then the price and the red button, always visible. Each tool shows its current choice under its name.
+  - A size, frame and border are chosen from the start, so the visitor can add to the cart right away.
+  - "Close up" or "On the wall": the wall view is true to scale next to a sofa, with the next size as a dashed line.
+  - Mugs, pillows and the rest use the same screen with only their own tools. On the web the stage is on the left and every option is visible on the right.
 - **What a pack costs us:** about 9 cents for six scenes, against 1.5 cents for a single picture. Proposed: show every scene at once, because choosing favourites is the point of a pack, and count each scene as one free try. With today's 10 tries a day, a visitor gets one pack and four single pictures. The free budget of $3 a day covers about 33 packs, and grows with sales. This replaces the earlier idea of adding the scenes one by one.
 - **Groups:** almost every single picture works both ways, "One each" (a tile per person or pet) and "All together" (up to 6 in one picture). Together costs us one AI picture, however many are in it.
 - **Frames and tiles:** size, frame colour, white border, which scenes of the pack, and how they hang. Placeholders until the maker's list is connected.
