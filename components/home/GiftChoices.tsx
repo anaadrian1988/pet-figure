@@ -21,7 +21,7 @@ export default function GiftChoices() {
             <li key={product.id} id={product.id} className="scroll-mt-24">
               <Link href={productHref(product)}
                 className={`flex h-full flex-col gap-2 rounded-[20px] text-center transition duration-300 ease-out motion-safe:active:scale-[0.985] md:flex-row md:items-center md:gap-3.5 md:rounded-[26px] md:p-3 md:text-left md:hover:shadow-[0_12px_28px_rgba(20,20,20,0.13)] md:motion-safe:hover:-translate-y-1 lg:gap-5 lg:p-3.5 ${colour}`}>
-                <div className={`relative h-[104px] shrink-0 overflow-hidden rounded-[20px] min-[500px]:h-[150px] md:size-[76px] lg:size-28 ${product.tint}`}>
+                <div className={`relative h-[104px] shrink-0 overflow-hidden rounded-[20px] min-[500px]:h-[150px] md:size-[76px] lg:size-[clamp(72px,100svh-590px,112px)] ${product.tint}`}>
                   <Image src={`/home/product-${product.id}.webp`} alt="" fill loading="eager"
                     sizes="(min-width: 768px) 112px, 33vw" className="object-cover" />
                 </div>

@@ -163,8 +163,8 @@ function useBarPosition(home: boolean) {
     };
   }, [home]);
 
-  // Next keeps a page's state while it is hidden. Start each visit without the Create a gift button;
-  // the scroll check above brings it back when the page returns to a spot past the cards.
+  // Next keeps a page's state while it is hidden. Start each visit with the bar as at the top;
+  // the scroll check above sets it again when the page returns to a spot past the cards.
   useLayoutEffect(() => () => setPastGifts(false), []);
 
   return { bar, away, atTop, pastGifts, atFooter };
@@ -335,7 +335,6 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
   const { bar, away, atTop, pastGifts, atFooter } = useBarPosition(!!onCreateGift);
   useSectionEntrance(!!onCreateGift);
   useInterruptibleGlide(!!onCreateGift);
-  const giftAction = onCreateGift && { visible: pastGifts, open: onCreateGift };
   const toggle = useRef<HTMLButtonElement>(null);
   const toggleEvents = useMenuToggle(() => setOpen((value) => !value));
   const panelId = useId();
@@ -361,7 +360,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
     return () => web.removeEventListener("change", putAway);
   }, [open]);
   const hidden = away && !open && !pastGifts;
-  const barEdge = giftAction
+  const barEdge = onCreateGift
     ? (!atTop && !hidden ? "shadow-[0_6px_20px_-8px_#3a240c28]" : "")
     : (atTop ? "border-b border-transparent" : "border-b border-ink/15");
 
@@ -400,12 +399,6 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
             <div className="mr-auto ml-6 flex gap-6 max-lg:hidden">
               {BAR_LINKS.map(({ href, label }) => <SiteLink key={href} href={href} className={barLink}>{label}</SiteLink>)}
             </div>
-            {giftAction && (
-              <button type="button" className="nav-create" data-visible={giftAction.visible}
-                aria-haspopup="dialog" onClick={giftAction.open}>
-                Create a gift
-              </button>
-            )}
             <DesignsLink designs={counts.designs} className={`${barLink} max-lg:hidden`}>My designs</DesignsLink>
             <button type="button" className={`${barLink} pointer-events-none max-lg:hidden`} disabled>Sign in</button>
             <CartLink cart={counts.cart} />
@@ -426,12 +419,13 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
           </nav>
         </header>
       </div>
-      {/* Phones: the homepage's one Create a gift, within reach of the thumb from the first screen down to the footer. */}
-      {giftAction && (
+      {/* The homepage's one Create a gift, from the first screen down to the footer: as wide as the screen on phones,
+          within reach of the thumb, and a floating button in the middle from `sm`. */}
+      {onCreateGift && (
         <div data-visible={!atFooter}
-          className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-linear-to-t from-cream from-65% to-transparent px-4 pt-7 pb-[max(12px,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-150 ease-out data-[visible=true]:visible data-[visible=true]:opacity-100 motion-reduce:transition-none sm:hidden">
-          <button type="button" aria-haspopup="dialog" onClick={giftAction.open}
-            className="btn-tint pointer-events-auto flex h-[58px] w-full items-center justify-center rounded-full bg-toy-red font-display text-base text-white">
+          className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pt-7 max-sm:bg-linear-to-t from-cream from-65% to-transparent sm:pb-6 pb-[max(12px,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-150 ease-out data-[visible=true]:visible data-[visible=true]:opacity-100 motion-reduce:transition-none">
+          <button type="button" aria-haspopup="dialog" onClick={onCreateGift}
+            className="btn-tint pointer-events-auto mx-auto flex h-[58px] w-full items-center justify-center rounded-full bg-toy-red font-display text-base text-white sm:h-[52px] sm:w-56 sm:text-[15px] sm:shadow-[0_2px_5px_#14141424,0_12px_28px_#14141438]">
             Create a gift
           </button>
         </div>

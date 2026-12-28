@@ -1,24 +1,4 @@
 @layer components {
-  .nav-create {
-    min-height: 42px;
-    padding: 0 16px;
-    white-space: nowrap;
-    font: 400 14px var(--font-bungee);
-    letter-spacing: 0;
-    color: var(--color-ink);
-    background: var(--color-create-yellow);
-    border: 1px solid #14141414;
-    border-radius: 13px;
-    opacity: 0;
-    visibility: hidden;
-  }
-  .nav-create[data-visible="true"] { opacity: 1; visibility: visible; }
-  .nav-create:hover { background: #ffe666; }
-  @media (max-width: 639px) {
-    /* Phones have it at the bottom of the screen instead. */
-    .nav-create { display: none; }
-  }
-
   /* The menu on phones and tablets: a drawer on the right, from top to bottom, with the button on top of it.
      The web has its links in the bar instead. */
   .site-header { --bar: 72px; --drawer: clamp(280px, 82vw, 340px); }
@@ -117,7 +97,6 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .nav-create { transition: opacity 160ms ease, visibility 160ms, background-color 160ms ease; }
     /* The drawer, the shade behind it and the button icon share one timing. */
     .site-header { --menu-time: 160ms; }
     .nav-shade, .nav-panel { transition: opacity var(--menu-time) ease-out, transform var(--menu-time) ease-out, visibility 0s linear var(--menu-time); }
