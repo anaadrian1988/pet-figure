@@ -9,7 +9,7 @@ const gifts = [
   ["Pillow", "/portrait?gift=pillow", "bottom-0 left-0 h-1/2 w-[30%] md:left-[35%] md:w-[13%]"],
   ["Mug", "/portrait?gift=mug", "bottom-0 left-[30%] h-[35%] w-[20%] md:left-[48%] md:w-[9%]"],
   ["T-shirt", "/portrait?gift=tshirt", "bottom-0 left-1/2 h-1/2 w-[22%] md:left-[57%] md:w-[12%]"],
-  ["Storybook preview", "/storybook", "left-[67%] top-0 h-1/2 w-[33%] md:left-[69%] md:w-[13%]"],
+  ["Storybook", "/storybook", "left-[67%] top-0 h-1/2 w-[33%] md:left-[69%] md:w-[13%]"],
 ];
 
 /**
