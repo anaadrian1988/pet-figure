@@ -1,0 +1,66 @@
+import type { PortraitScene } from "./portraits";
+
+/** What the visitor is working on, kept for this tab only: gone on reload, never stored or sent anywhere. */
+export type PortraitDraft = { photo: string; themeId?: string; pictures: string[] };
+
+let draft: PortraitDraft | null = null;
+export const getDraft = () => draft;
+export const keepDraft = (next: PortraitDraft) => {
+  draft = next;
+};
+
+/** Where the photo is cut: the middle, a little towards the top, where faces are. */
+function cover(image: HTMLImageElement, width: number, height: number) {
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+  const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
+  return [(width - w) / 2, (height - h) * 0.35, w, h] as const;
+}
+
+async function draw(src: string, width: number, height: number, after?: (pen: CanvasRenderingContext2D) => void) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  Object.assign(canvas, { width, height });
+  const pen = canvas.getContext("2d")!;
+  pen.drawImage(image, ...cover(image, width, height));
+  after?.(pen);
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+/** A smaller copy of the visitor's photo. Fails when this browser can't open the file. */
+export async function readPhoto(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const scale = Math.min(1, 1400 / Math.max(image.naturalWidth, image.naturalHeight));
+    return await draw(url, Math.round(image.naturalWidth * scale), Math.round(image.naturalHeight * scale));
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** A small copy for the cart, which is stored in the browser. */
+export const thumbnail = (src: string) => draw(src, 150, 150);
+
+/**
+ * PLACEHOLDER for the AI: the visitor's own photo, tinted, with the scene's emoji. It costs nothing and sends nothing.
+ * When the prompts are ready, this is the one function to replace, by a request that goes through lib/guard.
+ */
+export function makePicture(photo: string, scene: PortraitScene, tile: boolean): Promise<string> {
+  const [width, height] = tile ? [520, 520] : [690, 920];
+  return draw(photo, width, height, (pen) => {
+    pen.globalAlpha = 0.3;
+    pen.globalCompositeOperation = "color";
+    pen.fillStyle = scene.tint;
+    pen.fillRect(0, 0, width, height);
+    pen.globalAlpha = 1;
+    pen.globalCompositeOperation = "source-over";
+    pen.font = `${width * 0.26}px sans-serif`;
+    pen.textAlign = "right";
+    pen.textBaseline = "bottom";
+    pen.fillText(scene.emoji, width * 0.96, height * 0.98);
+  });
+}
