@@ -75,7 +75,7 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
     }}>
       <header className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-[clamp(14px,4.2vw,20px)] leading-tight md:text-[21px]">{tile ?? <>Edit <span className="text-toy-red">portrait</span></>}</h2>
+          <h2 className="font-display text-[clamp(14px,4.2vw,20px)] leading-tight md:text-[21px]">{tile ?? "Edit portrait"}</h2>
           <p className="mt-1 text-xs font-semibold text-ink/70">{format}</p>
         </div>
         <div className="flex items-center gap-0.5">

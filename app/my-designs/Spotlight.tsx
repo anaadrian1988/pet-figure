@@ -1,5 +1,6 @@
 "use client";
 
+import { pageTitle } from "@/components/pageTitle";
 import { SavedProduct } from "@/components/portrait/ProductView";
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -200,7 +201,7 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
     <>
       <div className="designs-intro">
         <div>
-          <h1 id="my-designs-title" tabIndex={-1}>My <span>designs</span></h1>
+          <h1 id="my-designs-title" tabIndex={-1} className={pageTitle}>My designs</h1>
           <p>
             {preview ? <><Images size={17} aria-hidden /> Sample designs</>
               : <><MonitorSmartphone size={17} aria-hidden /> Saved in this browser</>}
@@ -216,7 +217,7 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
       <NewDesignPicker dialog={picker} />
       {!preview && portraits.length > 0 && (
         <section aria-label="Saved portraits" className="mt-6">
-          <h2 className="font-display text-lg">Portraits in your cart</h2>
+          <h2 className="text-[15px] font-extrabold">Portraits in your cart</h2>
           <p className="mt-1 text-sm text-ink/75">Saved on this device for {retentionDays} days or until removed from the cart.</p>
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {portraits.map((portrait) => (

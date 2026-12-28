@@ -7,6 +7,7 @@ import { Check, Plus } from "lucide-react";
 import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import type { PortraitTheme } from "@/lib/portraits";
+import { stepTitle } from "@/components/pageTitle";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, SaveGift } from "./choices";
 import EditPicture from "./EditPicture";
 import { Framed } from "./Wall";
@@ -30,7 +31,7 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
     <div className="relative mx-auto max-w-[860px] px-4 pb-[205px] md:pb-0">
       <BackToWall editing={editing} />
       <div className="text-center">
-        <h1 className="font-display text-[clamp(14px,4.5vw,18px)]/[1.2] max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:grid max-md:h-11 max-md:place-items-center md:text-[30px]/[1.2]"><span>Choose your <span className="text-toy-red">tiles</span></span></h1>
+        <h1 className={stepTitle}>Choose your tiles</h1>
         <p className="text-[13px] font-medium text-[#494640] md:mt-1.5 md:text-[16px]">20 × 20 cm each. Sticks on, no nails needed.</p>
       </div>
       <ul className="mt-4 grid grid-cols-2 gap-x-3.5 gap-y-5 md:mt-7 md:grid-cols-3 md:gap-x-7 md:gap-y-8">

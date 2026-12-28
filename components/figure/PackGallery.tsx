@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import CollectorCard, { boxes, PackArtwork } from "./CollectorCard";
 import SiteFooter from "@/components/SiteFooter";
+import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
 import { useStrip, useSwipe } from "@/components/figure/packShared";
 import Faq from "@/components/Faq";
@@ -154,9 +155,7 @@ export default function PackGallery({ examples }: GalleryProps) {
 
       <div className="mx-auto max-w-[1032px] px-4 pb-10 pt-2 sm:pt-8">
         <div className="text-center">
-          <h1 className="font-display text-[clamp(21px,6.2vw,38px)] leading-tight">
-            Pick your <span className="whitespace-nowrap text-toy-red">action figure</span>
-          </h1>
+          <h1 className={pageTitle}>Pick your action figure</h1>
           <p className="mt-1.5 text-[13px] md:mt-3 font-medium text-ink/75 sm:text-base">
             One pet or person per box. Your preview is free.
           </p>

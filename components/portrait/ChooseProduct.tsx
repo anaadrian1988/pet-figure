@@ -7,6 +7,7 @@ import { buyBar } from "@/components/buyBar";
 import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
+import { stepTitle } from "@/components/pageTitle";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, Options, SaveGift, giftDetail } from "./choices";
 import ProductView from "./ProductView";
 import EditPicture from "./EditPicture";
@@ -53,7 +54,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
           </CloseUp>
         </div>
         <div>
-          <h1 className="font-display text-[clamp(14px,4.5vw,18px)]/[1.2] max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:grid max-md:h-11 max-md:place-items-center md:mt-1 md:text-[30px]/[1.2]"><span>Make it <span className="text-toy-red">yours</span></span></h1>
+          <h1 className={`md:mt-1 ${stepTitle}`}>Make it yours</h1>
           <PortraitDialog title="Change gift" label={<><strong>{name}</strong><span className="text-sm font-bold underline underline-offset-4">Change gift</span></>}
             className="mt-3 flex min-h-12 w-full items-center justify-between rounded-[14px] bg-white px-4 shadow-[inset_0_0_0_1px_#14141426] hover:bg-cream-deep md:mt-5">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

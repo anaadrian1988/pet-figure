@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
 import { buyBar } from "@/components/buyBar";
+import { pageTitle } from "@/components/pageTitle";
 import type { PortraitTheme } from "@/lib/portraits";
 import { PortraitDialog } from "./PortraitDialog";
 import { Room, SixWall } from "./Wall";
@@ -17,8 +18,8 @@ export default function WallReady({ photo, gift, theme, pictures, total, onChoos
 
   return (
     <div className="mx-auto max-w-[1032px] px-4 pb-[110px] text-center md:pb-10">
-      <h1 aria-live="polite" className="mt-1 mb-3 font-display text-[clamp(19px,5.7vw,24px)]/[1.2] md:mt-5 md:mb-5 md:text-[34px]/[1.2]">
-        {ready ? <>Your {pack ? "wall" : "portrait"} is <span className="text-toy-red">ready</span></> : <>Unboxing <span className="text-toy-red">{pack ? "your wall" : "your portrait"}</span></>}
+      <h1 aria-live="polite" className={`mt-1 mb-3 md:mt-5 md:mb-5 ${pageTitle}`}>
+        {ready ? `Your ${pack ? "wall" : "portrait"} is ready` : `Unboxing your ${pack ? "wall" : "portrait"}`}
       </h1>
       <div className="mx-auto max-md:max-w-[max(180px,calc((100svh-266px)*1080/1446-32px))] md:max-w-[min(860px,calc((100svh-290px)*4/3))]">
         {total === 6

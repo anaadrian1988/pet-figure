@@ -2,6 +2,7 @@ import { LockKeyhole, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { pageTitle } from "@/components/pageTitle";
 import BoxNameEditor from "@/app/result/[id]/BoxNameEditor";
 import { startCheckout } from "@/app/result/[id]/actions";
 import CountryButton from "@/components/CountryButton";
@@ -145,12 +146,8 @@ export default function FigureExperience({ photo, subject, pack, phase, products
           <div className={titleAbove ? "contents md:order-first md:col-span-full md:flex md:flex-col-reverse md:items-start md:gap-[9px]" : "contents"}>
           <div className={`inline-flex items-center gap-[7px] self-center text-[12px] font-extrabold tracking-[.07em] text-(--back) uppercase ${titleAbove ? "md:h-[21px] md:self-start" : ""}`}><Badge size={17} aria-hidden /> {pack.label} &nbsp;/&nbsp; No. {String(number).padStart(2, "0")}</div>
           <h1 ref={title} tabIndex={-1} aria-live="polite"
-            className={`mt-1 mb-[5px] font-display text-[clamp(18px,5.4vw,24px)]/[1.2] tracking-[-.02em] outline-none ${titleAbove
-              ? "md:my-0 md:text-[42px]/[1.14] md:tracking-[-.035em]" : complete
-              ? "md:my-2.5 md:text-[clamp(28px,3.6vw,38px)]/[1.1]" : "md:mt-[18px] md:mb-3.5 md:text-[clamp(36px,4vw,50px)]/[1.1]"}`}>
-            {failed ? "Preview unavailable" : phase === "who" ? "One quick question" : (
-              <>{ready ? "Meet" : "Making"} your <span className="text-toy-red">mini.</span></>
-            )}
+            className={`mt-1 mb-[5px] outline-none ${pageTitle} ${titleAbove ? "md:my-0" : complete ? "md:my-2.5" : "md:mt-[18px] md:mb-3.5"}`}>
+            {failed ? "Preview unavailable" : phase === "who" ? "One quick question" : `${ready ? "Meet" : "Making"} your mini.`}
           </h1>
           </div>
           <div className={titleAbove ? "contents md:block md:min-w-0" : "contents"}>

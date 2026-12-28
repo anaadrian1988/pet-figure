@@ -13,8 +13,6 @@
   }
   .designs-page svg { flex: none; }
   .designs-intro, .designs-info { justify-content: space-between; }
-  .designs-intro h1 { font: 400 42px/1.14 var(--font-bungee); letter-spacing: -.035em; }
-  .designs-intro h1 span { color: var(--color-toy-red); }
   .designs-intro p { margin-top: 9px; color: var(--muted); gap: 7px; font-size: 14px; font-weight: 550; }
   .designs-create, .designs-action {
     font: 400 14px var(--font-bungee);
@@ -237,7 +235,6 @@
   }
   @media (max-width: 767px) {
     .designs-page { width: min(100% - 32px, 570px); margin-top: 22px; }
-    .designs-intro h1 { font-size: clamp(26px, 7vw, 34px); }
     .designs-intro p { margin-top: 6px; gap: 5px; font-size: 12px; }
     .designs-intro p svg { width: 15px; }
     .designs-create { font-size: 11px; gap: 4px; padding-inline: 11px; min-height: 40px; border-radius: 11px; }

@@ -7,6 +7,7 @@ import type { FigureSummary } from "@/app/api/figures/route";
 import CountryButton from "@/components/CountryButton";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import PurchaseInfo from "@/components/PurchaseInfo";
+import { pageTitle } from "@/components/pageTitle";
 import QuantityControl from "@/components/QuantityControl";
 import { SiteLink } from "@/components/SiteHeader";
 import { buyBar } from "@/components/buyBar";
@@ -116,8 +117,7 @@ export default function Cart({ products, country: guess, today, noPrice }: { pro
 
   return (
     <div className={`mx-auto w-full max-w-[1032px] px-4 pt-1 text-[15px]/[1.45] font-medium ${count ? "pb-[96px] md:pb-10" : "pb-10"} md:w-[calc(100%-48px)] md:px-0 md:pt-[30px]`}>
-      {/* Never bigger than the logo above it, and in one colour, so it doesn't read as a second logo. */}
-      <h1 className="flex items-baseline gap-2 font-display text-[17px]/[1.2] tracking-[-.01em] max-md:mx-1 max-md:mt-1 md:text-[22px]/[1.2]">
+      <h1 className={`flex items-baseline gap-2 max-md:mx-1 max-md:mt-1 ${pageTitle}`}>
         Your cart {count > 0 && <span className="font-sans text-[13px] font-semibold tracking-normal text-[#54504a] md:text-[15px]">{count} {count === 1 ? "item" : "items"}</span>}
       </h1>
       {expired > 0 && (

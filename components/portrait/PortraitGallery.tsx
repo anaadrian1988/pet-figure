@@ -8,6 +8,7 @@ import { portraitHref, shelfGift } from "@/lib/portraitOptions";
 import { Suspense, useState } from "react";
 import { useDragScroll, useStrip, useSwipe } from "@/components/figure/packShared";
 import SiteFooter from "@/components/SiteFooter";
+import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
 import { PORTRAITS, PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
@@ -117,9 +118,7 @@ function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
         <div className="grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-1">
           <AllPortraits gift={gift?.id} label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
             className="col-start-2 row-span-2 flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3 text-[13px] font-bold shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] md:px-4 md:text-sm" />
-          <h1 className="font-display col-start-1 row-start-1 text-[clamp(17px,5.25vw,38px)] leading-tight">
-            Pick your <span className="text-toy-red">portrait</span>
-          </h1>
+          <h1 className={`col-start-1 row-start-1 ${pageTitle}`}>Pick your portrait</h1>
           <p className="text-[13px] font-medium text-ink/75 sm:text-base">{gift ? `${gift.name} · Free preview` : "Free preview · No sign-up"}</p>
         </div>
 
