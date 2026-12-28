@@ -15,7 +15,8 @@ import "@/components/figure/CollectorCard.css";
 
 /** The chosen theme, large: its example on the wall, its name and Create. */
 function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: number) => void }) {
-  const [example, setExample] = useState(0);
+  const [selected, setSelected] = useState({ theme: theme.id, index: 0 });
+  const example = selected.theme === theme.id ? selected.index : 0;
   const swipe = useSwipe(onStep);
   const examples = theme.kind === "single" ? theme.examples ?? [] : [];
   const picture = examples[example];
@@ -57,7 +58,7 @@ function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: num
             See examples
             <div className="flex gap-1 md:mt-1.5 md:gap-1.5">
               {examples.map((item, i) => (
-                <button key={item.src} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setExample(i)} className="group rounded-xl p-1">
+                <button key={item.src} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setSelected({ theme: theme.id, index: i })} className="group rounded-xl p-1">
                   <Image src={item.photo} alt="" width={40} height={40} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red md:size-10" />
                 </button>
               ))}
@@ -117,7 +118,7 @@ export default function PortraitGallery() {
             ))}
           </div>
 
-          <Spotlight key={theme.id} theme={theme} onStep={(step) => select(index + step)} />
+          <Spotlight theme={theme} onStep={(step) => select(index + step)} />
 
           <div className="pack-rail">
             <div ref={row} role="radiogroup" aria-label={`${shelf.title} portraits`} className="pack-strip" onKeyDown={onKeyDown}>
