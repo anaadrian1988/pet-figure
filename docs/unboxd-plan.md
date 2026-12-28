@@ -291,7 +291,7 @@ Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:**
 
 Agreed on 2026-12-27, built on 2026-12-28. The amounts are in `lib/prices.ts`.
 
-- **Five currencies: US dollar, euro, pound, Canadian dollar and Romanian leu** (the pound was added on 2026-12-28). Each has its own price that we set, not a converted one. Buyers in other countries see US dollars, and Stripe can convert them at checkout (Adaptive Pricing, 2 to 4% paid by the buyer).
+- **Five currencies: US dollar, euro, pound, Canadian dollar and Romanian leu** (the pound was added on 2026-12-28). Each has its own price that we set, not a converted one. Buyers in other countries see US dollars. For downloads there, Stripe can convert at checkout (Adaptive Pricing, 2 to 4% paid by the buyer). Orders that are delivered are always paid in the currency of the chosen country.
 - **The country sets the currency** everywhere: site, cart, shipping and Stripe. Digital has no shipping line, so it uses the detected country or the one chosen earlier. A small currency choice in the footer is still to build.
 - Stripe supports this with a price per currency (`currency_options`). Products, shipping rates and discounts all need the same currencies.
 - Prices shown to EU buyers include VAT, so the euro and leu prices must leave room for it.

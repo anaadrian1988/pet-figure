@@ -5,13 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
-## 2026-12-28 · Claude · Four currencies, by delivery country
+## 2026-12-28 · Claude · Five currencies, by delivery country
 
-- **Romania pays in lei, Canada in its dollars, the rest of Europe in euros,** and everyone else, the UK included, in US dollars (`currencyOf` in `lib/money.ts`). Stripe charges the same amount and can convert it for other countries.
-- **Every amount is set by us, never converted:** `money(usd, eur, cad, ron)` in `lib/prices.ts`. A new price needs all four.
+- **Romania pays in lei, the UK in pounds, Canada in its dollars, the rest of Europe in euros,** and everyone else in US dollars (`currencyOf` in `lib/money.ts`).
+- **Stripe opens in that same currency, with the cart's total.** Its own conversion (`adaptive_pricing`) stays off, because it follows where the buyer is, not the country they chose. It is on only for downloads bought in countries we have no price for.
+- **Romania is cheaper on purpose:** local shops ask much less for framed pet portraits.
+- **Every amount is set by us, never converted:** `money(usd, eur, gbp, cad, ron)` in `lib/prices.ts`. A new price needs all five.
 - The server works out the price again from the country, never from an amount sent by the browser. Sales are still counted in US cents for the free budget (`items_cents`).
 - Until the country is known, prices stay empty instead of showing the wrong currency for a moment.
-- A discount code for a fixed amount must be created in Stripe with all four currencies. Percentage codes work as they are.
+- A discount code for a fixed amount must be created in Stripe with all five currencies. Percentage codes work as they are.
 - Not tested: a finished payment, Safari and real phones.
 
 ## 2026-12-28 · Claude · Real prices on portrait gifts, with free delivery
