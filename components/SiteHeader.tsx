@@ -112,10 +112,12 @@ function useBarPosition(home: boolean) {
   const [away, setAway] = useState(false);
   const [atTop, setAtTop] = useState(true);
   const [pastGifts, setPastGifts] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const cards = home ? document.getElementById("gift-cards") : null;
+    const footer = bar.current?.closest("main")?.querySelector("footer");
     let pinned = false;
     // A direct jump to FAQ can skip the cards entirely. Check their position
     // even then, accounting for the visible header on the way back up.
@@ -126,6 +128,7 @@ function useBarPosition(home: boolean) {
         pinned = past;
         setPastGifts(past);
       }
+      if (footer) setAtFooter(footer.getBoundingClientRect().top < window.innerHeight);
     };
     let lastY = window.scrollY;
     const onScroll = () => {
@@ -153,7 +156,7 @@ function useBarPosition(home: boolean) {
   // the scroll check above brings it back when the page returns to a spot past the cards.
   useLayoutEffect(() => () => setPastGifts(false), []);
 
-  return { bar, away, atTop, pastGifts };
+  return { bar, away, atTop, pastGifts, atFooter };
 }
 
 function Count({ value }: { value: number }) {
@@ -312,7 +315,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
   onCreateGift?: () => void;
 }) {
   const [open, setOpen] = useState(initiallyOpen);
-  const { bar, away, atTop, pastGifts } = useBarPosition(!!onCreateGift);
+  const { bar, away, atTop, pastGifts, atFooter } = useBarPosition(!!onCreateGift);
   useSectionEntrance(!!onCreateGift);
   useInterruptibleGlide(!!onCreateGift);
   const giftAction = onCreateGift && { visible: pastGifts, open: onCreateGift };
@@ -379,6 +382,16 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
           </nav>
         </header>
       </div>
+      {/* Phones: the homepage's one Create a gift, within reach of the thumb from the first screen down to the footer. */}
+      {giftAction && (
+        <div data-visible={!atFooter}
+          className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-linear-to-t from-cream from-65% to-transparent px-4 pt-7 pb-[max(12px,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-150 ease-out data-[visible=true]:visible data-[visible=true]:opacity-100 motion-reduce:transition-none sm:hidden">
+          <button type="button" aria-haspopup="dialog" onClick={giftAction.open}
+            className="btn-tint pointer-events-auto flex h-[52px] w-full items-center justify-center rounded-2xl border-[0.5px] border-ink/15 bg-toy-red font-display text-base text-white">
+            Create a gift <span aria-hidden className="ml-1">→</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
