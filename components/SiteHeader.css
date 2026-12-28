@@ -233,10 +233,6 @@
       .nav-shade { backdrop-filter: none; }
       .site-header:has(.nav-panel[data-open="true"]) ~ *,
       main > :has(.nav-panel[data-open="true"]) ~ * { filter: blur(1.5px); }
-      /* The dotted block holds the header, so it can't be blurred itself. Fade its dots below the bar as the blur would. */
-      .halftone-soft:has(> .site-header .nav-panel[data-open="true"]) {
-        --halftone-veil: linear-gradient(transparent 76px, rgb(from var(--color-cream) r g b / .6) 76px);
-      }
     }
     @media (min-width: 640px) and (max-width: 1023px) and (hover: hover) {
       .site-header:has(.nav-panel[data-open="true"]) ~ *,

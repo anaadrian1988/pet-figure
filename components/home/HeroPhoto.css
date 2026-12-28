@@ -1,0 +1,52 @@
+/* The dog's portrait hung on the wall photo, with the photo it was made from standing on the table below it.
+   The wall is a square picture kept at the full width of its box and cut from the top, so the table follows the
+   width (cqw) and what hangs above it follows the height (cqh). */
+@layer components {
+  .hero-photo {
+    container-type: size;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #e6d8c4;
+  }
+  .hero-wall {
+    object-fit: cover;
+    object-position: bottom;
+  }
+  /* The light comes from the left, so both shadows fall to the right. */
+  .hero-frame {
+    position: absolute;
+    top: 5.5cqh;
+    left: 45cqw;
+    height: 56cqh;
+    aspect-ratio: 0.725;
+    border: 2cqh solid #171412;
+    background: #171412;
+    box-shadow: 2px 3px 5px #3a240c4d, 11px 14px 22px #3a240c42;
+  }
+  .hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-snapshot {
+    position: absolute;
+    bottom: 15.3cqw;
+    left: 22cqw;
+    width: clamp(68px, 19.5cqw, 108px);
+    padding: 6px 6px 0;
+    background: white;
+    box-shadow: 7px 4px 12px #3a240c4d, 1px 2px 2px #3a240c59;
+    transform: rotate(-3deg);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 24px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-snapshot img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}

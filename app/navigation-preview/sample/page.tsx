@@ -2,7 +2,7 @@ import "../review.css";
 import { notFound } from "next/navigation";
 import { HeaderView } from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ProductPicker from "@/components/home/ProductPicker";
+import GiftChoices from "@/components/home/GiftChoices";
 
 export default function SamplePage() {
   if (process.env.NODE_ENV !== "development") notFound();
@@ -10,7 +10,7 @@ export default function SamplePage() {
   return (
     <main className="nav-sample">
       <HeaderView counts={{ designs: 6, cart: 2 }} initiallyOpen />
-      <ProductPicker />
+      <GiftChoices />
       <SiteFooter />
     </main>
   );

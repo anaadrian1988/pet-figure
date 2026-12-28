@@ -1,13 +1,12 @@
 import { headers } from "next/headers";
 import Faq from "@/components/Faq";
-import HomeHeader from "@/components/home/HomeHeader";
-import GiftShelf from "@/components/home/GiftShelf";
+import GiftChoices from "@/components/home/GiftChoices";
+import HeroPhoto from "@/components/home/HeroPhoto";
+import HomeHeader, { CreateGift } from "@/components/home/HomeHeader";
 import GiftPricing from "@/components/home/GiftPricing";
 import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
-import ProductPicker from "@/components/home/ProductPicker";
 import SiteFooter from "@/components/SiteFooter";
-import { SiteLink } from "@/components/SiteHeader";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 import { GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
 import { visitorCountry } from "@/lib/region";
@@ -61,38 +60,32 @@ export default function HomePage() {
 
   return (
     <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
-      {/* Phones and small tablets share one layout; the desktop one starts at `md`, like the shelf. */}
-      <div className="halftone-soft border-b border-ink/15 pb-6 md:pb-8">
-        <HomeHeader />
-
-        <section className="mx-auto max-w-5xl px-4 pt-5 text-center md:px-6 md:pt-8">
-          <div className="hero-rise">
-            <p className="inline-block -rotate-1 rounded-full border-[0.5px] border-ink bg-toy-yellow px-3.5 py-1 text-xs font-black uppercase tracking-wider">
-              ★ Free preview · Ready in ~30s · No sign-up
-            </p>
+      <HomeHeader>
+        {/* Phones: photo, title and the three gifts on one screen, above the button that stays at the bottom
+            (SiteHeader). The photo takes the height that is left, but at least 60vw: below that the frame would
+            hang in front of the books. From `md` it sits beside the title. */}
+        <div className="mx-auto max-w-6xl pb-10 md:px-6 md:pb-14 md:pt-3">
+          <div className="grid items-center gap-5 md:grid-cols-[1fr_1.1fr] md:gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+            <HeroPhoto className="h-[clamp(60vw,100svh-440px,101vw)] sm:h-[clamp(60vw,100svh-600px,101vw)] md:order-1 md:aspect-square md:h-auto md:max-h-[clamp(360px,100svh-300px,500px)] md:w-full md:rounded-[34px]" />
+            <div className="px-4 md:px-0">
+              <h1 className="hero-rise text-balance font-display text-[clamp(25px,7.7vw,30px)] leading-[1.07] min-[500px]:text-[40px] md:text-[34px] lg:text-[42px] xl:text-[47px]">
+                Gifts worth unboxing <span className="text-toy-red">for pets &amp; their humans</span>
+              </h1>
+              <p className="hero-rise [--hero-order:1] mt-4 max-w-[420px] text-pretty font-medium leading-relaxed text-ink/75 max-sm:hidden lg:mt-5 lg:text-lg">
+                Portraits, pillows, mugs, T-shirts, storybooks and more, custom made from your favourite photos.
+              </p>
+              {/* Phones have this button at the bottom of the screen instead (see SiteHeader). */}
+              <div className="hero-rise [--hero-order:2] mt-6 flex flex-wrap items-center gap-x-[22px] gap-y-3 max-sm:hidden lg:mt-7">
+                <CreateGift className="btn-tint h-[58px] rounded-full bg-toy-red px-10 font-display text-base text-white lg:px-14" />
+                <span className="text-[15px] font-semibold text-ink/70">Free preview · No sign-up</span>
+              </div>
+            </div>
           </div>
-
-          <h1 className="hero-rise [--hero-order:1] mx-auto mt-5 text-balance font-display text-[32px] leading-[1.06] md:mt-6 md:text-[44px] lg:text-[54px]">
-            Gifts worth unboxing{" "}
-            <br className="hidden min-[500px]:inline" />
-            <span className="text-toy-red">for pets &amp; their humans</span>
-          </h1>
-
-          <p className="hero-rise [--hero-order:2] mx-auto mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-ink/80 md:mt-5 md:text-lg">
-            Portraits, pillows, mugs, T-shirts, storybooks and more — custom made from your favourite photos.
-          </p>
-
-          <div id="hero-doors" className="hero-rise [--hero-order:3] mt-6 flex justify-center max-sm:hidden md:mt-7">
-            <SiteLink href="/#products" className="btn-tint inline-flex w-full max-w-[480px] items-center justify-center rounded-2xl border-[0.5px] border-ink/15 bg-toy-red px-8 py-3.5 font-display text-base text-white md:w-auto md:max-w-none md:px-11 md:text-lg">
-              Create a gift <span aria-hidden className="ml-1">→</span>
-            </SiteLink>
+          <div className="hero-rise [--hero-order:3] mt-[18px] px-4 md:mt-8 md:px-0">
+            <GiftChoices />
           </div>
-        </section>
-
-        <GiftShelf />
-      </div>
-
-      <ProductPicker />
+        </div>
+      </HomeHeader>
 
       {/* Light, airy retro "How it works" on the regular cream background */}
       <section id="how" className="scroll-mt-12 section-line">

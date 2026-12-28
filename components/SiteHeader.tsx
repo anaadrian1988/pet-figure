@@ -395,8 +395,8 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
         <div data-visible={!atFooter}
           className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-linear-to-t from-cream from-65% to-transparent px-4 pt-7 pb-[max(12px,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-150 ease-out data-[visible=true]:visible data-[visible=true]:opacity-100 motion-reduce:transition-none sm:hidden">
           <button type="button" aria-haspopup="dialog" onClick={giftAction.open}
-            className="btn-tint pointer-events-auto flex h-[52px] w-full items-center justify-center rounded-2xl border-[0.5px] border-ink/15 bg-toy-red font-display text-base text-white">
-            Create a gift <span aria-hidden className="ml-1">→</span>
+            className="btn-tint pointer-events-auto flex h-[58px] w-full items-center justify-center rounded-full bg-toy-red font-display text-base text-white">
+            Create a gift
           </button>
         </div>
       )}
