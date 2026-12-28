@@ -145,6 +145,7 @@ Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:**
 - If the country is changed in the cart and an item isn't available there, say so on that item at once, before payment. *(To build; agree the wording with the owner)*
 - Ask only when there is no guess, on the same shipping line. *(Built)*
 - With the four currencies, homepage prices depend on the country too. Then add a small flag button in the footer and the phone menu, after showing the owner.
+- The homepage pricing has the same "Shipping to" line, and lists only what we can send to that country. *(Built)*
 - Why: in Baymard's tests, people took country pop-ups for ads and closed them unread (baymard.com/blog/ecommerce-homepage-ux).
 
 **Where the price comes from:** the makers' APIs return it before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Save the "from" price per product and country and refresh it on a schedule. Ask for a fresh quote for the cart.

@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import Faq from "@/components/Faq";
 import HomeHeader from "@/components/home/HomeHeader";
 import GiftShelf from "@/components/home/GiftShelf";
@@ -9,6 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { SiteLink } from "@/components/SiteHeader";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 import { GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
+import { visitorCountry } from "@/lib/region";
 
 const STEPS = [
   { icon: "palette" as const, title: "Sniff out a gift", body: "Royal, superhero or astronaut? Dozens of themes for portraits, storybooks and action figures." },
@@ -54,6 +56,8 @@ const HOME_FAQ = [
 ];
 
 export default function HomePage() {
+  // Not awaited: the page shows at once, and only the shipping line and the price list wait for the country.
+  const country = headers().then((sent) => visitorCountry(sent));
 
   return (
     <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
@@ -138,7 +142,7 @@ export default function HomePage() {
       </section>
 
       <section id="pricing" aria-labelledby="gift-pricing-title" className="scroll-mt-20 section-line">
-        <GiftPricing placeholder={GIFT_PRICE_PLACEHOLDER} />
+        <GiftPricing placeholder={GIFT_PRICE_PLACEHOLDER} guess={country} />
       </section>
 
       {/* Home FAQ section on regular cream background */}

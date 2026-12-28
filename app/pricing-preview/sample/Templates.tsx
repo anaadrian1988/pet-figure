@@ -6,9 +6,11 @@ import GiftPricing, { looks } from "@/components/home/GiftPricing";
 import { itemsFor } from "@/lib/catalogue";
 import { SHOP_PRODUCTS } from "@/lib/shop";
 
+const noGuess = Promise.resolve(null);
+
 export default function Templates({ placeholder }: { placeholder: string }) {
   const all = useSearchParams().has("all");
-  if (!all) return <main className="sample-pricing"><GiftPricing placeholder={placeholder} /></main>;
+  if (!all) return <main className="sample-pricing"><GiftPricing placeholder={placeholder} guess={noGuess} /></main>;
 
   return (
     <main className="sample-pricing sample-all">
