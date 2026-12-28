@@ -5,6 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · Real prices on portrait gifts, with free delivery
+
+- **All prices are in `lib/prices.ts`,** the same in every country. The homepage, Make it yours, Choose your tiles and the cart all read them from there, so change a price only in that file.
+- **Delivery is free** for the whole order as soon as it has a tile, print, pillow, mug or clothes. Only stickers and cards, alone, pay for it (`paysDelivery` in `lib/catalogue.ts`). "Free delivery" shows from the start, not after the address.
+- A portrait on a card counts together with figure cards for "3 or more: $1 off each".
+- **Storybooks still show $00:** no price is agreed. Orders with a portrait can't be paid for yet, because there is no maker account (`app/cart/actions.ts`).
+- The owner will check the prices again once the maker accounts exist.
+- Next: euro, Canadian dollar and leu, by country.
+
 ## 2026-12-28 · Claude · The site refresh: homepage top, menu, cart, Create and Make it yours
 
 The owner picked every screen on a design canvas first. Build what is drawn, phone first, and show a drawing before any new look.
@@ -18,7 +27,6 @@ The owner picked every screen on a design canvas first. Build what is drawn, pho
 - **Make it yours** (`ChooseProduct.tsx`): tabs on phones, everything in view on tablets and web, line icons (`GiftIcon.tsx`), and the price inside the button. Phones have an arrow instead of the menu (`back` on `SiteHeader`).
 - **Every size hangs at its true scale.** The view comes closer for small ones (`VIEW`), so don't enlarge the frame itself.
 - **The cart, My designs and the legal pages have an X** that goes back (`lib/backTo.ts`).
-- **Prices agreed, not on the site yet:** one price in every country, with free delivery inside it. The list is in `docs/unboxd-plan.md`, section 5. Keep $00 until the owner asks.
 - Each portrait theme gets its own room photo later. Only the finished wall keeps one shared photo.
 - Not tested: Android and real phones. Safari only on a simulated iPhone.
 

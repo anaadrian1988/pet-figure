@@ -210,12 +210,12 @@ Action figures peaked in spring 2025 (Google Trends), so they stay as one style 
 
 ### One price everywhere, with free delivery
 
-Agreed on 2026-12-28. The site still shows $00 until the owner asks for these to go live.
+Agreed on 2026-12-28 and on the site since then (`lib/prices.ts`). To be checked again when the maker accounts exist.
 
 | Product | Price, delivery included |
 |---|---|
 | Wall tile 20 × 20 | $24 |
-| Set of 6 wall tiles | $108 ($18 each) |
+| Set of wall tiles | 2 for $44, 3 for $63, 4 for $80, 5 for $95, 6 for $108 |
 | Framed print 30 × 40 | $49 |
 | Framed print 40 × 60 | $79 |
 | Framed print 60 × 80 | $99 |
@@ -228,7 +228,7 @@ Agreed on 2026-12-28. The site still shows $00 until the owner asks for these to
 - **Delivery is free, except when an order has only stickers or cards.** Their prices stay $3.99 and $4.99, with delivery added.
 - **Show "Free delivery" from the start,** beside the price and the date, and again in the cart. Not only after the address.
 - Euro, Canadian dollar and leu get their own round amounts at about the same level (see "Currencies").
-- **Check before selling:** what merchOne and Prodigi charge to deliver wall products in the UK, the US and Canada, tax with the accountant, and the prices for 4 and 5 tiles, the other pillow sizes and the printed storybook.
+- **Check before selling:** what merchOne and Prodigi charge to deliver wall products in the UK, the US and Canada, tax with the accountant, and the prices for the other pillow sizes and the printed storybook.
 
 ### Protection before going live
 
