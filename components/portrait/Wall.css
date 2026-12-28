@@ -59,7 +59,7 @@
       calc(var(--cm) * .5) calc(var(--cm) * .35) calc(var(--cm) * .4) #6b4a2b52,
       calc(var(--cm) * 1.6) calc(var(--cm) * 1.2) calc(var(--cm) * 1.6) #6b4a2b66;
   }
-  .portrait-frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 1px 1px 3px #0000004d; }
+  .portrait-frame::after { pointer-events: none; content: ""; position: absolute; inset: 0; box-shadow: inset 1px 1px 3px #0000004d; }
   .frame-black { --frame: #171412; }
   .frame-white { --frame: #f3efe8; }
   .frame-oak { --frame: #bd9362; }

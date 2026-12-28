@@ -77,3 +77,9 @@ export function cropPicture(image: HTMLImageElement, { x, y, zoom }: Crop) {
   pen.drawImage(image, width * (1 - zoom) * x, height * (1 - zoom) * y, width * zoom, height * zoom);
   return canvas.toDataURL("image/jpeg", 0.9);
 }
+
+/** One focal point for cover and zoom, even when changing product shapes. */
+export function photoStyle({ x, y, zoom }: Crop = centered) {
+  const point = `${100 * x}% ${100 * y}%`;
+  return { objectPosition: point, transformOrigin: point, transform: `scale(${zoom})` };
+}

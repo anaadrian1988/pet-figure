@@ -1,7 +1,8 @@
 import { Check, Crop as CropIcon, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
-import { centered, cropPicture } from "@/lib/portraitPictures";
+import { centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
 import { PRODUCTS } from "@/lib/portraitOptions";
+import ProductView, { coverRatio } from "./ProductView";
 import type { ChoiceProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
 import { useCrop } from "./useCrop";
@@ -28,9 +29,9 @@ function CropForm({ src, options, change, index, tile }: Props) {
   const help = useId();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const { frame, ...editor } = useCrop(options.edits[index]?.crop ?? centered);
+  const { frame, ...editor } = useCrop(options.edits[index]?.crop ?? centered, coverRatio(options, !!tile));
   const { crop, moving, zoomTo } = editor;
-  const { zoom, x, y } = crop;
+  const { zoom } = crop;
   const scale = Math.round(zoom * 100);
   const gift = PRODUCTS.find((gift) => gift.id === options.product)!;
   const format = tile ? "Wall tile · 20 × 20 cm" : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
@@ -39,7 +40,7 @@ function CropForm({ src, options, change, index, tile }: Props) {
     <form method="dialog" className="crop-form" onKeyDown={editor.onKeyDown} onSubmit={(event) => {
       if (!loaded || !image.current) return event.preventDefault();
       const edits = { ...options.edits };
-      if (zoom === 1) delete edits[index];
+      if (!editor.canReset) delete edits[index];
       else edits[index] = { crop, src: cropPicture(image.current, crop) };
       change({ edits });
     }}>
@@ -53,15 +54,17 @@ function CropForm({ src, options, change, index, tile }: Props) {
         </button>
       </header>
 
-      <div className="crop-stage" style={{ "--ratio": tile ? 1 : 0.75 } as CSSProperties}>
-        <div ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={help}
+      <div className="crop-stage">
+        <ProductView options={options} tile={!!tile} src={src}>
+        <span ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={help}
           className="crop-window touch-none select-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-toy-blue"
           data-moving={moving} data-zoomed={zoom > 1}>
           {/* eslint-disable-next-line @next/next/no-img-element -- the local preview is also the canvas source */}
           <img ref={image} alt="Crop preview" src={src} draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
-            className="pointer-events-none size-full" style={{ transform: `scale(${zoom})`, transformOrigin: `${100 * x}% ${100 * y}%` }} />
+            className="pointer-events-none size-full object-cover" style={photoStyle(crop)} />
           <span aria-hidden className="crop-guides" />
-        </div>
+        </span>
+        </ProductView>
       </div>
 
       <div className="crop-controls">

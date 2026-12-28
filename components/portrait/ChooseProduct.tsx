@@ -7,9 +7,9 @@ import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
 import { useCountry } from "@/lib/useCountry";
 import { type ChoiceProps, PreviewNotice, BackToWall, FrameChoice, FRAMES, Options } from "./choices";
+import ProductView from "./ProductView";
 import EditPicture from "./EditPicture";
-import Mockup from "./Mockup";
-import { Contents, Room } from "./Wall";
+import { Room } from "./Wall";
 import { CloseUp, PortraitDialog } from "./PortraitDialog";
 import { PRODUCTS, PRINT_SIZES, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/portraitOptions";
 
@@ -17,7 +17,7 @@ const named = <T extends string>(id: T) => ({ id, name: id });
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
 export default function ChooseProduct({ theme, picture: source, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
-  const picture = options.edits[0]?.src ?? source;
+  const crop = options.edits[0]?.crop;
   const location = use(guess);
   const country = useCountry(location);
   const { product, printSize, frame, clothesSize, colour } = options;
@@ -40,16 +40,17 @@ export default function ChooseProduct({ theme, picture: source, options, change,
         {/* The picture keeps its place and size, whatever is chosen. */}
         <div className="relative max-md:-mx-4 max-md:h-[clamp(120px,100svh-449px,103vw)] md:sticky md:top-[92px] md:aspect-square md:self-start">
           {product === "print"
-            ? <Room pictures={[{ src: picture }]} width={width} height={height} frame={frame} zoom={1.3} x={0.115} y={0.25} hang="39%" eager
+            ? <Room pictures={[{ src: source, crop }]} width={width} height={height} frame={frame} zoom={1.3} x={0.115} y={0.25} hang="39%" eager
                 label={`Your portrait on the wall, ${framed}`} sizes="(max-width: 767px) 130vw, 720px" className="h-full md:rounded-[24px] max-md:[--unit:min(1cqw,1.48cqh)] max-md:[&>img]:top-[calc(39%-58cqw)]" />
             : <div role="img" aria-label={`Your portrait: ${name}`} className="relative h-full bg-[#efe3cd] md:aspect-square md:rounded-[24px]">
-                <div className="absolute inset-0 flex items-center justify-center"><Mockup kind={product} src={picture} dark={clothes && colour === "Black"} /></div>
+                <ProductView src={source} options={options} />
               </div>}
           <EditPicture src={source} index={0} options={options} change={change} />
           <CloseUp title={theme.name}>
-            <div className="relative mx-auto aspect-[3/4] max-w-[52dvh] overflow-hidden rounded-xl">
-              <Contents picture={{ src: picture }} sizes="640px" eager />
+            <div className="h-[min(68dvh,680px)] rounded-2xl bg-[#e6dfd3]">
+              <ProductView src={source} options={options} />
             </div>
+            <p className="mt-3 text-center text-sm font-bold">{name}{detail && ` · ${detail}`}</p>
           </CloseUp>
         </div>
         <div>
@@ -64,11 +65,9 @@ export default function ChooseProduct({ theme, picture: source, options, change,
                     change({ product: gift.id });
                     event.currentTarget.closest("dialog")?.close();
                   }}>
-                  <span className="flex h-[clamp(74px,14dvh,140px)] justify-center py-2">
-                    {gift.id === "print"
-                      ? <span className="relative aspect-[3/4] border-4 border-ink"><Contents picture={{ src: picture }} sizes="120px" /></span>
-                      : <Mockup kind={gift.id} src={picture} />}
-                  </span>
+                  <div className="flex h-[clamp(74px,14dvh,140px)] justify-center py-2">
+                    <ProductView src={source} options={{ ...options, product: gift.id }} thumbnail />
+                  </div>
                   {gift.name}
                   {gift.id === product && <Check size={18} className="absolute top-2 right-2" aria-hidden />}
                 </button>

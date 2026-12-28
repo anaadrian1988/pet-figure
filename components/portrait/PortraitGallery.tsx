@@ -12,7 +12,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { PORTRAITS, PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
 import { CloseUp } from "./PortraitDialog";
-import { Contents, ThemeRoom } from "./Wall";
+import { Framed, ThemeRoom } from "./Wall";
 import "@/components/figure/CollectorCard.css";
 
 /** The chosen theme, large: its example on the wall, its name and Create. */
@@ -38,8 +38,10 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
             {scenesOf(theme).slice(0, 4).map((scene, i) => (
               <div key={scene.label}>
                 <div role="img" aria-label={pack ? scene.label : picture?.label ?? scene.label}
-                  className={`relative overflow-hidden rounded-xl ${pack ? "aspect-square" : picture?.wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}>
-                  <Contents picture={picture ? { src: picture.pictures[i] } : { scene }} sizes="(max-width: 640px) 94vw, 640px" eager />
+                  className={`relative [container-type:inline-size] ${pack ? "aspect-square" : picture?.wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}>
+                  <div className={pack ? "[--cm:5cqw]" : picture?.wide ? "[--cm:1.85cqw]" : "[--cm:2.94cqw]"}>
+                    <Framed frame={picture?.wide ? "oak" : "black"} width={pack ? 20 : picture?.wide ? 54 : 34} height={pack ? 20 : picture?.wide ? 40 : 46} picture={picture ? { src: picture.pictures[i] } : { scene }} sizes="(max-width: 640px) 94vw, 640px" eager />
+                  </div>
                 </div>
                 {pack && <p className="mt-1 text-center text-sm font-bold">{scene.label}</p>}
               </div>

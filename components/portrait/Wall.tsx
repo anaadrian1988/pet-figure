@@ -1,12 +1,13 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { scenesOf, type PortraitScene, type PortraitTheme } from "@/lib/portraits";
+import { photoStyle, type Crop } from "@/lib/portraitPictures";
 import "./Wall.css";
 
 export type FrameColour = "black" | "white" | "oak";
 
 /** What hangs in a frame: a finished picture, a placeholder scene, or nothing yet. */
-export type Picture = { src: string } | { scene: PortraitScene } | null;
+export type Picture = { src: string; crop?: Crop } | { scene: PortraitScene } | null;
 
 const PLACEHOLDER_PET = "/portrait/example-pet.webp";
 
@@ -23,16 +24,16 @@ export function Contents({ picture, sizes, eager }: { picture: Picture; sizes: s
     </span>
   );
   // A visitor's own picture is a data address, which needs no resizing by Next.
-  return <Image src={picture.src} alt="" fill sizes={sizes} loading={loading} unoptimized={picture.src.startsWith("data:")} className="portrait-arrive object-cover" />;
+  return <Image src={picture.src} alt="" fill sizes={sizes} loading={loading} unoptimized={picture.src.startsWith("data:")} style={picture.crop ? photoStyle(picture.crop) : undefined} className="portrait-arrive object-cover" />;
 }
 
 /** One framed picture of `width` × `height` cm. Off the wall, set --cm on a parent to give it a size. */
-export function Framed({ picture, width, height, frame, sizes = "240px", eager }: {
-  picture: Picture; width: number; height: number; frame: FrameColour; sizes?: string; eager?: boolean;
+export function Framed({ picture, width, height, frame, sizes = "240px", eager, children }: {
+  children?: ReactNode; picture: Picture; width: number; height: number; frame: FrameColour; sizes?: string; eager?: boolean;
 }) {
   return (
     <span className={`portrait-frame block frame-${frame}`} style={{ width: `calc(var(--cm) * ${width})`, height: `calc(var(--cm) * ${height})` }}>
-      <Contents picture={picture} sizes={sizes} eager={eager} />
+      {children ?? <Contents picture={picture} sizes={sizes} eager={eager} />}
     </span>
   );
 }

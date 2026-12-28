@@ -8,10 +8,14 @@ const same = (a: Crop, b: Crop) => a.zoom === b.zoom && a.x === b.x && a.y === b
 
 // Map a point in the old frame to its new position. Keep the image under the fingers
 // during a pinch, or under the cursor during a wheel zoom, without exposing blank edges.
-function move(crop: Crop, from: Point, to: Point, scale: number) {
+function move(ratio: number, crop: Crop, from: Point, to: Point, scale: number) {
   const zoom = Math.max(1, Math.min(3, scale));
-  if (zoom === 1) return centered;
-  const axis = (key: keyof Point) => clamp(((from[key] + crop[key] * (crop.zoom - 1)) * zoom / crop.zoom - to[key]) / (zoom - 1));
+  const axis = (key: keyof Point) => {
+    const base = Math.max(1, key === "x" ? ratio : 1 / ratio);
+    const travel = base * zoom - 1;
+    if (travel < 1e-8) return 0.5;
+    return clamp(((from[key] + crop[key] * (base * crop.zoom - 1)) * zoom / crop.zoom - to[key]) / travel);
+  };
   return { zoom, x: axis("x"), y: axis("y") };
 }
 
@@ -23,11 +27,11 @@ function gesture(points: Map<number, Point>, frame: DOMRect) {
   };
 }
 
-export function useCrop(initial: Crop) {
+export function useCrop(initial: Crop, ratio: number) {
   const [crop, setCrop] = useState(initial);
   const [moving, setMoving] = useState(false);
   const [history, setHistory] = useState<{ past: Crop[]; future: Crop[] }>({ past: [], future: [] });
-  const frame = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLSpanElement>(null);
   const points = useRef(new Map<number, Point>());
   // Pointer events can arrive faster than React paints. Keep the latest value for the next event.
   const current = useRef(initial);
@@ -69,7 +73,7 @@ export function useCrop(initial: Crop) {
   }
 
   function zoomTo(zoom: number) {
-    const next = move(current.current, middle, middle, zoom);
+    const next = move(ratio, current.current, middle, middle, zoom);
     if (start.current) update(next);
     else step(next);
   }
@@ -85,7 +89,7 @@ export function useCrop(initial: Crop) {
       const anchor = { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height };
       const delta = event.deltaY * (event.deltaMode ? 16 : 1);
       begin();
-      update(move(current.current, anchor, anchor, current.current.zoom * Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.002))));
+      update(move(ratio, current.current, anchor, anchor, current.current.zoom * Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.002))));
       clearTimeout(timer);
       timer = setTimeout(() => { if (!points.current.size) finish(); }, 180);
     }
@@ -94,9 +98,9 @@ export function useCrop(initial: Crop) {
       clearTimeout(timer);
       area.removeEventListener("wheel", zoom);
     };
-  }, []);
+  }, [ratio]);
 
-  function down(event: PointerEvent<HTMLDivElement>) {
+  function down(event: PointerEvent<HTMLSpanElement>) {
     if (event.button !== 0 || points.current.size >= 2) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     const point = { x: event.clientX, y: event.clientY };
@@ -105,7 +109,7 @@ export function useCrop(initial: Crop) {
     begin();
   }
 
-  function drag(event: PointerEvent<HTMLDivElement>) {
+  function drag(event: PointerEvent<HTMLSpanElement>) {
     const active = points.current;
     if (!active.has(event.pointerId) || !frame.current) return;
     if (tap.current && Math.hypot(event.clientX - tap.current.x, event.clientY - tap.current.y) < 4) return;
@@ -115,15 +119,15 @@ export function useCrop(initial: Crop) {
     active.set(event.pointerId, { x: event.clientX, y: event.clientY });
     const after = gesture(active, bounds);
     const factor = before.distance > 0 ? after.distance / before.distance : 1;
-    update(move(current.current, before.centre, after.centre, current.current.zoom * factor));
+    update(move(ratio, current.current, before.centre, after.centre, current.current.zoom * factor));
   }
 
-  function end(event: PointerEvent<HTMLDivElement>) {
+  function end(event: PointerEvent<HTMLSpanElement>) {
     if (!points.current.has(event.pointerId) || !frame.current) return;
     if (event.type === "pointerup" && tap.current) {
       const { centre } = gesture(points.current, frame.current.getBoundingClientRect());
       const zoom = current.current.zoom;
-      update(move(current.current, centre, middle, zoom === 1 ? 1.5 : zoom));
+      update(move(ratio, current.current, centre, middle, zoom === 1 ? 1.5 : zoom));
     }
     tap.current = null;
     points.current.delete(event.pointerId);
@@ -143,7 +147,7 @@ export function useCrop(initial: Crop) {
       ArrowUp: { x: 0, y: -delta }, ArrowDown: { x: 0, y: delta },
     };
     const offset = offsets[event.key];
-    if (offset) step(move(crop, middle, { x: 0.5 + offset.x, y: 0.5 + offset.y }, crop.zoom));
+    if (offset) step(move(ratio, crop, middle, { x: 0.5 + offset.x, y: 0.5 + offset.y }, crop.zoom));
     else if (event.key === "+" || event.key === "=") zoomTo(crop.zoom + 0.1);
     else if (event.key === "-") zoomTo(crop.zoom - 0.1);
     else return;

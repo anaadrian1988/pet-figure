@@ -1,3 +1,4 @@
+import { SavedProduct } from "@/components/portrait/ProductView";
 import Link from "next/link";
 import QuantityControl from "@/components/QuantityControl";
 import { editHref, setPortraitQuantity, type PortraitItem } from "@/lib/portraitCart";
@@ -8,10 +9,7 @@ export default function PortraitRows({ items }: { items: readonly PortraitItem[]
     <ul>
       {items.map((item) => (
         <li key={item.key} className="flex items-center gap-3 border-[#14141414] py-2.5 not-first:border-t">
-          <span className={`grid size-[72px] flex-none gap-0.5 overflow-hidden rounded-[10px] ${item.pictures.length > 1 ? "grid-cols-2" : ""}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- small copies kept in this browser */}
-            {item.pictures.map((src, i) => <img key={i} src={src} alt="" className="size-full object-cover" />)}
-          </span>
+          <div className="size-[72px] flex-none"><SavedProduct item={item} /></div>
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-base/[1.3] font-extrabold">{item.name}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedProduct } from "@/components/portrait/ProductView";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -221,8 +222,7 @@ export default function Spotlight({ retentionDays, examples }: { retentionDays: 
             {portraits.map((portrait) => (
               <li key={portrait.key}>
                 <Link href={editHref(portrait)} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm hover:bg-cream-deep">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- small preview stored in this browser */}
-                  <img src={portrait.pictures[0]} alt="" className="size-16 rounded-lg" />
+                  <div className="size-16"><SavedProduct item={portrait} /></div>
                   <span className="flex-1"><strong>{portrait.name}</strong><span className="block text-sm">{portrait.detail}</span></span>
                   <span className="text-sm font-bold underline underline-offset-4">Edit</span>
                 </Link>

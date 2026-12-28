@@ -1,40 +1,47 @@
 /* eslint-disable @next/next/no-img-element -- the visitor's own picture, only in this tab */
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
+import { photoStyle, type Crop } from "@/lib/portraitPictures";
 
 export type MockupKind = "digital" | "pillow" | "mug" | "tshirt" | "hoodie" | "card";
 
 const soft = "drop-shadow-[0_10px_14px_#3a240e30]";
 
 /** Simple drawings until there are real product photos to put the picture in. */
-export default function Mockup({ kind, src, dark = false }: { kind: MockupKind; src: string; dark?: boolean }) {
+export default function Mockup({ kind, src, dark = false, children, crop }: {
+  kind: MockupKind; src: string; dark?: boolean; children?: ReactNode; crop?: Crop;
+}) {
   const clip = useId();
-  if (kind === "digital") return <img src={src} alt="" className={`h-[84%] w-auto rounded-[6px] ${soft}`} />;
+  const art = children ?? <img src={src} alt="" className="size-full object-cover" style={photoStyle(crop)} />;
+  if (kind === "digital") return <span className={`block aspect-[3/4] h-[84%] max-w-full overflow-hidden rounded-md ${soft}`}>{art}</span>;
   if (kind === "card") return (
-    <span className={`relative block h-[76%] ${soft}`}>
+    <span className={`relative block aspect-[3/4] h-[76%] max-w-full ${soft}`}>
       <span className="absolute inset-0 origin-left skew-y-6 rounded-[4px] bg-[#e9dfcd]" />
-      <span className="relative block h-full rounded-[4px] bg-white p-[5%]"><img src={src} alt="" className="h-full w-auto" /></span>
+      <span className="absolute inset-0 rounded-[4px] bg-white"><span className="absolute inset-[5%] overflow-hidden">{art}</span></span>
     </span>
   );
   if (kind === "pillow") return (
-    <svg viewBox="0 0 200 200" className={`h-[86%] ${soft}`} aria-hidden>
-      <clipPath id={clip}><path d="M14 14Q100 30 186 14Q172 100 186 186Q100 172 14 186Q28 100 14 14Z" /></clipPath>
-      <image href={src} width="200" height="200" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
-      <path d="M14 14Q100 30 186 14Q172 100 186 186Q100 172 14 186Q28 100 14 14Z" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="2" />
-    </svg>
+    <span className={`relative block aspect-square h-[86%] max-w-full ${soft}`}>
+      <svg width="0" height="0" className="absolute" aria-hidden>
+        <clipPath id={clip} clipPathUnits="objectBoundingBox"><path d="M.07 .07Q.5 .15 .93 .07Q.86 .5 .93 .93Q.5 .86 .07 .93Q.14 .5 .07 .07Z" /></clipPath>
+      </svg>
+      <span className="block size-full overflow-hidden" style={{ clipPath: `url(#${clip})` }}>{art}</span>
+    </span>
   );
   if (kind === "mug") return (
-    <svg viewBox="0 0 220 190" className={`h-[80%] ${soft}`} aria-hidden>
-      <path d="M158 52h18a34 40 0 0 1 0 82h-18" fill="none" stroke="#fff" strokeWidth="15" />
-      <path d="M22 18h140v140q0 18-18 18H40q-18 0-18-18Z" fill="#fff" />
-      <clipPath id={clip}><rect x="42" y="34" width="92" height="122" rx="3" /></clipPath>
-      <image href={src} x="42" y="34" width="92" height="122" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
-      <ellipse cx="92" cy="18" rx="70" ry="7" fill="#efe7da" />
-    </svg>
+    <span className={`relative block aspect-[220/190] h-[80%] max-w-full ${soft}`}>
+      <svg viewBox="0 0 220 190" className="size-full" preserveAspectRatio="none" aria-hidden>
+        <path d="M158 52h18a34 40 0 0 1 0 82h-18" fill="none" stroke="#fff" strokeWidth="15" />
+        <path d="M22 18h140v140q0 18-18 18H40q-18 0-18-18Z" fill="#fff" />
+        <ellipse cx="92" cy="18" rx="70" ry="7" fill="#efe7da" />
+      </svg>
+      <span className="absolute top-[17.895%] left-[19.091%] h-[64.211%] w-[41.818%] overflow-hidden rounded-sm">{art}</span>
+    </span>
   );
   const cloth = dark ? "#23211f" : "#fff";
   const seam = dark ? "#ffffff22" : "#1414141c";
   return (
-    <svg viewBox="0 0 220 210" className={`h-[92%] ${soft}`} aria-hidden>
+    <span className={`relative block aspect-[220/210] h-[92%] max-w-full ${soft}`}>
+    <svg viewBox="0 0 220 210" className="size-full" preserveAspectRatio="none" aria-hidden>
       {kind === "tshirt"
         ? <path d="M78 14Q110 34 142 14L206 48 186 88 164 78V200H56V78L34 88 14 48Z" fill={cloth} stroke={seam} strokeWidth="2" />
         : <>
@@ -42,8 +49,8 @@ export default function Mockup({ kind, src, dark = false }: { kind: MockupKind; 
             <path d="M74 32Q76 4 110 4T146 32Q132 58 110 60 88 58 74 32Z" fill={cloth} stroke={seam} strokeWidth="3" />
             <path d="M102 58v22M118 58v22" stroke={dark ? "#ffffff66" : "#14141433"} strokeWidth="2.5" />
           </>}
-      <clipPath id={clip}><rect x="78" y={kind === "tshirt" ? 62 : 88} width="64" height="84" rx="2" /></clipPath>
-      <image href={src} x="78" y={kind === "tshirt" ? 62 : 88} width="64" height="84" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
     </svg>
+    <span className={`absolute left-[35.455%] h-[40%] w-[29.091%] overflow-hidden rounded-sm ${kind === "tshirt" ? "top-[29.524%]" : "top-[41.905%]"}`}>{art}</span>
+    </span>
   );
 }
