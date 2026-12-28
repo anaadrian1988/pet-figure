@@ -44,6 +44,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copied verbatim from node_modules by scripts/copy-mediapipe.mjs.
+    "public/mediapipe/wasm/vision_wasm_internal.js",
   ]),
 ]);
 
