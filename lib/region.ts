@@ -15,10 +15,10 @@ const WITHDRAWAL_RIGHT_COUNTRIES = new Set([
   "GB",
 ]);
 
-/** The visitor's country from the connection (Vercel), or null when it is unknown. Locally, `override` stands in for it. */
+/** The visitor's country from the connection (Vercel), or null when it is unknown. Off Vercel there is none, so `override` or Romania stands in for it. */
 export function visitorCountry(headers: Headers, override?: string | null): string | null {
   const devOverride = process.env.NODE_ENV !== "production" ? override?.toUpperCase() : undefined;
-  return devOverride || headers.get("x-vercel-ip-country")?.toUpperCase() || null;
+  return devOverride || headers.get("x-vercel-ip-country")?.toUpperCase() || (process.env.VERCEL ? null : "RO");
 }
 
 /**
