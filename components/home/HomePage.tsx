@@ -62,8 +62,8 @@ export default function HomePage() {
     <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
       <HomeHeader>
         {/* Phones: photo, title and the three gifts on one screen, above the button that stays at the bottom
-            (SiteHeader). The photo takes the height that is left, but at least 60vw: below that the frame would
-            hang in front of the books. From `md` it sits beside the title. */}
+            (SiteHeader). The photo takes the height that is left, but at least 60vw: below that the frame or
+            the photo on the table would be cut off. From `md` it sits beside the title. */}
         <div className="mx-auto max-w-6xl pb-10 md:px-6 md:pb-14 md:pt-3">
           <div className="grid items-center gap-5 md:grid-cols-[1fr_1.1fr] md:gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
             <HeroPhoto className="h-[clamp(60vw,100svh-440px,101vw)] sm:h-[clamp(60vw,100svh-600px,101vw)] md:order-1 md:aspect-square md:h-auto md:max-h-[clamp(360px,100svh-300px,500px)] md:w-full md:rounded-[34px]" />
