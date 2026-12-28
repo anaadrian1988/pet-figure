@@ -1,0 +1,51 @@
+@layer components {
+  /* Phones: from the bottom, with the page still in view above it. */
+  .cart-window {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: min(660px, 84dvh);
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 30px 30px 0 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    overflow: hidden;
+    transform: translateY(100%);
+  }
+  .cart-window[open] { display: flex; transform: none; }
+  .cart-window::backdrop { background: #25190959; backdrop-filter: blur(2px); }
+  @media (max-width: 767px) {
+    html:has(.cart-window[open]) { overflow: hidden; }
+  }
+  /* Tablets and the web: from the right, under the cart button. */
+  @media (min-width: 640px) {
+    .cart-window {
+      inset: 0 0 0 auto;
+      width: 440px;
+      height: 100dvh;
+      border-radius: 34px 0 0 34px;
+      transform: translateX(100%);
+    }
+    /* Darker instead of blurred, which the owner prefers on a large screen. */
+    .cart-window::backdrop { background: #25190980; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cart-window, .cart-window::backdrop {
+      transition: transform 180ms ease-out, opacity 180ms ease-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+    .cart-window:not([open])::backdrop { opacity: 0; }
+    @starting-style {
+      .cart-window[open] { transform: translateY(100%); }
+      .cart-window[open]::backdrop { opacity: 0; }
+      @media (min-width: 640px) {
+        .cart-window[open] { transform: translateX(100%); }
+      }
+    }
+  }
+}

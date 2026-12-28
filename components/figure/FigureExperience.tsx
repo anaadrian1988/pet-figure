@@ -1,5 +1,4 @@
 import { LockKeyhole, RefreshCw } from "lucide-react";
-import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { pageTitle } from "@/components/pageTitle";
@@ -11,6 +10,7 @@ import PurchaseInfo from "@/components/PurchaseInfo";
 import QuantityControl from "@/components/QuantityControl";
 import { buyBar } from "@/components/buyBar";
 import { addToCart } from "@/lib/cart";
+import { openCart } from "@/lib/cartWindow";
 import { zoneOf } from "@/lib/countries";
 import { formatPrice, priceFor, type Product } from "@/lib/money";
 import { useCountry } from "@/lib/useCountry";
@@ -196,14 +196,11 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                 ) : (
                   <div className={`${buyBar} flex gap-2.5`}>
                     <QuantityControl label={product.name} value={quantity} onChange={setQuantity} />
-                    {dirty || updating || !result ? (
-                      <button type="button" disabled className={`${cartButton} opacity-60`}>Add to cart · {formatPrice(order.total)}</button>
-                    ) : (
-                      <Link href="/cart" className={cartButton} onNavigate={() => {
-                        addToCart({ id: result.id, format, quantity, name: figureName(result.name, pack.id), previewUrl: result.previewUrl });
-                        setQuantity(1);
-                      }}>Add to cart · {formatPrice(order.total)}</Link>
-                    )}
+                    <button type="button" disabled={dirty || updating} className={`${cartButton} disabled:opacity-60`} onClick={() => {
+                      addToCart({ id: result.id, format, quantity, name: figureName(result.name, pack.id), previewUrl: result.previewUrl });
+                      setQuantity(1);
+                      openCart();
+                    }}>Add to cart · {formatPrice(order.total)}</button>
                   </div>
                 )}
                 {format !== "Digital" && !dirty && !updating ? (

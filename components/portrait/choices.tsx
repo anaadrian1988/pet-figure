@@ -6,7 +6,7 @@ import { deliveryDates, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
 import { PRODUCTS, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
-import { backToCart } from "@/lib/backTo";
+import { backToCart } from "@/lib/cartWindow";
 import { ArrowLeft } from "lucide-react";
 import type { FrameColour } from "./Wall";
 

@@ -7,6 +7,7 @@ import { ChevronRight, CircleHelp, CirclePlay, Images, Menu, MessageCircle, Plus
 import { fadeIn } from "@/lib/fadeIn";
 import { countItems, useCart } from "@/lib/cart";
 import { COUNTRIES } from "@/lib/countries";
+import { openCart } from "@/lib/cartWindow";
 import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
@@ -245,7 +246,12 @@ function useStillPage(open: boolean, panelId: string) {
 /** In the top bar on every screen, so it is never behind the menu. */
 function CartLink({ cart }: { cart: number }) {
   return (
-    <Link href="/cart" className="grid size-11 shrink-0 place-items-center lg:-mr-2.5"
+    <Link href="/cart" prefetch={false} className="grid size-11 shrink-0 place-items-center lg:-mr-2.5"
+      onNavigate={(event) => {
+        if (window.location.pathname === "/cart") return;
+        event.preventDefault();
+        openCart();
+      }}
       aria-label={cart ? `Cart, ${cart} ${cart === 1 ? "item" : "items"}` : "Cart"}>
       <span className="relative">
         <ShoppingBag aria-hidden size={22} />

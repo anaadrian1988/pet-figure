@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { connection } from "next/server";
+import ClosePage from "@/components/ClosePage";
+import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
-import { figureProducts, GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
+import { figureProducts } from "@/lib/pricing";
 import { visitorCountry } from "@/lib/region";
 import { confirmOrder, type PlacedOrder } from "@/lib/orders";
 import { stripe } from "@/lib/stripe";
-import Cart from "./Cart";
+import CartContents from "./CartContents";
 import OrderPlaced from "./OrderPlaced";
 
 export const metadata: Metadata = {
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 // Wait for the visitor's country instead of showing an empty page first (see app/result/[id]/page.tsx).
 export const instant = false;
 
+/** The cart opens over the page the visitor is on (components/CartWindow.tsx). This page is for the way back from Stripe and for a link to the cart. */
 export default function CartPage(props: PageProps<"/cart">) {
   return (
     <main className="flex flex-1 flex-col *:w-full">
@@ -43,11 +46,16 @@ async function CartWithCountry({ searchParams }: PageProps<"/cart">) {
   }
 
   return (
-    <Cart
-      products={figureProducts}
-      country={visitorCountry(requestHeaders, typeof country === "string" ? country : null)}
-      today={new Date().toISOString()}
-      noPrice={GIFT_PRICE_PLACEHOLDER}
-    />
+    <div className="mx-auto flex w-full sm:max-w-[440px] flex-1 flex-col md:pt-[22px]">
+      <div className="flex items-center justify-between px-5 pb-2 sm:px-[30px]">
+        <h1 className={pageTitle}>Your cart</h1>
+        <ClosePage />
+      </div>
+      <CartContents
+        products={figureProducts}
+        guess={visitorCountry(requestHeaders, typeof country === "string" ? country : null)}
+        today={new Date().toISOString()}
+      />
+    </div>
   );
 }

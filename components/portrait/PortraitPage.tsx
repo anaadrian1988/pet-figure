@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import SiteHeader from "@/components/SiteHeader";
-import { backToCart } from "@/lib/backTo";
+import { backToCart, openCart } from "@/lib/cartWindow";
 import { savePortrait, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { validOptions, defaults, type PortraitOptions } from "@/lib/portraitOptions";
 import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
@@ -244,9 +244,9 @@ function Flow({ themeId, guess, retentionDays, saved, sample }: PageProps & { sa
       }, saved?.key);
       if (!ok) throw new Error("Storage unavailable");
       onSaved?.();
-      if (saved && backToCart()) return;
-      if (saved || fromEditor) router.replace("/cart");
-      else router.push("/cart");
+      // The editor closed without going back in the history, so the cart takes its place there.
+      if (!saved) openCart(!!fromEditor);
+      else if (!backToCart()) router.replace("/cart");
     } catch {
       setError("Couldn’t save this preview. Check your browser storage and try again.");
     } finally {
