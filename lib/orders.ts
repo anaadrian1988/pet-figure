@@ -100,7 +100,8 @@ export async function createOrderCheckout(lines: OrderLine[], country: Country, 
     success_url: `${site}/cart?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/cart`,
     allow_promotion_codes: true,
-    adaptive_pricing: { enabled: true },
+    // The same currency and total as in the cart. Otherwise Stripe converts to the currency of where the buyer is.
+    adaptive_pricing: { enabled: false },
   });
   if (!session.url) throw new Error("Could not start checkout");
   return session.url;

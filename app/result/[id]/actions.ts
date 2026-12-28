@@ -25,7 +25,8 @@ export async function startCheckout(formData: FormData) {
   const euNotice = showWithdrawalNotice(await headers());
 
   // The country the page showed the price for.
-  const currency = currencyOf(asCountry(formData.get("country")));
+  const country = asCountry(formData.get("country"));
+  const currency = currencyOf(country);
   const site = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
   const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = {
@@ -49,8 +50,8 @@ export async function startCheckout(formData: FormData) {
     success_url: `${site}/result/${id}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/result/${id}`,
     allow_promotion_codes: true,
-    // Where we have no price of our own, buyers can still pay in their currency (Stripe converts it).
-    adaptive_pricing: { enabled: true },
+    // The same currency as on the page. Only where we have no price of our own does Stripe offer to convert it.
+    adaptive_pricing: { enabled: !country },
   });
 
   if (!session.url) throw new Error("Could not start checkout");
