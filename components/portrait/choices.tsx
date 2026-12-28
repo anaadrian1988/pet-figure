@@ -6,6 +6,7 @@ import { deliveryDates } from "@/lib/money";
 import { PRODUCTS, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
+import PriceButton from "@/components/PriceButton";
 import { backToCart } from "@/lib/cartWindow";
 import { ArrowLeft } from "lucide-react";
 import type { FrameColour } from "./Wall";
@@ -103,11 +104,9 @@ export function SaveGift({ available, loading, count, price, onSave, editing, ad
   return (
     <div>
       {error && <p role="alert" className="mb-1 text-center text-sm font-bold">{error}</p>}
-      <button type="button" disabled={!enabled || adding || loading} onClick={onSave}
-        className={`photo-button rounded-full px-6 disabled:opacity-50 max-[379px]:text-[14px] ${enabled ? "justify-between" : ""}`}>
-        <span>{!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}</span>
-        {enabled && <span className="font-sans text-[18px] font-extrabold tabular-nums">{price}</span>}
-      </button>
+      <PriceButton disabled={!enabled || adding || loading} onClick={onSave} price={enabled ? price : undefined}>
+        {!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}
+      </PriceButton>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { use, useState, type CSSProperties, type ReactNode } from "react";
+import { use, type CSSProperties } from "react";
 import { buyBar } from "@/components/buyBar";
+import ChoiceTabs, { Choice, type Part } from "@/components/ChoiceTabs";
 import { pageTitle } from "@/components/pageTitle";
 import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
@@ -22,25 +23,12 @@ const SIZES = [TILE_SIZE, ...PRINT_SIZES] as const;
 const VIEW: Record<(typeof SIZES)[number], number> = { "20 × 20": 3.4, "30 × 40": 2.3, "40 × 60": 1.9, "60 × 80": 1.5 };
 const CLOTH = { White: "#fdfbf6", Black: "#171412" };
 
-/** What can be chosen. Phones show one part at a time, under its tab; tablets and the web show them all. */
-type Part = { id: "gift" | "size" | "colour"; title: string; value: string; columns: string; choices: ReactNode };
-
-function Choice({ chosen, onChoose, children, className = "" }: { chosen: boolean; onChoose: () => void; children: ReactNode; className?: string }) {
-  return (
-    <button type="button" aria-pressed={chosen} onClick={onChoose}
-      className={`flex min-w-0 flex-col items-center justify-center rounded-[18px] font-bold hover:bg-white-hover aria-pressed:bg-chosen md:not-aria-pressed:not-hover:bg-white ${className}`}>
-      {children}
-    </button>
-  );
-}
-
 function Dot({ colour }: { colour: string }) {
   return <span className="size-[clamp(34px,6svh,52px)] shrink-0 rounded-full shadow-[inset_0_0_0_1px_#14141433] md:size-6" style={{ background: colour }} />;
 }
 
 /** The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen. */
 export default function ChooseProduct({ theme, picture: source, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
-  const [tab, setTab] = useState<Part["id"]>("gift");
   const crop = options.edits[0]?.crop;
   const location = use(guess);
   const country = useCountry(location);
@@ -106,7 +94,6 @@ export default function ChooseProduct({ theme, picture: source, options, change,
       </Choice>
     )),
   });
-  const shown = parts.some(({ id }) => id === tab) ? tab : "gift";
 
   return (
     // Phones: everything on one screen, and the picture takes the height that is left.
@@ -130,23 +117,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
       <div className="flex flex-col md:min-h-[clamp(520px,100svh-124px,672px)]">
         <div className="max-md:hidden"><BackToWall editing={editing} /></div>
         <h1 className={`max-md:sr-only ${pageTitle}`}>Make it yours</h1>
-        <div role="group" aria-label="What to change" className="grid h-[62px] auto-cols-fr grid-flow-col shadow-[inset_0_-1px_0_#1414141f] md:hidden">
-          {parts.map(({ id, title, value }) => (
-            <button type="button" key={id} aria-pressed={id === shown} onClick={() => setTab(id)}
-              className="flex min-w-0 flex-col items-center justify-center aria-pressed:shadow-[inset_0_-3px_0_var(--color-toy-red)]">
-              <span className="text-[12.5px]/[1.35] font-semibold text-ink/65">{title}</span>
-              <span className="text-[14.5px]/[1.3] font-extrabold whitespace-nowrap max-[350px]:text-[13px]/[1.3]">{value}</span>
-            </button>
-          ))}
-        </div>
-        {parts.map(({ id, title, value, columns, choices }) => (
-          <div key={id} role="group" aria-label={title} className={`md:mt-5 ${id === shown ? "" : "max-md:hidden"}`}>
-            <p className="mb-2 flex items-baseline justify-between text-[15px] font-extrabold max-md:hidden">
-              {title}<span className="font-semibold text-ink/65">{value}</span>
-            </p>
-            <div className={`grid gap-1.5 max-md:h-[calc(var(--row)*2+6px)] max-md:px-3 max-md:pt-2 max-md:box-content max-[350px]:gap-x-1 max-[350px]:px-2 ${columns}`}>{choices}</div>
-          </div>
-        ))}
+        <ChoiceTabs parts={parts} />
         <div className={`${buyBar} before:hidden md:mt-auto md:pt-7`}>
           <DeliveryLine className="md:justify-start" guess={location} country={country} item={item} available={available} />
           <SaveGift {...cart} onSave={() => save()} />

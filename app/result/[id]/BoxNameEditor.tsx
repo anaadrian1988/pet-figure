@@ -14,9 +14,11 @@ type Props = {
   age: string;
   onSavedAction?: (update: { name: string; age: string; previewUrl: string }) => void;
   onDirtyAction?: (dirty: boolean) => void;
+  /** Without the line above, where the page already has a title for it. */
+  bare?: boolean;
 };
 
-export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAction }: Props) {
+export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAction, bare }: Props) {
   const router = useRouter();
   const [newName, setNewName] = useState(name);
   const [newAge, setNewAge] = useState(age);
@@ -58,8 +60,8 @@ export default function BoxNameEditor({ id, name, age, onSavedAction, onDirtyAct
     "h-11 w-full min-w-0 rounded-lg border-[0.5px] border-ink/15 bg-white px-3 text-base outline-none placeholder:text-ink/40 focus:border-ink/40";
 
   return (
-    <form onSubmit={save} className="mt-[9px] md:mt-3.5">
-      <p className="mb-2 max-md:hidden text-[13px]/[calc(4/3)] font-[550] text-[#514e49]">Name and age on the box · optional</p>
+    <form onSubmit={save} className={bare ? "" : "mt-[9px] md:mt-3.5"}>
+      {!bare && <p className="mb-2 max-md:hidden text-[13px]/[calc(4/3)] font-[550] text-[#514e49]">Name and age on the box · optional</p>}
       <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_auto] gap-2">
         <div className="relative">
           <input

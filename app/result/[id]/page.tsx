@@ -13,6 +13,7 @@ import { startCheckout } from "./actions";
 import PaymentPoller from "./PaymentPoller";
 import { showWithdrawalNotice, visitorCountry } from "@/lib/region";
 import { RememberFigure } from "@/components/MyFigures";
+import BackLink from "@/components/BackLink";
 import SiteHeader from "@/components/SiteHeader";
 import PurchaseInfo from "@/components/PurchaseInfo";
 import CopyLinkButton from "@/components/CopyLinkButton";
@@ -52,7 +53,7 @@ function RetroCheck() {
 export default function ResultPage(props: PageProps<"/result/[id]">) {
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <SiteHeader />
+      <SiteHeader back={<BackLink icon fallback="/my-designs" />} />
       <Result {...props} />
     </main>
   );

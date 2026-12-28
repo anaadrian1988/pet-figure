@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import BackLink from "@/components/BackLink";
 import { getPreset } from "@/lib/presets";
 import type { figureProducts } from "@/lib/pricing";
 import { boxes } from "./CollectorCard";
@@ -16,13 +17,12 @@ export default function SavedFigureExperience({ packId, initial, products }: Pro
   const [result, setResult] = useState(initial);
   const pack = getPreset(packId)!;
   return (
-    // On web: the title above, the picture on the left and the choices on the right.
-    <div className={`figure-page collector-${boxes[packId][1]} mx-auto flex max-w-[1032px] flex-1 flex-col max-md:px-4 max-md:[--rest:476px] md:w-[calc(100%-48px)] md:pt-[30px] md:[--gap:24px] md:[--picture-height:clamp(374px,37vw,463px)] md:[--picture:calc(50%-12px)] lg:[--gap:40px] lg:[--picture:52%]`}>
+    <div className={`figure-page collector-${boxes[packId][1]}`}>
       <FigureExperience
         pack={pack}
         products={products}
         phase="ready"
-        titleAbove
+        back={<BackLink fallback="/my-designs" />}
         result={result}
         onUpdate={(update) => {
           setResult(update);

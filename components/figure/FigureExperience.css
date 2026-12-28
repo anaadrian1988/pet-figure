@@ -1,12 +1,16 @@
 @layer components {
-  /* How tall the preview is on the result screen (see PreviewReveal.css) */
-  @media (max-width: 767px) {
-    /* The picture takes the height the rest leaves, so the results fit one screen: --rest is everything but the picture. */
-    .figure-experience .preview-reveal { --scene: clamp(150px, 100svh - var(--rest, 512px), 100vw - 60px); }
+  /* The picture fills the space the page gives it, edge to edge on phones. */
+  .figure-experience .preview-reveal {
+    --scene: 100cqh;
+    container-type: size;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    border-radius: 0;
   }
+  .figure-experience .reveal-trading { max-height: 82%; }
   @media (min-width: 768px) {
-    .figure-experience .preview-reveal { --scene: var(--picture-height, clamp(468px, 56svh, 542px)); }
-    .figure-experience .reveal-trading { max-width: 77%; height: auto; width: min(77%, calc(var(--scene) * .55)); }
+    .figure-experience .preview-reveal { border-radius: 34px; }
   }
 
   /* The finished figure: rays in the pack's colour turn up behind it, with confetti at the sides. */
