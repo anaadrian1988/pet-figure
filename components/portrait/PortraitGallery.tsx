@@ -3,9 +3,7 @@
 import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { portraitHref, shelfGift } from "@/lib/portraitOptions";
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { useDragScroll, useSwipe } from "@/components/figure/packShared";
 import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
@@ -15,7 +13,7 @@ import { CloseUp } from "./PortraitDialog";
 import { Framed, ThemeRoom } from "./Wall";
 
 /** The chosen theme, large: its example on the wall, its name and Create. */
-function Spotlight({ theme, gift, position, count, onStep }: { gift?: ReturnType<typeof shelfGift>; theme: PortraitTheme; position: number; count: number; onStep: (step: number) => void }) {
+function Spotlight({ theme, position, count, onStep }: { theme: PortraitTheme; position: number; count: number; onStep: (step: number) => void }) {
   const [selected, setSelected] = useState({ theme: theme.id, index: 0 });
   const example = selected.theme === theme.id ? selected.index : 0;
   const swipe = useSwipe(onStep);
@@ -52,7 +50,7 @@ function Spotlight({ theme, gift, position, count, onStep }: { gift?: ReturnType
         <div aria-live="polite" aria-atomic="true">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-[clamp(9px,2.6vw,10px)] font-extrabold tracking-[.02em] text-[#6a4bb0] uppercase md:text-[11px] lg:text-[13px]">
-              {pack ? `${theme.scenes.length} tiles` : gift?.name ?? "Framed print"} · {subject}
+              {pack ? `${theme.scenes.length} tiles` : "Framed print"} · {subject}
             </p>
             <p className="shrink-0 text-[12px]/none font-bold text-ink/70 tabular-nums md:text-[14px]/none">{position}<span aria-hidden> / </span><span className="sr-only"> of </span>{count}</p>
           </div>
@@ -75,7 +73,7 @@ function Spotlight({ theme, gift, position, count, onStep }: { gift?: ReturnType
             {pack ? "Pick your favourite tiles after previewing." : "Try your portrait on different gifts."}
           </p>
         )}
-        <Link href={portraitHref(theme.id, gift?.id, example)} aria-label={`Create ${theme.name}`}
+        <Link href={`/portrait/${theme.id}${example ? `?example=${example}` : ""}`} aria-label={`Create ${theme.name}`}
           className="mt-4 flex h-[52px] max-[350px]:mt-2 items-center justify-center rounded-[14px] bg-create-yellow font-display text-[16px]/none shadow-sm hover:bg-create-yellow-hover md:mt-7 lg:text-[17px]">
           Create portrait
         </Link>
@@ -93,17 +91,8 @@ function Spotlight({ theme, gift, position, count, onStep }: { gift?: ReturnType
 
 /** Pick your portrait: one theme at a time, and every theme in a window. */
 export default function PortraitGallery() {
-  return <Suspense fallback={<Gallery />}><ShelfGallery /></Suspense>;
-}
-
-function ShelfGallery() {
-  const gift = shelfGift(useSearchParams().get("gift"));
-  return <Gallery key={gift?.id} gift={gift} />;
-}
-
-function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
   const [shelf, setShelf] = useState(PORTRAIT_SHELVES[0]);
-  const themes = shelf.themes.filter((item) => !gift || item.kind === "single");
+  const { themes } = shelf;
   const [index, setIndex] = useState(0);
   const tabs = useDragScroll<HTMLDivElement>();
   const theme = themes[index];
@@ -113,10 +102,10 @@ function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
       <SiteHeader />
       <div className="mx-auto max-w-[1032px] px-4 pt-3 pb-4">
         <div className="grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-1">
-          <AllPortraits gift={gift?.id} start={shelf.id} label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
+          <AllPortraits start={shelf.id} label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
             className="col-start-2 row-span-2 flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3 text-[13px] font-bold shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] md:px-4 md:text-sm" />
           <h1 className={`col-start-1 row-start-1 ${pageTitle}`}>Pick your portrait</h1>
-          <p className="text-[12px] font-medium text-ink/70 md:text-sm">{gift ? `${gift.name} · Free preview` : "Free preview · No sign-up"}</p>
+          <p className="text-[12px] font-medium text-ink/70 md:text-sm">Free preview · No sign-up</p>
         </div>
 
         <section aria-label="Choose a portrait">
@@ -135,7 +124,7 @@ function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
             ))}
           </div>
 
-          <Spotlight gift={gift} theme={theme} position={index + 1} count={themes.length} onStep={(step) => setIndex((index + step + themes.length) % themes.length)} />
+          <Spotlight theme={theme} position={index + 1} count={themes.length} onStep={(step) => setIndex((index + step + themes.length) % themes.length)} />
         </section>
       </div>
     </main>

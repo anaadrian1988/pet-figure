@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import { savePortrait, usePortraits, type PortraitItem } from "@/lib/portraitCart";
-import { validOptions, portraitHref, shelfGift, defaults, type PortraitOptions } from "@/lib/portraitOptions";
+import { validOptions, defaults, type PortraitOptions } from "@/lib/portraitOptions";
 import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
@@ -40,7 +40,7 @@ function ChosenExample({ theme }: { theme: PortraitTheme }) {
   return <Example theme={theme} example={theme.examples?.[index] ? index : 0} />;
 }
 
-function PhotoStep({ theme, photo, onPhoto, gift }: { gift?: string; theme: PortraitTheme; photo: string | null; onPhoto: (photo: string) => void }) {
+function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: string | null; onPhoto: (photo: string) => void }) {
   const [error, setError] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -71,7 +71,7 @@ function PhotoStep({ theme, photo, onPhoto, gift }: { gift?: string; theme: Port
     // On phones the picture gives up height first, so everything fits on one screen.
     <div className="mx-auto flex max-w-[1032px] flex-1 flex-col px-4 text-center max-md:min-h-[calc(100svh-72px)] max-md:flex-none max-md:pb-[60px] md:pb-10"
       style={{ "--tint": "var(--color-cream-deep)", "--back": "#b07a00" } as CSSProperties}>
-      <Link href={portraitHref(undefined, gift)} className="inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] text-ink/70 hover:text-ink">
+      <Link href="/portrait" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] text-ink/70 hover:text-ink">
         <ArrowLeft size={15} aria-hidden /> All portraits
       </Link>
       <div className="flex flex-1 flex-col md:mt-3 md:grid md:flex-none md:grid-cols-[47%_1fr] md:items-center md:gap-[5%]">
@@ -124,7 +124,7 @@ function PhotoStep({ theme, photo, onPhoto, gift }: { gift?: string; theme: Port
       </div>
       {/* Held at the bottom on phones, as on the action figure's photo page. */}
       <div className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-10 max-md:bg-cream max-md:pb-[env(safe-area-inset-bottom)] md:mt-7">
-        <AllPortraits gift={gift} label="Try a different portrait" current={theme.id} className="h-11 px-4 text-sm font-bold underline underline-offset-4" />
+        <AllPortraits label="Try a different portrait" current={theme.id} className="h-11 px-4 text-sm font-bold underline underline-offset-4" />
       </div>
     </div>
   );
@@ -139,13 +139,12 @@ export default function PortraitPage(props: PageProps) {
 
 function RequestedGift(props: PageProps) {
   const params = useSearchParams();
-  const gift = shelfGift(params.get("gift"));
   const key = params.get("edit");
   if (key) return <SavedGift {...props} itemKey={key} key={key} />;
   if (process.env.NODE_ENV === "development" && props.themeId === "royal-court" && params.has("sample")) {
     return <SampleGift {...props} />;
   }
-  return <Flow key={gift?.id} {...props} gift={gift} />;
+  return <Flow {...props} />;
 }
 
 /** Local design review using the gallery artwork, without touching the visitor's draft. */
@@ -179,7 +178,7 @@ function SavedGift({ itemKey, ...props }: PageProps & { itemKey: string }) {
   return <Flow {...props} saved={item} />;
 }
 
-function Flow({ themeId, guess, gift, retentionDays, saved, sample }: PageProps & { sample?: string; gift?: ReturnType<typeof shelfGift>; saved?: PortraitItem }) {
+function Flow({ themeId, guess, retentionDays, saved, sample }: PageProps & { sample?: string; saved?: PortraitItem }) {
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
@@ -194,7 +193,7 @@ function Flow({ themeId, guess, gift, retentionDays, saved, sample }: PageProps 
     return draft?.themeId === themeId ? draft.pictures : [];
   });
   const [step, setStep] = useState<"photo" | "wall" | "choose">(() => (!pictures.length ? "photo" : saved || window.location.hash === CHOOSE ? "choose" : "wall"));
-  const [options, setOptions] = useState(saved?.preview?.options ?? { ...defaults, product: gift?.id ?? defaults.product });
+  const [options, setOptions] = useState(saved?.preview?.options ?? defaults);
   const change = (patch: Partial<PortraitOptions>) => setOptions((current) => ({ ...current, ...patch }));
   const run = useRef(0);
 
@@ -215,7 +214,7 @@ function Flow({ themeId, guess, gift, retentionDays, saved, sample }: PageProps 
     const mine = ++run.current;
     setPhoto(chosen);
     setPictures([]);
-    setOptions({ ...defaults, product: gift?.id ?? defaults.product });
+    setOptions(defaults);
     setStep("wall");
     window.scrollTo({ top: 0, behavior: "instant" });
     keepDraft({ photo: chosen, pictures: [] });
@@ -264,8 +263,8 @@ function Flow({ themeId, guess, gift, retentionDays, saved, sample }: PageProps 
   return (
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader />
-      {step === "photo" && <PhotoStep gift={gift?.id} theme={theme} photo={photo} onPhoto={hang} />}
-      {step === "wall" && <WallReady photo={photo} gift={gift?.name} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
+      {step === "photo" && <PhotoStep theme={theme} photo={photo} onPhoto={hang} />}
+      {step === "wall" && <WallReady photo={photo} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"
         ? <ChooseTiles theme={theme} pictures={pictures} {...choices} />
         : <ChooseProduct theme={theme} picture={pictures[0]} {...choices} />)}

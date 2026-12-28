@@ -6,10 +6,10 @@ import type { PortraitTheme } from "@/lib/portraits";
 import { PortraitDialog } from "./PortraitDialog";
 import { Room, SixWall } from "./Wall";
 
-type Props = { photo: string | null; gift?: string; theme: PortraitTheme; pictures: readonly string[]; total: number; onChoose: () => void; onChangePhoto: () => void };
+type Props = { photo: string | null; theme: PortraitTheme; pictures: readonly string[]; total: number; onChoose: () => void; onChangePhoto: () => void };
 
 /** The moment: the empty frames fill up one by one, then everything hangs in the room, with one button. Nothing moves. */
-export default function WallReady({ photo, gift, theme, pictures, total, onChoose, onChangePhoto }: Props) {
+export default function WallReady({ photo, theme, pictures, total, onChoose, onChangePhoto }: Props) {
   const ready = pictures.length === total;
   const pack = theme.kind === "pack";
   const places = Array.from({ length: total }, (_, i) => (pictures[i] ? { src: pictures[i] } : null));
@@ -30,7 +30,7 @@ export default function WallReady({ photo, gift, theme, pictures, total, onChoos
       {/* The progress line and the button take the same space, so nothing jumps when the last picture hangs. */}
       <div className={`${buyBar} mx-auto md:mt-5 md:max-w-[420px]`}>
         {ready
-          ? <button type="button" className="photo-button" onClick={onChoose}>{pack ? "Choose my tiles" : gift ? `Preview ${gift}` : "Continue"}</button>
+          ? <button type="button" className="photo-button" onClick={onChoose}>{pack ? "Choose my tiles" : "Continue"}</button>
           : (
             <div role="status" className="grid min-h-[54px] content-center gap-2.5 md:min-h-[58px]">
               <span className="block h-1.5 overflow-hidden rounded-full bg-[#14141414]">

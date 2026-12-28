@@ -35,17 +35,6 @@ export const defaults: PortraitOptions = {
   product: "print", printSize: "40 × 60", frame: "black", clothesSize: "M", colour: "White", omitted: [], edits: {},
 };
 
-export function shelfGift(id: string | null) {
-  return PRODUCTS.find((gift) => gift.id === id && ["mug", "pillow", "tshirt"].includes(gift.id));
-}
-
-export function portraitHref(theme?: string, gift?: string, example?: number) {
-  const params = new URLSearchParams();
-  if (gift) params.set("gift", gift);
-  if (example) params.set("example", String(example));
-  return `/portrait${theme ? "/" + theme : ""}${params.size ? "?" + params : ""}`;
-}
-
 /** Stored data may come from an older app version or another tab. */
 export function validOptions(value: PortraitOptions, count: number) {
   const validIndex = (index: number) => Number.isInteger(index) && index >= 0 && index < count;

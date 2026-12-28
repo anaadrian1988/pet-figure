@@ -2,7 +2,6 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "@/components/useHoldPage";
-import { portraitHref } from "@/lib/portraitOptions";
 import { PORTRAIT_GROUPS } from "@/lib/portraits";
 import { ThemeRoom } from "./Wall";
 import "@/components/NewDesignPicker.css";
@@ -17,7 +16,7 @@ const showCurrent = (element: HTMLElement | null) => element?.scrollIntoView({ b
  * A button that opens every theme in the same window as "New design", two in a row on phones and three on the web.
  * Each one goes straight to its page. `current` is the theme the visitor is on, `start` the kind to open at.
  */
-export default function AllPortraits({ label, className, current, start, gift }: { label: ReactNode; className: string; current?: string; start?: string; gift?: string }) {
+export default function AllPortraits({ label, className, current, start }: { label: ReactNode; className: string; current?: string; start?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   // The themes are drawn only while the window is open, so they add nothing to the page before that.
@@ -73,10 +72,10 @@ export default function AllPortraits({ label, className, current, start, gift }:
             <section key={group.id} ref={group.id === start ? showKind : undefined} aria-labelledby={`all-${group.id}`} className="not-first:mt-8">
               <h3 id={`all-${group.id}`} className="mb-2.5 text-[15px] font-bold md:text-[17px]">{group.title}</h3>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
-                {group.themes.filter((theme) => !gift || theme.kind === "single").map((theme) => (
+                {group.themes.map((theme) => (
                   <li key={theme.id}>
                     {/* It takes the window's place in the history, so Back returns to this page. */}
-                    <Link href={portraitHref(theme.id, gift)} replace ref={theme.id === current ? showCurrent : undefined} aria-current={theme.id === current || undefined}
+                    <Link href={`/portrait/${theme.id}`} replace ref={theme.id === current ? showCurrent : undefined} aria-current={theme.id === current || undefined}
                       onNavigate={() => {
                         inHistory.current = false;
                         dialog.current?.close();
