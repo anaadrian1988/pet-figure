@@ -1,4 +1,4 @@
-import { photoFilter, type Tone } from "./portraitEffects";
+import { applyTone, photoFilter, type Tone } from "./portraitEffects";
 import type { PortraitScene } from "./portraits";
 
 /** What the visitor is working on, kept for this tab only: gone on reload, never stored or sent anywhere. */
@@ -78,8 +78,12 @@ export function cropPicture(image: HTMLImageElement, crop: Crop) {
   const width = canvas.width = image.naturalWidth;
   const height = canvas.height = image.naturalHeight;
   const pen = canvas.getContext("2d")!;
-  pen.filter = photoFilter(crop);
   pen.drawImage(image, width * (1 - zoom) * x, height * (1 - zoom) * y, width * zoom, height * zoom);
+  if (photoFilter(crop) !== "none") {
+    const picture = pen.getImageData(0, 0, width, height);
+    applyTone(picture.data, crop);
+    pen.putImageData(picture, 0, 0);
+  }
   return canvas.toDataURL("image/jpeg", 0.9);
 }
 

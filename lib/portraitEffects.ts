@@ -36,3 +36,25 @@ export function photoFilter(tone: Tone) {
     saturation && `saturate(${1 + saturation / 100})`,
   ].filter(Boolean).join(" ") || "none";
 }
+
+const LUMA = [0.2126, 0.7152, 0.0722];
+const SEPIA = [[0.393, 0.769, 0.189], [0.349, 0.686, 0.168], [0.272, 0.534, 0.131]];
+
+/**
+ * The same effects, worked out on the pixels of a saved copy: Safari shows CSS filters but ignores them on a canvas.
+ * Every filter mixes a pixel with its target: grey, sepia, black or mid-grey. Formulas: https://www.w3.org/TR/filter-effects-1/
+ */
+export function applyTone(pixels: Uint8ClampedArray, tone: Tone) {
+  for (const [, name, value] of photoFilter(tone).matchAll(/(\w+)\(([\d.]+)\)/g)) {
+    const keep = name === "grayscale" || name === "sepia" ? 1 - Number(value) : Number(value);
+    const target = name === "sepia" ? SEPIA : name === "grayscale" || name === "saturate" ? [LUMA, LUMA, LUMA] : null;
+    const level = name === "contrast" ? 127.5 : 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const [r, g, b] = [pixels[i], pixels[i + 1], pixels[i + 2]];
+      for (let c = 0; c < 3; c++) {
+        const mix = target ? target[c][0] * r + target[c][1] * g + target[c][2] * b : level;
+        pixels[i + c] = pixels[i + c] * keep + mix * (1 - keep);
+      }
+    }
+  }
+}
