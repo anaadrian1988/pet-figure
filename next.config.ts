@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep the fixed price and cart controls visible in local phone previews.
+  devIndicators: false,
   cacheComponents: true,
   // The card compositor reads this font from disk at runtime; make sure it ships with the function.
   outputFileTracingIncludes: {
