@@ -67,13 +67,13 @@ export default function AddPhoto({ picture, back, children, hint, photo, use = "
       <div className="relative flex min-w-0 flex-col px-4 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] md:justify-center md:p-0">
         <div className="absolute top-0 left-0 max-md:hidden">{back}</div>
         {children}
-        <div ref={panel} className="mx-auto mt-5 w-full md:mt-7 md:max-w-[400px]">
+        <div ref={panel} className="mx-auto mt-5 w-full md:mt-7 md:max-w-[358px]">
           <label data-dragging={dragging}
-            className="flex min-h-[122px] cursor-pointer flex-col items-center justify-center rounded-[26px] border-[1.5px] border-dashed border-ink/25 bg-white p-3 hover:bg-white-hover has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-toy-blue data-[dragging=true]:border-solid data-[dragging=true]:bg-chosen md:min-h-[156px]">
+            className="flex min-h-[122px] cursor-pointer flex-col items-center justify-center rounded-[26px] border-[1.5px] border-dashed border-ink/25 bg-white p-3 hover:border-ink/50 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-toy-blue data-[dragging=true]:border-solid data-[dragging=true]:bg-chosen">
             {photo
               // eslint-disable-next-line @next/next/no-img-element -- the visitor's own photo, only in this tab
-              ? <img src={photo} alt="Your selected photo" className="size-12 rounded-[12px] object-cover md:size-16" />
-              : <span className="grid size-11 place-items-center rounded-full bg-chosen md:size-[52px]"><ImagePlus size={22} aria-hidden /></span>}
+              ? <img src={photo} alt="Your selected photo" className="size-12 rounded-[12px] object-cover" />
+              : <span className="grid size-11 place-items-center rounded-full bg-chosen"><ImagePlus size={22} aria-hidden /></span>}
             <span className="mt-2 text-[16.5px]/[1.25] font-extrabold">{dragging ? "Drop it here" : photo ? "Choose another photo" : "Add your photo"}</span>
             {/* With a mouse the photo can also be dragged in, and the hint is under the box. */}
             <span className="mt-0.5 text-[13.5px]/[1.35] text-[#494640] md:pointer-fine:hidden">{hint}</span>
