@@ -5,6 +5,17 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-28 · Claude · The action figure page and "Add your photo" in the new look
+
+- **Action figure page** (`FigureExperience.tsx`): the same parts as the portrait's Make it yours. `ChoiceTabs.tsx` holds the tabs and `PriceButton.tsx` the red button with the price; use them for every product. Rays, confetti, swiping, the name on the box and the discount work as before. "Add to cart" is now "Save to cart".
+- **The red button must not move** when another gift or tab is chosen, at any size. That is why the text above it always has two lines, and why "How many" is on one line on web.
+- **Add your photo** (`components/AddPhoto.tsx`) is one page for every product: a white box with a thin dashed line and the yellow icon (the owner's choice). The storybook must use it too. Only the picture, the title and the hint differ.
+- **A photo can be dropped anywhere on that page,** so a near miss doesn't open the file in the browser. File checks are in `lib/photoFile.ts`.
+- "Try a different portrait" and "Try a different pack" are a white button on the picture. On web, action figures keep the "Try another pack" row instead.
+- **Every way back** uses `components/BackLink.tsx`: `BackTo` for a fixed page, the default one for where the visitor was.
+- **Next:** "Pick your portrait" is drawn on the canvas. "Your portrait is ready", Choose your tiles and the page after paying still have the old look and are not drawn.
+- Not tested: Android, real phones, a finished payment and a newly made figure (tests used existing ones).
+
 ## 2026-12-28 · Claude · My designs and the photo editor in the new look
 
 Both are built as drawn on the owner's design canvas. The owner agreed to the whole look there, so build the next pages from it without asking again, then show real captures before pushing.
@@ -17,7 +28,6 @@ Both are built as drawn on the owner's design canvas. The owner agreed to the wh
 - **`--color-chosen`** (`bg-chosen`) is the yellow behind a chosen option where a gift is made. Use it for every choice there.
 - **Each gift will get its own choices** (mug sides, clothes cuts, pillow back and so on): see "Each gift has its own choices" in `docs/unboxd-plan.md`. Decide them with each maker.
 - If a new colour in `@theme` doesn't show in `next dev`, the styles are cached: change the text of `globals.css`, or check the production build.
-- **Next, already drawn:** "Pick your portrait" and "Add your photo". Not drawn yet: the finished wall page, Choose your tiles, and the action figure page, which still has text buttons instead of icons.
 - Not tested: Android and real phones. My designs was tested with example designs, not the real database.
 
 ## 2026-12-28 · Claude · Five currencies, by delivery country
