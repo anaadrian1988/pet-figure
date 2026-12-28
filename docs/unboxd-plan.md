@@ -97,6 +97,7 @@ One item delivered (maker's price plus shipping), in US dollars, before tax and 
 - **The wall tile leads the portraits.** Mixtiles is reported to make $175 million a year from its stick-on tiles (calcalistech.com). merchOne's tile hangs on magnetic strips that stick to the wall. Several cost little extra to ship: 3 framed tiles about $33 delivered in Europe, 6 about $62. Order a sample before selling it.
 - **Dropped:** keychains and ornaments. **No memorials:** Unboxd is a happy brand (decided 2026-12-28). **Not now:** magnets, puzzles and playing cards.
 - **Later, maybe:** the funny licence as a real plastic card, €7.90 in Europe and $12 in the US before shipping. Similar cards sell for about $16 to $20 on Etsy.
+- **One list in the code:** `lib/catalogue.ts` holds every product, the places it can be sent to and an on/off switch. The homepage reads from it.
 - `lib/pricing.ts` still names Prodigi and Gooten with example fees. Change it once there are real quotes.
 
 **Check first, with free maker accounts and samples:**

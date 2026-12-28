@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import GiftPricing, { giftFormats } from "@/components/home/GiftPricing";
+import GiftPricing, { looks } from "@/components/home/GiftPricing";
+import { itemsFor } from "@/lib/catalogue";
 import { SHOP_PRODUCTS } from "@/lib/shop";
 
 export default function Templates({ placeholder }: { placeholder: string }) {
@@ -23,12 +24,15 @@ export default function Templates({ placeholder }: { placeholder: string }) {
               </div>
             </div>
             <dl className="price-items" aria-label="Prices">
-              {giftFormats[product.id].map(({ name, icon: Icon, colour }) => (
-                <div key={name}>
-                  <dt><span className={`price-icon ${colour}`}><Icon aria-hidden /></span><span>{name}</span></dt>
-                  <dd>{placeholder}</dd>
-                </div>
-              ))}
+              {itemsFor(product.id).map(({ id, name }) => {
+                const [Icon, colour] = looks[id];
+                return (
+                  <div key={id}>
+                    <dt><span className={`price-icon ${colour}`}><Icon aria-hidden /></span><span>{name}</span></dt>
+                    <dd>{placeholder}</dd>
+                  </div>
+                );
+              })}
             </dl>
             {product.id === "action-figure" && <p>Sticker and card include a free digital download.</p>}
           </section>
