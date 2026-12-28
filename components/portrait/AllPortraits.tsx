@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "@/components/useHoldPage";
 import { PORTRAIT_GROUPS } from "@/lib/portraits";
 import { ThemeRoom } from "./Wall";
@@ -13,7 +13,7 @@ const showCurrent = (element: HTMLElement | null) => element?.scrollIntoView({ b
  * A button that opens every theme in the same window as "New design", two in a row on phones and three on the web.
  * Each one goes straight to its page. `current` is the theme the visitor is on.
  */
-export default function AllPortraits({ label, className, current }: { label: string; className: string; current?: string }) {
+export default function AllPortraits({ label, className, current }: { label: ReactNode; className: string; current?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   // The themes are drawn only while the window is open, so they add nothing to the page before that.

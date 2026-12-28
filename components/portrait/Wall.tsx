@@ -13,7 +13,7 @@ const PLACEHOLDER_PET = "/portrait/example-pet.webp";
 /** The tiles of each row stay together: 1 to 3 in a row, 2 × 2, 3 + 2, 3 × 2. */
 const columnsFor = (count: number) => (count <= 3 ? count : count === 4 ? 2 : 3);
 
-function Contents({ picture, sizes, eager }: { picture: Picture; sizes: string; eager?: boolean }) {
+export function Contents({ picture, sizes, eager }: { picture: Picture; sizes: string; eager?: boolean }) {
   const loading = eager ? "eager" : "lazy";
   if (!picture) return null;
   if ("scene" in picture) return (

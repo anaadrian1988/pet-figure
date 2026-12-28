@@ -1,15 +1,16 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useDragScroll, useStrip, useSwipe } from "@/components/figure/packShared";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { PORTRAIT_SHELVES, type PortraitTheme } from "@/lib/portraits";
+import { PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
-import { ThemeRoom } from "./Wall";
+import { CloseUp } from "./PortraitDialog";
+import { Contents, ThemeRoom } from "./Wall";
 import "@/components/figure/CollectorCard.css";
 
 /** The chosen theme, large: its example on the wall, its name and Create. */
@@ -17,44 +18,61 @@ function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: num
   const [example, setExample] = useState(0);
   const swipe = useSwipe(onStep);
   const examples = theme.kind === "single" ? theme.examples ?? [] : [];
-  const stage = "h-[clamp(200px,100svh-480px,100vw)] md:h-[clamp(340px,34vw,420px)]";
+  const picture = examples[example];
+  const pack = theme.kind === "pack";
+  const subject = pack ? (theme.suits === "Pets, people" ? "One pet or person" : theme.suits === "Pets" ? "One pet" : "One person")
+    : theme.id === "side-by-side" ? "Person + pet" : "Solo or group";
 
   return (
-    <div className="relative overflow-hidden rounded-[24px] bg-white shadow-[inset_0_0_0_1px_#14141409,0_6px_16px_#47330d0d] md:grid md:grid-cols-[58%_1fr] md:items-center">
+    <div className="relative overflow-hidden rounded-[24px] bg-white shadow-[inset_0_0_0_1px_#14141409,0_6px_16px_#47330d0d] [--stage:clamp(174px,100svh-494px,100vw)] md:grid md:grid-cols-[55%_1fr] md:items-center md:[--stage:clamp(354px,100svh-440px,422px)]">
       <div className="relative">
         <div className="cursor-grab touch-pan-y touch-pinch-zoom select-none" {...swipe}>
-          <ThemeRoom theme={theme} view="wide" example={example} eager sizes="(max-width: 767px) 175vw, 1040px" className={stage} />
+          <ThemeRoom theme={theme} view="wide" example={example} eager sizes="(max-width: 767px) 175vw, 1040px"
+            className={`h-(--stage) [--hang:46%] [&_.room-photo]:w-[20cqmin] ${pack ? "" : "max-md:[--larger:1.9]"}`} />
         </div>
-        {examples.length > 1 && (
-          <div role="group" aria-label="Examples" className="absolute right-3 bottom-3 flex rounded-[14px] bg-[#ffffffe8] p-0.5 md:right-4 md:bottom-4">
-            {examples.map((picture, i) => (
-              <button key={picture.src} type="button" aria-label={picture.label} aria-pressed={example === i} onClick={() => setExample(i)} className="group p-1">
-                <Image src={picture.photo} alt="" width={36} height={36} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red" />
-              </button>
+        <CloseUp title={theme.name}>
+          <div className={pack ? "grid grid-cols-2 gap-3" : "mx-auto max-w-[52dvh]"}>
+            {scenesOf(theme).slice(0, 4).map((scene) => (
+              <div key={scene.label}>
+                <div role="img" aria-label={picture?.label ?? scene.label}
+                  className={`relative overflow-hidden rounded-xl ${pack ? "aspect-square" : picture?.wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}>
+                  <Contents picture={picture ?? { scene }} sizes="(max-width: 640px) 94vw, 640px" eager />
+                </div>
+                {pack && <p className="mt-1 text-center text-sm font-bold">{scene.label}</p>}
+              </div>
             ))}
           </div>
-        )}
+        </CloseUp>
       </div>
-
-      <div className="relative px-3.5 pt-2.5 pb-3 md:py-0 md:pr-[60px] md:pl-9">
-        {/* One height for every name on phones, so the row below stays put. The longest name takes the line's place. */}
-        <div aria-live="polite" aria-atomic="true" className="max-md:h-[calc(41px+var(--name)*1.2)] [--name:clamp(14px,calc(9.4vw-16.5px),26px)]">
-          <p className="text-[10px] font-extrabold tracking-[.09em] text-[#6a4bb0] uppercase md:text-[13px]">
-            {theme.kind === "pack" ? <>Wall tiles &nbsp;/&nbsp; {theme.scenes.length} scenes</> : <>Framed print &nbsp;/&nbsp; 1 picture</>}
+      <div className="relative px-3.5 py-2.5 md:py-4 md:pr-[60px] md:pl-5 lg:pl-9">
+        <div aria-live="polite" aria-atomic="true">
+          <p className="text-[clamp(9px,2.6vw,10px)] font-extrabold tracking-[.02em] text-[#6a4bb0] uppercase max-md:pr-[98px] md:text-[11px] lg:text-[13px]">
+            {pack ? `${theme.scenes.length} tiles` : "Framed print"} · {subject}
           </p>
-          <h2 className={`mt-0.5 pr-[106px] font-display text-(length:--name) text-balance ${theme.short ? "leading-[1.1]" : "leading-[1.2]"} md:mt-2.5 md:pr-0 md:text-[clamp(28px,3.2vw,40px)]/[1.15]`}>{theme.name}</h2>
-          <p className={`mt-1 text-[14px]/[1.45] font-[550] text-pretty text-[#494640] max-md:truncate ${theme.short ? "max-md:hidden" : ""} md:mt-2.5 md:min-h-[2lh] md:text-[17px]/[1.45]`}>{theme.line}</p>
+          <h2 className={`mt-0.5 min-h-8 max-md:pr-[98px] font-display text-balance leading-[1.15] md:mt-2.5 md:text-[clamp(28px,3.2vw,40px)] ${theme.short ? "text-[16px]" : "text-[clamp(16px,5.25vw,24px)]"}`}>{theme.name}</h2>
+          <p className="mt-1.5 text-[13px]/[1.45] font-[550] text-pretty text-[#494640] md:mt-2.5 md:text-[17px]/[1.45]">{theme.line}</p>
         </div>
-        {/* On phones it sits beside the name, just under the picture. */}
+        {examples.length > 1 && (
+          <div role="group" aria-label="Examples" className="mt-2 flex items-center justify-between gap-1 text-[13px] font-bold md:mt-4 md:block md:text-sm">
+            See examples
+            <div className="flex gap-1 md:mt-1.5 md:gap-1.5">
+              {examples.map((item, i) => (
+                <button key={item.src} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setExample(i)} className="group rounded-xl p-1">
+                  <Image src={item.photo} alt="" width={40} height={40} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red md:size-10" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <Link href={`/portrait/${theme.id}`} aria-label={`Create ${theme.name}`}
-          className="absolute top-2.5 right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-[18px] font-display text-[14px]/none shadow-[0_2px_4px_#6c461215] hover:bg-create-yellow-hover md:static md:mt-[22px] md:inline-flex md:h-[52px] md:px-[34px] md:text-[17px]/none md:shadow-[0_2px_6px_#6c461219]">
-          Create
+          className="absolute top-2.5 right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-4 font-display text-[14px]/none shadow-sm hover:bg-create-yellow-hover md:static md:mt-[22px] md:h-[52px] md:w-full lg:text-[17px]">
+          Create<span className="max-md:hidden">&nbsp;portrait</span>
         </Link>
       </div>
 
       {[{ step: -1, label: "Previous portrait", place: "left-2 md:left-4", Icon: ChevronLeft }, { step: 1, label: "Next portrait", place: "right-2 md:right-4", Icon: ChevronRight }].map(({ step, label, place, Icon }) => (
         <button key={step} type="button" aria-label={label} onClick={() => onStep(step)}
-          className={`absolute top-[calc(clamp(200px,100svh-480px,100vw)*.42-22px)] grid size-11 place-items-center rounded-full bg-[#ffffffe8] shadow-[0_2px_6px_#14141414] hover:bg-white md:top-[calc(50%-22px)] ${place}`}>
+          className={`absolute top-[calc(var(--stage)*.48-22px)] grid size-11 place-items-center rounded-full bg-[#ffffffe8] shadow-[0_2px_6px_#14141414] hover:bg-white md:top-[calc(50%-22px)] ${place}`}>
           <Icon size={20} strokeWidth={2.5} aria-hidden />
         </button>
       ))}
@@ -73,17 +91,19 @@ export default function PortraitGallery() {
   return (
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader />
-      <div className="mx-auto max-w-[1032px] px-4 pt-2 pb-10 sm:pt-8">
-        <div className="text-center">
-          <h1 className="font-display text-[clamp(21px,6.2vw,38px)] leading-tight">
+      <div className="mx-auto max-w-[1032px] px-4 pt-3 pb-10">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-1">
+          <AllPortraits label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
+            className="col-start-2 row-span-2 flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3 text-[13px] font-bold shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] md:px-4 md:text-sm" />
+          <h1 className="font-display col-start-1 row-start-1 text-[clamp(17px,5.25vw,38px)] leading-tight">
             Pick your <span className="text-toy-red">portrait</span>
           </h1>
-          <p className="mt-1.5 text-[13px] font-medium text-ink/75 sm:text-base md:mt-3">Pets, people or everyone together. Your preview is free.</p>
+          <p className="text-[13px] font-medium text-ink/75 sm:text-base">Free preview · No sign-up</p>
         </div>
 
         <section aria-label="Choose a portrait" className="pack-picker">
           <div ref={tabs} role="group" aria-label="Portrait collections"
-            className="-mx-4 mt-1.5 mb-2 flex overflow-x-auto px-3 [scrollbar-width:none] md:mx-0 md:my-[22px] md:justify-center md:gap-[5px]">
+            className="-mx-1.5 my-2 flex justify-between overflow-x-auto [scrollbar-width:none] md:mx-0 md:my-4 md:justify-start md:gap-[5px]">
             {PORTRAIT_SHELVES.map((group) => (
               <button key={group.id} type="button" aria-pressed={group.id === shelf.id}
                 onClick={() => {
@@ -112,8 +132,6 @@ export default function PortraitGallery() {
               ))}
             </div>
           </div>
-          <AllPortraits label="View all"
-            className="mx-auto mt-2 flex h-11 items-center rounded-[14px] bg-white px-6 text-[14px] font-bold shadow-[inset_0_0_0_1px_#1414141f] hover:bg-[#fff5dc] md:mt-6" />
         </section>
       </div>
       <SiteFooter />
