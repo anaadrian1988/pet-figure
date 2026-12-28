@@ -134,6 +134,15 @@ Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:**
 3. **Cart.** Shipping for the chosen country, delivery dates and the full total, before payment. Use "Shipping" for the price and "Delivery" for the date.
 4. **Checkout.** Accept only an address in the country chosen in the cart, so a VPN or a wrong guess can't change what is paid. Stripe's hosted page can't change shipping once the address is typed.
 
+**Choosing the country**, agreed on 2026-12-28:
+
+- **No message on arrival, and no surprise at checkout.** Guess the country silently and show it where buyers choose a product. Previews and downloads work the same everywhere.
+- The results page shows only the products we deliver to that country. Changing the country there updates products, prices and delivery dates. *(To build)*
+- If the country is changed in the cart and an item isn't available there, say so on that item at once, before payment. *(To build; agree the wording with the owner)*
+- Ask only when there is no guess, on the same shipping line. *(Built)*
+- With the four currencies, homepage prices depend on the country too. Then add a small flag button in the footer and the phone menu, after showing the owner.
+- Why: in Baymard's tests, people took country pop-ups for ads and closed them unread (baymard.com/blog/ecommerce-homepage-ux).
+
 **Where the price comes from:** the makers' APIs return it before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Save the "from" price per product and country and refresh it on a schedule. Ask for a fresh quote for the cart.
 
 **Still to decide:** charge shipping separately, or include it and raise the prices. The card makers in section 4 include the postage, so $4.99 could cover delivery. The sticker can't: it costs more than $6 delivered. Check VAT with real quotes.
