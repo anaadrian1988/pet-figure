@@ -3,21 +3,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
-import { CircleHelp, CirclePlay, Headphones, Images, Menu, ShoppingBag, Tag, UserRound, X } from "lucide-react";
+import { ChevronRight, CircleHelp, CirclePlay, Images, Menu, MessageCircle, Plus, ShoppingBag, Tag, Truck, UserRound, X } from "lucide-react";
 import { fadeIn } from "@/lib/fadeIn";
 import { countItems, useCart } from "@/lib/cart";
+import { COUNTRIES } from "@/lib/countries";
 import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
 import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
-import "./figure/Biscuit.css";
+import { useCountryOnce } from "@/lib/useCountry";
+import { CountryWindow, type CountryWindowHandle } from "./CountryButton";
+import NewDesignPicker from "./NewDesignPicker";
 import "./SiteHeader.css";
 
 const HELP_LINKS = [
   { label: "How it works", href: "/#how", Icon: CirclePlay },
   { label: "Pricing", href: "/#pricing", Icon: Tag },
   { label: "FAQ", href: "/#faq", Icon: CircleHelp },
-  { label: "Support", href: "/contact", Icon: Headphones },
+  { label: "Support", href: "/contact", Icon: MessageCircle },
 ];
+
+/** On the web these are in the top bar, and there is no menu. */
+const BAR_LINKS = [
+  ...SHOP_PRODUCTS.map((product) => ({ label: product.label, href: productHref(product) })),
+  { label: "Pricing", href: "/#pricing" },
+];
+const barLink = "flex min-h-11 items-center whitespace-nowrap";
 
 // Only an explicit link from another page should animate the destination.
 let pendingHomeSection = "";
@@ -159,12 +169,8 @@ function useBarPosition(home: boolean) {
   return { bar, away, atTop, pastGifts, atFooter };
 }
 
-function Count({ value }: { value: number }) {
-  if (value <= 0) return null;
-  return <span className="nav-count" aria-hidden>{value > 99 ? "99+" : value}</span>;
-}
-
 type Counts = { designs: number; cart: number };
+const shown = (count: number) => (count > 99 ? "99+" : count);
 
 /** A tap that stops momentum scrolling can end without a browser click. */
 function useMenuToggle(toggle: () => void) {
@@ -215,6 +221,8 @@ function useStillPage(open: boolean, panelId: string) {
     const place = () => shade.current?.style.setProperty("--page-y", `${window.scrollY}px`);
     place();
     const hold = (event: globalThis.TouchEvent | WheelEvent) => {
+      // A window opened from the menu holds the page itself.
+      if (event.target instanceof Element && event.target.closest("dialog")) return;
       // Zooming stays available.
       if ("touches" in event ? event.touches.length > 1 : event.ctrlKey) return;
       const panel = document.getElementById(panelId);
@@ -237,14 +245,21 @@ function useStillPage(open: boolean, panelId: string) {
 /** In the top bar on every screen, so it is never behind the menu. */
 function CartLink({ cart }: { cart: number }) {
   return (
-    <Link href="/cart" className="nav-cart"
+    <Link href="/cart" className="grid size-11 shrink-0 place-items-center lg:-mr-2.5"
       aria-label={cart ? `Cart, ${cart} ${cart === 1 ? "item" : "items"}` : "Cart"}>
-      <span className="nav-icon"><ShoppingBag aria-hidden size={20} /><Count value={cart} /></span>
+      <span className="relative">
+        <ShoppingBag aria-hidden size={22} />
+        {cart > 0 && (
+          <span aria-hidden className="absolute -top-2 left-[calc(100%-7px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ink px-1 text-[11px]/none font-extrabold tracking-normal text-white">
+            {shown(cart)}
+          </span>
+        )}
+      </span>
     </Link>
   );
 }
 
-function DesignsLink({ designs, className }: { designs: number; className: string }) {
+function DesignsLink({ designs, className, children }: { designs: number; className: string; children: React.ReactNode }) {
   return (
     <Link href="/my-designs" className={className}
       onNavigate={() => {
@@ -254,47 +269,43 @@ function DesignsLink({ designs, className }: { designs: number; className: strin
         }
       }}
       aria-label={designs ? `My designs, ${designs} saved` : "My designs"}>
-      <span className="nav-icon"><Images aria-hidden size={19} /><Count value={designs} /></span>
-      My designs
+      {children}
     </Link>
   );
 }
 
-function MenuPanel({ id, designs, open }: { id: string; designs: number; open: boolean }) {
+// Lower on short screens, so the whole menu fits without scrolling.
+const row = "-mx-3 flex min-h-[clamp(44px,7.2svh,58px)] w-[calc(100%+24px)] items-center gap-4 rounded-[14px] px-3 text-left text-[17px] font-bold enabled:hover:bg-white [a&]:hover:bg-white";
+
+function MenuPanel({ id, designs, open, country, onCreateGift, onCountry }: {
+  id: string; designs: number; open: boolean;
+  country: ReturnType<typeof useCountryOnce>;
+  onCreateGift: (event: React.MouseEvent) => void; onCountry: () => void;
+}) {
   return (
-    <div id={id} className="nav-panel" data-open={open} tabIndex={-1} suppressHydrationWarning>
-      <div className="nav-mobile-account">
-        <DesignsLink designs={designs} className="nav-designs" />
-        <SiteLink href="/contact" className="nav-support"><Headphones size={20} aria-hidden /> Support</SiteLink>
-        <button type="button" className="nav-sign-in" disabled><UserRound aria-hidden size={18} /> Sign in</button>
-      </div>
-      <p className="nav-title">Create a <span>gift</span></p>
-      <div className="nav-gifts">
-        {SHOP_PRODUCTS.map((product) => {
-          // Keep the small images loaded between openings, including the cropped box.
-          const art = (
-            <Image src={`/home/product-${product.id}.webp`} alt="" width={112} height={112}
-              loading="eager" decoding="sync" />
-          );
-          return (
-            <SiteLink key={product.id} href={productHref(product)}>
-              <span className={`nav-art ${product.tint}`}>
-                {product.id === "action-figure" ? (
-                  <span className="collector-biscuit" aria-hidden>{art}</span>
-                ) : art}
-              </span>
-              {product.label}
-            </SiteLink>
-          );
-        })}
-      </div>
-      <div className="nav-help">
+    <div id={id} className="nav-panel lg:hidden" data-open={open} tabIndex={-1} suppressHydrationWarning>
+      <ul>
+        <li><button type="button" aria-haspopup="dialog" className={row} onClick={onCreateGift}><Plus size={21} aria-hidden /> Create a gift</button></li>
+        <li>
+          <DesignsLink designs={designs} className={row}>
+            <Images size={21} aria-hidden /> My designs
+            {designs > 0 && <span className="ml-auto text-[15px] font-semibold text-ink/65">{shown(designs)}</span>}
+          </DesignsLink>
+        </li>
+        <li><button type="button" className={row} disabled><UserRound size={21} aria-hidden /> Sign in</button></li>
+      </ul>
+      <ul className="mt-2.5 border-t border-ink/10 pt-2.5">
         {HELP_LINKS.map(({ href, label, Icon }) => (
-          // Phones and tablets have Support at the top of the menu.
-          <SiteLink key={href} href={href} className={href === "/contact" ? "max-lg:hidden" : undefined}>
-            <Icon size={19} aria-hidden /> {label}
-          </SiteLink>
+          <li key={href}><SiteLink href={href} className={row}><Icon size={21} aria-hidden /> {label}</SiteLink></li>
         ))}
+      </ul>
+      <div className="mt-auto pt-5">
+        <button type="button" aria-haspopup="dialog" onClick={onCountry}
+          className="flex min-h-14 w-full items-center gap-3 rounded-full bg-white px-[18px] py-2 text-left text-[15px]/[1.25] font-bold shadow-[inset_0_0_0_1px_#1414141a] hover:bg-white-hover">
+          <Truck size={20} className="shrink-0" aria-hidden />
+          <span className="flex-1">{country.country ? `Deliver to ${COUNTRIES[country.country]}` : country.known ? "Choose a country" : "Deliver to"}</span>
+          <ChevronRight size={17} className="shrink-0" aria-hidden />
+        </button>
       </div>
     </div>
   );
@@ -322,6 +333,10 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
   const panelId = useId();
   const shade = useStillPage(open, panelId);
   const close = () => setOpen(false);
+  const gifts = useRef<HTMLDialogElement>(null);
+  const createGift = onCreateGift ?? (() => gifts.current?.showModal());
+  const countries = useRef<CountryWindowHandle>(null);
+  const country = useCountryOnce(open);
   // Take over from EarlyMenu, keeping the menu open if the visitor clicked before this code had loaded.
   useLayoutEffect(() => {
     const button = toggle.current;
@@ -329,6 +344,14 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
     if (!button.dataset.ready && button.getAttribute("aria-expanded") === "true") setOpen(true);
     button.dataset.ready = "true";
   }, []);
+  // The web has its links in the bar and no menu, so turning a tablet on its side puts the menu away.
+  useEffect(() => {
+    if (!open) return;
+    const web = window.matchMedia("(min-width: 1024px)");
+    const putAway = () => setOpen(false);
+    web.addEventListener("change", putAway);
+    return () => web.removeEventListener("change", putAway);
+  }, [open]);
   const hidden = away && !open && !pastGifts;
   const barEdge = giftAction
     ? (!atTop && !hidden ? "shadow-[0_6px_20px_-8px_#3a240c28]" : "")
@@ -336,7 +359,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
 
   return (
     <div className="site-header h-[72px] shrink-0 sm:h-[76px]">
-      <div ref={shade} className="nav-shade" data-open={open} aria-hidden onClick={close} suppressHydrationWarning />
+      <div ref={shade} className="nav-shade lg:hidden" data-open={open} aria-hidden onClick={close} suppressHydrationWarning />
       <div
         ref={bar}
         className={`site-bar fixed inset-x-0 top-0 z-40 transition duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${
@@ -345,8 +368,8 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
         onClick={(event) => {
           const target = event.target;
           if (!open || !(target instanceof Element) || toggle.current?.contains(target)) return;
-          // Inside the panel only a menu action dismisses it. The rest of the header is outside.
-          if (!target.closest(".nav-panel") || target.closest("a[href], button:enabled")) close();
+          // Inside the panel only a link dismisses it. The rest of the header is outside.
+          if (!target.closest(".nav-panel") || target.closest("a[href]")) close();
         }}
         onKeyDown={(event) => {
           if (open && event.key === "Escape") {
@@ -355,38 +378,41 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
           }
         }}
         onBlur={(event) => {
-          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+          // The country window opens over the menu, which stays to show the new choice.
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && !event.relatedTarget.closest("dialog")) close();
         }}
       >
         <header className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-4 sm:h-[76px] sm:px-6">
           <Link href="/" aria-label="Unboxd home" className="flex shrink-0">
             <BrandMark />
           </Link>
-          <nav aria-label="Main" className="site-nav">
-            <div className="nav-desktop">
-              <SiteLink className="nav-gifts-link" href="/#products">Gifts</SiteLink>
-              <SiteLink className="nav-gifts-link" href="/#pricing">Pricing</SiteLink>
-              <DesignsLink designs={counts.designs} className="nav-designs" />
-              {giftAction && (
-                <button type="button" className="nav-create" data-visible={giftAction.visible}
-                  aria-haspopup="dialog" onClick={giftAction.open}>
-                  Create a gift
-                </button>
-              )}
-              <button type="button" className="nav-sign-in" disabled>
-                <UserRound aria-hidden size={18} /> Sign in
-              </button>
-              <CartLink cart={counts.cart} />
+          <nav aria-label="Main" className="flex flex-1 items-center justify-end gap-1.5 text-[15px] font-bold tracking-[-.02em] sm:gap-4 lg:gap-6">
+            <div className="mr-auto ml-6 flex gap-6 max-lg:hidden">
+              {BAR_LINKS.map(({ href, label }) => <SiteLink key={href} href={href} className={barLink}>{label}</SiteLink>)}
             </div>
-            <div className="nav-anchor">
-              <button type="button" className="nav-toggle" ref={toggle}
-                aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
-                aria-controls={panelId} {...toggleEvents} suppressHydrationWarning>
-                <Menu size={22} aria-hidden />
-                <X size={19} aria-hidden />
+            {giftAction && (
+              <button type="button" className="nav-create" data-visible={giftAction.visible}
+                aria-haspopup="dialog" onClick={giftAction.open}>
+                Create a gift
               </button>
-              <MenuPanel id={panelId} designs={counts.designs} open={open} />
-            </div>
+            )}
+            <DesignsLink designs={counts.designs} className={`${barLink} max-lg:hidden`}>My designs</DesignsLink>
+            <button type="button" className={`${barLink} pointer-events-none max-lg:hidden`} disabled>Sign in</button>
+            <CartLink cart={counts.cart} />
+            <button type="button" className="nav-toggle -mr-2.5 lg:hidden" ref={toggle}
+              aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
+              aria-controls={panelId} {...toggleEvents} suppressHydrationWarning>
+              <Menu size={23} aria-hidden />
+              <X size={23} aria-hidden />
+            </button>
+            <MenuPanel id={panelId} designs={counts.designs} open={open} country={country}
+              onCreateGift={(event) => {
+                close();
+                // With a keyboard, closing the window comes back to the menu button. The menu itself is gone by then.
+                if (event.detail === 0) toggle.current?.focus();
+                createGift();
+              }}
+              onCountry={() => countries.current?.open()} />
           </nav>
         </header>
       </div>
@@ -400,6 +426,9 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift }: {
           </button>
         </div>
       )}
+      {/* Outside the bar, so they stay open and in view when the menu goes away. */}
+      {!onCreateGift && <NewDesignPicker dialog={gifts} />}
+      <CountryWindow ref={countries} country={country.country} />
     </div>
   );
 }

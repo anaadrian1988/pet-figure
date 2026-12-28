@@ -1,7 +1,7 @@
 /**
  * The products visitors choose from (see docs/unboxd-plan.md). Each has its own themes, and the photo
  * check finds out who is in the picture (lib/subject.ts), so there is no split by pets or people.
- * This list drives the home page, the menu and the footer.
+ * This list drives the home page, the top bar and the footer.
  */
 export type ShopProduct = {
   /** Stable ID, also the card's anchor on the home page. Never rename an existing one. */

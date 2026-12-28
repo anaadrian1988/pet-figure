@@ -27,7 +27,7 @@ export default function MotionFrames() {
   function follow(hash: string) {
     // Click the shop's own links so this exercises the actual router and scroll behaviour.
     for (const frame of pair.current?.querySelectorAll("iframe") ?? []) {
-      const links = frame.contentDocument?.querySelectorAll<HTMLAnchorElement>(`.nav-help a[href="/#${hash}"]`);
+      const links = frame.contentDocument?.querySelectorAll<HTMLAnchorElement>(`.site-header a[href="/#${hash}"]`);
       Array.from(links ?? []).find((link) => link.getClientRects().length)?.click();
     }
   }

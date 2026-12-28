@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useId, useState, type RefObject } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, X } from "lucide-react";
@@ -39,11 +39,12 @@ function Choice({ product }: { product: ShopProduct }) {
 
 export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
   const [example, setExample] = useState<ShopProduct>();
+  const titleId = useId();
 
   useHoldPage(dialog);
 
   useEffect(() => {
-    if (process.env.NODE_ENV === "development" && location.pathname === "/my-designs" && new URLSearchParams(location.search).has("new-design")) {
+    if (process.env.NODE_ENV === "development" && location.pathname === "/my-designs" && new URLSearchParams(location.search).has("new-design") && !document.querySelector("dialog[open]")) {
       dialog.current?.toggleAttribute("data-review", window !== window.top);
       dialog.current?.showModal();
     }
@@ -53,7 +54,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
     <dialog
       ref={dialog}
       className="gift-picker"
-      aria-labelledby="gift-picker-title"
+      aria-labelledby={titleId}
       onClose={() => setExample(undefined)}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
@@ -61,7 +62,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
     >
       <div className="gift-picker-body">
         <div className="gift-picker-header">
-          <h2 id="gift-picker-title">
+          <h2 id={titleId}>
             {example ? <>{example.label} <span>preview</span></> : (
               <>
                 <span className="gift-wide">What should we <span>make?</span></span>
