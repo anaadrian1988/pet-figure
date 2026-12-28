@@ -45,7 +45,7 @@ The four groups were agreed on 2026-12-28. The list below is proposed and waits 
 | **Art** | The Gallery | Watercolour, oil, pencil, pop art, stained glass, mosaic | Pets, people |
 | | Grand Tour | Paris, Rome, New York, Tokyo, the Alps, Greek islands | Pets, people |
 | | Cover Star | Cereal box, comic book, film poster, magazine, arcade game, record sleeve | Pets, people |
-| **Real photo** | Nose to Tail | Nose, eyes, paws | Pets |
+| **Real photo** | Nose to Tail | Nose, eyes, paws, tail | Pets |
 | **Fun** | Splash Day | Bubble beard, duck fleet, snorkel check, singing in the shower, caped in a towel, hairdryer storm | Pets |
 | | Lazy Sunday | Pancakes, still in bed, film night, crossword, yoga, sofa inspection | Pets |
 | | Employee of the Month | Head of Security, Chief Nap Officer, treat tester, post inspector, head chef, boss on a call | Pets, people |

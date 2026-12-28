@@ -82,7 +82,7 @@ export const PORTRAITS: readonly PortraitTheme[] = [
   single("after-dark", "After Dark", "The real photo in dramatic black and white", "real-photo", "🌙", "#4a4a4a"),
   single("side-by-side", "Side by Side", "You and your best friend, close up", "real-photo", "🤝", "#e0b48f", { suits: "A person and a pet" }),
   pack("nose-to-tail", "Nose to Tail", "Real close-ups in black and white", "real-photo", "Pets", [
-    ["Nose", "👃", "#6a6a6a"], ["Eyes", "👀", "#4a4a4a"], ["Paws", "🐾", "#9a9a9a"],
+    ["Nose", "👃", "#6a6a6a"], ["Eyes", "👀", "#4a4a4a"], ["Paws", "🐾", "#9a9a9a"], ["Tail", "🐕", "#7d7d7d"],
   ]),
 
   single("most-wanted", "Most Wanted", "Wanted for stealing one whole sausage", "fun", "🌭", "#d9b98a"),
