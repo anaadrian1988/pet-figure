@@ -1,3 +1,4 @@
+import type { PortraitOptions } from "@/lib/portraitOptions";
 import { ArrowLeft } from "lucide-react";
 import type { FrameColour } from "./Wall";
 
@@ -52,3 +53,8 @@ export function FrameChoice({ colours, value, onChange, className = "" }: {
     </div>
   );
 }
+
+export type ChoiceProps = {
+  options: PortraitOptions;
+  change: (patch: Partial<PortraitOptions>) => void;
+};

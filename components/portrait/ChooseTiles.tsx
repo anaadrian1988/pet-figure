@@ -7,27 +7,24 @@ import { buyBar } from "@/components/buyBar";
 import { addPortrait } from "@/lib/portraitCart";
 import { thumbnail } from "@/lib/portraitPictures";
 import type { PortraitTheme } from "@/lib/portraits";
-import { BackToWall, FrameChoice, FRAMES } from "./choices";
-import { Framed, type FrameColour } from "./Wall";
+import { type ChoiceProps, BackToWall, FrameChoice, FRAMES } from "./choices";
+import { Framed } from "./Wall";
 
 /** The choice for a pack: every scene large, all of them added from the start, and one tap leaves one out. */
-export default function ChooseTiles({ theme, pictures, price }: { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[]; price: string }) {
+export default function ChooseTiles({ theme, pictures, price, options, change }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[]; price: string }) {
   const router = useRouter();
-  const [left, setLeft] = useState<ReadonlySet<number>>(new Set());
-  const [frame, setFrame] = useState<FrameColour>("black");
+  const { omitted, frame } = options;
   const [adding, setAdding] = useState(false);
-  const count = pictures.length - left.size;
+  const count = pictures.length - omitted.length;
   const tiles = `${count} ${count === 1 ? "tile" : "tiles"}`;
 
-  const toggle = (i: number) => setLeft((now) => {
-    const next = new Set(now);
-    if (!next.delete(i)) next.add(i);
-    return next;
+  const toggle = (i: number) => change({
+    omitted: omitted.includes(i) ? omitted.filter((index) => index !== i) : [...omitted, i],
   });
 
   async function add() {
     setAdding(true);
-    const chosen = pictures.map((src, i) => ({ src, scene: theme.scenes[i].label })).filter((_, i) => !left.has(i));
+    const chosen = pictures.map((src, i) => ({ src, scene: theme.scenes[i].label })).filter((_, i) => !omitted.includes(i));
     addPortrait({
       themeId: theme.id,
       name: theme.name,
@@ -47,7 +44,7 @@ export default function ChooseTiles({ theme, pictures, price }: { theme: Extract
       </div>
       <ul className="mt-4 grid grid-cols-2 gap-x-3.5 gap-y-5 md:mt-7 md:grid-cols-3 md:gap-x-7 md:gap-y-8">
         {pictures.map((src, i) => {
-          const added = !left.has(i);
+          const added = !omitted.includes(i);
           return (
             <li key={i}>
               {/* The tile sets its own size from the column: 20 cm is the whole width. */}
@@ -66,7 +63,7 @@ export default function ChooseTiles({ theme, pictures, price }: { theme: Extract
       </ul>
       <div className={`${buyBar} md:sticky md:bottom-0 md:z-20 md:-mx-6 md:mt-8 md:bg-cream md:px-6 md:py-4`}>
         <div className="mb-1 flex items-center justify-between md:mb-2">
-          <FrameChoice colours={["black", "white"]} value={frame} onChange={setFrame} />
+          <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
           <p className="text-[14px] font-medium text-[#54504a]">{price} per tile</p>
         </div>
         <button type="button" disabled={!count || adding} onClick={add} className="photo-button disabled:opacity-40">

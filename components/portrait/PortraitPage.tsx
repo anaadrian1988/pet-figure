@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import SiteHeader from "@/components/SiteHeader";
+import { defaults, type PortraitOptions } from "@/lib/portraitOptions";
 import { getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
@@ -138,6 +139,8 @@ export default function PortraitPage({ themeId, price }: { themeId: string; pric
     return draft?.themeId === themeId ? draft.pictures : [];
   });
   const [step, setStep] = useState<"photo" | "wall" | "choose">(() => (!pictures.length ? "photo" : window.location.hash === CHOOSE ? "choose" : "wall"));
+  const [options, setOptions] = useState(defaults);
+  const change = (patch: Partial<PortraitOptions>) => setOptions((current) => ({ ...current, ...patch }));
   const run = useRef(0);
 
   // The phone's back gesture leaves the choice for the wall, not for the gallery.
@@ -157,6 +160,7 @@ export default function PortraitPage({ themeId, price }: { themeId: string; pric
     const mine = ++run.current;
     setPhoto(chosen);
     setPictures([]);
+    setOptions(defaults);
     setStep("wall");
     window.scrollTo({ top: 0, behavior: "instant" });
     keepDraft({ photo: chosen, pictures: [] });
@@ -182,8 +186,8 @@ export default function PortraitPage({ themeId, price }: { themeId: string; pric
       {step === "photo" && <PhotoStep theme={theme} photo={photo} onPhoto={hang} />}
       {step === "wall" && <WallReady theme={theme} pictures={pictures} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"
-        ? <ChooseTiles theme={theme} pictures={pictures} price={price} />
-        : <ChooseProduct theme={theme} picture={pictures[0]} price={price} />)}
+        ? <ChooseTiles theme={theme} pictures={pictures} price={price} options={options} change={change} />
+        : <ChooseProduct theme={theme} picture={pictures[0]} price={price} options={options} change={change} />)}
     </main>
   );
 }
