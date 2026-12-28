@@ -1,10 +1,11 @@
-import { Check, Crop as CropIcon, Frame, Maximize, Scan, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
+import { Blend, Check, Columns2, Crop as CropIcon, Frame, Maximize, Scan, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { BORDERS, centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
 import { PRODUCTS } from "@/lib/portraitOptions";
 import ProductView from "./ProductView";
 import { FRAMES, type ChoiceProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
+import { Adjustments, Effects } from "./ColourTools";
 import { useCrop } from "./useCrop";
 import "./EditPicture.css";
 
@@ -22,10 +23,10 @@ export default function EditPicture(props: Props) {
 
 const round = "grid size-11 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_4px_#14141415,inset_0_0_0_1px_#14141412] enabled:hover:bg-cream-deep disabled:text-ink/35";
 const choice = "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-1 text-[13px] font-bold shadow-[inset_0_0_0_1px_#14141420] hover:bg-cream-deep aria-pressed:shadow-[inset_0_0_0_2px_var(--color-ink)]";
-const tools = { Crop: CropIcon, Frame };
+const tools = { Crop: CropIcon, Frame, Effects: Blend, Adjust: SlidersHorizontal };
 type Tool = keyof typeof tools;
 
-/** All changes are local to the dialog until Apply. Start every edit from the first preview. */
+/** All changes are local to the dialog until Done. Start every edit from the first preview. */
 function CropForm({ src, options, change, index, tile }: Props) {
   const image = useRef<HTMLImageElement>(null);
   const help = useId();
@@ -33,6 +34,7 @@ function CropForm({ src, options, change, index, tile }: Props) {
   const [failed, setFailed] = useState(false);
   const [tool, setTool] = useState<Tool>("Crop");
   const { frame, ...editor } = useCrop(options, index, !!tile);
+  const [before, setBefore] = useState(false);
   const { moving, zoomTo } = editor;
   const { finish, ...crop } = editor.crop;
   const { zoom, fit, border } = crop;
@@ -42,7 +44,12 @@ function CropForm({ src, options, change, index, tile }: Props) {
   const format = tile ? "Wall tile · 20 × 20 cm" : gift.id === "print" ? `Framed print · ${options.printSize} cm` : gift.name;
 
   return (
-    <form method="dialog" className="crop-form" onKeyDown={editor.onKeyDown} onSubmit={(event) => {
+    <form method="dialog" className="crop-form" onPointerDownCapture={(event) => {
+      if (!(event.target as Element).closest("[data-compare]")) setBefore(false);
+    }} onKeyDown={(event) => {
+      if (!(event.target as Element).closest("[data-compare]")) setBefore(false);
+      editor.onKeyDown(event);
+    }} onSubmit={(event) => {
       if (!loaded || !image.current) return event.preventDefault();
       const edits = { ...options.edits };
       if (!editor.canReset) delete edits[index];
@@ -64,13 +71,13 @@ function CropForm({ src, options, change, index, tile }: Props) {
       </header>
 
       <div className="crop-stage">
-        <ProductView options={{ ...options, frame: finish }} crop={crop} tile={!!tile} src={src}>
-          <span ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={help}
+        <ProductView options={{ ...options, frame: before ? options.frame : finish }} crop={before ? centered : crop} tile={!!tile} src={src}>
+          <span ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={tool === "Crop" ? help : undefined}
             className="crop-window bg-white touch-none select-none focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-toy-blue"
-            data-moving={moving} data-zoomed={zoom > 1}>
+            data-moving={moving && tool === "Crop"} data-zoomed={zoom > 1}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the local preview is also the canvas source */}
             <img ref={image} alt="Crop preview" src={src} draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
-              className="pointer-events-none size-full" style={photoStyle(crop)} />
+              className="pointer-events-none size-full" style={photoStyle(before ? centered : crop)} />
             <span aria-hidden className="crop-guides" />
           </span>
         </ProductView>
@@ -90,6 +97,8 @@ function CropForm({ src, options, change, index, tile }: Props) {
           })}
         </div>
         <div className="edit-panel">
+          {tool === "Effects" && <Effects src={src} editor={editor} />}
+          {tool === "Adjust" && <Adjustments editor={editor} />}
           {tool === "Crop" && <>
             <p id={help} className="text-center text-[13px] font-medium text-ink/75 md:text-left md:text-sm">
               {failed ? <span role="alert">Couldn’t load the preview. Close and try again.</span> : <>
@@ -107,7 +116,7 @@ function CropForm({ src, options, change, index, tile }: Props) {
               <button type="button" aria-label="Zoom in" className={round} disabled={zoom >= 3} onClick={() => zoomTo(zoom + 0.1)}><Plus size={19} aria-hidden /></button>
               <span className="w-12 text-right text-sm font-extrabold tabular-nums" aria-hidden>{scale}%</span>
             </div>
-              <div className="flex gap-2" role="group" aria-label="Image placement">
+            <div className="flex gap-2" role="group" aria-label="Image placement">
               <button type="button" className={choice} aria-pressed={!fit} onClick={() => editor.change({ ...centered, fit: false })}><Maximize size={16} aria-hidden />Fill</button>
               <button type="button" className={choice} aria-pressed={fit} onClick={() => editor.change({ ...centered, fit: true })}><Scan size={16} aria-hidden />Fit photo</button>
             </div>
@@ -137,8 +146,12 @@ function CropForm({ src, options, change, index, tile }: Props) {
             </div>
           </>}
         </div>
-        <div className="flex items-center gap-4">
-          <button type="button" className="flex min-h-11 items-center gap-1.5 px-2 text-sm font-bold disabled:text-ink/45" disabled={!editor.canReset} onClick={editor.reset}><RotateCcw size={16} aria-hidden />Reset</button>
+        <div className="flex items-center gap-2">
+          <button type="button" data-compare aria-pressed={before} disabled={!editor.canReset} onClick={() => setBefore(!before)}
+            className="flex min-h-11 items-center gap-1 rounded-xl px-1.5 text-[13px] font-bold disabled:text-ink/50 aria-pressed:bg-ink aria-pressed:text-white">
+            <Columns2 size={16} aria-hidden />Before
+          </button>
+          <button type="button" className="flex min-h-11 items-center gap-1 px-1.5 text-[13px] font-bold disabled:text-ink/50" disabled={!editor.canReset} onClick={editor.reset}><RotateCcw size={16} aria-hidden />Reset</button>
           <button type="submit" className="photo-button disabled:opacity-50" disabled={!loaded}>
             <Check size={20} strokeWidth={3} aria-hidden />Done
           </button>

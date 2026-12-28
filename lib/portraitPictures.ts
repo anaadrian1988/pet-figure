@@ -1,3 +1,4 @@
+import { photoFilter, type Tone } from "./portraitEffects";
 import type { PortraitScene } from "./portraits";
 
 /** What the visitor is working on, kept for this tab only: gone on reload, never stored or sent anywhere. */
@@ -68,20 +69,23 @@ export function makePicture(photo: string, scene: PortraitScene, tile: boolean):
 /** x and y are the position within the available travel after zooming, from 0 to 1. */
 export const railWidth = (width: number) => width <= 20 ? 0.8 : 1.4;
 export const BORDERS = { None: 0, Slim: 0.045, Wide: 0.095 };
-export type Crop = { x: number; y: number; zoom: number; fit?: boolean; border?: keyof typeof BORDERS };
+export type Crop = Tone & { x: number; y: number; zoom: number; fit?: boolean; border?: keyof typeof BORDERS };
 export const centered: Crop = { x: 0.5, y: 0.5, zoom: 1 };
 
-export function cropPicture(image: HTMLImageElement, { x, y, zoom }: Crop) {
+export function cropPicture(image: HTMLImageElement, crop: Crop) {
+  const { x, y, zoom } = crop;
   const canvas = document.createElement("canvas");
   const width = canvas.width = image.naturalWidth;
   const height = canvas.height = image.naturalHeight;
   const pen = canvas.getContext("2d")!;
+  pen.filter = photoFilter(crop);
   pen.drawImage(image, width * (1 - zoom) * x, height * (1 - zoom) * y, width * zoom, height * zoom);
   return canvas.toDataURL("image/jpeg", 0.9);
 }
 
 /** One focal point for cover and zoom, even when changing product shapes. */
-export function photoStyle({ x, y, zoom, fit }: Crop = centered) {
+export function photoStyle(crop: Crop = centered) {
+  const { x, y, zoom, fit } = crop;
   const point = `${100 * x}% ${100 * y}%`;
-  return { objectFit: fit ? "contain" as const : "cover" as const, objectPosition: point, transformOrigin: point, transform: `scale(${zoom})` };
+  return { filter: photoFilter(crop), objectFit: fit ? "contain" as const : "cover" as const, objectPosition: point, transformOrigin: point, transform: `scale(${zoom})` };
 }

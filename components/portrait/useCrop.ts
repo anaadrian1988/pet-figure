@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { neutral } from "@/lib/portraitEffects";
 import { centered, type Crop } from "@/lib/portraitPictures";
 
 import type { PortraitOptions } from "@/lib/portraitOptions";
@@ -32,8 +33,8 @@ function gesture(points: Map<number, Point>, frame: DOMRect) {
 }
 
 export function useCrop(options: PortraitOptions, index: number, tile: boolean) {
-  const clean: Draft = { ...centered, fit: false, border: "None", finish: options.frame };
-  const initial = { ...clean, ...options.edits[index]?.crop };
+  const clean: Draft = { ...centered, ...neutral, fit: false, border: "None", finish: options.frame };
+  const initial: Draft = { ...clean, ...options.edits[index]?.crop, finish: options.frame };
   const [crop, setCrop] = useState(initial);
   const ratio = coverRatio(options, tile, crop.border);
   const [moving, setMoving] = useState(false);
@@ -79,10 +80,13 @@ export function useCrop(options: PortraitOptions, index: number, tile: boolean) 
     update(target);
   }
 
-  function zoomTo(zoom: number) {
-    const next = move(ratio, current.current, middle, middle, zoom);
+  function adjust(next: Draft) {
     if (start.current) update(next);
     else step(next);
+  }
+
+  function zoomTo(zoom: number) {
+    adjust(move(ratio, current.current, middle, middle, zoom));
   }
 
   useEffect(() => {
@@ -163,7 +167,7 @@ export function useCrop(options: PortraitOptions, index: number, tile: boolean) 
 
   return {
     crop, moving, frame, zoomTo, onKeyDown,
-    change: (patch: Partial<Draft>) => step({ ...current.current, ...patch }),
+    change: (patch: Partial<Draft>) => adjust({ ...current.current, ...patch }),
     undo: () => travel(false), redo: () => travel(true), reset: () => step(clean),
     canUndo: !!history.past.length, canRedo: !!history.future.length, canReset: !same(crop, clean),
     pointers: { onPointerDown: down, onPointerMove: drag, onPointerUp: end, onPointerCancel: end, onLostPointerCapture: end },

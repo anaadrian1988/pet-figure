@@ -1,3 +1,4 @@
+import { validTone } from "./portraitEffects";
 import { BORDERS, type Crop } from "./portraitPictures";
 import type { CatalogueId } from "./catalogue";
 
@@ -51,7 +52,7 @@ export function validOptions(value: PortraitOptions, count: number) {
     Array.isArray(value.omitted) && value.omitted.every(validIndex) && value.omitted.length < count &&
     new Set(value.omitted).size === value.omitted.length && value.edits &&
     Object.entries(value.edits).every(([key, edit]) => validIndex(Number(key)) &&
-      typeof edit?.src === "string" && edit.src.startsWith("data:image/jpeg;") && edit.crop &&
+      typeof edit?.src === "string" && edit.src.startsWith("data:image/jpeg;") && edit.crop && validTone(edit.crop) &&
       (edit.crop.fit === undefined || typeof edit.crop.fit === "boolean") &&
       (edit.crop.border === undefined || Object.hasOwn(BORDERS, edit.crop.border)) &&
       [edit.crop.x, edit.crop.y].every((v) => Number.isFinite(v) && v >= 0 && v <= 1) &&
