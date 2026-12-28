@@ -15,7 +15,7 @@ import { CloseUp } from "./PortraitDialog";
 import { Framed, ThemeRoom } from "./Wall";
 
 /** The chosen theme, large: its example on the wall, its name and Create. */
-function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift>; theme: PortraitTheme; onStep: (step: number) => void }) {
+function Spotlight({ theme, gift, position, count, onStep }: { gift?: ReturnType<typeof shelfGift>; theme: PortraitTheme; position: number; count: number; onStep: (step: number) => void }) {
   const [selected, setSelected] = useState({ theme: theme.id, index: 0 });
   const example = selected.theme === theme.id ? selected.index : 0;
   const swipe = useSwipe(onStep);
@@ -50,9 +50,12 @@ function Spotlight({ theme, gift, onStep }: { gift?: ReturnType<typeof shelfGift
       </div>
       <div className="relative px-4 pt-4 pb-4 max-[350px]:py-3 md:py-4 md:pr-[60px] md:pl-5 lg:pl-9">
         <div aria-live="polite" aria-atomic="true">
-          <p className="text-[clamp(9px,2.6vw,10px)] font-extrabold tracking-[.02em] text-[#6a4bb0] uppercase md:text-[11px] lg:text-[13px]">
-            {pack ? `${theme.scenes.length} tiles` : gift?.name ?? "Framed print"} · {subject}
-          </p>
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-[clamp(9px,2.6vw,10px)] font-extrabold tracking-[.02em] text-[#6a4bb0] uppercase md:text-[11px] lg:text-[13px]">
+              {pack ? `${theme.scenes.length} tiles` : gift?.name ?? "Framed print"} · {subject}
+            </p>
+            <p className="shrink-0 text-[12px]/none font-bold text-ink/70 tabular-nums md:text-[14px]/none">{position}<span aria-hidden> / </span><span className="sr-only"> of </span>{count}</p>
+          </div>
           <h2 className={`mt-1 font-display text-[clamp(17px,5.6vw,24px)]/[1.15] text-balance md:mt-2.5 md:text-[clamp(28px,3.2vw,40px)]/[1.15]`}>{theme.name}</h2>
           <p className="mt-1.5 text-[13px]/[1.45] font-[550] text-pretty text-[#494640] md:mt-2.5 md:min-h-[2lh] md:text-[17px]/[1.45]">{theme.line}</p>
         </div>
@@ -132,7 +135,7 @@ function Gallery({ gift }: { gift?: ReturnType<typeof shelfGift> }) {
             ))}
           </div>
 
-          <Spotlight gift={gift} theme={theme} onStep={(step) => setIndex((index + step + themes.length) % themes.length)} />
+          <Spotlight gift={gift} theme={theme} position={index + 1} count={themes.length} onStep={(step) => setIndex((index + step + themes.length) % themes.length)} />
         </section>
       </div>
     </main>
