@@ -30,16 +30,6 @@
   .gift-picker svg { flex: none; }
   .gift-picker::backdrop { width: 100vw; background: #241c1c66; backdrop-filter: blur(3px); }
   .gift-picker-body { padding: 31px 30px 32px; }
-  .gift-picker-header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
-    margin-bottom: 26px;
-  }
-  .gift-picker-header h2 { font: 400 29px/1.18 var(--font-bungee); letter-spacing: -.03em; }
-  .gift-picker-header h2 span span, .gift-picker-header h2 > span:only-child { color: var(--color-toy-red); }
   .gift-picker .gift-small { display: none; }
   .gift-picker-close, .gift-picker-arrow {
     display: grid;
@@ -134,8 +124,6 @@
     }
     .gift-picker::backdrop { backdrop-filter: blur(2px); }
     .gift-picker-body { padding: 22px 15px max(24px, env(safe-area-inset-bottom)); }
-    .gift-picker-header { justify-content: space-between; margin: 0 5px 10px 9px; }
-    .gift-picker-header h2 { font-size: 23px; }
     .gift-picker-close { position: static; }
     .gift-picker .gift-small { display: block; }
     .gift-picker .gift-wide { display: none; }
@@ -143,28 +131,22 @@
     .gift-picker-choice {
       position: relative;
       width: 100%;
-      padding: 13px 9px;
+      padding: 14px 0;
       flex-direction: row;
       align-items: center;
-      gap: 15px;
+      gap: 16px;
+      border-top: 1px solid #2417131a;
       background: transparent;
-      border-radius: 14px;
+      border-radius: 0;
       box-shadow: none;
     }
-    .gift-picker-choice:hover { background: white; box-shadow: none; }
-    .gift-picker-choice + .gift-picker-choice::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 94px;
-      right: 8px;
-      border-top: 1px solid #2417131a;
-    }
-    .gift-picker-art { flex: none; width: 70px; height: 70px; border-radius: 14px; }
+    .gift-picker-choice:hover { box-shadow: none; }
+    .gift-picker-choice:last-child { border-bottom: 1px solid #2417131a; }
+    .gift-picker-art { flex: none; width: 84px; height: 84px; border-radius: 18px; }
     .gift-picker-art img { transform: scale(1.18); }
-    .gift-picker-copy { padding: 0; }
-    .gift-picker-copy strong { font: 800 17px var(--font-jakarta); margin-bottom: 3px; }
-    .gift-picker-choice > svg { margin-left: auto; color: #736c64; }
+    .gift-picker-copy { padding: 0; font-size: 14px; }
+    .gift-picker-copy strong { font: 800 18px/1.2 var(--font-jakarta); margin-bottom: 4px; }
+    .gift-picker-choice > svg { margin-left: auto; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .gift-picker[open] { animation: gift-picker-in 200ms cubic-bezier(.2,.8,.25,1); }

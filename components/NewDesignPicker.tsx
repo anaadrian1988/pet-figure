@@ -9,10 +9,11 @@ import { useHoldPage } from "./useHoldPage";
 import "./figure/Biscuit.css";
 import "./NewDesignPicker.css";
 
+/** On the web's cards, and in the list on phones. */
 const captions = {
-  portrait: ["Go solo or bring the family.", "Digital, prints & more"],
-  storybook: ["Star in your own adventure.", "Digital or printed book"],
-  "action-figure": ["See yourself as a retro toy.", "Digital, sticker or card"],
+  portrait: ["Go solo or bring the family.", "Digital, wall tile, framed print, pillow, mug, clothes, card"],
+  storybook: ["Star in your own adventure.", "Digital book, printed book"],
+  "action-figure": ["See yourself as a retro toy.", "Digital, sticker, card"],
 };
 
 function Choice({ product }: { product: ShopProduct }) {
@@ -23,7 +24,7 @@ function Choice({ product }: { product: ShopProduct }) {
         {product.id === "action-figure" ? (
           <span className="collector-biscuit" aria-hidden />
         ) : (
-          <Image src={`/home/product-${product.id}.webp`} alt="" fill loading="eager" sizes="(max-width: 767px) 85px, 260px" />
+          <Image src={`/home/product-${product.id}.webp`} alt="" fill loading="eager" sizes="(max-width: 767px) 100px, 260px" />
         )}
       </span>
       <span className="gift-picker-copy">
@@ -32,7 +33,7 @@ function Choice({ product }: { product: ShopProduct }) {
         <span className="gift-small">{formats}</span>
         <span className="gift-picker-arrow gift-wide"><ArrowRight size={19} aria-hidden /></span>
       </span>
-      <ChevronRight className="gift-small" size={18} aria-hidden />
+      <ChevronRight className="gift-small" size={20} aria-hidden />
     </>
   );
 }
@@ -53,25 +54,21 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
   return (
     <dialog
       ref={dialog}
-      className="gift-picker"
+      className="gift-picker max-md:rounded-t-[30px]"
       aria-labelledby={titleId}
       onClose={() => setExample(undefined)}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
-      <div className="gift-picker-body">
-        <div className="gift-picker-header">
-          <h2 id={titleId}>
-            {example ? <>{example.label} <span>preview</span></> : (
-              <>
-                <span className="gift-wide">What should we <span>make?</span></span>
-                <span className="gift-small">Choose a <span>gift</span></span>
-              </>
-            )}
+      <div className="gift-picker-body max-md:px-5 max-md:pt-3.5">
+        <div className="mb-1 flex items-center justify-between md:relative md:mb-[26px] md:min-h-[38px] md:justify-center">
+          {/* Takes the focus when the window opens. Otherwise Safari puts a focus ring around the close button after a tap. */}
+          <h2 id={titleId} tabIndex={-1} className="outline-none font-display text-[clamp(17px,5.4vw,21px)]/[1.18] tracking-[-.03em] md:text-[29px]/[1.18]">
+            {example?.label ?? "What should we make?"}
           </h2>
-          <button type="button" className="gift-picker-close" aria-label="Close" onClick={() => dialog.current?.close()}>
-            <X size={20} aria-hidden />
+          <button type="button" className="-mr-2.5 grid size-11 place-items-center md:absolute md:-top-2 md:-right-2 md:mr-0" aria-label="Close" onClick={() => dialog.current?.close()}>
+            <X size={23} aria-hidden />
           </button>
         </div>
         {example ? (
