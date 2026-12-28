@@ -54,19 +54,20 @@ The four groups were agreed on 2026-12-28. The list below is proposed and waits 
 
 Royal Court gets real pictures first; the others use placeholders until their prompts are written.
 
-- **Path of a single picture:** window, "One each" or "All together", photo, who is in it, one free preview that opens in the editor, cart.
-- **Path of a pack:** window with all its scenes, photo, free previews of every scene in the editor (keep the favourites, choose the frame), cart. Nobody has to buy the whole pack: the price is per tile and drops with more tiles.
-- **The preview is the editor** (owner, 2026-12-28; cream and the frame colours agreed, the rest proposed): no sunburst or confetti, those belong to the action figure. The picture hangs on a cream wall with soft window light, in a frame that looks real: depth, wood grain, mitred corners and a soft shadow. Our own code draws it, so it costs nothing per picture.
-  - While the picture is being made, the empty frame already hangs there, and the picture then fades into it. Nothing moves.
-  - Everything is visible on one phone screen: the product, the size, the frame, the price and the red button. A size and a frame are chosen from the start, so the visitor can add to the cart right away.
-  - "Close up" or "In a room": the room is true to scale next to a sofa.
-  - Move and zoom sits behind one small button, for those who want it.
-  - A pack shows all its scenes. A tick on each one leaves it out, and we line up the rest ourselves (1 to 3 in a row, 2 × 2, 3 + 2, 3 × 2). There is no layout tool: the tiles come off the wall and can be moved at home.
-  - Mugs, pillows and the rest use the same screen with only their own choices, and need a real product photo to look right.
+- **Path of a single picture:** window, "One each" or "All together", photo, who is in it, one free preview on the wall, size and frame, cart.
+- **Path of a pack:** window with all its scenes, photo, free previews of every scene on the wall, keep the favourites and choose the frame, cart. Nobody has to buy the whole pack: the price is per tile and drops with more tiles.
+- **After the photo: first the moment, then the choice** (the owner asked for a strong first picture, 2026-12-28; the screens are proposed). No sunburst or confetti, those belong to the action figure.
+  1. **While the pictures are being made:** a photo of a real room, warm and cream, with empty frames on the wall. Each picture appears in its frame when it is done, and nothing moves.
+  2. **The moment:** "Your wall is ready" or "Your portrait is ready", everything hanging in the room, and one red button.
+  3. **The choice for a pack:** all scenes large on plain cream, two in a row on phones and three on the web. Each is added from the start and one tap leaves it out. The frame colour, the price and the red button stay at the bottom.
+  4. **The choice for a single picture:** product, size and frame, seen on the same wall at true size. A size and a frame are already chosen. Move and zoom sits behind one small button.
+  - The room is one ready photo, made once and used for everyone. Our own code places the pictures, thin flat frames and one soft shadow falling away from the window. It costs nothing per visitor, and the AI never draws the room.
+  - We line up the tiles ourselves (1 to 3 in a row, 2 × 2, 3 + 2, 3 × 2). There is no layout tool: the tiles come off the wall and can be moved at home.
+  - Mugs, pillows and the rest need a real product photo to look right.
 - **What a pack costs us:** about 9 cents for six scenes, against 1.5 cents for a single picture. Proposed: show every scene at once, because choosing favourites is the point of a pack, and count each scene as one free try. With today's 10 tries a day, a visitor gets one pack and four single pictures. The free budget of $3 a day covers about 33 packs, and grows with sales. This replaces the earlier idea of adding the scenes one by one.
 - **Groups:** almost every single picture works both ways, "One each" (a tile per person or pet) and "All together" (up to 6 in one picture). Together costs us one AI picture, however many are in it.
 - **Frames (agreed 2026-12-28): black, white and oak,** all three at the same price from the maker. merchOne's framed poster comes in 30 × 40, 40 × 60 and 60 × 80 cm in Europe (about €12, €24 and €38 before VAT and shipping), and in three sizes in the US. Europe also has silver and walnut at the same price, but the US doesn't. Wall tiles are 20 × 20 cm and come in black or white only. merchOne mentions no white border, so we leave it out.
-- **What costs AI money:** only making a new picture. Moving, zooming, cropping, frames, lining up tiles and the room view are done by our own code. A crop uses the same picture, unless a tall one must become wide: then it's cropped, never made again.
+- **What costs AI money:** only making a new picture. Moving, zooming, cropping, frames, lining up tiles and the room view are done by our own code. A crop always uses the same picture.
 - **People stay covered:** prompts ask for closed, high-collared clothes, and every theme with people is checked for it. In the test, the AI lowered necklines on its own.
 - **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
 - **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
