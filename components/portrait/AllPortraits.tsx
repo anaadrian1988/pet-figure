@@ -7,14 +7,17 @@ import { PORTRAIT_GROUPS } from "@/lib/portraits";
 import { ThemeRoom } from "./Wall";
 import "@/components/NewDesignPicker.css";
 
+/** Open at the kind on screen. */
+const showKind = (element: HTMLElement | null) => element?.scrollIntoView({ block: "start", behavior: "instant" });
+
 /** Open at the theme on screen, also when it is far down the list. */
 const showCurrent = (element: HTMLElement | null) => element?.scrollIntoView({ block: "center", behavior: "instant" });
 
 /**
  * A button that opens every theme in the same window as "New design", two in a row on phones and three on the web.
- * Each one goes straight to its page. `current` is the theme the visitor is on.
+ * Each one goes straight to its page. `current` is the theme the visitor is on, `start` the kind to open at.
  */
-export default function AllPortraits({ label, className, current, gift }: { label: ReactNode; className: string; current?: string; gift?: string }) {
+export default function AllPortraits({ label, className, current, start, gift }: { label: ReactNode; className: string; current?: string; start?: string; gift?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   // The themes are drawn only while the window is open, so they add nothing to the page before that.
@@ -67,7 +70,7 @@ export default function AllPortraits({ label, className, current, gift }: { labe
         {/* Only the list scrolls, with a thin bar inside the window. */}
         <div data-scrolls className="overflow-y-auto overscroll-contain px-4 pb-8 [scrollbar-width:thin] md:px-8">
           {open && PORTRAIT_GROUPS.map((group) => (
-            <section key={group.id} aria-labelledby={`all-${group.id}`} className="not-first:mt-8">
+            <section key={group.id} ref={group.id === start ? showKind : undefined} aria-labelledby={`all-${group.id}`} className="not-first:mt-8">
               <h3 id={`all-${group.id}`} className="mb-2.5 text-[15px] font-bold md:text-[17px]">{group.title}</h3>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
                 {group.themes.filter((theme) => !gift || theme.kind === "single").map((theme) => (

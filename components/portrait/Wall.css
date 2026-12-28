@@ -23,13 +23,11 @@
 
   /* How a theme looks in the shop (ThemeRoom): the wall with only the top of the sofa, and the pictures larger than life.
      --unit makes them fit the space both ways. */
-  .shop-wide, .shop-tall, .shop-thumb { --zoom: 1.75; --x: .22; --y: .32; --hang: 42%; --unit: min(1cqw, 1cqh); }
+  .shop-wide, .shop-tall { --zoom: 1.75; --x: .22; --y: .32; --hang: 42%; --unit: min(1cqw, 1cqh); }
   .shop-wide { --larger: 1.75; }
   .shop-wide.shop-pack { --larger: 1.6; --hang: 39%; }
   .shop-tall { --larger: 1.95; --hang: 43%; }
   .shop-tall.shop-pack { --larger: 1.75; --hang: 37%; }
-  .shop-thumb { --larger: 1.75; }
-  .shop-thumb.shop-pack { --larger: 1.95; }
 
   /* The photo it was made from, taped in the corner */
   .room-photo {

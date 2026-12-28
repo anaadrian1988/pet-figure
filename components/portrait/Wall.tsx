@@ -88,7 +88,7 @@ export function SixWall({ pictures, label, className = "" }: { pictures: readonl
  * A pack always shows four of its pictures; all of them only hang on the finished wall (WallReady).
  */
 export function ThemeRoom({ theme, view, example = 0, className = "", ...room }: {
-  theme: PortraitTheme; view: "wide" | "tall" | "thumb"; example?: number; className?: string; sizes: string; eager?: boolean;
+  theme: PortraitTheme; view: "wide" | "tall"; example?: number; className?: string; sizes: string; eager?: boolean;
 }) {
   const pack = theme.kind === "pack";
   const picture = theme.examples?.[example];
@@ -98,13 +98,11 @@ export function ThemeRoom({ theme, view, example = 0, className = "", ...room }:
   return (
     <Room {...room} backdrop={backdrop} label={`Example of ${theme.name}${picture ? `, ${picture.label}` : ""}`} className={`shop-${view} ${pack ? "shop-pack" : ""} ${className}`}
       frame={picture?.wide ? "oak" : "black"} width={width} height={height}
-      pictureSizes={view === "thumb" ? "120px" : pack ? "170px" : "(max-width: 767px) 50vw, 320px"}
+      pictureSizes={pack ? "170px" : "(max-width: 767px) 50vw, 320px"}
       pictures={picture ? picture.pictures.map((src) => ({ src })) : scenes.map((scene) => ({ scene }))}>
-      {view !== "thumb" && (
-        <span className="room-photo" aria-hidden>
-          <Image src={picture?.photo ?? "/portrait/photo-dog.webp"} alt="" width={320} height={320} sizes="104px" loading={room.eager ? "eager" : "lazy"} />
-        </span>
-      )}
+      <span className="room-photo" aria-hidden>
+        <Image src={picture?.photo ?? "/portrait/photo-dog.webp"} alt="" width={320} height={320} sizes="104px" loading={room.eager ? "eager" : "lazy"} />
+      </span>
     </Room>
   );
 }
