@@ -1,22 +1,26 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { centered, type Crop } from "@/lib/portraitPictures";
 
+import type { PortraitOptions } from "@/lib/portraitOptions";
+import { coverRatio } from "./ProductView";
+
+type Draft = Crop & { finish: PortraitOptions["frame"] };
 type Point = { x: number; y: number };
 const middle = { x: 0.5, y: 0.5 };
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
-const same = (a: Crop, b: Crop) => a.zoom === b.zoom && a.x === b.x && a.y === b.y;
+const same = (a: Draft, b: Draft) => Object.keys({ ...a, ...b }).every((key) => a[key as keyof Draft] === b[key as keyof Draft]);
 
 // Map a point in the old frame to its new position. Keep the image under the fingers
 // during a pinch, or under the cursor during a wheel zoom, without exposing blank edges.
-function move(ratio: number, crop: Crop, from: Point, to: Point, scale: number) {
+function move(ratio: number, crop: Draft, from: Point, to: Point, scale: number) {
   const zoom = Math.max(1, Math.min(3, scale));
   const axis = (key: keyof Point) => {
-    const base = Math.max(1, key === "x" ? ratio : 1 / ratio);
+    const base = (crop.fit ? Math.min : Math.max)(1, key === "x" ? ratio : 1 / ratio);
     const travel = base * zoom - 1;
     if (travel < 1e-8) return 0.5;
     return clamp(((from[key] + crop[key] * (base * crop.zoom - 1)) * zoom / crop.zoom - to[key]) / travel);
   };
-  return { zoom, x: axis("x"), y: axis("y") };
+  return { ...crop, zoom, x: axis("x"), y: axis("y") };
 }
 
 function gesture(points: Map<number, Point>, frame: DOMRect) {
@@ -27,18 +31,21 @@ function gesture(points: Map<number, Point>, frame: DOMRect) {
   };
 }
 
-export function useCrop(initial: Crop, ratio: number) {
+export function useCrop(options: PortraitOptions, index: number, tile: boolean) {
+  const clean: Draft = { ...centered, fit: false, border: "None", finish: options.frame };
+  const initial = { ...clean, ...options.edits[index]?.crop };
   const [crop, setCrop] = useState(initial);
+  const ratio = coverRatio(options, tile, crop.border);
   const [moving, setMoving] = useState(false);
-  const [history, setHistory] = useState<{ past: Crop[]; future: Crop[] }>({ past: [], future: [] });
+  const [history, setHistory] = useState<{ past: Draft[]; future: Draft[] }>({ past: [], future: [] });
   const frame = useRef<HTMLSpanElement>(null);
   const points = useRef(new Map<number, Point>());
   // Pointer events can arrive faster than React paints. Keep the latest value for the next event.
   const current = useRef(initial);
-  const start = useRef<Crop | null>(null);
+  const start = useRef<Draft | null>(null);
   const tap = useRef<Point | null>(null);
 
-  function update(next: Crop) {
+  function update(next: Draft) {
     current.current = next;
     setCrop(next);
   }
@@ -56,7 +63,7 @@ export function useCrop(initial: Crop, ratio: number) {
     setHistory(({ past }) => ({ past: [...past.slice(-39), before], future: [] }));
   }
 
-  function step(next: Crop) {
+  function step(next: Draft) {
     start.current ??= current.current;
     update(next);
     finish();
@@ -156,8 +163,9 @@ export function useCrop(initial: Crop, ratio: number) {
 
   return {
     crop, moving, frame, zoomTo, onKeyDown,
-    undo: () => travel(false), redo: () => travel(true), reset: () => step(centered),
-    canUndo: !!history.past.length, canRedo: !!history.future.length, canReset: !same(crop, centered),
+    change: (patch: Partial<Draft>) => step({ ...current.current, ...patch }),
+    undo: () => travel(false), redo: () => travel(true), reset: () => step(clean),
+    canUndo: !!history.past.length, canRedo: !!history.future.length, canReset: !same(crop, clean),
     pointers: { onPointerDown: down, onPointerMove: drag, onPointerUp: end, onPointerCancel: end, onLostPointerCapture: end },
     slider: { onPointerDown: begin, onPointerUp: finish, onPointerCancel: finish, onLostPointerCapture: finish, onBlur: finish },
   };

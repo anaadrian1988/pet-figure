@@ -1,4 +1,4 @@
-import type { Crop } from "./portraitPictures";
+import { BORDERS, type Crop } from "./portraitPictures";
 import type { CatalogueId } from "./catalogue";
 
 /** Single-picture gifts. Packs use wall tiles instead. */
@@ -52,6 +52,8 @@ export function validOptions(value: PortraitOptions, count: number) {
     new Set(value.omitted).size === value.omitted.length && value.edits &&
     Object.entries(value.edits).every(([key, edit]) => validIndex(Number(key)) &&
       typeof edit?.src === "string" && edit.src.startsWith("data:image/jpeg;") && edit.crop &&
+      (edit.crop.fit === undefined || typeof edit.crop.fit === "boolean") &&
+      (edit.crop.border === undefined || Object.hasOwn(BORDERS, edit.crop.border)) &&
       [edit.crop.x, edit.crop.y].every((v) => Number.isFinite(v) && v >= 0 && v <= 1) &&
       Number.isFinite(edit.crop.zoom) && edit.crop.zoom >= 1 && edit.crop.zoom <= 3);
 }

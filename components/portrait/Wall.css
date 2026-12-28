@@ -45,13 +45,16 @@
   .room-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
   .room-photo::before { content: ""; position: absolute; top: -8%; left: 27%; width: 46%; height: 14%; rotate: 5deg; background: #ffdc2ecf; }
 
-  /* A thin flat frame. On the wall the window is on the left, so the shadow falls to the right. */
+  /* The room window lights the top and left edges of the frame. */
   .portrait-frame {
     position: relative;
     flex: none;
     overflow: hidden;
-    border: max(1.5px, calc(var(--cm) * .8)) solid var(--frame);
-    background: #fdfcf9;
+    --rim: max(1.5px, calc(var(--cm) * var(--rail)));
+    background:
+      linear-gradient(125deg, #ffffff15, transparent 46%, #31190010),
+      var(--grain, linear-gradient(transparent, transparent)), var(--frame);
+    outline: 1px solid #38271716;
     box-shadow: 0 1px 2px #3a240e33, 0 6px 14px #3a240e2e;
   }
   .room-wall .portrait-frame {
@@ -59,10 +62,25 @@
       calc(var(--cm) * .5) calc(var(--cm) * .35) calc(var(--cm) * .4) #6b4a2b52,
       calc(var(--cm) * 1.6) calc(var(--cm) * 1.2) calc(var(--cm) * 1.6) #6b4a2b66;
   }
-  .portrait-frame::after { pointer-events: none; content: ""; position: absolute; inset: 0; box-shadow: inset 1px 1px 3px #0000004d; }
+  .portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 1px 1px 1px #ffffff57, inset -1px -1px 1px #21130759;
+  }
+  .portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: var(--rim);
+    pointer-events: none;
+    box-shadow: inset 1px 1px 3px #0000004d, 0 1px 1px #ffffff57, 0 -1px 1px #21130759;
+  }
   .frame-black { --frame: #171412; }
   .frame-white { --frame: #f3efe8; }
-  .frame-oak { --frame: #bd9362; }
+  .frame-oak {
+    --frame: #bd9362;
+    --grain: repeating-linear-gradient(89deg, #80480e1f 0, transparent 1.4px 3px, #fff1ca25 4px, transparent 6px 9px);
+  }
 
   /* A placeholder picture: a colour, the example pet and an emoji. */
   .portrait-placeholder { position: absolute; inset: 0; container-type: inline-size; }

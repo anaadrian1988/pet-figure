@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { scenesOf, type PortraitScene, type PortraitTheme } from "@/lib/portraits";
-import { photoStyle, type Crop } from "@/lib/portraitPictures";
+import { BORDERS, railWidth, photoStyle, type Crop } from "@/lib/portraitPictures";
 import "./Wall.css";
 
 export type FrameColour = "black" | "white" | "oak";
@@ -31,9 +31,14 @@ export function Contents({ picture, sizes, eager }: { picture: Picture; sizes: s
 export function Framed({ picture, width, height, frame, sizes = "240px", eager, children }: {
   children?: ReactNode; picture: Picture; width: number; height: number; frame: FrameColour; sizes?: string; eager?: boolean;
 }) {
+  const border = picture && "src" in picture && picture.crop?.border;
+  const inset = border ? width * BORDERS[border] : 0;
+  const art = children ?? <Contents picture={picture} sizes={sizes} eager={eager} />;
   return (
-    <span className={`portrait-frame block frame-${frame}`} style={{ width: `calc(var(--cm) * ${width})`, height: `calc(var(--cm) * ${height})` }}>
-      {children ?? <Contents picture={picture} sizes={sizes} eager={eager} />}
+    <span className={`portrait-frame block frame-${frame}`} style={{ "--rail": railWidth(width), width: `calc(var(--cm) * ${width})`, height: `calc(var(--cm) * ${height})` } as CSSProperties}>
+      <span className="absolute inset-(--rim) bg-white">
+        <span className="absolute overflow-hidden" style={{ inset: `calc(var(--cm) * ${inset})` }}>{art}</span>
+      </span>
     </span>
   );
 }

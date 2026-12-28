@@ -66,7 +66,9 @@ export function makePicture(photo: string, scene: PortraitScene, tile: boolean):
 }
 
 /** x and y are the position within the available travel after zooming, from 0 to 1. */
-export type Crop = { x: number; y: number; zoom: number };
+export const railWidth = (width: number) => width <= 20 ? 0.8 : 1.4;
+export const BORDERS = { None: 0, Slim: 0.045, Wide: 0.095 };
+export type Crop = { x: number; y: number; zoom: number; fit?: boolean; border?: keyof typeof BORDERS };
 export const centered: Crop = { x: 0.5, y: 0.5, zoom: 1 };
 
 export function cropPicture(image: HTMLImageElement, { x, y, zoom }: Crop) {
@@ -79,7 +81,7 @@ export function cropPicture(image: HTMLImageElement, { x, y, zoom }: Crop) {
 }
 
 /** One focal point for cover and zoom, even when changing product shapes. */
-export function photoStyle({ x, y, zoom }: Crop = centered) {
+export function photoStyle({ x, y, zoom, fit }: Crop = centered) {
   const point = `${100 * x}% ${100 * y}%`;
-  return { objectPosition: point, transformOrigin: point, transform: `scale(${zoom})` };
+  return { objectFit: fit ? "contain" as const : "cover" as const, objectPosition: point, transformOrigin: point, transform: `scale(${zoom})` };
 }

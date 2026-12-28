@@ -13,12 +13,12 @@ import { Framed } from "./Wall";
 
 /** The choice for a pack: every scene large, all of them added from the start, and one tap leaves one out. */
 export default function ChooseTiles({ theme, pictures: sources, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: Extract<PortraitTheme, { kind: "pack" }>; pictures: readonly string[] }) {
-  const pictures = sources.map((src, i) => options.edits[i]?.src ?? src);
+
   const location = use(guess);
   const country = useCountry(location);
   const available = itemsFor("portrait", country).some(({ id }) => id === "portrait-tile");
   const { omitted, frame } = options;
-  const count = pictures.length - omitted.length;
+  const count = sources.length - omitted.length;
   const tiles = `${count} ${count === 1 ? "tile" : "tiles"}`;
 
   const toggle = (i: number) => change({
@@ -35,14 +35,14 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
         <p className="text-[13px] font-medium text-[#494640] md:mt-1.5 md:text-[16px]">20 × 20 cm each. Sticks on, no nails needed.</p>
       </div>
       <ul className="mt-4 grid grid-cols-2 gap-x-3.5 gap-y-5 md:mt-7 md:grid-cols-3 md:gap-x-7 md:gap-y-8">
-        {pictures.map((src, i) => {
+        {sources.map((src, i) => {
           const added = !omitted.includes(i);
           return (
             <li key={i} className="relative scroll-mb-[204px]">
               {/* The tile sets its own size from the column: 20 cm is the whole width. */}
               <button type="button" aria-pressed={added} aria-label={theme.scenes[i].label} onClick={() => toggle(i)} className="block w-full scroll-mb-[204px] text-center [container-type:inline-size]">
                 <span className={`block transition-opacity duration-200 [--cm:5cqw] ${added ? "" : "opacity-35"}`}>
-                  <Framed picture={{ src }} width={20} height={20} frame={frame} />
+                  <Framed picture={{ src, crop: options.edits[i]?.crop }} width={20} height={20} frame={frame} />
                 </span>
                 <span className="mt-2 block truncate text-[13px] font-bold md:text-[15px]">{theme.scenes[i].label}</span>
                 <span className={`mt-1.5 mr-auto ml-[calc((100%-140px)/2)] flex h-11 w-[92px] items-center justify-center gap-1.5 rounded-full text-[13px] font-bold ${added ? "bg-ink text-white" : "bg-white shadow-[inset_0_0_0_1.5px_#14141433]"}`}>

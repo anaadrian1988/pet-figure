@@ -46,10 +46,10 @@ export function PortraitDialog({ label, title, className, children, editor }: {
   );
 }
 
-export function CloseUp({ title, children }: { title: string; children: ReactNode }) {
+export function CloseUp({ title, children, showLabel }: { title: string; children: ReactNode; showLabel?: boolean }) {
   return (
     <PortraitDialog title={title}
-      label={<><Maximize2 size={17} aria-hidden /><span className="max-sm:sr-only">Close-up</span></>}
+      label={<><Maximize2 size={17} aria-hidden /><span className={showLabel ? "" : "max-sm:sr-only"}>Close-up</span></>}
       className="absolute right-2.5 bottom-2.5 flex h-11 items-center gap-1.5 rounded-[14px] bg-white px-3.5 text-[13px] font-bold text-ink shadow-sm hover:bg-cream-deep">
       {children}
     </PortraitDialog>

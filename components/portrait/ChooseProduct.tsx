@@ -27,7 +27,8 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const available = products.some((gift) => gift.id === product);
   const clothes = product === "tshirt" || product === "hoodie";
   const [width, height] = printSize.split(" × ").map(Number);
-  const framed = `${width} × ${height} cm, ${FRAMES[frame].name.toLowerCase()}`;
+  const border = crop?.border && crop.border !== "None" ? `, ${crop.border.toLowerCase()} white border` : "";
+  const framed = `${width} × ${height} cm, ${FRAMES[frame].name.toLowerCase()} frame${border}`;
   const name = PRODUCTS.find(({ id }) => id === product)!.name;
 
   const detail = product === "print" ? framed : clothes ? `${colour.toLowerCase()}, size ${clothesSize}` : "";
@@ -46,7 +47,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
                 <ProductView src={source} options={options} />
               </div>}
           <EditPicture src={source} index={0} options={options} change={change} />
-          <CloseUp title={theme.name}>
+          <CloseUp title={theme.name} showLabel>
             <div className="h-[min(68dvh,680px)] rounded-2xl bg-[#e6dfd3]">
               <ProductView src={source} options={options} />
             </div>
