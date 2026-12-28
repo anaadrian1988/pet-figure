@@ -4,13 +4,15 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import GiftPricing, { looks } from "@/components/home/GiftPricing";
 import { itemsFor } from "@/lib/catalogue";
+import { formatPrice, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
+import { CATALOGUE_CENTS } from "@/lib/prices";
 import { SHOP_PRODUCTS } from "@/lib/shop";
 
 const noGuess = Promise.resolve(null);
 
-export default function Templates({ placeholder }: { placeholder: string }) {
+export default function Templates() {
   const all = useSearchParams().has("all");
-  if (!all) return <main className="sample-pricing"><GiftPricing placeholder={placeholder} guess={noGuess} /></main>;
+  if (!all) return <main className="sample-pricing"><GiftPricing guess={noGuess} /></main>;
 
   return (
     <main className="sample-pricing sample-all">
@@ -28,10 +30,11 @@ export default function Templates({ placeholder }: { placeholder: string }) {
             <dl className="price-items" aria-label="Prices">
               {itemsFor(product.id).map(({ id, name }) => {
                 const [Icon, colour] = looks[id];
+                const cents = CATALOGUE_CENTS[id];
                 return (
                   <div key={id}>
                     <dt><span className={`price-icon ${colour}`}><Icon aria-hidden /></span><span>{name}</span></dt>
-                    <dd>{placeholder}</dd>
+                    <dd>{cents ? formatPrice(cents, true) : GIFT_PRICE_PLACEHOLDER}</dd>
                   </div>
                 );
               })}

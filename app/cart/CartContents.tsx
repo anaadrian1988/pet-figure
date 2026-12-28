@@ -10,12 +10,13 @@ import { SavedProduct } from "@/components/portrait/ProductView";
 import PurchaseInfo from "@/components/PurchaseInfo";
 import QuantityControl from "@/components/QuantityControl";
 import { countItems, refreshCart, setQuantity, useCart, type CartItem, type PrintFormat } from "@/lib/cart";
-import { itemsFor } from "@/lib/catalogue";
+import { hasFreeDelivery, itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
 import { portraitParcels, portraitProduct } from "@/lib/delivery";
-import { deliveryDates, formatPrice, GIFT_PRICE_PLACEHOLDER, priceFor, shippingFor, type Product } from "@/lib/money";
-import { countPortraits, editHref, setPortraitQuantity, usePortraits } from "@/lib/portraitCart";
+import { deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
+import { countPortraits, editHref, setPortraitQuantity, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { figureName } from "@/lib/presets";
+import { portraitCents } from "@/lib/prices";
 import type { FigureFormat } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
 import { startOrder } from "./actions";
@@ -98,16 +99,29 @@ export default function CartContents({ products, guess, today }: { products: Pro
   const available = new Set(itemsFor("portrait", country).map((item) => item.id));
   const blocked = portraits.some((item) => !available.has(portraitProduct(item)));
   const count = countItems(items ?? []) + countPortraits(portraits);
-  // A portrait has no price yet. While one is in the cart there is no total, and no order.
-  const amount = (cents: number) => (portraits.length ? GIFT_PRICE_PLACEHOLDER : formatPrice(cents));
-  const lines = PRINTS.map(({ format }) => ({
+  const figures = PRINTS.map(({ format }) => ({
+    format,
     product: products[format],
     quantity: countItems((items ?? []).filter((item) => item.format === format)),
   }));
-  const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0);
-  const shipping = country && shippingFor(lines, zoneOf(country));
-  const parcels = shipping ? [...portraitParcels(portraits, zoneOf(country)), ...shipping.parcels] : [];
-  const total = subtotal + (shipping ? shipping.cents : 0);
+  // A portrait on a card costs the same as a figure on one, and counts for the same discount and delivery.
+  const isCard = (item: PortraitItem) => portraitProduct(item) === "portrait-card";
+  const portraitCards = countPortraits(portraits.filter(isCard));
+  const lines = figures.map((line) => (line.format === "Card" ? { ...line, quantity: line.quantity + portraitCards } : line));
+  const eachOf = (format: PrintFormat) => {
+    const { product, quantity } = lines.find((line) => line.format === format)!;
+    return priceFor(product, quantity).each;
+  };
+  const portraitEach = (item: PortraitItem) => (isCard(item) ? eachOf("Card") : portraitCents(item.detail, item.scenes.length));
+  const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity).total, 0) +
+    portraits.reduce((sum, item) => sum + (isCard(item) ? 0 : portraitEach(item) * item.quantity), 0);
+  // Free for the whole order, unless it has only stickers and cards. Nothing until there is a country to send those to.
+  const free = portraits.some((item) => hasFreeDelivery(portraitProduct(item)));
+  const zone = country && zoneOf(country);
+  const parcels = zone ? [...portraitParcels(portraits, zone), ...shippingFor(figures, zone).parcels] : [];
+  const delivery = free ? 0 : zone && shippingFor(lines, zone).cents;
+  const total = subtotal + (delivery ?? 0);
+  const download = !!country && !parcels.length && !blocked;
 
   return (
     <>
@@ -126,15 +140,15 @@ export default function CartContents({ products, guess, today }: { products: Pro
                   const [title, ...choices] = item.detail.split(", ");
                   return (
                     <Gift key={item.key} title={title} detail={[item.name, choices.join(", ")].filter(Boolean).join(" · ")}
-                      price={GIFT_PRICE_PLACEHOLDER} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
+                      price={formatPrice(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
                       edit={item.preview && editHref(item)} picture={<SavedProduct item={item} />} />
                   );
                 })}
                 {PRINTS.map((print) => {
                   const product = products[print.format];
                   const rows = (items ?? []).filter((item) => item.format === print.format);
-                  const quantity = countItems(rows);
-                  const { each, saved } = priceFor(product, quantity);
+                  const all = lines.find((line) => line.format === print.format)!.quantity;
+                  const { each, saved } = priceFor(product, all);
                   return rows.length > 0 && [
                     ...rows.map((item) => (
                       <Gift key={item.id + print.format} title={product.name} detail={item.quantity > 1 ? `${item.name} · ${formatPrice(each)} each` : item.name}
@@ -150,7 +164,7 @@ export default function CartContents({ products, guess, today }: { products: Pro
                     <li key={print.format} className="flex items-center justify-between gap-3 border-b border-ink/10 py-0.5 text-[13.5px]">
                       {product.many && (saved
                         ? <span className="font-bold text-[#1c7a3e]">You save {formatPrice(saved)}</span>
-                        : <span className="text-ink/70">Add {product.many.from - quantity} more: {formatPrice(product.many.off, true)} off each</span>)}
+                        : <span className="text-ink/70">Add {product.many.from - all} more: {formatPrice(product.many.off, true)} off each</span>)}
                       <button type="button" aria-haspopup="dialog" onClick={() => add(print)} className={`ml-auto ${underlined}`}>Add a {print.one}</button>
                     </li>,
                   ];
@@ -160,8 +174,8 @@ export default function CartContents({ products, guess, today }: { products: Pro
                 <Plus size={19} aria-hidden /> Add another gift
               </button>
               <dl className="grid gap-1.5 border-t border-ink/10 pt-3 text-[14px] text-ink/70 [&>div]:flex [&>div]:justify-between [&>div]:gap-3">
-                <div><dt>{count} {count === 1 ? "gift" : "gifts"}</dt><dd>{amount(subtotal)}</dd></div>
-                <div><dt>Delivery</dt><dd>{shipping ? amount(shipping.cents) : "–"}</dd></div>
+                <div><dt>{count} {count === 1 ? "gift" : "gifts"}</dt><dd>{formatPrice(subtotal)}</dd></div>
+                {!download && <div><dt>Delivery</dt><dd>{free ? "Free" : delivery === null ? "–" : formatPrice(delivery)}</dd></div>}
               </dl>
               {parcels.length > 1 && (
                 <div className="mt-3"><Parcels parcels={parcels.map(({ names, days }) => ({ names, dates: deliveryDates(now, days, true) }))} /></div>
@@ -182,12 +196,12 @@ export default function CartContents({ products, guess, today }: { products: Pro
       {count > 0 && (
         <div className="sticky bottom-0 flex-none bg-cream px-5 pt-1 pb-[max(18px,env(safe-area-inset-bottom))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent sm:px-[30px] sm:pb-[30px]">
           {blocked && <p role="status" className="mb-2 text-[14px] font-bold">Some gifts can’t be shipped here. Choose a framed print or another country.</p>}
-          <p className="flex justify-between gap-3 text-lg/[1.3] font-extrabold">{shipping ? "Total" : "Total before shipping"} <span>{amount(total)}</span></p>
+          <p className="flex justify-between gap-3 text-lg/[1.3] font-extrabold">{delivery === null ? "Total before shipping" : "Total"} <span>{formatPrice(total)}</span></p>
           <div className="mt-1 mb-3.5 flex flex-wrap items-center gap-x-1.5 text-[14px]/[1.5] font-medium text-ink/70">
-            {country && !parcels.length && !blocked ? "Digital download" : (
+            {download ? "Digital download" : (
               <>
                 With delivery to <CountryButton guess={guess} />
-                {shipping && parcels.length > 0 && (
+                {parcels.length > 0 && (
                   <span className="whitespace-nowrap">
                     {deliveryDates(now, [Math.min(...parcels.map(({ days }) => days[0])), Math.max(...parcels.map(({ days }) => days[1]))], true)}
                   </span>

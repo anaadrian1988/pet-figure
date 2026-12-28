@@ -5,7 +5,7 @@ import { MAX_QUANTITY } from "./money";
 
 /**
  * The portraits in the cart. They live apart from the figure stickers and cards (lib/cart.ts) because they have no
- * price yet: the checkout stays closed while there is one in the cart (app/cart/actions.ts).
+ * maker yet: the checkout stays closed while there is one in the cart (app/cart/actions.ts).
  */
 export type PortraitItem = {
   key: string;

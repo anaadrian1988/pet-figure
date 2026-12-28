@@ -1,9 +1,9 @@
 import type { Zone } from "./countries";
 
-/** Display only until the gift catalogue has prices. Never a checkout amount. */
+/** Shown for a gift that has no price in lib/prices.ts. Never a checkout amount. */
 export const GIFT_PRICE_PLACEHOLDER = "$00";
 
-/** Price rules used on the server and in the browser. The prices themselves are in lib/pricing.ts. */
+/** Price rules used on the server and in the browser. The prices themselves are in lib/prices.ts. */
 export const PRICE_CURRENCY = "usd";
 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: PRICE_CURRENCY.toUpperCase() });

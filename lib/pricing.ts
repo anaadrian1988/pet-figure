@@ -1,23 +1,18 @@
 import "server-only";
 import type { Zone } from "./countries";
 import { formatPrice, PRICE_CURRENCY, type Product, type ShippingRate } from "./money";
+import { PRICES_CENTS } from "./prices";
 import type { FigureFormat } from "./shop";
 
-export { formatPrice, PRICE_CURRENCY };
+export { formatPrice, PRICE_CURRENCY, PRICES_CENTS };
 
 /**
- * Every price, discount and shipping fee on the site, in one place. Amounts are in cents (299 = $2.99).
+ * The discounts and shipping fees, in cents. The prices are in lib/prices.ts, which the browser reads too.
  * The digital download price is also the amount Stripe charges, and it feeds the terms page,
- * the daily email's revenue and the free-preview budget. To change a price, edit it here and deploy.
+ * the daily email's revenue and the free-preview budget.
  */
 
 export { GIFT_PRICE_PLACEHOLDER } from "./money";
-
-export const PRICES_CENTS = {
-  digital: 299,
-  sticker: 399,
-  card: 499,
-} as const;
 
 /** The digital download (unlock) price: shown on the pages and charged by Stripe. */
 export const PRICE_AMOUNT = PRICES_CENTS.digital;

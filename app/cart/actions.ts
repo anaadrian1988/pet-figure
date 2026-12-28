@@ -12,7 +12,7 @@ export async function startOrder(_previous: string | null, formData: FormData): 
     return "Orders open soon. Your cart is saved in this browser.";
   }
 
-  // Portraits have no price or maker yet, so an order with one in it waits (lib/portraitCart.ts).
+  // Portraits have no maker yet, so an order with one in it waits (lib/portraitCart.ts).
   if (Number(formData.get("portraits"))) return "Portrait orders open soon. Your cart is saved in this browser.";
 
   let items: unknown;

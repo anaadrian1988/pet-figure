@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { CatalogueId } from "@/lib/catalogue";
+import { hasFreeDelivery, type CatalogueId } from "@/lib/catalogue";
 import { zoneOf, type Country } from "@/lib/countries";
 import { deliveryFor } from "@/lib/delivery";
-import { deliveryDates, GIFT_PRICE_PLACEHOLDER } from "@/lib/money";
+import { deliveryDates, formatPrice } from "@/lib/money";
 import { PRODUCTS, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
@@ -70,7 +70,7 @@ export function DeliveryLine({ guess, country, item, available, className = "" }
     <div role="status" className={`mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75 ${className}`}>
       {item === "portrait-digital" ? "Digital download" : (
         <>
-          <span>{available ? "Delivery to" : "No delivery to"}</span>
+          <span>{!available ? "No delivery to" : hasFreeDelivery(item) ? "Free delivery to" : "Delivery to"}</span>
           <CountryButton guess={guess} />
           {delivery && <span className="whitespace-nowrap">{deliveryDates(today, delivery.days, true)}</span>}
         </>
@@ -94,10 +94,10 @@ export function giftDetail(options: PortraitOptions, tileCount?: number) {
 }
 
 export type SaveProps = Pick<ChoiceProps, "editing" | "adding" | "error"> & {
-  available: boolean; loading?: boolean; count?: number; onSave: () => void;
+  available: boolean; loading?: boolean; count?: number; cents: number; onSave: () => void;
 };
 
-export function SaveGift({ available, loading, count, onSave, editing, adding, error }: SaveProps) {
+export function SaveGift({ available, loading, count, cents, onSave, editing, adding, error }: SaveProps) {
   const enabled = available && count !== 0;
   const label = count === undefined ? "Save to cart" : `Save ${count} ${count === 1 ? "tile" : "tiles"} to cart`;
   return (
@@ -106,7 +106,7 @@ export function SaveGift({ available, loading, count, onSave, editing, adding, e
       <button type="button" disabled={!enabled || adding || loading} onClick={onSave}
         className={`photo-button rounded-full px-6 disabled:opacity-50 max-[379px]:text-[14px] ${enabled ? "justify-between" : ""}`}>
         <span>{!available ? "Gift unavailable" : !enabled ? "Add a tile" : adding ? "Saving…" : editing ? "Save changes" : label}</span>
-        {enabled && <span className="font-sans text-[18px] font-extrabold tabular-nums">{GIFT_PRICE_PLACEHOLDER}</span>}
+        {enabled && <span className="font-sans text-[18px] font-extrabold tabular-nums">{formatPrice(cents, true)}</span>}
       </button>
     </div>
   );

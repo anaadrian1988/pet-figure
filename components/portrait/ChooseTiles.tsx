@@ -7,6 +7,7 @@ import { Check, Plus } from "lucide-react";
 import { use } from "react";
 import { buyBar } from "@/components/buyBar";
 import type { PortraitTheme } from "@/lib/portraits";
+import { tilesCents } from "@/lib/prices";
 import { stepTitle } from "@/components/pageTitle";
 import { type ChoiceProps, BackToWall, DeliveryLine, FrameChoice, SaveGift } from "./choices";
 import EditPicture from "./EditPicture";
@@ -25,7 +26,7 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
     omitted: omitted.includes(i) ? omitted.filter((index) => index !== i) : [...omitted, i],
   });
 
-  const cart = { available, count, editing, adding, error };
+  const cart = { available, count, cents: tilesCents(count), editing, adding, error };
 
   return (
     <div className="relative mx-auto max-w-[860px] px-4 pb-[205px] md:pb-0">

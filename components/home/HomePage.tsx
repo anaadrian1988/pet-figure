@@ -8,7 +8,6 @@ import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
 import SiteFooter from "@/components/SiteFooter";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
-import { GIFT_PRICE_PLACEHOLDER } from "@/lib/pricing";
 import { visitorCountry } from "@/lib/region";
 
 const STEPS = [
@@ -132,7 +131,7 @@ export default function HomePage() {
       </section>
 
       <section id="pricing" aria-labelledby="gift-pricing-title" className="scroll-mt-20 section-line">
-        <GiftPricing placeholder={GIFT_PRICE_PLACEHOLDER} guess={country} />
+        <GiftPricing guess={country} />
       </section>
 
       {/* Home FAQ section on regular cream background */}
