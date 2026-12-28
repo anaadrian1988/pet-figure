@@ -2,7 +2,8 @@
 
 import { ArrowLeft, ImagePlus } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import { getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
@@ -21,6 +22,20 @@ const HANGING_MS = 650;
 
 const photoLabel = "cursor-pointer has-focus-visible:rounded-[14px] has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-toy-blue";
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+function Example({ theme, example }: { theme: PortraitTheme; example: number }) {
+  return (
+    <>
+      <ThemeRoom theme={theme} example={example} view="wide" eager sizes="(max-width: 767px) 175vw, 800px" className="h-[clamp(150px,100svh-400px,110vw)] md:hidden" />
+      <ThemeRoom theme={theme} example={example} view="tall" eager sizes="(max-width: 767px) 175vw, 800px" className="aspect-[3/4] h-[clamp(440px,100svh-190px,600px)] rounded-[24px] max-md:hidden" />
+    </>
+  );
+}
+
+function ChosenExample({ theme }: { theme: PortraitTheme }) {
+  const index = Number(useSearchParams().get("example"));
+  return <Example theme={theme} example={theme.kind === "single" && theme.examples?.[index] ? index : 0} />;
+}
 
 function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: string | null; onPhoto: (photo: string) => void }) {
   const [error, setError] = useState<string | null>(null);
@@ -59,8 +74,9 @@ function PhotoStep({ theme, photo, onPhoto }: { theme: PortraitTheme; photo: str
       <div className="flex flex-1 flex-col md:mt-3 md:grid md:flex-none md:grid-cols-[47%_1fr] md:items-center md:gap-[5%]">
         {/* Edge to edge on phones, tall on the web, so it looks like a wall. */}
         <div className="max-md:-mx-4 md:justify-self-end">
-          <ThemeRoom theme={theme} view="wide" eager sizes="(max-width: 767px) 175vw, 800px" className="h-[clamp(150px,100svh-400px,110vw)] md:hidden" />
-          <ThemeRoom theme={theme} view="tall" eager sizes="(max-width: 767px) 175vw, 800px" className="aspect-[3/4] h-[clamp(440px,100svh-190px,600px)] rounded-[24px] max-md:hidden" />
+          <Suspense fallback={<Example theme={theme} example={0} />}>
+            <ChosenExample theme={theme} />
+          </Suspense>
         </div>
         <div>
           <h1 className="mt-4 font-display text-[clamp(18px,5.6vw,24px)]/[1.2] md:mt-0 md:text-[32px]/[1.2]">{theme.name}</h1>

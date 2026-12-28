@@ -65,7 +65,7 @@ function Spotlight({ theme, onStep }: { theme: PortraitTheme; onStep: (step: num
             </div>
           </div>
         )}
-        <Link href={`/portrait/${theme.id}`} aria-label={`Create ${theme.name}`}
+        <Link href={`/portrait/${theme.id}${example ? `?example=${example}` : ""}`} aria-label={`Create ${theme.name}`}
           className="absolute top-2.5 right-3.5 flex h-[46px] items-center justify-center rounded-[14px] bg-create-yellow px-4 font-display text-[14px]/none shadow-sm hover:bg-create-yellow-hover md:static md:mt-[22px] md:h-[52px] md:w-full lg:text-[17px]">
           Create<span className="max-md:hidden">&nbsp;portrait</span>
         </Link>
