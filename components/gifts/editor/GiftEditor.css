@@ -1,0 +1,165 @@
+@layer components {
+  /* The window. Phones: the whole screen, with the gift on top and the tools below. The shared parts are in EditPicture.css. */
+  .gift-editor {
+    position: relative;
+    height: var(--seen, 100%);
+    translate: 0 var(--down, 0);
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    padding-block: env(safe-area-inset-top) max(10px, env(safe-area-inset-bottom));
+  }
+  .editor-stage {
+    position: relative;
+    container-type: size;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    background: linear-gradient(125deg, #f0ece5, #dcd4c8);
+  }
+  .editor-turning {
+    position: relative;
+    min-height: 0;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .editor-turning:active { cursor: grabbing; }
+  .editor-turning > button { top: calc(50% - 22px); }
+  .editor-turning > canvas {
+    position: absolute;
+    inset: 12px 0 0;
+    width: 100%;
+    height: calc(100% - 12px);
+  }
+  [data-turns=false] .editor-turning { visibility: hidden; }
+
+  /* The print, as wide as the screen allows. A long one is wider, and goes along with the gift. */
+  .editor-window {
+    width: min(100cqw - 36px, 44cqh * var(--window));
+    aspect-ratio: var(--window);
+    margin: 14px auto 26px;
+  }
+  /* A small phone, or one with the keyboard open. */
+  @container (height < 320px) {
+    .editor-turning > button { top: 52%; }
+    .editor-turning > canvas { inset: 8px 0 0; height: calc(100% - 8px); }
+    .editor-window { width: min(100cqw - 36px, 38cqh * var(--window)); margin-block: 6px 22px; }
+  }
+  .editor-window[data-long=true] { overflow-x: clip; }
+  .editor-strip {
+    position: relative;
+    height: 100%;
+    width: calc(var(--long) * 100%);
+    margin-left: calc((1 - var(--long)) * 50%);
+  }
+  .editor-hands {
+    position: absolute;
+    inset: -30px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* Which part is in front. */
+  .editor-marker {
+    position: absolute;
+    bottom: -11px;
+    height: 4px;
+    border-radius: 9px;
+    translate: -50% 0;
+    background: var(--color-toy-red);
+    pointer-events: none;
+  }
+
+  /* Other gifts are edited on their photo, with the print in the middle and as large as fits. */
+  .editor-photo {
+    --w: min(var(--room) * 100cqw / var(--pw), .8 * 100cqh * var(--ratio) / var(--ph));
+    position: absolute;
+    width: var(--w);
+    left: calc(50cqw - var(--w) * var(--px));
+    top: calc(52cqh - var(--w) / var(--ratio) * var(--py));
+  }
+
+  .editor-actions {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding-inline: 8px;
+  }
+  .editor-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: clamp(50px, 6.8dvh, 60px);
+    box-shadow: inset 0 -1px 0 #1414141f;
+  }
+  .editor-panel {
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    height: clamp(162px, 19.5dvh, 172px);
+    padding-block: 8px 4px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .swipe {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  /* While typing on a phone, only the design and the words are left. */
+  .gift-editor[data-typing] {
+    padding-bottom: 0;
+    .editor-actions, .editor-tabs { display: none; }
+    .editor-extra, .editor-turning { visibility: hidden; }
+    .editor-turning { position: absolute; inset: 0; }
+    .editor-window { width: min(100cqw - 36px, 76cqh * var(--window)); margin-block: auto; }
+  }
+
+  @media (min-width: 768px) {
+    .crop-dialog:has(> .gift-editor) {
+      width: min(1200px, 95vw);
+      height: min(800px, 95dvh);
+    }
+    .gift-editor {
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1.7fr) minmax(370px, 1fr);
+      padding-block: 0;
+    }
+    .gift-editor > .editor-stage { grid-area: 1 / 1 / 3 / 2; }
+    .editor-window { width: min(100cqw - 72px, 36cqh * var(--window)); margin-block: 6px 40px; }
+    .editor-photo { --w: min(.76 * 100cqw / var(--pw), var(--tall) * 100cqh * var(--ratio) / var(--ph)); }
+    .editor-tools {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 14px clamp(18px, 2vw, 26px) 26px;
+    }
+    .gift-editor .crop-title { margin-bottom: 6px; }
+    .editor-actions { flex: none; margin-inline: -4px -10px; padding-inline: 4px 0; }
+    .editor-tabs { flex: none; height: 64px; }
+    .editor-panel {
+      flex: 1;
+      height: auto;
+      align-content: start;
+      gap: 14px;
+      margin-inline: -8px;
+      padding: 18px 8px 4px;
+    }
+    .swipe { overflow: visible; }
+  }
+  /* A phone on its side: the gift on the left, the tools beside it. */
+  @media (orientation: landscape) and (max-height: 500px) and (min-width: 540px) {
+    .crop-dialog:has(> .gift-editor) { width: 100%; height: 100dvh; }
+    .gift-editor {
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(340px, 48%, 390px);
+      padding-block: 0;
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    }
+    .gift-editor > .editor-stage { grid-area: 1 / 1 / 3 / 2; }
+    .editor-tools { display: flex; flex-direction: column; min-height: 0; padding: 0; }
+    .editor-actions { flex: none; height: 44px; margin: 0; padding-inline: 8px; }
+    .editor-tabs { flex: none; height: 50px; }
+    .editor-panel { flex: 1; height: auto; align-content: start; gap: 8px; margin: 0; padding: 10px 0; }
+    .swipe { overflow-x: auto; }
+  }
+}

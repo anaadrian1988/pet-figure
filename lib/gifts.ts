@@ -1,6 +1,5 @@
 import { zoneOf, type Country, type Zone } from "./countries";
-import { validTone } from "./portraitEffects";
-import type { Crop } from "./portraitPictures";
+import { isEmpty, layoutOf, validDesign, type Design } from "./giftDesign";
 
 /**
  * Gifts that start with the product (/gifts/mug): the visitor picks a gift and one of its models, then adds a photo.
@@ -159,7 +158,8 @@ export type GiftChoice = {
   name: string;
   /** "pencil", or the id of a portrait theme (lib/portraits.ts). */
   style: string;
-  crop?: Crop;
+  /** What was made in the editor. Without one, the picture and the name are where they are on the product's photo. */
+  design?: Design;
 };
 export type GiftLook = Pick<GiftChoice, "model" | "colour" | "size">;
 
@@ -197,22 +197,32 @@ export function lookOn(model: GiftModel, wanted?: Partial<GiftLook>): GiftLook {
   };
 }
 
-/** Stored data may come from an older app version. */
-export function validGift(gift: GiftChoice | undefined): gift is GiftChoice {
+/** Stored data may come from an older app version. `pictures`: how many are kept with it. */
+export function validGift(gift: GiftChoice | undefined, pictures: number): gift is GiftChoice {
   if (!gift) return false;
   const kind = getGift(gift.kind);
   const model = kind?.models.find(({ id }) => id === gift.model);
   if (!kind || !model) return false;
   const has = (list: readonly string[] | undefined, value: string) => (list ? list.includes(value) : value === "");
-  const { crop } = gift;
   return has(model.colours, gift.colour) && has(model.sizes, gift.size) && has(kind.places, gift.place) &&
     typeof gift.name === "string" && gift.name.length <= MAX_NAME && typeof gift.style === "string" &&
-    (!crop || (validTone(crop) && [crop.x, crop.y].every((v) => v >= 0 && v <= 1) && crop.zoom >= 1 && crop.zoom <= 3));
+    (gift.design === undefined || validDesign(gift.design, pictures));
+}
+
+/** Where the picture is, when that isn't the usual place: "both sides". */
+function placeText({ kind: id, place, design }: GiftChoice) {
+  const usual = getGift(id)!.places?.[0];
+  const { front, reverse } = design ?? {};
+  if (!isEmpty(reverse)) return isEmpty(front) ? "back" : "front and back";
+  if (!front || front.layout === "centre") return place !== usual && place.toLowerCase();
+  const { name, says = name } = layoutOf(front.layout);
+  return front.layout !== "one" && says.toLowerCase();
 }
 
 /** The choices as the buyer reads them in the cart: "Mug, colour inside, blue, 11 oz". */
-export function giftText({ kind: id, model: modelId, colour, size, place }: GiftChoice) {
+export function giftText(gift: GiftChoice) {
+  const { kind: id, model: modelId, colour, size } = gift;
   const kind = getGift(id)!;
   const model = getModel(kind, modelId);
-  return [kind.name, kind.models.length > 1 && model.name.toLowerCase(), colour.toLowerCase(), size, place !== kind.places?.[0] && place.toLowerCase()].filter(Boolean).join(", ");
+  return [kind.name, kind.models.length > 1 && model.name.toLowerCase(), colour.toLowerCase(), size, placeText(gift)].filter(Boolean).join(", ");
 }

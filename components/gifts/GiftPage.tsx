@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LoaderCircle, Pencil } from "lucide-react";
 import { Suspense, use, useEffect, useRef, useState, type ReactNode } from "react";
@@ -8,7 +9,6 @@ import { PhotoBox, PhotoInput, PhotoPromise } from "@/components/AddPhoto";
 import BackLink from "@/components/BackLink";
 import { buyBar } from "@/components/buyBar";
 import { BackToWall, DeliveryTo } from "@/components/portrait/choices";
-import { EditGift } from "@/components/portrait/EditPicture";
 import { PortraitDialog } from "@/components/portrait/PortraitDialog";
 import PriceButton from "@/components/PriceButton";
 import SiteHeader from "@/components/SiteHeader";
@@ -16,21 +16,30 @@ import { backToCart, openCart } from "@/lib/cartWindow";
 import { zoneOf } from "@/lib/countries";
 import { giftDelivery } from "@/lib/delivery";
 import { faceOf, findFaces, openImage, type Face, type Photo } from "@/lib/findFaces";
+import type { Design } from "@/lib/giftDesign";
 import { makeGiftPicture } from "@/lib/giftPictures";
-import { getGift, getModel, GIFTS, giftsFor, giftText, lookOn, PENCIL, type GiftChoice, type GiftKind, type GiftLook } from "@/lib/gifts";
+import { printOf } from "@/lib/giftPrints";
+import { getGift, getModel, GIFTS, giftsFor, giftText, lookOn, PENCIL, type GiftKind, type GiftLook } from "@/lib/gifts";
 import { currencyOf } from "@/lib/money";
 import { photoProblem } from "@/lib/photoFile";
 import { daysFromNow, savePortrait, savePortraits, usePortraits, type PortraitItem } from "@/lib/portraitCart";
-import { readPhoto, type Crop } from "@/lib/portraitPictures";
+import { readPhoto } from "@/lib/portraitPictures";
 import { giftPrice, giftPriceText } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
-import { artRatio, giftRatio } from "./GiftPhoto";
+import { fitted, placed, placeOf } from "./design/arrange";
 import GiftScene, { type Piece } from "./GiftScene";
-import GiftView, { Ink, printed } from "./GiftView";
 import PeoplePhoto from "./PeoplePhoto";
 import PictureChoices, { styleName } from "./PictureChoices";
 import ProductChoices from "./ProductChoices";
 import "@/components/figure/PackPage.css";
+
+/** The editor and its touch controls are only loaded when it opens. */
+const GiftEditor = dynamic(() => import("./editor/GiftEditor"), {
+  ssr: false, loading: () => <div className="grid h-dvh place-items-center md:h-[60dvh]"><LoaderCircle role="status" aria-label="Opening the editor" size={30} className="animate-spin text-ink/60" /></div>,
+});
+
+/** What was made in the editor. `model`: the one it was made on. `added`: the pictures that were added. */
+type Made = { design: Design; model: string; added: readonly string[] };
 
 /** The second step has its own place in the browser's history, so Back returns to the first. */
 const PICTURE = "#picture";
@@ -82,7 +91,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   const [each, setEach] = useState(false);
   const [style, setStyle] = useState(was?.style ?? PENCIL);
   const [names, setNames] = useState<Readonly<Record<string, string>>>(was ? { [ALL]: was.name } : {});
-  const [crops, setCrops] = useState<Readonly<Record<string, Crop | undefined>>>(was ? { [ALL]: was.crop } : {});
+  const [designs, setDesigns] = useState<Readonly<Record<string, Made>>>(was?.design ? { [`${was.kind}/${ALL}`]: { design: was.design, model: was.model, added: saved!.preview!.sources.slice(1) } } : {});
   const [pictures, setPictures] = useState<Readonly<Record<string, string>>>({});
 
   const [step, setStep] = useState<"gift" | "picture">("gift");
@@ -111,18 +120,20 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   const pieces = groups.map(({ id, faces }): Piece & { key: string } => {
     const key = faces.length ? pictureKey(faces, style) : "";
     const src = key ? pictures[key] : saved?.preview?.sources[0];
-    return { id, key, src, gift: { kind: kind.id, ...lookOf(id), place, style, name: (names[id] ?? "").trim(), crop: crops[key || ALL] } };
+    const gift = { kind: kind.id, ...lookOf(id), place, style, name: (names[id] ?? "").trim() };
+    const own = designs[`${kind.id}/${id}`] ?? designs[`${kind.id}/${ALL}`];
+    return { id, key, sources: src ? [src, ...(own?.added ?? [])] : undefined, gift: own ? { ...gift, design: fitted(own, gift) } : gift };
   });
   const made = showing === "gift" && (people.length > 0 || !!saved);
-  const ready = pieces.every(({ src }) => src);
-  const example: Piece = { id: ALL, src: EXAMPLE.src, gift: { kind: kind.id, ...lookOf(current ?? ALL), place, style: PENCIL, name: EXAMPLE.name } };
+  const ready = pieces.every(({ sources }) => sources);
+  const example: Piece = { id: ALL, sources: [EXAMPLE.src], gift: { kind: kind.id, ...lookOf(current ?? ALL), place, style: PENCIL, name: EXAMPLE.name } };
   const shown = made ? pieces : [example];
   const active = shown.find(({ id }) => id === current) ?? shown[0];
   const look = lookOf(current ?? ALL);
   const model = getModel(kind, look.model);
 
   // Pictures that are asked for and not there yet. Each one is made once, and kept while the page is open.
-  const missing = made ? pieces.filter(({ key, src }) => key && !src).map(({ key }) => key).join(" ") : "";
+  const missing = made ? pieces.filter(({ key, sources }) => key && !sources).map(({ key }) => key).join(" ") : "";
   useEffect(() => {
     if (!missing) return;
     let current = true;
@@ -221,10 +232,34 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
     goTo("picture");
   }
 
+  /** From the editor: for the one that is picked, or for all of them. */
+  function keepDesign({ design, sources, name }: { design: Design; sources: readonly string[]; name: string }) {
+    const { id, gift } = active;
+    setDesigns((all) => ({
+      ...(current ? all : Object.fromEntries(Object.entries(all).filter(([key]) => !key.startsWith(`${kind.id}/`)))),
+      [`${kind.id}/${current ?? ALL}`]: { design, model: gift.model, added: sources.slice(1) },
+    }));
+    setNames((all) => change(all, id, name));
+    setPlaces((all) => change(all, kind.id, placeOf(design, place, printOf(gift), kind.places ?? []) ?? place));
+  }
+
+  async function choosePlace(value: string) {
+    setPlaces((all) => change(all, kind.id, value));
+    const { gift, sources } = active;
+    if (!gift.design || !sources) return;
+    const mine = Object.entries(designs).filter(([key]) => key.startsWith(`${kind.id}/`));
+    const moved = await Promise.all(mine.map(async ([key, made]) => {
+      const pictures = await Promise.all([sources[0], ...made.added].map(openImage));
+      const setting = { photo: getModel(kind, made.model).photo, print: printOf({ ...gift, model: made.model }), pictures, style };
+      return [key, { ...made, design: placed(made.design, value, setting) }] as const;
+    }));
+    setDesigns((all) => ({ ...all, ...Object.fromEntries(moved) }));
+  }
+
   function save() {
     const expires = saved?.preview?.expires ?? daysFromNow(retentionDays);
-    const items = pieces.map(({ gift, src }) => ({
-      themeId: style, name: gift.name || styleName(style), detail: giftText(gift), scenes: [], pictures: [], gift, preview: { sources: [src!], expires },
+    const items = pieces.map(({ gift, sources }) => ({
+      themeId: style, name: gift.name || styleName(style), detail: giftText(gift), scenes: [], pictures: [], gift, preview: { sources: sources!, expires },
     }));
     const ok = saved ? savePortrait(items[0], saved.key) : savePortraits(items);
     if (!ok) return setProblem("Couldn’t save this gift. Check your browser storage and try again.");
@@ -303,15 +338,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
           {made && ready && (
             <PortraitDialog editor title="Edit picture" label={<><Pencil size={17} aria-hidden /><span>Edit<span className="sr-only"> picture</span></span></>}
               className="absolute bottom-3 left-3 flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-bold text-ink shadow-sm hover:bg-cream-deep">
-              <Ink white={printed(active.gift)}>{(filter) => (
-                <EditGift src={active.src!} filter={filter} ratio={1 / artRatio(getModel(kind, active.gift.model).photo)} crop={active.gift.crop}
-                  onDone={(crop) => setCrops((all) => change(all, pieces.find(({ id }) => id === active.id)?.key || ALL, crop))}
-                  view={(picture) => (
-                    <span className="block" style={{ width: `min(92cqw, 92cqh * ${giftRatio(getModel(kind, active.gift.model).photo)})` }}>
-                      <GiftView gift={active.gift as GiftChoice}>{picture}</GiftView>
-                    </span>
-                  )} />
-              )}</Ink>
+              <GiftEditor gift={active.gift} sources={active.sources!} onDone={keepDesign} />
             </PortraitDialog>
           )}
         </div>
@@ -343,8 +370,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
                   <div id="photo-tips" className="text-[12.5px] text-[#494640] md:text-[14px]"><PhotoPromise /></div>
                 </div>
               ) : (
-                <PictureChoices kind={kind} faces={faces} chosen={chosen} each={each} style={style} place={place} names={names} made={made} pieces={pieces.map(({ id }) => id)}
-                  onToggle={toggle} onFile={addPhoto} onEach={setEach} onStyle={setStyle} onPlace={(value) => setPlaces((all) => change(all, kind.id, value))}
+                <PictureChoices kind={kind} faces={faces} chosen={chosen} each={each} style={style} place={active.gift.design ? placeOf(active.gift.design, place, printOf(active.gift), kind.places ?? []) ?? "" : place} names={names} made={made} pieces={pieces.map(({ id }) => id)}
+                  onToggle={toggle} onFile={addPhoto} onEach={setEach} onStyle={setStyle} onPlace={choosePlace}
                   onName={(id, name) => setNames((all) => change(all, id, name))} />
               )}
             </div>

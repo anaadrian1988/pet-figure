@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { getGift, getModel, giftText, lookOn, validGift, type GiftChoice, type GiftLook } from "./gifts";
 import type { PortraitOptions } from "./portraitOptions";
-import type { Crop } from "./portraitPictures";
 import { browserStore } from "./browserStore";
 import { MAX_QUANTITY } from "./money";
 
@@ -32,7 +31,7 @@ const isItem = (item: unknown): item is PortraitItem => {
   return [key, themeId, name, detail].every((text) => typeof text === "string") && Array.isArray(scenes) &&
     Array.isArray(pictures) && pictures.every((src) => typeof src === "string" && src.startsWith("data:image/")) &&
     Number.isInteger(quantity) && quantity! > 0 && quantity! <= MAX_QUANTITY &&
-    (gift === undefined || (validGift(gift) && !!preview?.sources?.[0]?.startsWith?.("data:image/")));
+    (gift === undefined || (!!preview?.sources?.length && preview.sources.every((src) => src?.startsWith?.("data:image/")) && validGift(gift, preview.sources.length)));
 };
 
 /**
@@ -40,12 +39,11 @@ const isItem = (item: unknown): item is PortraitItem => {
  * from Mugs & more. Portraits stay in the cart for a week, so this can go a week after the gift page is live.
  */
 function asGift(item: PortraitItem): PortraitItem {
-  const old = item?.preview?.options as { product?: string; colour?: string; clothesSize?: string; edits?: Record<number, { crop?: Crop }> } | undefined;
+  const old = item?.preview?.options as { product?: string; colour?: string; clothesSize?: string } | undefined;
   const kind = !item?.gift && getGift(old?.product ?? "");
   if (!kind || !item.preview) return item;
   const look = lookOn(getModel(kind, "classic"), { colour: old?.colour, size: old?.clothesSize } as Partial<GiftLook>);
-  const crop = old?.edits?.[0]?.crop;
-  const gift: GiftChoice = { kind: kind.id, ...look, place: kind.places?.[0] ?? "", style: item.themeId, name: "", crop: crop && { ...crop, border: undefined } };
+  const gift: GiftChoice = { kind: kind.id, ...look, place: kind.places?.[0] ?? "", style: item.themeId, name: "" };
   return { ...item, gift, detail: giftText(gift), pictures: [], preview: { sources: item.preview.sources, expires: item.preview.expires } };
 }
 

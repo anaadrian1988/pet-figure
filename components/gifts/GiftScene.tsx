@@ -5,7 +5,8 @@ import { giftWidth, hangs } from "./GiftPhoto";
 import GiftView from "./GiftView";
 import "./GiftScene.css";
 
-export type Piece = { id: string; gift: GiftChoice; src?: string };
+/** `sources`: the gift's picture, then the ones that were added in the editor. */
+export type Piece = { id: string; gift: GiftChoice; sources?: readonly string[] };
 
 /** Finished gifts on the table, or on the wall. `photo` is the photo they were made from. `current` stands out from the others. */
 export default function GiftScene({ pieces, photo, current, label, sizes, eager, className = "", children }: {
@@ -18,10 +19,10 @@ export default function GiftScene({ pieces, photo, current, label, sizes, eager,
       style={{ "--count": pieces.length, "--share": pieces.length > 1 ? 0.82 : 1 } as CSSProperties}>
       <Image src="/gifts/room.webp" alt="" width={1352} height={1434} sizes={sizes} loading={eager ? "eager" : "lazy"} />
       <div className="gift-row">
-        {pieces.map(({ id, gift, src }) => (
+        {pieces.map(({ id, gift, sources }) => (
           <span key={id} className={`gift-piece ${current && current !== id ? "opacity-50" : ""}`}
             style={{ "--wide": giftWidth(getModel(getGift(gift.kind)!, gift.model).photo) } as CSSProperties}>
-            <GiftView gift={gift} src={src} eager={eager} />
+            <GiftView gift={gift} sources={sources} eager={eager} />
           </span>
         ))}
       </div>
