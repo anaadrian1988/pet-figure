@@ -10,6 +10,20 @@ export const keepDraft = (next: PortraitDraft) => {
   draft = next;
 };
 
+/**
+ * A finished portrait on its way to Mugs & more (/gifts), with the photo it was made from when that is still here.
+ * Kept for this tab only, like the draft. Each one has an `id`, which is in the address of the gift page.
+ */
+export type TakenPortrait = { id: string; themeId: string; src: string; photo: string | null; crop?: Crop };
+let taken: TakenPortrait | undefined;
+
+/** Takes a portrait along, and says where to. The whole picture fits on a gift; its zoom and colours stay as they were edited. */
+export function takeAlong({ crop, ...portrait }: Omit<TakenPortrait, "id">) {
+  taken = { ...portrait, id: crypto.randomUUID(), crop: crop && { ...crop, fit: true, border: undefined } };
+  return `/gifts/mug?portrait=${taken.id}`;
+}
+export const takenPortrait = (id: string | null) => (id && taken?.id === id ? taken : undefined);
+
 /** Where the photo is cut: the middle, a little towards the top, where faces are. */
 function cover(image: HTMLImageElement, width: number, height: number) {
   const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
