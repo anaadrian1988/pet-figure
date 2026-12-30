@@ -1,6 +1,6 @@
 # Unboxd: the plan so far
 
-As of 2026-12-28. Where this file disagrees with `docs/product-v1.md` or the old roadmap prompts, **this file is the current one**. Those two still describe ideas that were dropped (separate Pets / Humans pages, keychains, merchOne as the only maker, "Coming soon" labels).
+As of 2026-12-30. Where this file disagrees with `docs/product-v1.md` or the old roadmap prompts, **this file is the current one**. Those two still describe ideas that were dropped (separate Pets / Humans pages, keychains, merchOne as the only maker, "Coming soon" labels).
 
 ## 1. What Unboxd is
 
@@ -86,6 +86,44 @@ Royal Court gets real pictures first; the others use placeholders until their pr
 - **AI model:** FLUX 3.1 fast ($0.015 a picture) kept faces best for its price in the test on 2026-12-28 (a dog, a cat and a person). FLUX.3 Klein ($0.009) is good for pets but changed the person's face more.
 - **Group photos need a better detector:** in the test, the free one found 2 of the 4 in a group photo and missed the dog.
 - **Next:** the page design with the owner.
+
+### Start with the product: mugs, clothes, pillows
+
+The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visitor finds them only after making a portrait. So they get a second way in. The first way stays as it is.
+
+| | Start with the picture (today) | Start with the product (new) |
+|---|---|---|
+| For | Someone who wants a portrait, and then sees what it can go on | Someone who wants a mug, for example from an advert for that mug |
+| Steps | Style → photo → free preview → choose the gift | Mug → style and photo → free preview on that mug → colour, how many |
+
+- **Both use the same engine:** the same upload page, one AI picture, "Make it yours", the cart, prices and makers. The new part is a page for each product, and a way to order several.
+- **Product pages:** Mug, T-shirt, Hoodie, Pillow, and Glass once it has a maker. Each has its own address, so an advert or a search can lead straight to it.
+- **Styles:** on mugs and clothes the **pencil drawing comes first**, and the other portrait styles are there too. On wall tiles and framed prints the full portrait comes first, with pencil as a choice. Pencil becomes one of the portrait styles, so it exists once and works everywhere.
+  - A pencil drawing has no background, so it sits on the mug or the fabric without a square around it. Ask the AI for a plain white background.
+  - On black clothes and on glass the pencil drawing is **white**, made from the same picture. Use solid lines there, no half-transparent edges, because those print badly on dark fabric. Order a black T-shirt as a test before it goes on sale.
+  - A name or a short line under the drawing is written by our own code, free.
+- **Several in one go:**
+  - "One each" makes one gift for every face the visitor picked, side by side in the picture. Each has its own name, type, colour and size. One button saves them all to the cart.
+  - The same picture again: change the size or colour and save again, or change the number in the cart.
+  - Another photo, or the same photo in another style, costs one more AI picture and counts as one free try. Another number, size or colour costs nothing.
+  - **A lower price for more than one, any mix of pictures.** Proposed for mugs: 1 for $24, 2 for $42, 3 for $57, then $19 each. Sending mugs together costs little extra (€0.99 each at merchOne in Germany, against €3.99 for the first). Check the same fee at Printful before it goes live. Clothes and pillows once their delivery fees are known. *(Waits for the owner's OK)*
+- **How maker products get on the site:** we don't import a maker's catalogue. We keep our own short list (`lib/gifts.ts`) with our names, pictures and prices. The owner picks the products. Orders go to the maker automatically after payment.
+- **Several models per gift** (the owner, 2026-12-30). A gift, such as T-shirt, has a few models, such as Classic, Heavyweight and Kids. Each model has its own picture, colours, sizes and, if needed, price. We name them by what a buyer notices, never by the maker's brand code. Two to five per gift: they are small pictures in one row that slides sideways.
+- **One list for the visitor, the maker per region in the code.** Each model says who makes it in Europe, the UK, the US and Canada, with the maker's product name. A model with no maker in a region isn't shown there. Names, sizes and colours stay the same everywhere.
+- **Choices per product** (white mug, coloured inside and so on) are in "Each gift has its own choices" above. merchOne and Printful both make a white mug and one with a coloured inside.
+- **One page, two steps** (drawn on the design canvas and approved by the owner on 2026-12-30). The big picture always stays in the same place: on top on phones, on the left on the web. Under it are two tabs with the red line, and going between them loses nothing.
+  - **1. Gift:** Mug, Glass, T-shirt, Hoodie or Pillow, then only the choices that gift has: type, colour, size. Something is always chosen already, and the picture changes at once.
+  - **2. Picture:** who goes on it, all on one or one each, style, place, name.
+  - Every choice is a button that can be seen, never a drop-down: people overlook what is hidden in one, most of all on phones (Baymard). One red button stays in one place and changes its words: "Add your photo", "Make my picture", "Save to cart".
+  - Someone who starts with a gift begins on step 1. Someone who already has a portrait begins on step 2. So "Make it yours" and this page become one page.
+  - The types, colours and sizes in the drawing are examples. The real list is what can be made the same in every region.
+- **Picking the faces:** after the upload we show everyone we found, people and pets, as rings on the photo and as small round pictures. The visitor taps who goes on it, and "+" adds another photo.
+  - This runs in the visitor's browser and costs nothing. Only the finished picture costs an AI picture: one for "all on one", one per face for "one each".
+  - Today's finder (`lib/detectSubject.ts`) is too weak: in the test of 2026-12-28 it found 2 of 4 and missed the dog. It needs a better one for faces and for pets, and a way to draw a ring by hand when somebody is missed.
+- **Which picture the visitor sees** (researched at other shops, 2026-12-30):
+  - **Before the photo:** our own ready-made pictures of the finished product with an example pet, and the photo it was made from in a small white frame beside it. Clothes are shown on a person, so the size of the print is clear.
+  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The round button on the picture opens it close up, to move and zoom.
+  - **Without AI:** one AI picture is placed by our own code on real photos of the exact product, so every colour and product shows their own pet at no extra cost.
 
 #### How we write prompts
 
@@ -189,6 +227,15 @@ One item delivered (maker's price plus shipping), in US dollars, before tax and 
   - 60 × 80: merchOne in Europe and the UK. Its largest in the US is 36 × 24 in, so Prodigi makes 60 × 80 there. Prodigi ships worldwide, but doesn't list Canada as a place it sends this size from, so check the cost and time.
   - Hanging: Prodigi's frames come with a hook. At merchOne the hanging set is an extra, about €1. Order it with every big frame.
 - **Delivery dates:** `lib/delivery.ts` holds the days for each portrait product and place. merchOne's are its published times. The others are examples until the accounts exist.
+- **Glasses, wanted next** (the owner, 2026-12-30: popular). A whiskey glass of 10 to 11 oz, about 300 ml, with the pencil drawing.
+  - Europe and the UK: Dreamship, 11 oz, printed in colour, $9.19 plus delivery from $7.99, with an API. Washed by hand.
+  - US: Printify engraves a 10.5 oz whiskey glass with a laser, and it can go in the dishwasher (where it is made is still to check). Printful prints a can-shaped glass in colour, $11.39 plus $6.69 delivery.
+  - Still open: Canada, one glass that looks the same everywhere (colour or engraved), and the fee for an extra glass. Glass breaks, so order samples first. Not in `lib/catalogue.ts` until then.
+- **More from merchOne** (their public catalogue, read 2026-12-30: 82 products, prices before tax, first parcel €3.99 in Europe and €0.99 for each extra item). The owner wants a picked list of their most wanted products with our pictures on them.
+  - **Sold in Europe and the US** (same maker, so everything can share a parcel): standard blanket (from €14.50, $9.90), premium blanket (from €25.53, $16.90), pillow (from €11.63, $19.90), rug (€15.26, $19.90), towel (from €16.41, $24.90), glitter picture frame that you shake (€12.43, $9.90), acrylic print (from €5.73, $16.90), framed canvas (from €11.78, $29.90), metal door plate (from €5.76, $16.04), T-shirts Bella+Canvas 3001 (€12.21, $10.37) and Gildan 5000 (€7.85, $8.79).
+  - **Europe and the UK only:** every mug (classic €6.06, coloured inside €6.53, heart handle €6.56, enamel €9.49, magic €8.91), acrylic block (from €12.65), acrylic heart (€13.60), dog bowl (€20.92), treat jar (€16.73), paw rug (€16.35), dog bed (from €14.74), puzzle (from €6.91), tote bag (€12.25). In the US and Canada these need Printful, which has mugs, enamel mugs and a steel pet bowl ($26.50), or they are not shown there.
+  - **Bestsellers by their own label**, among these: classic mug, heart mug, enamel mug, premium and standard blanket, pillow, rug, acrylic block, acrylic print, framed canvas, door plate.
+  - **First list, proposed:** mug, glass, T-shirt, hoodie, pillow, blanket, pet bowl, treat jar. **Next:** rug, acrylic block, glitter frame, towel. Canada is not on their public list of delivery countries, so ask them.
 - **Dropped:** keychains and ornaments. **No memorials:** Unboxd is a happy brand (decided 2026-12-28). **Not now:** magnets, puzzles and playing cards.
 - **Later, maybe:** the funny licence as a real plastic card, €7.90 in Europe and $12 in the US before shipping. Similar cards sell for about $16 to $20 on Etsy.
 - **One list in the code:** `lib/catalogue.ts` holds every product, the places it can be sent to and an on/off switch. The homepage reads from it.
@@ -341,3 +388,21 @@ Asked for on 2026-12-27 and built with the cart, for stickers and cards. Buyers 
 8. Going live: company, live Stripe, Vercel Pro, domain, verified email sender, real company details, test data cleared.
 
 **Only the owner can do:** the company, the domain, every account and key, prices, the final product pictures, and setting `DAILY_GENERATION_LIMIT` to 10 on Vercel if it is defined there.
+
+## 7. After launch: finding customers
+
+Ideas from the owner, 2026-12-30. Nothing here is decided, and no sales number is known until we measure it.
+
+1. **Short videos** that show an ordinary photo turning into the finished gift. The change itself is what sells.
+2. **Test a few adverts** with a small daily amount, and spend more only on the ones that earn more than they cost. Each advert leads to the page of the product it shows.
+3. **Smaller pet accounts first:** a free gift made from their own pet, a fee and a share of each sale. Ask for their real story views, the countries of their followers and the clicks of earlier paid posts. Large accounts only once we know that visitors buy.
+4. **Pages for search:** one for each product, style and occasion (birthday, Christmas, Mother's Day, new puppy), each with real examples.
+5. Before spending: real example pictures, finished products photographed in rooms, and a tested checkout. Count visits, previews, carts and orders from the first day.
+
+**On the homepage, to consider:** a starting price near the headline, and more real pictures of finished products.
+
+## 8. Later, once the first products sell
+
+- **More gifts:** blanket, tote bag, tumbler, gifts for couples and families, seasonal collections. Add the ones people ask for, a few at a time.
+- **Home and living:** ready-made wall art and sets that match, from our own pictures. A bigger market with more competition, so only after the personalised gifts work.
+- **No memorial gifts** (see section 4).
