@@ -50,6 +50,9 @@ export function giftDelivery({ kind, model }: Pick<GiftChoice, "kind" | "model">
   return maker && { maker, days: zone === "Canada" ? [9, 16] : [5, 9] };
 }
 
+/** How something in the cart is delivered. Nothing where it isn't sent. */
+export const deliveryOf = (item: PortraitItem, zone: Zone) => (item.gift ? giftDelivery(item.gift, zone) : deliveryFor(portraitProduct(item), zone));
+
 /** What a portrait in the cart is. Its description starts with the name of the product. */
 export const portraitProduct = ({ scenes, detail }: PortraitItem): CatalogueId =>
   scenes.length ? "portrait-tile" : PRODUCTS.find(({ name }) => detail.startsWith(name))?.item ?? "portrait-print";
@@ -58,7 +61,7 @@ export const portraitProduct = ({ scenes, detail }: PortraitItem): CatalogueId =
 export function portraitParcels(items: readonly PortraitItem[], zone: Zone) {
   const parcels = new Map<string, { names: string[]; days: [number, number] }>();
   for (const item of items) {
-    const delivery = deliveryFor(portraitProduct(item), zone);
+    const delivery = deliveryOf(item, zone);
     if (!delivery) continue;
     const name = item.scenes.length ? "Wall tile" : item.detail.split(",")[0];
     const { names, days } = parcels.get(delivery.maker) ?? { names: [], days: delivery.days };

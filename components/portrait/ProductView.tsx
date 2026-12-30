@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { PortraitItem } from "@/lib/portraitCart";
 import { TILE_SIZE, validOptions, type PortraitOptions } from "@/lib/portraitOptions";
 import { BORDERS, railWidth, type Crop } from "@/lib/portraitPictures";
+import GiftView from "@/components/gifts/GiftView";
 import { Framed } from "./Wall";
 import Mockup from "./Mockup";
 
@@ -38,13 +39,15 @@ export default function ProductView({ options, tile = false, src, children, thum
 
 /** Older carts only have flat thumbnails. New previews retain the product and its finish. */
 export function SavedProduct({ item, className = "rounded-lg bg-cream" }: { item: PortraitItem; className?: string }) {
-  const { preview, pictures } = item;
+  const { preview, pictures, gift } = item;
+  if (gift) return <span className="grid size-full place-items-center rounded-[inherit] bg-[#e6d8c4] p-1"><GiftView gift={gift} src={preview!.sources[0]} fit /></span>;
+  const options = preview?.options;
   const editable = preview && Array.isArray(preview.sources) && preview.sources.every((src) =>
-    typeof src === "string" && src.startsWith("data:image/jpeg;")) && validOptions(preview.options, preview.sources.length);
+    typeof src === "string" && src.startsWith("data:image/jpeg;")) && validOptions(options, preview.sources.length);
   return (
     <div className={`grid size-full overflow-hidden ${className} ${pictures.length > 1 ? "grid-cols-2 grid-rows-2" : ""}`}>
-      {editable ? preview.sources.map((src, index) => preview.options.omitted.includes(index) ? null : (
-        <ProductView key={index} index={index} thumbnail src={src} options={preview.options} tile={!!item.scenes.length} />
+      {editable ? preview.sources.map((src, index) => options!.omitted.includes(index) ? null : (
+        <ProductView key={index} index={index} thumbnail src={src} options={options!} tile={!!item.scenes.length} />
       )).filter(Boolean).slice(0, 4) : pictures.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element -- small copies kept in this browser
         <img key={i} src={src} alt="" className="size-full object-cover" />

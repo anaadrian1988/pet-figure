@@ -36,13 +36,13 @@ export const defaults: PortraitOptions = {
 };
 
 /** Stored data may come from an older app version or another tab. */
-export function validOptions(value: PortraitOptions, count: number) {
+export function validOptions(value: PortraitOptions | undefined, count: number): value is PortraitOptions {
   const validIndex = (index: number) => Number.isInteger(index) && index >= 0 && index < count;
-  return value && PRODUCTS.some(({ id }) => value.product === id) &&
+  return !!value && PRODUCTS.some(({ id }) => value.product === id) &&
     PRINT_SIZES.includes(value.printSize) && FRAME_COLOURS.includes(value.frame) &&
     CLOTHES_SIZES.includes(value.clothesSize) && CLOTHES_COLOURS.includes(value.colour) &&
     Array.isArray(value.omitted) && value.omitted.every(validIndex) && value.omitted.length < count &&
-    new Set(value.omitted).size === value.omitted.length && value.edits &&
+    new Set(value.omitted).size === value.omitted.length && !!value.edits &&
     Object.entries(value.edits).every(([key, edit]) => validIndex(Number(key)) &&
       typeof edit?.src === "string" && edit.src.startsWith("data:image/jpeg;") && edit.crop && validTone(edit.crop) &&
       (edit.crop.fit === undefined || typeof edit.crop.fit === "boolean") &&

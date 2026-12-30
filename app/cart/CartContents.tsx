@@ -12,11 +12,11 @@ import QuantityControl from "@/components/QuantityControl";
 import { countItems, refreshCart, setQuantity, useCart, type CartItem, type PrintFormat } from "@/lib/cart";
 import { hasFreeDelivery, itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
-import { portraitParcels, portraitProduct } from "@/lib/delivery";
+import { deliveryOf, portraitParcels, portraitProduct } from "@/lib/delivery";
 import { currencyOf, deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
 import { countPortraits, editHref, setPortraitQuantity, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { figureName } from "@/lib/presets";
-import { portraitPrice } from "@/lib/prices";
+import { giftPrice, giftPriceText, portraitPrice } from "@/lib/prices";
 import type { FigureFormat } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
 import { startOrder } from "./actions";
@@ -99,7 +99,7 @@ export default function CartContents({ products, guess, known = true, today }: {
   };
 
   const available = new Set(itemsFor("portrait", country).map((item) => item.id));
-  const blocked = portraits.some((item) => !available.has(portraitProduct(item)));
+  const blocked = portraits.some((item) => item.gift ? !!country && !deliveryOf(item, zoneOf(country)) : !available.has(portraitProduct(item)));
   const count = countItems(items ?? []) + countPortraits(portraits);
   const figures = PRINTS.map(({ format }) => ({
     format,
@@ -107,18 +107,18 @@ export default function CartContents({ products, guess, known = true, today }: {
     quantity: countItems((items ?? []).filter((item) => item.format === format)),
   }));
   // A portrait on a card costs the same as a figure on one, and counts for the same discount and delivery.
-  const isCard = (item: PortraitItem) => portraitProduct(item) === "portrait-card";
+  const isCard = (item: PortraitItem) => !item.gift && portraitProduct(item) === "portrait-card";
   const portraitCards = countPortraits(portraits.filter(isCard));
   const lines = figures.map((line) => (line.format === "Card" ? { ...line, quantity: line.quantity + portraitCards } : line));
   const eachOf = (format: PrintFormat) => {
     const { product, quantity } = lines.find((line) => line.format === format)!;
     return priceFor(product, quantity, currency).each;
   };
-  const portraitEach = (item: PortraitItem) => (isCard(item) ? eachOf("Card") : portraitPrice(item.detail, currency, item.scenes.length));
+  const portraitEach = (item: PortraitItem) => (item.gift ? giftPrice(item.gift.kind, currency) : isCard(item) ? eachOf("Card") : portraitPrice(item.detail, currency, item.scenes.length));
   const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity, currency).total, 0) +
     portraits.reduce((sum, item) => sum + (isCard(item) ? 0 : portraitEach(item) * item.quantity), 0);
   // Free for the whole order, unless it has only stickers and cards. Nothing until there is a country to send those to.
-  const free = portraits.some((item) => hasFreeDelivery(portraitProduct(item)));
+  const free = portraits.some((item) => item.gift || hasFreeDelivery(portraitProduct(item)));
   const zone = country && zoneOf(country);
   const parcels = zone ? [...portraitParcels(portraits, zone), ...shippingFor(figures, zone, currency).parcels] : [];
   const delivery = free ? 0 : zone && shippingFor(lines, zone, currency).cents;
@@ -142,7 +142,7 @@ export default function CartContents({ products, guess, known = true, today }: {
                   const [title, ...choices] = item.detail.split(", ");
                   return (
                     <Gift key={item.key} title={title} detail={[item.name, choices.join(", ")].filter(Boolean).join(" · ")}
-                      price={show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
+                      price={item.gift && (known || country) ? giftPriceText(item.gift.kind, currency, item.quantity) : show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
                       edit={item.preview && editHref(item)} picture={<SavedProduct item={item} />} />
                   );
                 })}

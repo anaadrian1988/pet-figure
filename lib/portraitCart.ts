@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { validGift, type GiftChoice } from "./gifts";
 import type { PortraitOptions } from "./portraitOptions";
 import { browserStore } from "./browserStore";
 import { MAX_QUANTITY } from "./money";
@@ -19,14 +20,18 @@ export type PortraitItem = {
   pictures: string[];
   quantity: number;
   /** Saved only on explicit request. Generated previews, never the source upload. Older carts have only thumbnails. */
-  preview?: { sources: readonly string[]; options: PortraitOptions; expires: number };
+  preview?: { sources: readonly string[]; options?: PortraitOptions; expires: number };
+  /** Started with the product (/gifts): what it is, in place of the preview's `options`. */
+  gift?: GiftChoice;
 };
+type NewItem = Omit<PortraitItem, "key" | "quantity">;
 
 const isItem = (item: unknown): item is PortraitItem => {
-  const { key, themeId, name, detail, scenes, pictures, quantity } = (item ?? {}) as Partial<PortraitItem>;
+  const { key, themeId, name, detail, scenes, pictures, quantity, preview, gift } = (item ?? {}) as Partial<PortraitItem>;
   return [key, themeId, name, detail].every((text) => typeof text === "string") && Array.isArray(scenes) &&
     Array.isArray(pictures) && pictures.every((src) => typeof src === "string" && src.startsWith("data:image/")) &&
-    Number.isInteger(quantity) && quantity! > 0 && quantity! <= MAX_QUANTITY;
+    Number.isInteger(quantity) && quantity! > 0 && quantity! <= MAX_QUANTITY &&
+    (gift === undefined || (validGift(gift) && !!preview?.sources?.[0]?.startsWith?.("data:image/")));
 };
 
 const EMPTY: PortraitItem[] = [];
@@ -48,16 +53,25 @@ export function usePortraits() {
   return items;
 }
 
-export const editHref = (item: PortraitItem) => `/portrait/${encodeURIComponent(item.themeId)}?edit=${encodeURIComponent(item.key)}`;
+export const editHref = ({ gift, themeId, key }: PortraitItem) =>
+  `${gift ? `/gifts/${gift.kind}` : `/portrait/${encodeURIComponent(themeId)}`}?edit=${encodeURIComponent(key)}`;
 export const countPortraits = (items: readonly PortraitItem[]) => items.reduce((sum, item) => sum + item.quantity, 0);
 
-export function savePortrait(item: Omit<PortraitItem, "key" | "quantity">, key?: string) {
+/** When a preview that is saved now expires. */
+export const daysFromNow = (days: number) => Date.now() + days * 86_400_000;
+
+const add = (items: readonly NewItem[]) =>
+  store.writePersisted([...store.read(), ...items.map((item) => ({ ...item, key: crypto.randomUUID(), quantity: 1 }))]);
+
+export function savePortrait(item: NewItem, key?: string) {
+  if (!key) return add([item]);
   const current = store.read();
-  if (key && !current.some((entry) => entry.key === key)) return false;
-  return store.writePersisted(key
-    ? current.map((entry) => entry.key === key ? { ...entry, ...item } : entry)
-    : [...current, { ...item, key: crypto.randomUUID(), quantity: 1 }]);
+  if (!current.some((entry) => entry.key === key)) return false;
+  return store.writePersisted(current.map((entry) => entry.key === key ? { ...entry, ...item } : entry));
 }
+
+/** Several gifts at once: all of them are saved, or none. */
+export const savePortraits = add;
 
 /** A quantity of 0 removes the item. */
 export const setPortraitQuantity = (key: string, quantity: number) =>
