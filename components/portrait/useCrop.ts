@@ -3,9 +3,8 @@ import { neutral } from "@/lib/portraitEffects";
 import { centered, type Crop } from "@/lib/portraitPictures";
 
 import type { PortraitOptions } from "@/lib/portraitOptions";
-import { coverRatio } from "./ProductView";
 
-type Draft = Crop & { finish: PortraitOptions["frame"] };
+export type Draft = Crop & { finish: PortraitOptions["frame"] };
 type Point = { x: number; y: number };
 const middle = { x: 0.5, y: 0.5 };
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -32,11 +31,14 @@ function gesture(points: Map<number, Point>, frame: DOMRect) {
   };
 }
 
-export function useCrop(options: PortraitOptions, index: number, tile: boolean) {
-  const clean: Draft = { ...centered, ...neutral, fit: false, border: "None", finish: options.frame };
-  const initial: Draft = { ...clean, ...options.edits[index]?.crop, finish: options.frame };
+/** `edited` is an earlier edit, on top of the picture as it was made (`start`). `ratioOf`: the picture's shape against its opening. */
+export function useCrop({ start: made, edited, ratioOf }: {
+  start: Pick<Draft, "fit" | "finish">; edited?: Crop; ratioOf: (border: Crop["border"]) => number;
+}) {
+  const clean: Draft = { ...centered, ...neutral, border: "None", ...made };
+  const initial: Draft = { ...clean, ...edited, finish: made.finish };
   const [crop, setCrop] = useState(initial);
-  const ratio = coverRatio(options, tile, crop.border);
+  const ratio = ratioOf(crop.border);
   const [moving, setMoving] = useState(false);
   const [history, setHistory] = useState<{ past: Draft[]; future: Draft[] }>({ past: [], future: [] });
   const frame = useRef<HTMLSpanElement>(null);

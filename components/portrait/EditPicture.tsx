@@ -1,7 +1,8 @@
 import { Blend, Columns2, Crop as CropIcon, Frame, Pencil, SlidersHorizontal, Minus, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
-import { useId, useRef, useState, type CSSProperties } from "react";
-import { BORDERS, centered, cropPicture, photoStyle } from "@/lib/portraitPictures";
-import ProductView from "./ProductView";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { defaults } from "@/lib/portraitOptions";
+import { BORDERS, centered, cropPicture, photoStyle, type Crop } from "@/lib/portraitPictures";
+import ProductView, { coverRatio } from "./ProductView";
 import { FRAMES, SaveGift, type ChoiceProps, type SaveProps } from "./choices";
 import { PortraitDialog } from "./PortraitDialog";
 import { Adjustments, Effects } from "./ColourTools";
@@ -10,6 +11,8 @@ import "./EditPicture.css";
 
 type Props = Pick<ChoiceProps, "options" | "change" | "save"> & {
   src: string; index: number; tile?: string; cart?: Omit<SaveProps, "onSave">;
+  /** A gift that isn't a portrait on a wall: its own view around the picture. The whole picture shows on it to begin with. */
+  gift?: { ratio: number; crop?: Crop; filter?: string; view: (picture: ReactNode) => ReactNode; onDone: (crop?: Crop) => void };
 };
 
 export default function EditPicture(props: Props) {
@@ -20,6 +23,11 @@ export default function EditPicture(props: Props) {
       <CropForm {...props} />
     </PortraitDialog>
   );
+}
+
+/** The same editor for a gift of components/gifts, inside its own window. */
+export function EditGift({ src, ...gift }: { src: string } & NonNullable<Props["gift"]>) {
+  return <CropForm src={src} index={0} options={{ ...defaults, product: "mug" }} change={() => {}} save={() => {}} gift={gift} />;
 }
 
 const icon = "grid size-11 shrink-0 place-items-center rounded-full enabled:hover:bg-cream-deep disabled:text-ink/35";
@@ -33,13 +41,17 @@ const tools = { Crop: CropIcon, Frame, Effects: Blend, Adjust: SlidersHorizontal
 type Tool = keyof typeof tools;
 
 /** All changes are local to the dialog until Done or Save to cart. Start every edit from the first preview. */
-function CropForm({ src, options, change, index, tile, cart, save }: Props) {
+function CropForm({ src, options, change, index, tile, cart, save, gift }: Props) {
   const image = useRef<HTMLImageElement>(null);
   const help = useId();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [tool, setTool] = useState<Tool>("Crop");
-  const { frame, ...editor } = useCrop(options, index, !!tile);
+  const { frame, ...editor } = useCrop({
+    start: { fit: !!gift, finish: options.frame },
+    edited: gift ? gift.crop : options.edits[index]?.crop,
+    ratioOf: (border) => gift?.ratio ?? coverRatio(options, !!tile, border),
+  });
   const [before, setBefore] = useState(false);
   const { moving, zoomTo } = editor;
   const { finish, ...crop } = editor.crop;
@@ -47,6 +59,18 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
   const square = !!tile || options.product === "tile";
   const framed = square || options.product === "print";
   const scale = Math.round(zoom * 100);
+  const shown = before ? { ...centered, fit: !!gift } : crop;
+  const look = photoStyle(shown);
+  const picture = (
+    <span ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={tool === "Crop" ? help : undefined}
+      className={`crop-window ${gift ? "" : "bg-white"} touch-none select-none focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-toy-blue`}
+      data-moving={moving && tool === "Crop"} data-zoomed={zoom > 1}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- the local preview is also the canvas source */}
+      <img ref={image} alt="Crop preview" src={src} draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
+        className="pointer-events-none size-full" style={gift?.filter ? { ...look, filter: `${look.filter === "none" ? "" : look.filter} ${gift.filter}` } : look} />
+      <span aria-hidden className="crop-guides" />
+    </span>
+  );
 
   function selection() {
     const edits = { ...options.edits };
@@ -74,7 +98,8 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
       editor.onKeyDown(event);
     }} onSubmit={(event) => {
       if (!loaded || !image.current || cart?.adding) return event.preventDefault();
-      change(selection());
+      if (gift) gift.onDone(editor.canReset ? crop : undefined);
+      else change(selection());
     }}>
       <div className="crop-bar">
         <button type="button" className={icon} aria-label="Close without saving" onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
@@ -89,16 +114,9 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
       </div>
 
       <div className="crop-stage">
-        <ProductView options={{ ...options, frame: before ? options.frame : finish }} crop={before ? centered : crop} tile={!!tile} src={src}>
-          <span ref={frame} {...editor.pointers} tabIndex={0} role="group" aria-label="Position photo" aria-describedby={tool === "Crop" ? help : undefined}
-            className="crop-window bg-white touch-none select-none focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-toy-blue"
-            data-moving={moving && tool === "Crop"} data-zoomed={zoom > 1}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- the local preview is also the canvas source */}
-            <img ref={image} alt="Crop preview" src={src} draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
-              className="pointer-events-none size-full" style={photoStyle(before ? centered : crop)} />
-            <span aria-hidden className="crop-guides" />
-          </span>
-        </ProductView>
+        {gift ? gift.view(picture) : (
+          <ProductView options={{ ...options, frame: before ? options.frame : finish }} crop={shown} tile={!!tile} src={src}>{picture}</ProductView>
+        )}
         <button type="button" data-compare aria-pressed={before} disabled={!editor.canReset} onClick={() => setBefore(!before)} className={`${beside} left-1 md:left-4`}>
           <span className={besideIcon}><Columns2 size={18} aria-hidden /></span>Before
         </button>
@@ -108,7 +126,7 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
       </div>
 
       <div className="crop-controls">
-        <h2 className="crop-title">{tile ?? "Edit portrait"}</h2>
+        <h2 className="crop-title">{tile ?? (gift ? "Edit picture" : "Edit portrait")}</h2>
         <div role="group" aria-label="Editing tools" className="grid h-[clamp(54px,7.6dvh,66px)] auto-cols-fr grid-flow-col shadow-[inset_0_-1px_0_#1414141f]">
           {(Object.keys(tools) as Tool[]).map((name) => {
             if (name === "Frame" && !framed) return null;
@@ -139,10 +157,10 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
                 {...editor.slider} onChange={(event) => zoomTo(event.target.valueAsNumber)} />
               <button type="button" aria-label="Zoom in" className={`${icon} -mr-2`} disabled={zoom >= 3} onClick={() => zoomTo(zoom + 0.1)}><Plus size={20} aria-hidden /></button>
             </div>
-            <div className="flex gap-2" role="group" aria-label="Image placement">
+            {!gift && <div className="flex gap-2" role="group" aria-label="Image placement">
               <button type="button" className={choice} aria-pressed={!fit} onClick={() => editor.change({ ...centered, fit: false })}>Fill</button>
               <button type="button" className={choice} aria-pressed={fit} onClick={() => editor.change({ ...centered, fit: true })}>Fit photo</button>
-            </div>
+            </div>}
           </>}
           {tool === "Frame" && <>
             <div role="group" aria-label="Frame colour">

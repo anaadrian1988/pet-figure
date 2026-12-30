@@ -61,19 +61,26 @@ export type ChoiceProps = {
   change: (patch: Partial<PortraitOptions>) => void;
 };
 
+type DeliveryProps = { guess: string | null; country: Country | null; available: boolean; className?: string };
+
 /** Where the gift goes and when it arrives. `country` is the one chosen, or the `guess`. */
-export function DeliveryLine({ guess, country, item, available, className = "" }: {
-  guess: string | null; country: Country | null; item: CatalogueId; available: boolean; className?: string;
+export function DeliveryLine({ item, ...delivery }: DeliveryProps & { item: CatalogueId }) {
+  return <DeliveryTo {...delivery} download={item === "portrait-digital"} free={hasFreeDelivery(item)}
+    days={delivery.country ? deliveryFor(item, zoneOf(delivery.country))?.days : undefined} />;
+}
+
+/** The same line for any gift. `days` is how long it takes. */
+export function DeliveryTo({ guess, available, days, free = true, download, className = "" }: Omit<DeliveryProps, "country"> & {
+  days?: [number, number]; free?: boolean; download?: boolean;
 }) {
   const [today] = useState(() => new Date());
-  const delivery = country && deliveryFor(item, zoneOf(country));
   return (
     <div role="status" className={`mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75 ${className}`}>
-      {item === "portrait-digital" ? "Digital download" : (
+      {download ? "Digital download" : (
         <>
-          <span>{!available ? "No delivery to" : hasFreeDelivery(item) ? "Free delivery to" : "Delivery to"}</span>
+          <span>{!available ? "No delivery to" : free ? "Free delivery to" : "Delivery to"}</span>
           <CountryButton guess={guess} />
-          {delivery && <span className="whitespace-nowrap">{deliveryDates(today, delivery.days, true)}</span>}
+          {days && <span className="whitespace-nowrap">{deliveryDates(today, days, true)}</span>}
         </>
       )}
     </div>
