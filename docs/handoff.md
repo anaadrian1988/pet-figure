@@ -5,6 +5,17 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · Everything so far, for Astra to continue from (branch `feature/gift-page`, not on the live site)
+
+- **For Astra:** your folder is on the new branch `astra/site-design`, which starts from all of Claude's gift work and the live site. Your own gift version is untouched on `astra/gift-studio`. Run `npm install` after switching branches.
+- **What comes next here:** the owner wants to ask you for a design update of the homepage and the website. Wait for that request, and show it before building.
+- **Leave alone for now:** the gift editor (`components/gifts/editor`, `components/gifts/design`). The owner is deciding on a new look for it with Claude.
+- **Gifts stand on a plain background,** the owner's choice until each product gets its own picture. The room behind them is gone.
+- **Maker first:** a new rule in `AGENTS.md`. The print sizes in `lib/giftPrints.ts` now all come from merchOne's or Printful's own guides.
+- **Fixed:** a natural photo for the Classic hoodie, the print on hoodies below the hood, also on the back, and the picture on the bowl inside its print area.
+- **All gift photos are placeholders.** The owner is making new ones.
+- Don't push this to `main`: the gift pages wait for the makers' accounts and the owner's OK.
+
 ## 2026-12-30 · Claude · Make it for me asks Claude (branch `feature/gift-page`, not on the live site)
 
 - **What it does:** a few words and "Make it" send the words, the gift's name and the name on it to Claude, which answers with six designs. They are made from the editor's own parts, so everything can still be changed. The photo is never sent.
@@ -79,6 +90,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - Proposal only, awaiting the owner's choice. Keep Portrait and add a “Shop by product” link inside Create a gift. Start with a mug page, carry the selected gift and suggested style through upload, then show the visitor's portrait on that gift in Make it yours. Keep the homepage shelf removed.
 - Compared Wander Prints, PortraitAnimal, Retrouvelle and Crown & Paw. Tried a separate concept in chat with existing artwork and different layouts per product. No storefront changes, paid calls or deployment. Confirm print areas and options with each maker before building.
+
 ## 2026-12-30 · Claude · Edit in the cart closes the cart again
 
 - When the gift was on the page underneath (save a portrait, then press Edit straight away), the cart stayed open on top of the editor. It came with the legal texts of 2026-12-28. `components/CartWindow.tsx` now asks `clickedLegalPage` which link was pressed: only a legal text leaves the cart open. Don't use `event.defaultPrevented` there, because every `Link` sets it.
