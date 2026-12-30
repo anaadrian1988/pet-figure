@@ -232,9 +232,14 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
     else if (!backToCart()) router.replace("/cart");
   }
 
-  const title = `${look.colour || (kind.models.length > 1 ? model.name : "")} ${look.colour || kind.models.length > 1 ? kind.name.replace(/^[A-Z](?!-)/, (letter) => letter.toLowerCase()) : kind.name}`.trim();
+  const kindName = kind.name.replace(/^[A-Z](?!-)/, (letter) => letter.toLowerCase());
+  const which = look.colour || (kind.models.length > 1 ? model.name : "");
+  const size = look.size ? `, ${look.size.replace(/ cm$/, "")}` : "";
+  const full = `${which ? `${which} ${kindName}` : kind.name}${size}`;
+  // The row below already shows which gift it is, so a long one leaves that out.
+  const title = which && full.length > 18 ? `${which}${size}` : full;
   const tabs = [
-    { id: "gift", name: "Gift", value: separate && made ? `${pieces.length} ${kind.many.replace(/^[A-Z](?!-)/, (letter) => letter.toLowerCase())}` : [title, look.size?.replace(/ cm$/, "")].filter(Boolean).join(", ") },
+    { id: "gift", name: "Gift", value: separate && made ? `${pieces.length} ${kind.many.replace(/^[A-Z](?!-)/, (letter) => letter.toLowerCase())}` : title },
     { id: "picture", name: "Picture", value: finding ? "Your photo" : made ? styleName(style) : faces.length ? `${people.length} chosen` : "Your photo" },
   ] as const;
 
@@ -268,13 +273,13 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
           addPhoto(event.dataTransfer.files[0]);
         }}>
         <h1 className="sr-only">{kind.name} from your photo</h1>
-        <div className="relative min-h-[150px] flex-1 overflow-hidden bg-[#e6d8c4] md:sticky md:top-[84px] md:h-[clamp(520px,100svh-124px,672px)] md:self-start md:rounded-[34px]">
+        <div className="relative min-h-[150px] flex-1 overflow-hidden bg-[#e6d8c4] md:sticky md:top-[84px] md:h-[clamp(558px,100svh-124px,672px)] md:self-start md:rounded-[34px]">
           <GiftScene className="absolute! inset-0" pieces={shown} current={current} photo={made ? undefined : EXAMPLE.photo} eager sizes="(max-width: 767px) 160vw, 1060px"
             label={`${made ? "Your gift" : "Example"}: ${shown.map(({ gift }) => giftText(gift)).join("; ")}`} />
           {onPhoto && <PeoplePhoto key={`${photo.src.length}-${finding}`} photo={photo} faces={finding ? [] : faces} chosen={chosen} onToggle={toggle} onMove={moveFace} onAdd={addFace} />}
           {onPhoto && (
             <p role="status" className="pointer-events-none absolute bottom-3 left-1/2 flex min-h-9 -translate-x-1/2 items-center gap-2 rounded-full bg-white px-4 text-[13.5px] font-bold whitespace-nowrap shadow-sm">
-              {finding ? <><LoaderCircle size={16} className="animate-spin" aria-hidden />Looking for faces</> : `Who goes on the ${kind.name.replace(/^[A-Z](?!-)/, (letter) => letter.toLowerCase())}?`}
+              {finding ? <><LoaderCircle size={16} className="animate-spin" aria-hidden />Looking for faces</> : `Who goes on the ${kindName}?`}
             </p>
           )}
           {made && !ready && <LoaderCircle role="status" aria-label="Making your picture" size={30} className="absolute top-3 left-3 animate-spin text-ink/60" />}
@@ -306,7 +311,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col md:min-h-[clamp(520px,100svh-124px,672px)]">
+        <div className="flex min-w-0 flex-col md:min-h-[clamp(558px,100svh-124px,672px)]">
           {saved && <div className="max-md:hidden"><BackToWall editing /></div>}
           <div role="group" aria-label="Steps" className="grid h-[clamp(52px,7.8svh,62px)] flex-none grid-cols-2 shadow-[inset_0_-1px_0_#1414141f] md:h-[62px]">
             {tabs.map(({ id, name, value }, i) => (
