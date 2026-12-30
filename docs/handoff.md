@@ -11,7 +11,8 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **Photos instead of drawings:** `components/gifts/GiftPhoto.tsx` (it replaces `GiftDrawing.tsx`) lays the colour over one white photo per product, and the picture over that. To add a product: a photo in `public/gifts/products` and one line there that says where the picture and the name go.
 - **Don't push this branch before merchOne agrees to their photos** (or the owner exports their own from a merchOne account). GitHub is public. The photos are one commit, so they can be swapped.
 - **The price is on the picture until there is a picture to buy** (the owner, 2026-12-30). "Add your photo" has no price, because adding one is free. "Save to cart" has it.
-- **Prices for the last four gifts** (the owner, "for now"): `lib/prices.ts`. Blankets have one for each type and size, so ask `giftPrice(gift, currency)` with the whole gift, not only its kind. The owner wants to advertise with "Gifts made affordable", so a comparison with other shops comes before the final prices. Don't put that line on the site yet.
+- **Prices** (the owner, 2026-12-30): the last four gifts have one, and the basic mug, T-shirt, hoodie and pillow became cheaper, on the portrait pages and the homepage too. All in `lib/prices.ts`. A type or size can have its own price, so ask `giftPrice(gift, currency)` with the whole gift, not only its kind. On phones the gift cards show the price under the name.
+- The owner wants to advertise with "Gifts made affordable". Don't put that line on the site yet. One delivery fee, free from €50, is proposed in section 5 of the plan and waits for their OK. Until then delivery stays free.
 - The glass is Printful's pint glass, the only one made in Europe and the US and sent to Canada.
 - Not tested: Android and real phones.
 
