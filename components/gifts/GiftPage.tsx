@@ -309,8 +309,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
           addPhoto(event.dataTransfer.files[0]);
         }}>
         <h1 className="sr-only">{kind.name} from your photo</h1>
-        <div className="relative min-h-[150px] flex-1 overflow-hidden bg-[#e6d8c4] md:sticky md:top-[84px] md:h-[clamp(558px,100svh-124px,672px)] md:self-start md:rounded-[34px]">
-          <GiftScene className="absolute! inset-0" pieces={shown} current={current} photo={made ? undefined : EXAMPLE.photo} eager sizes="(max-width: 767px) 160vw, 1060px"
+        <div className="relative min-h-[150px] flex-1 overflow-hidden bg-[#e9e5df] md:sticky md:top-[84px] md:h-[clamp(558px,100svh-124px,672px)] md:self-start md:rounded-[34px]">
+          <GiftScene className="absolute! inset-0" pieces={shown} current={current} photo={made ? undefined : EXAMPLE.photo} eager
             label={`${made ? "Your gift" : "Example"}: ${shown.map(({ gift }) => giftText(gift)).join("; ")}`} />
           {/* What the gift costs, beside it. Once the picture is made, the red button says it. */}
           {!made && !onPhoto && available && (

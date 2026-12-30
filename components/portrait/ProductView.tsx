@@ -40,7 +40,7 @@ export default function ProductView({ options, tile = false, src, children, thum
 /** Older carts only have flat thumbnails. New previews retain the product and its finish. */
 export function SavedProduct({ item, className = "rounded-lg bg-cream" }: { item: PortraitItem; className?: string }) {
   const { preview, pictures, gift } = item;
-  if (gift) return <span className="grid size-full place-items-center rounded-[inherit] bg-[#e6d8c4] p-1"><GiftView gift={gift} sources={preview!.sources} fit /></span>;
+  if (gift) return <span className="grid size-full place-items-center rounded-[inherit] bg-[#e9e5df] p-1"><GiftView gift={gift} sources={preview!.sources} fit /></span>;
   const options = preview?.options;
   const editable = preview && Array.isArray(preview.sources) && preview.sources.every((src) =>
     typeof src === "string" && src.startsWith("data:image/jpeg;")) && validOptions(options, preview.sources.length);

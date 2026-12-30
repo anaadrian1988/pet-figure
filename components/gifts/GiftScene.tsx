@@ -8,16 +8,15 @@ import "./GiftScene.css";
 /** `sources`: the gift's picture, then the ones that were added in the editor. */
 export type Piece = { id: string; gift: GiftChoice; sources?: readonly string[] };
 
-/** Finished gifts on the table, or on the wall. `photo` is the photo they were made from. `current` stands out from the others. */
-export default function GiftScene({ pieces, photo, current, label, sizes, eager, className = "", children }: {
-  pieces: readonly Piece[]; photo?: string; current?: string | null; label: string; sizes: string; eager?: boolean; className?: string; children?: ReactNode;
+/** Finished gifts on a neutral background. `photo` is the photo they were made from. `current` stands out from the others. */
+export default function GiftScene({ pieces, photo, current, label, eager, className = "", children }: {
+  pieces: readonly Piece[]; photo?: string; current?: string | null; label: string; eager?: boolean; className?: string; children?: ReactNode;
 }) {
   const [{ gift }] = pieces;
   const model = getModel(getGift(gift.kind)!, gift.model);
   return (
     <div role="img" aria-label={label} className={`gift-scene ${className}`} data-wall={hangs(model.photo)} data-photo={!!photo}
       style={{ "--count": pieces.length, "--share": pieces.length > 1 ? 0.82 : 1 } as CSSProperties}>
-      <Image src="/gifts/room.webp" alt="" width={1352} height={1434} sizes={sizes} loading={eager ? "eager" : "lazy"} />
       <div className="gift-row">
         {pieces.map(({ id, gift, sources }) => (
           <span key={id} className={`gift-piece ${current && current !== id ? "opacity-50" : ""}`}

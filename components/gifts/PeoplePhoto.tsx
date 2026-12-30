@@ -48,7 +48,7 @@ export default function PeoplePhoto({ photo, faces, chosen, onToggle, onMove, on
   };
 
   return (
-    <div ref={box} className="absolute inset-0 overflow-hidden bg-[#e6d8c4]"
+    <div ref={box} className="absolute inset-0 overflow-hidden bg-[#e9e5df]"
       onPointerDown={(event) => {
         const id = (event.target as Element).closest<HTMLElement>("[data-face]")?.dataset.face;
         drag.current = { id, x: event.clientX, y: event.clientY, moved: false };

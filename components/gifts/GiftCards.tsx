@@ -19,7 +19,7 @@ function Card({ kind, currency, eager }: { kind: GiftKind; currency?: Currency; 
   const model = kind.models.find((model) => model.id === wanted?.model) ?? kind.models[0];
   return (
     <Link href={`/gifts/${id}`} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[inset_0_0_0_1px_#14141412] md:rounded-[26px] md:transition md:duration-300 md:ease-out md:hover:shadow-[inset_0_0_0_1px_#14141412,0_12px_28px_rgba(20,20,20,0.13)] md:motion-safe:hover:-translate-y-1">
-      <GiftScene eager={eager} label={`${many} with a drawing of a dog`} sizes="(max-width: 767px) 80vw, 440px" className="aspect-[6/5] w-full"
+      <GiftScene eager={eager} label={`${many} with a drawing of a dog`} className="aspect-[6/5] w-full"
         pieces={[{ id, sources: ["/gifts/example.webp"], gift: { kind: id, ...lookOn(model, wanted), place: places?.[0] ?? "", style: PENCIL, name: "" } }]} />
       <span className="flex flex-col gap-0.5 px-3.5 pt-2.5 pb-3 md:px-[18px] md:pt-3.5 md:pb-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-2">
         <span className="font-display text-[clamp(12.5px,3.7vw,15px)]/[1.2] whitespace-nowrap md:text-[17px]/[1.2]">{many}</span>
