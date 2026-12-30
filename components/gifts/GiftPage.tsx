@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { LoaderCircle, Maximize2 } from "lucide-react";
+import { LoaderCircle, Pencil } from "lucide-react";
 import { Suspense, use, useEffect, useRef, useState, type ReactNode } from "react";
 import { PhotoBox, PhotoInput, PhotoPromise } from "@/components/AddPhoto";
 import BackLink from "@/components/BackLink";
@@ -321,7 +321,7 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
           )}
           {made && !ready && <LoaderCircle role="status" aria-label="Making your picture" size={30} className="absolute top-3 left-3 animate-spin text-ink/60" />}
           {made && separate && (
-            <div role="group" aria-label="Which one to change" className="absolute top-2.5 left-2.5 flex max-w-[calc(100%-72px)] gap-1 overflow-x-auto rounded-full bg-white/90 p-1 [scrollbar-width:none] md:top-4 md:left-4">
+            <div role="group" aria-label="Which one to change" className="absolute top-2.5 left-2.5 flex max-w-[calc(100%-20px)] gap-1 overflow-x-auto rounded-full bg-white/90 p-1 [scrollbar-width:none] md:top-4 md:left-4">
               <button type="button" aria-pressed={!current} onClick={() => setPicked(null)} className="h-9 flex-none rounded-full px-3.5 text-[13px] font-bold aria-pressed:bg-chosen">All</button>
               {people.map(({ id, thumb }, i) => (
                 <button key={id} type="button" aria-pressed={id === current} aria-label={names[id]?.trim() || `Gift ${i + 1}`} onClick={() => setPicked(id)}
@@ -333,8 +333,8 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
             </div>
           )}
           {made && ready && (
-            <PortraitDialog editor title="Edit picture" label={<><Maximize2 size={18} aria-hidden /><span className="sr-only">Edit picture</span></>}
-              className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-white shadow-sm hover:bg-white-hover md:top-4 md:right-4">
+            <PortraitDialog editor title="Edit picture" label={<><Pencil size={17} aria-hidden /><span>Edit<span className="sr-only"> picture</span></span></>}
+              className="absolute bottom-3 left-3 flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-bold text-ink shadow-sm hover:bg-cream-deep">
               <Ink white={printed(active.gift)}>{(filter) => (
                 <EditGift src={active.src!} filter={filter} ratio={1 / artRatio(getModel(kind, active.gift.model).photo)} crop={active.gift.crop}
                   onDone={(crop) => setCrops((all) => change(all, pieces.find(({ id }) => id === active.id)?.key || ALL, crop))}
