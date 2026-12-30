@@ -22,6 +22,10 @@ export default function Privacy({ retentionDays }: { retentionDays: number }) {
           age can appear on the design.
         </li>
         <li>
+          <strong>What you tell &quot;Make it for me&quot;:</strong> the words you type there and the name on your gift are sent
+          to our text partner, which turns them into designs. Your photo is not sent with them, and we don&apos;t store the words.
+        </li>
+        <li>
           <strong>Your designs:</strong> the watermarked preview and the digital download.
         </li>
         <li>
@@ -67,6 +71,7 @@ export default function Privacy({ retentionDays }: { retentionDays: number }) {
         <li>Vercel (website hosting and visit statistics)</li>
         <li>Supabase (database and image storage, in the EU)</li>
         <li>fal.ai (creates the design from your photo)</li>
+        <li>Anthropic (turns your words into designs with &quot;Make it for me&quot;)</li>
         <li>Stripe (payments)</li>
         <li>Resend (sending emails)</li>
         <li>Upstash (rate-limit counters)</li>
