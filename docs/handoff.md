@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Astra · Two steps for printed gifts
+
+- The owner wants shoppers to choose the exact product, size and colour first, then choose people or pets from one photo, style the artwork and place it. Include glasses, several shirt cuts and Pencil drawing as its own style.
+- Tried a chat concept with visual product choices, Together or One each, and manual crop correction. The four crops in the Royal Court example were preset. Automatic extraction for new photos is still to build. The current detector returns only a subject label or null. Product variants need supplier confirmation. No storefront changes or deployment.
+
 ## 2026-12-30 · Astra · Gift shopping research
 
 - Proposal only, awaiting the owner's choice. Keep Portrait and add a “Shop by product” link inside Create a gift. Start with a mug page, carry the selected gift and suggested style through upload, then show the visitor's portrait on that gift in Make it yours. Keep the homepage shelf removed.
