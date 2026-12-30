@@ -8,8 +8,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 ## 2026-12-30 · Claude · Portraits and Mugs & more, each with its own page (branch `feature/gift-page`, not on the live site)
 
 - **The owner's decision:** "Make it yours" sells a portrait as a framed print, wall tile, card or download. Mugs, pillows and clothes are sold only on the gift page. Don't put them back on the portrait page.
-- **The picture travels:** "Mugs & more" on "Make it yours" calls `takeAlong` (`lib/portraitPictures.ts`), which keeps the portrait and its photo for this tab and gives the address `/gifts/mug?portrait=…`. The gift page starts with that picture, so no new AI picture is made. After a refresh it is gone and the page starts normally, like the portrait's own draft.
-- **Who is in that photo** is looked up on step 2 only, because the finder is a large download. Everyone who is found keeps the portrait as their picture, so another style and back again shows the same one. A portrait opened from the cart has no photo any more, so there the style can't change.
+- **No jump between them** (the owner, 2026-12-30). A "Mugs & more" row that took the portrait along to a mug was built and removed again, because it made the page clunky. A line such as "Want a mug instead?" and a dropdown on the picture were drawn and turned down too. "Add another gift" in the cart is the way from one to the other. Don't add a new one to "Make it yours".
 - **Old carts:** a mug, pillow, T-shirt or hoodie saved on the portrait page becomes the same gift of the gift page (`asGift` in `lib/portraitCart.ts`). It can be removed a week after the gift page is live.
 - **Edit:** the gift page has the same "Edit" button as the portrait page, bottom left of the picture.
 - Tested in Chrome on phone, small phone and web, and in Safari on the iPhone simulator. Not tested: Android and real phones.

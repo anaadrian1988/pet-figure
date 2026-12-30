@@ -94,7 +94,7 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
 | | Start with the picture (today) | Start with the product (new) |
 |---|---|---|
 | For | Someone who wants a portrait, and then sees what it can go on | Someone who wants a mug, for example from an advert for that mug |
-| Steps | Style → photo → free preview → framed print, wall tile, card or download, or Mugs & more with the same portrait | Mug → style and photo → free preview on that mug → colour, how many |
+| Steps | Style → photo → free preview → framed print, wall tile, card or download | Mug → style and photo → free preview on that mug → colour, how many |
 
 - **Both use the same engine:** one AI picture, the same editor, the cart, prices and makers. The new part is a page for each product, and a way to order several.
 - **Product pages:** Mug, Glass, T-shirt, Hoodie, Pillow, Blanket, Pet bowl and Treat jar. Each has its own address, so an advert or a search can lead straight to it.
@@ -115,8 +115,8 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
   - **1. Gift:** Mug, Glass, T-shirt, Hoodie or Pillow, then only the choices that gift has: type, colour, size. Something is always chosen already, and the picture changes at once.
   - **2. Picture:** who goes on it, all on one or one each, style, place, name.
   - Every choice is a button that can be seen, never a drop-down: people overlook what is hidden in one, most of all on phones (Baymard). One red button stays in one place and changes its words: "Add your photo", "Make my picture", "Save to cart".
-  - **Two pages, and the picture travels** (the owner, 2026-12-30). A portrait is for the wall, a card or a download, so "Make it yours" has only those four. Under them, "Mugs & more" opens this page with the same portrait already on a mug, at no extra AI picture. Mugs, pillows and clothes are sold here and nowhere else.
-  - There, another gift, type, colour, place or name keeps the same picture. Another style or other people makes a new one.
+  - **Two separate paths** (the owner, 2026-12-30). A portrait is for the wall, a card or a download, so "Make it yours" has only those four, and nothing on that page leads to a mug. Mugs, pillows and clothes are sold on the gift page and nowhere else, and start there with the visitor's own photo. The ways to them are the homepage, the menu and "Add another gift" in the cart.
+  - On the gift page, another gift, type, colour, place or name keeps the same picture. Another style or other people makes a new one.
   - The types, colours and sizes are the makers' real ones (see "What each gift is" in section 4).
 - **Picking the faces:** after the upload we show everyone we found, people and pets, as rings on the photo and as small round pictures. The visitor taps who goes on it, and "+" adds another photo.
   - This runs in the visitor's browser and costs nothing. Only the finished picture costs an AI picture: one for "all on one", one per face for "one each".
