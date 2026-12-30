@@ -13,10 +13,11 @@ import {
   unlockPaid,
 } from "./counters";
 import { UnsafeContentError } from "./errors";
+import { claudeProvider } from "./providers/claude";
 import { falProvider } from "./providers/fal";
 
 /**
- * THE ONLY WAY TO SPEND MONEY ON AN API (fal or any other AI/paid provider).
+ * THE ONLY WAY TO SPEND MONEY ON AN API (fal, Claude or any other AI/paid provider).
  *
  * Every call goes through guardedCall, which:
  * - free previews (preview level 1): checks the visitor's free tries (shared by all features),
@@ -34,7 +35,7 @@ export { UnsafeContentError } from "./errors";
 export { FREE_TRIES_PER_DAY, FREE_BUDGET_BASE_CENTS, FREE_BUDGET_SHARE_OF_SALES, HARD_CEILING_CENTS } from "./config";
 
 /** Everything a guarded call may use. Add new providers here (one file each in ./providers). */
-export const providers = { fal: falProvider };
+export const providers = { fal: falProvider, claude: claudeProvider };
 export type Providers = typeof providers;
 
 type Common = {
@@ -45,7 +46,7 @@ type Common = {
 };
 
 /** A free preview for a visitor. */
-export type FreeCall = Common & { kind: "free"; ip: string; /** Free tries this preview uses (default 1). */ tries?: number };
+export type FreeCall = Common & { kind: "free"; ip: string; /** Free tries this preview uses (default 1). 0 for something tiny that has a limit of its own. */ tries?: number };
 
 /** Paid work after the server has confirmed the payment. Runs at most once per order and feature. */
 export type PaidCall = Common & { kind: "paid"; orderId: string };

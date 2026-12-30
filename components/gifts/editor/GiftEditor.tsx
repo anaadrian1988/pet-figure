@@ -4,6 +4,7 @@ import { ArrowUpNarrowWide, Blend, Brush, ChevronLeft, ChevronRight, Copy, Heart
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { openImage } from "@/lib/findFaces";
 import { FONTS, layoutOf, MAX_ADDED, MAX_LAYERS, nameOf, quarterOf, widthOf, type Design, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
+import type { Idea } from "@/lib/giftIdeas";
 import { printOf } from "@/lib/giftPrints";
 import { SHAPES } from "@/lib/giftShapes";
 import { getGift, getModel, PENCIL, type GiftChoice } from "@/lib/gifts";
@@ -109,7 +110,9 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
   const [holding, setHolding] = useState(false);
   const [tab, setTab] = useState<Tab>("layout");
   const [signing, setSigning] = useState(false);
+  // "Make it for me": what was typed, and what it became.
   const [words, setWords] = useState("");
+  const [ideas, setIdeas] = useState<readonly Idea[]>();
   const [problem, setProblem] = useState("");
   const [turns, setTurns] = useState(!!print.round);
 
@@ -383,7 +386,7 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
           {tab === "colour" && <Colours key={part?.kind} studio={studio} onBlend={!!mainPicture(side) && !isClear(pictures[0])} />}
           {tab === "effects" && <Looks studio={studio} />}
           {tab === "more" && <More studio={studio} onCentre={toMiddle} onBack={() => toFront(false)} />}
-          {tab === "ideas" && <Ideas studio={studio} name={nameOf(design) || gift.name} words={words} onWords={setWords} onPick={(next) => { setPicked(null); setSide(next); }} />}
+          {tab === "ideas" && <Ideas studio={studio} name={nameOf(design) || gift.name} words={words} onWords={setWords} ideas={ideas} onIdeas={setIdeas} onPick={(next) => { setPicked(null); setSide(next); }} />}
         </div>
       </div>
 

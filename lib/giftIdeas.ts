@@ -5,8 +5,8 @@ import type { ShapeId } from "./giftShapes";
  * "Make it for me": a few words about someone become ready designs. An idea is only a recipe; components/gifts/design/idea.ts
  * makes it with the same parts as the editor, so everything in it can still be changed.
  *
- * PLACEHOLDER for the AI: the words are looked up in this list, which is free and sends nothing. When the owner has approved
- * the cost, `ideasFor` is the one function to replace, by a request that goes through lib/guard and answers with recipes.
+ * Claude writes the ideas (lib/giftIdeasAi.ts). The list here is free and sends nothing: it fills the designs before
+ * anything is asked, and takes over whenever Claude can't answer, so there are always designs to choose from.
  */
 export type Idea = {
   cut?: ShapeId;
@@ -45,10 +45,12 @@ const SUBJECTS: readonly Subject[] = [
 ];
 const ANYONE: Subject = { words: /./, says: "One of a kind", stickers: ["sparkle", "heart", "star"], colour: "#e5262e", back: "#ffe98a" };
 
-/** What people wrote themselves is used as it is, when it is short enough to print. */
-const OWN = 26;
+/** The longest line. What people wrote themselves is used as it is, when it is no longer than this. */
+export const OWN = 26;
+/** How much can be told about someone. */
+export const MAX_WORDS = 140;
 
-export function ideasFor(words: string, name: string): readonly Idea[] {
+function listed(words: string, name: string): readonly Idea[] {
   const text = words.trim().replace(/\s+/g, " ");
   const low = text.toLowerCase();
   const found = SUBJECTS.filter(({ words }) => words.test(low));
@@ -65,4 +67,21 @@ export function ideasFor(words: string, name: string): readonly Idea[] {
     { cut: "flower", text: other, second: name, font: "clean", colour: first.colour, back: first.back, stickers: [stickers[0], stickers[0]] },
     { text: name || says, font: "toy", colour: first.colour, back: first.back, stickers: [], layout: "pattern" },
   ];
+}
+
+/** Designs for anyone, before a word is typed. */
+export const firstIdeas = (name: string) => listed("", name);
+
+/** Designs for these words. It always answers: with the free list when Claude can't. */
+export async function ideasFor(words: string, name: string, gift: string): Promise<readonly Idea[]> {
+  try {
+    const answer = await fetch("/api/ideas", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ words, name, gift }), signal: AbortSignal.timeout(15_000),
+    });
+    const { ideas } = (await answer.json()) as { ideas: readonly Idea[] | null };
+    if (ideas) return ideas;
+  } catch {
+    // Offline, or it took too long.
+  }
+  return listed(words, name);
 }

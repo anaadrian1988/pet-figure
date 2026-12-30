@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowUpNarrowWide, FlipHorizontal2, ImagePlus, Move, PenLine, Rainbow, SlidersHorizontal, SquareDashedMousePointer } from "lucide-react";
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { ArrowLeft, ArrowUpNarrowWide, FlipHorizontal2, ImagePlus, Move, PenLine, Rainbow, SlidersHorizontal, SquareDashedMousePointer, WandSparkles } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { PhotoInput } from "@/components/AddPhoto";
+import { Waiting } from "@/components/LinkProgress";
 import { Adjustments } from "@/components/portrait/ColourTools";
 import { FADES, FONTS, LAYOUTS, layoutsFor, MAX_TEXT, widthOf, type Cut, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
-import { ideasFor } from "@/lib/giftIdeas";
+import { firstIdeas, ideasFor, MAX_WORDS, type Idea } from "@/lib/giftIdeas";
 import { GIFT_COLOURS, MAX_NAME, type GiftChoice } from "@/lib/gifts";
 import { CUTS, SHAPES, STICKERS, type ShapeId } from "@/lib/giftShapes";
 import { EFFECTS, neutral, type Tone } from "@/lib/portraitEffects";
@@ -45,8 +46,8 @@ const wide = `${button} px-3 text-[13.5px]`;
 const field = "h-11 w-full min-w-0 flex-1 rounded-[15px] bg-white px-3.5 text-base font-semibold shadow-[inset_0_0_0_1px_#14141417] placeholder:font-medium placeholder:text-ink/50 focus:outline-2 focus:-outline-offset-2 focus:outline-ink";
 
 /** Choices on one line that can be swiped. On the web they go on more lines. */
-function Swipe({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
-  return <div role="group" aria-label={label} className={`swipe flex gap-1.5 px-3 md:flex-wrap md:px-0 ${className}`}>{children}</div>;
+function Swipe({ label, children, className = "", row }: { label: string; children: ReactNode; className?: string; row?: Ref<HTMLDivElement> }) {
+  return <div ref={row} role="group" aria-label={label} className={`swipe flex gap-1.5 px-3 md:flex-wrap md:px-0 ${className}`}>{children}</div>;
 }
 
 /** A side of the gift on a button. Of a long print only the front, unless it is about the `whole` of it. */
@@ -292,29 +293,46 @@ export function More({ studio, onCentre, onBack }: { studio: Studio; onCentre: (
 }
 
 /** "Make it for me": a few words about someone, and ready designs with their picture to start from. */
-export function Ideas({ studio, name, words, onWords, onPick }: { studio: Studio; name: string; words: string; onWords: (words: string) => void; onPick: (side: Side) => void }) {
+export function Ideas({ studio, name, words, onWords, ideas, onIdeas, onPick }: {
+  studio: Studio; name: string; words: string; onWords: (words: string) => void;
+  /** What the words became. Kept by the editor, so they are still here after a look at another tool. */
+  ideas?: readonly Idea[]; onIdeas: (ideas: readonly Idea[]) => void; onPick: (side: Side) => void;
+}) {
   const { setting, side, white, gift } = studio;
-  const typed = useDeferredValue(words);
   // As it was when this opened, so a choice doesn't change the other designs.
   const [layout] = useState(side.layout);
   const [chosen, setChosen] = useState<Side>();
+  const [busy, setBusy] = useState(false);
+  const row = useRef<HTMLDivElement>(null);
   const only = onlyWhite(gift);
   // Of the gift itself: a design comes with its own colour behind it.
   const ink = inkOn(setting.photo, gift.colour);
   const dark = ink === "#ffffff";
-  const ideas = useMemo(() => ideasFor(typed, name).map((idea) => makeIdea(idea, setting, { ink, layout, name, white: only, dark })), [typed, name, setting, ink, layout, only, dark]);
+  const sides = useMemo(() => (ideas ?? firstIdeas(name)).map((idea) => makeIdea(idea, setting, { ink, layout, name, white: only, dark })), [ideas, name, setting, ink, layout, only, dark]);
+  const ask = async () => {
+    if (busy || !words.trim()) return;
+    setBusy(true);
+    const next = await ideasFor(words.trim(), name, gift.kind);
+    onIdeas(next);
+    setChosen(undefined);
+    setBusy(false);
+    row.current?.scrollTo({ left: 0 });
+  };
   return (
     <>
-      <div className="px-4 md:px-0">
-        <input value={words} maxLength={80} placeholder="Who is it for? Loves tennis, turns 5…" aria-label="A few words about them" autoComplete="off" enterKeyHint="done" className={field} onChange={(event) => onWords(event.target.value)}
+      <div className="flex gap-1.5 px-4 md:px-0">
+        <input value={words} maxLength={MAX_WORDS} placeholder="Loves tennis, turns 5…" aria-label="A few words about them" autoComplete="off" enterKeyHint="go" className={field} onChange={(event) => onWords(event.target.value)}
           onKeyDown={(event) => {
             if (event.key !== "Enter") return;
             event.preventDefault();
             event.currentTarget.blur();
+            ask();
           }} />
+        <button type="button" className={`${wide} flex-none disabled:text-ink/45`} disabled={!words.trim()} aria-busy={busy} onClick={ask}><Waiting busy={busy}><WandSparkles size={17} /></Waiting>Make it</button>
+        <p role="status" className="sr-only">{busy ? "Making your designs" : ideas ? "Your designs are ready" : ""}</p>
       </div>
-      <Swipe label="Ready designs">
-        {ideas.map((idea, i) => (
+      <Swipe label="Ready designs" row={row} className={`transition-opacity duration-150 ${busy ? "opacity-45" : ""}`}>
+        {sides.map((idea, i) => (
           <button key={i} type="button" className={tile} aria-label={`Design ${i + 1}`} aria-pressed={idea === chosen} onClick={() => { setChosen(idea); onPick(idea); }}><MiniSide side={idea} studio={{ ...studio, white }} /></button>
         ))}
       </Swipe>
