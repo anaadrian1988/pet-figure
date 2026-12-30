@@ -84,5 +84,6 @@ const dates = (month: "long" | "short") => new Intl.DateTimeFormat("en-US", { mo
 /** When a parcel arrives if it is ordered on `from`, e.g. "January 6 – 9", or "Jan 6 – 9" when `short`. */
 export function deliveryDates(from: string | Date, [first, last]: [number, number], short = false) {
   const after = (days: number) => new Date(new Date(from).getTime() + days * 86_400_000);
-  return dates(short ? "short" : "long").formatRange(after(first), after(last));
+  // The server writes thin spaces around the dash and browsers normal ones, and a page needs the same text from both.
+  return dates(short ? "short" : "long").formatRange(after(first), after(last)).replaceAll("\u2009", " ");
 }
