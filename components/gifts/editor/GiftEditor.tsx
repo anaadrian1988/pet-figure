@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpNarrowWide, Blend, Brush, ChevronLeft, ChevronRight, Copy, Heart, LayoutGrid, LoaderCircle, Palette, Redo2, RotateCcw, SlidersHorizontal, Trash2, Type, Undo2, X } from "lucide-react";
+import { ArrowUpNarrowWide, Blend, Brush, ChevronLeft, ChevronRight, Copy, Heart, LayoutGrid, LoaderCircle, Palette, Redo2, RotateCcw, SlidersHorizontal, Trash2, Type, Undo2, WandSparkles, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { openImage } from "@/lib/findFaces";
 import { FONTS, layoutOf, MAX_ADDED, MAX_LAYERS, nameOf, quarterOf, widthOf, type Design, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
@@ -14,7 +14,7 @@ import { fontOf } from "../fonts";
 import GiftPhoto, { photoRatio, printArea, printsWhite, sideOf, startOf } from "../GiftPhoto";
 import type { Placed } from "./Board";
 import { Easel } from "./Easel";
-import { behind, Colours, Layouts, Looks, More, onlyWhite, Shapes, Touch, Words, type NewLayer, type Studio } from "./panels";
+import { behind, Colours, Ideas, Layouts, Looks, More, onlyWhite, Shapes, Touch, Words, type NewLayer, type Studio } from "./panels";
 import SignPad from "./SignPad";
 import { COLOURS } from "./Swatches";
 import { useDesign } from "./useDesign";
@@ -62,7 +62,7 @@ export default function GiftEditor(props: Props) {
 }
 
 const TABS = [["layout", "Layout", LayoutGrid], ["shape", "Shape", Heart], ["text", "Text", Type], ["touch", "Your touch", Brush], ["colour", "Colour", Palette], ["effects", "Effects", Blend]] as const;
-type Tab = (typeof TABS)[number][0] | "more";
+type Tab = (typeof TABS)[number][0] | "more" | "ideas";
 type Face = "front" | "reverse";
 const EMPTY: Side = { layout: "centre", layers: [] };
 
@@ -109,6 +109,7 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
   const [holding, setHolding] = useState(false);
   const [tab, setTab] = useState<Tab>("layout");
   const [signing, setSigning] = useState(false);
+  const [words, setWords] = useState("");
   const [problem, setProblem] = useState("");
   const [turns, setTurns] = useState(!!print.round);
 
@@ -143,7 +144,7 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
     setHolding(false);
     const kind = now().layers.find((layer) => layer.id === id)?.kind;
     if (kind === "text") setTab((tab) => (tab === "colour" || tab === "more" ? tab : "text"));
-    else if (kind) setTab((tab) => (tab === "text" ? (kind === "picture" ? "shape" : "colour") : tab));
+    else if (kind) setTab((tab) => (tab === "text" ? (kind === "picture" ? "shape" : "colour") : tab === "ideas" ? "layout" : tab));
     else setTab((tab) => (tab === "more" ? "layout" : tab));
   }
 
@@ -334,6 +335,10 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
             <div ref={strip} className="absolute" style={spot}><div ref={hands} className="editor-hands" /></div>
           </div>
         )}
+        <button type="button" aria-label="Make it for me" aria-pressed={tab === "ideas"} onClick={() => { setPicked(null); setTab(tab === "ideas" ? "layout" : "ideas"); }}
+          className="editor-extra absolute top-3 left-3 flex h-10 items-center gap-2 rounded-full bg-white px-3.5 text-[13.5px] font-bold shadow-sm hover:bg-white-hover aria-pressed:bg-chosen">
+          <WandSparkles size={17} aria-hidden /><span className="editor-label">Make it for me</span>
+        </button>
         {print.reverse && (
           <div role="group" aria-label="Side" className="editor-extra absolute top-3 right-3 flex rounded-full bg-white p-1 shadow-sm">
             {(["front", "reverse"] as const).map((id) => (
@@ -378,6 +383,7 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
           {tab === "colour" && <Colours key={part?.kind} studio={studio} onBlend={!!mainPicture(side) && !isClear(pictures[0])} />}
           {tab === "effects" && <Looks studio={studio} />}
           {tab === "more" && <More studio={studio} onCentre={toMiddle} onBack={() => toFront(false)} />}
+          {tab === "ideas" && <Ideas studio={studio} name={nameOf(design) || gift.name} words={words} onWords={setWords} onPick={(next) => { setPicked(null); setSide(next); }} />}
         </div>
       </div>
 

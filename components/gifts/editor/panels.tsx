@@ -1,13 +1,15 @@
 import { ArrowLeft, ArrowUpNarrowWide, FlipHorizontal2, ImagePlus, Move, PenLine, Rainbow, SlidersHorizontal, SquareDashedMousePointer } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PhotoInput } from "@/components/AddPhoto";
 import { Adjustments } from "@/components/portrait/ColourTools";
 import { FADES, FONTS, LAYOUTS, layoutsFor, MAX_TEXT, widthOf, type Cut, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
+import { ideasFor } from "@/lib/giftIdeas";
 import { GIFT_COLOURS, MAX_NAME, type GiftChoice } from "@/lib/gifts";
 import { CUTS, SHAPES, STICKERS, type ShapeId } from "@/lib/giftShapes";
 import { EFFECTS, neutral, type Tone } from "@/lib/portraitEffects";
-import { arrange, mainPicture, retext, type Setting } from "../design/arrange";
+import { arrange, inkOn, mainPicture, retext, type Setting } from "../design/arrange";
 import { coloursOf, drawLayer, drawSide, isClear, sizeOf } from "../design/draw";
+import { makeIdea } from "../design/idea";
 import { fontOf } from "../fonts";
 import { sideOf } from "../GiftPhoto";
 import { COLOURS, Swatches } from "./Swatches";
@@ -285,6 +287,37 @@ export function More({ studio, onCentre, onBack }: { studio: Studio; onCentre: (
         {part.kind === "picture" && <button type="button" className={wide} aria-pressed={!!part.flip} onClick={() => patch(part, { flip: !part.flip || undefined })}><FlipHorizontal2 size={17} aria-hidden />Flip</button>}
         <button type="button" className={wide} onClick={onBack}><ArrowUpNarrowWide size={17} className="rotate-180" aria-hidden />To the back</button>
       </div>
+    </>
+  );
+}
+
+/** "Make it for me": a few words about someone, and ready designs with their picture to start from. */
+export function Ideas({ studio, name, words, onWords, onPick }: { studio: Studio; name: string; words: string; onWords: (words: string) => void; onPick: (side: Side) => void }) {
+  const { setting, side, white, gift } = studio;
+  const typed = useDeferredValue(words);
+  // As it was when this opened, so a choice doesn't change the other designs.
+  const [layout] = useState(side.layout);
+  const [chosen, setChosen] = useState<Side>();
+  const only = onlyWhite(gift);
+  // Of the gift itself: a design comes with its own colour behind it.
+  const ink = inkOn(setting.photo, gift.colour);
+  const dark = ink === "#ffffff";
+  const ideas = useMemo(() => ideasFor(typed, name).map((idea) => makeIdea(idea, setting, { ink, layout, name, white: only, dark })), [typed, name, setting, ink, layout, only, dark]);
+  return (
+    <>
+      <div className="px-4 md:px-0">
+        <input value={words} maxLength={80} placeholder="Who is it for? Loves tennis, turns 5…" aria-label="A few words about them" autoComplete="off" enterKeyHint="done" className={field} onChange={(event) => onWords(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            event.currentTarget.blur();
+          }} />
+      </div>
+      <Swipe label="Ready designs">
+        {ideas.map((idea, i) => (
+          <button key={i} type="button" className={tile} aria-label={`Design ${i + 1}`} aria-pressed={idea === chosen} onClick={() => { setChosen(idea); onPick(idea); }}><MiniSide side={idea} studio={{ ...studio, white }} /></button>
+        ))}
+      </Swipe>
     </>
   );
 }
