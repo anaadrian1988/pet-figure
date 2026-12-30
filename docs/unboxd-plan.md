@@ -73,7 +73,7 @@ Royal Court gets real pictures first; the others use placeholders until their pr
 - **People stay covered:** prompts ask for closed, high-collared clothes, and every theme with people is checked for it. In the test, the AI lowered necklines on its own.
 - **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
 - **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
-- **Each gift has its own choices (the owner, 2026-12-28).** A mug, T-shirt or pillow needs more steps than a tile, which only has a frame colour, a border and the number of tiles. On "Make it yours" every choice is a tab beside Gift, so each gift can have its own. Built: size and frame for prints and tiles, size and colour (white or black) for clothes. The rest is decided when each maker is connected, from what it really offers in every region:
+- **Each gift has its own choices (the owner, 2026-12-28).** A mug, T-shirt or pillow needs more steps than a tile, which only has a frame colour, a border and the number of tiles. On "Make it yours" every choice is a tab beside Gift, so each gift can have its own: size and frame for prints and tiles. Mugs, clothes and the like have theirs on the page of "Start with the product" below. The rest is decided when each maker is connected, from what it really offers in every region:
   - Mug: picture on one side, both sides or all around, colour of the inside and handle, size.
   - T-shirt and hoodie: more colours, cuts for women, men and children, picture with its background or cut out, on the front or the back.
   - Pillow: size, picture on one or both sides, colour of the back.
@@ -94,9 +94,9 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
 | | Start with the picture (today) | Start with the product (new) |
 |---|---|---|
 | For | Someone who wants a portrait, and then sees what it can go on | Someone who wants a mug, for example from an advert for that mug |
-| Steps | Style → photo → free preview → choose the gift | Mug → style and photo → free preview on that mug → colour, how many |
+| Steps | Style → photo → free preview → framed print, wall tile, card or download, or Mugs & more with the same portrait | Mug → style and photo → free preview on that mug → colour, how many |
 
-- **Both use the same engine:** the same upload page, one AI picture, "Make it yours", the cart, prices and makers. The new part is a page for each product, and a way to order several.
+- **Both use the same engine:** one AI picture, the same editor, the cart, prices and makers. The new part is a page for each product, and a way to order several.
 - **Product pages:** Mug, Glass, T-shirt, Hoodie, Pillow, Blanket, Pet bowl and Treat jar. Each has its own address, so an advert or a search can lead straight to it.
 - **Styles:** on mugs and clothes the **pencil drawing comes first**, and the other portrait styles are there too. On wall tiles and framed prints the full portrait comes first, with pencil as a choice. Pencil becomes one of the portrait styles, so it exists once and works everywhere.
   - A pencil drawing has no background, so it sits on the mug or the fabric without a square around it. Ask the AI for a plain white background.
@@ -115,14 +115,15 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
   - **1. Gift:** Mug, Glass, T-shirt, Hoodie or Pillow, then only the choices that gift has: type, colour, size. Something is always chosen already, and the picture changes at once.
   - **2. Picture:** who goes on it, all on one or one each, style, place, name.
   - Every choice is a button that can be seen, never a drop-down: people overlook what is hidden in one, most of all on phones (Baymard). One red button stays in one place and changes its words: "Add your photo", "Make my picture", "Save to cart".
-  - Someone who starts with a gift begins on step 1. Someone who already has a portrait begins on step 2. So "Make it yours" and this page become one page.
+  - **Two pages, and the picture travels** (the owner, 2026-12-30). A portrait is for the wall, a card or a download, so "Make it yours" has only those four. Under them, "Mugs & more" opens this page with the same portrait already on a mug, at no extra AI picture. Mugs, pillows and clothes are sold here and nowhere else.
+  - There, another gift, type, colour, place or name keeps the same picture. Another style or other people makes a new one.
   - The types, colours and sizes are the makers' real ones (see "What each gift is" in section 4).
 - **Picking the faces:** after the upload we show everyone we found, people and pets, as rings on the photo and as small round pictures. The visitor taps who goes on it, and "+" adds another photo.
   - This runs in the visitor's browser and costs nothing. Only the finished picture costs an AI picture: one for "all on one", one per face for "one each".
   - Today's finder (`lib/detectSubject.ts`) is too weak: in the test of 2026-12-28 it found 2 of 4 and missed the dog. It needs a better one for faces and for pets, and a way to draw a ring by hand when somebody is missed.
 - **Which picture the visitor sees** (researched at other shops, 2026-12-30):
   - **Before the photo:** our own ready-made pictures of the finished product with an example pet, and the photo it was made from in a small white frame beside it. Clothes are shown on a person, so the size of the print is clear.
-  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The round button on the picture opens it close up, to move and zoom.
+  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The "Edit" button on the picture opens it close up, to move and zoom, the same as on a portrait.
   - **Without AI:** one AI picture is placed by our own code on real photos of the exact product, so every colour and product shows their own pet at no extra cost.
 
 #### How we write prompts
