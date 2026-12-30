@@ -1,19 +1,22 @@
 "use client";
 
-import { ArrowUpNarrowWide, Blend, ChevronLeft, ChevronRight, Copy, Heart, LayoutGrid, LoaderCircle, Palette, Redo2, RotateCcw, SlidersHorizontal, Trash2, Type, Undo2, X } from "lucide-react";
+import { ArrowUpNarrowWide, Blend, Brush, ChevronLeft, ChevronRight, Copy, Heart, LayoutGrid, LoaderCircle, Palette, Redo2, RotateCcw, SlidersHorizontal, Trash2, Type, Undo2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { openImage } from "@/lib/findFaces";
-import { FONTS, layoutOf, MAX_LAYERS, nameOf, quarterOf, widthOf, type Design, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
+import { FONTS, layoutOf, MAX_ADDED, MAX_LAYERS, nameOf, quarterOf, widthOf, type Design, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
 import { printOf } from "@/lib/giftPrints";
 import { SHAPES } from "@/lib/giftShapes";
 import { getGift, getModel, PENCIL, type GiftChoice } from "@/lib/gifts";
+import { photoProblem } from "@/lib/photoFile";
 import { inkOn, lineFor, mainPicture, nextId, roomAt, startDesign, type Setting } from "../design/arrange";
-import { fontsReady, isClear, isDark, sizeOf, textWidth, type Pictures } from "../design/draw";
+import { canvasOf, fontsReady, isClear, isDark, sizeOf, textWidth, type Pictures } from "../design/draw";
 import { fontOf } from "../fonts";
 import GiftPhoto, { photoRatio, printArea, printsWhite, sideOf, startOf } from "../GiftPhoto";
 import type { Placed } from "./Board";
 import { Easel } from "./Easel";
-import { behind, Colours, Layouts, Looks, More, Shapes, Words, type NewLayer, type Studio } from "./panels";
+import { behind, Colours, Layouts, Looks, More, onlyWhite, Shapes, Touch, Words, type NewLayer, type Studio } from "./panels";
+import SignPad from "./SignPad";
+import { COLOURS } from "./Swatches";
 import { useDesign } from "./useDesign";
 import "@/components/portrait/EditPicture.css";
 import "./GiftEditor.css";
@@ -58,10 +61,25 @@ export default function GiftEditor(props: Props) {
   );
 }
 
-const TABS = [["layout", "Layout", LayoutGrid], ["shape", "Shape", Heart], ["text", "Text", Type], ["colour", "Colour", Palette], ["effects", "Effects", Blend]] as const;
+const TABS = [["layout", "Layout", LayoutGrid], ["shape", "Shape", Heart], ["text", "Text", Type], ["touch", "Your touch", Brush], ["colour", "Colour", Palette], ["effects", "Effects", Blend]] as const;
 type Tab = (typeof TABS)[number][0] | "more";
 type Face = "front" | "reverse";
 const EMPTY: Side = { layout: "centre", layers: [] };
+
+/** A photo that was added, small enough to keep in the browser. A clear background stays clear. */
+async function smaller(file: File) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = await openImage(url);
+    const scale = Math.min(1, 800 / Math.max(image.naturalWidth, image.naturalHeight));
+    const [canvas, pen] = canvasOf(image.naturalWidth * scale, image.naturalHeight * scale);
+    pen.imageSmoothingQuality = "high";
+    pen.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return isClear(image) ? canvas.toDataURL("image/webp", 0.86) : canvas.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 /** Only the pictures that are still used, so nothing else is kept in the browser. */
 function tidy(design: Design, sources: readonly string[]) {
@@ -73,7 +91,9 @@ function tidy(design: Design, sources: readonly string[]) {
   return { design: { front: same(design.front), ...(design.reverse && { reverse: same(design.reverse) }) }, sources: used.map((i) => sources[i]) };
 }
 
-function Editor({ gift, sources, opened: pictures, onDone }: Props & { opened: Pictures }) {
+function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pictures }) {
+  const [pictures, setPictures] = useState(opened);
+  const [sources, setSources] = useState(given);
   // The window opens for one gift, so these stay the same.
   const [{ photo, modelName, print }] = useState(() => {
     const { photo, name } = getModel(getGift(gift.kind)!, gift.model);
@@ -88,6 +108,7 @@ function Editor({ gift, sources, opened: pictures, onDone }: Props & { opened: P
   const [picked, setPicked] = useState<number | null>(null);
   const [holding, setHolding] = useState(false);
   const [tab, setTab] = useState<Tab>("layout");
+  const [signing, setSigning] = useState(false);
   const [problem, setProblem] = useState("");
   const [turns, setTurns] = useState(!!print.round);
 
@@ -205,6 +226,22 @@ function Editor({ gift, sources, opened: pictures, onDone }: Props & { opened: P
     const { name } = startOf(photo, print, true);
     add({ kind: "text", text, font, colour: ink, r: 0, x: 0, y: lineFor(now(), setting), w: textWidth({ text, font }, name.high) });
   }
+  async function addPhoto(file?: File) {
+    if (!file) return;
+    const wrong = photoProblem(file);
+    if (wrong) return setProblem(wrong);
+    try {
+      const src = await smaller(file);
+      const image = await openImage(src);
+      setPictures([...pictures, image]);
+      setSources([...sources, src]);
+      easel.current?.use([...pictures, image]);
+      setProblem("");
+      add({ kind: "picture", picture: pictures.length, shape: isClear(image) ? undefined : "circle", x: 0, y: 0, w: 42, r: 0 });
+    } catch {
+      setProblem("Choose a JPG or PNG photo.");
+    }
+  }
 
   function remove() {
     if (!part) return;
@@ -239,7 +276,7 @@ function Editor({ gift, sources, opened: pictures, onDone }: Props & { opened: P
       else editor.undo();
       return;
     }
-    if (typing || !part || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (typing || !part || signing || event.metaKey || event.ctrlKey || event.altKey) return;
     const step = event.shiftKey ? 6 : 1;
     const to = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[event.key];
     if (to) setSide(swap(part.id, (layer) => ({ ...layer, x: layer.x + to[0], y: layer.y + to[1] })));
@@ -317,7 +354,7 @@ function Editor({ gift, sources, opened: pictures, onDone }: Props & { opened: P
             <button type="button" className={`${icon} aria-pressed:bg-chosen`} aria-label="Size and turn" title="Size and turn" aria-pressed={tab === "more"} onClick={() => setTab(tab === "more" ? "layout" : "more")}><SlidersHorizontal size={19} aria-hidden /></button>
             <button type="button" className={icon} aria-label="Delete" title="Delete" onClick={remove}><Trash2 size={19} aria-hidden /></button>
           </> : <>
-            <p className="min-w-0 flex-1 pl-2 text-[13px]/[1.3] text-ink/75 md:pl-0">{side.layers.length ? <><span className="pointer-fine:hidden">Tap the picture to move it. Pinch to size it.</span><span className="hidden pointer-fine:inline">Click the picture to move, size or turn it.</span></> : "Choose a layout or words for this side."}</p>
+            <p className="min-w-0 flex-1 pl-2 text-[13px]/[1.3] text-ink/75 md:pl-0">{side.layers.length ? <><span className="pointer-fine:hidden">Tap the picture to move it. Pinch to size it.</span><span className="hidden pointer-fine:inline">Click the picture to move, size or turn it.</span></> : "Choose a layout, words or a drawing for this side."}</p>
             <button type="button" className={icon} aria-label="Start again" title="Start again" disabled={design === start} onClick={() => { editor.change(start); }}><RotateCcw size={18} aria-hidden /></button>
           </>}
         </div>
@@ -337,11 +374,17 @@ function Editor({ gift, sources, opened: pictures, onDone }: Props & { opened: P
             setHolding(hold);
           }} />}
           {tab === "text" && <Words studio={studio} onAdd={addWords} />}
+          {tab === "touch" && <Touch studio={studio} onDraw={() => setSigning(true)} onPhoto={addPhoto} more={pictures.length <= MAX_ADDED} />}
           {tab === "colour" && <Colours key={part?.kind} studio={studio} onBlend={!!mainPicture(side) && !isClear(pictures[0])} />}
           {tab === "effects" && <Looks studio={studio} />}
           {tab === "more" && <More studio={studio} onCentre={toMiddle} onBack={() => toFront(false)} />}
         </div>
       </div>
+
+      {signing && <SignPad colour={ink} colours={onlyWhite(gift) ? ["#ffffff"] : COLOURS} dark={ink === "#ffffff"} onClose={() => setSigning(false)} onAdd={(drawn, wide) => {
+        setSigning(false);
+        add({ kind: "ink", ...drawn, x: 0, y: 0, r: 0, w: Math.min(70, 18 + wide * 50) });
+      }} />}
     </form>
   );
 }

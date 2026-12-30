@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowUpNarrowWide, FlipHorizontal2, Move, Rainbow, SlidersHorizontal, SquareDashedMousePointer } from "lucide-react";
+import { ArrowLeft, ArrowUpNarrowWide, FlipHorizontal2, ImagePlus, Move, PenLine, Rainbow, SlidersHorizontal, SquareDashedMousePointer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { PhotoInput } from "@/components/AddPhoto";
 import { Adjustments } from "@/components/portrait/ColourTools";
 import { FADES, FONTS, LAYOUTS, layoutsFor, MAX_TEXT, widthOf, type Cut, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
 import { GIFT_COLOURS, MAX_NAME, type GiftChoice } from "@/lib/gifts";
-import { CUTS, SHAPES, type ShapeId } from "@/lib/giftShapes";
+import { CUTS, SHAPES, STICKERS, type ShapeId } from "@/lib/giftShapes";
 import { EFFECTS, neutral, type Tone } from "@/lib/portraitEffects";
 import { arrange, mainPicture, retext, type Setting } from "../design/arrange";
 import { coloursOf, drawLayer, drawSide, isClear, sizeOf } from "../design/draw";
@@ -171,6 +172,34 @@ const styleOf = (font: FontId): CSSProperties => {
   const [fontWeight, fontFamily] = fontOf(font);
   return { fontWeight, fontFamily };
 };
+
+/** Something of their own: a drawing, a photo of a favourite thing, or a little picture. */
+export function Touch({ studio, onDraw, onPhoto, more }: { studio: Studio; onDraw: () => void; onPhoto: (file?: File) => void; more: boolean }) {
+  const { gift, ink, add, part, patch } = studio;
+  const colour = onlyWhite(gift) ? "#ffffff" : ink === "#ffffff" ? "#ffd60a" : "#e5262e";
+  return (
+    <>
+      <div className="flex gap-1.5 px-4 md:px-0">
+        <button type="button" className={wide} onClick={onDraw}><PenLine size={18} aria-hidden />Draw or sign</button>
+        <label className={`${wide} relative has-focus-visible:outline-3 has-focus-visible:outline-toy-blue ${more ? "cursor-pointer" : "pointer-events-none opacity-45"}`}>
+          <ImagePlus size={18} aria-hidden />Add a photo<PhotoInput onFile={onPhoto} />
+        </label>
+      </div>
+      <Swipe label="Little pictures">
+        {STICKERS.map((sticker) => {
+          const chosen = part?.kind === "sticker" && part.sticker === sticker;
+          const shown = part?.kind === "sticker" ? part.colour : colour;
+          return (
+            <button key={sticker} type="button" className={tile} aria-pressed={chosen}
+              onClick={() => (part?.kind === "sticker" ? patch(part, { sticker }) : add({ kind: "sticker", sticker, colour, x: 0, y: 0, w: 22, r: 0 }))}>
+              <MiniLayer layer={{ kind: "sticker", id: 0, sticker, colour: shown, x: 0, y: 0, w: 22, r: 0 }} studio={studio} size={44} className={shown === "#ffffff" ? "rounded-lg bg-ink/60" : ""} />{SHAPES[sticker].name}
+            </button>
+          );
+        })}
+      </Swipe>
+    </>
+  );
+}
 
 /** The colour of whatever is picked, and the one behind everything. */
 export function Colours({ studio, onBlend }: { studio: Studio; onBlend: boolean }) {
