@@ -5,6 +5,16 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · Make it for me asks Claude (branch `feature/gift-page`, not on the live site)
+
+- **What it does:** a few words and "Make it" send the words, the gift's name and the name on it to Claude, which answers with six designs. They are made from the editor's own parts, so everything can still be changed. The photo is never sent.
+- **The owner's choice:** the cheapest model, Claude Haiku 5.5, for less than $0.001 per use. A flat picture from an image model was turned down, because a visitor couldn't change it.
+- **It is off until `ANTHROPIC_API_KEY` is set.** Without the key, or when Claude is slow, busy or declines, the free list in `lib/giftIdeas.ts` answers instead. A visitor never sees an error, so keep that list.
+- **Where:** the request and the check of the answer are in `lib/giftIdeasAi.ts`, the address is `/api/ideas`, the call is `lib/guard/providers/claude.ts`. Nothing from the answer is used unchecked: length, letters, colours that can be read, and only shapes and pictures we have.
+- **Limits:** 20 per visitor per hour, and the day's budget and ceiling. It uses no free picture tries. The guard counts whole cents, so each use counts as 1 cent, about ten times what it costs.
+- **New little pictures** in `lib/giftShapes.ts` are offered to Claude by themselves.
+- Tested with a stand-in for Claude, in Chrome from 320 to 1280 pixels wide. Not tested: a real answer from Claude (needs the key), how long it takes, Safari and Android.
+
 ## 2026-12-30 · Claude · One editor for all gifts (branch `feature/gift-page`, not on the live site)
 
 - **The owner's decision:** Edit on the gift page opens one editor for every gift, easy first, with more for who wants it. It replaces the shared portrait editor there and the Shape step that was drawn. The portrait page keeps its own editor, which is the same as on the live site again.
@@ -12,7 +22,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **Konva** (free, MIT) handles the fingers and the mouse, only in `editor/Board.ts`. Everything seen is drawn by `design/draw.ts`, the same in the editor, on the page and in the cart. The turning gift is our own WebGL in `editor/round.ts`.
 - **A design is plain data** (`lib/giftDesign.ts`), in millimetres of the maker's print (`lib/giftPrints.ts`). A new gift needs a line there. `sure` is missing where the maker's size isn't confirmed.
 - **Your touch:** a drawing or signature, an added photo, or a little picture. The little pictures are our own drawings, in `lib/giftShapes.ts`.
-- **Make it for me** looks a few words up in a list, so it is free and sends nothing. `ideasFor` in `lib/giftIdeas.ts` is the one function to replace for a real AI, through `guardedCall`, after the owner approved the cost.
+- **Make it for me** turns a few words into ready designs (see the entry above).
 - **Safari:** `ctx.filter` does nothing on a canvas there, so colours are changed per pixel in `draw.ts`.
 - **To settle before selling:** the price of a printed back on clothes, the maker's print sizes for the glass and for gifts made in the US and Canada, and a larger picture. The picture is 520 pixels wide now, which is too small for print.
 - Tested in Chrome from 320 to 1280 pixels wide and in Safari on the iPhone simulator. Not tested: Android and real phones.

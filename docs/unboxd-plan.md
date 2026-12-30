@@ -123,7 +123,7 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
   - Today's finder (`lib/detectSubject.ts`) is too weak: in the test of 2026-12-28 it found 2 of 4 and missed the dog. It needs a better one for faces and for pets, and a way to draw a ring by hand when somebody is missed.
 - **Which picture the visitor sees** (researched at other shops, 2026-12-30):
   - **Before the photo:** our own ready-made pictures of the finished product with an example pet, and the photo it was made from in a small white frame beside it. Clothes are shown on a person, so the size of the print is clear.
-  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The "Edit" button on the picture opens the gift editor: layout, shape, words, colours, effects, a visitor's own touch (a signature, a photo, a little picture) and "Make it for me". Portraits keep their own editor (the owner, 2026-12-30).
+  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The "Edit" button on the picture opens the gift editor: layout, shape, words, colours, effects, a visitor's own touch (a signature, a photo, a little picture) and "Make it for me", where Claude turns a few words into six designs. Portraits keep their own editor (the owner, 2026-12-30).
   - **Without AI:** one AI picture is placed by our own code on real photos of the exact product, so every colour and product shows their own pet at no extra cost.
 
 #### How we write prompts
