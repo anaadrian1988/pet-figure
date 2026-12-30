@@ -28,10 +28,11 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
   });
 
   const currency = currencyOf(country);
-  const cart = { available, count, price: formatPrice(tilesPrice(count, currency), currency, true), editing, adding, error };
+  const total = tilesPrice(count, currency);
+  const cart = { available, count, price: formatPrice(total, currency, true), editing, adding, error };
 
   return (
-    <div className="relative mx-auto max-w-[860px] px-4 pb-[205px] md:pb-0">
+    <div className="relative mx-auto max-w-[860px] px-4 pb-[223px] md:pb-0">
       <BackToWall editing={editing} />
       <div className="text-center">
         <h1 className={stepTitle}>Choose your tiles</h1>
@@ -41,9 +42,9 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
         {sources.map((src, i) => {
           const added = !omitted.includes(i);
           return (
-            <li key={i} className="relative scroll-mb-[204px]">
+            <li key={i} className="relative scroll-mb-[222px]">
               {/* The tile sets its own size from the column: 20 cm is the whole width. */}
-              <button type="button" aria-pressed={added} aria-label={theme.scenes[i].label} onClick={() => toggle(i)} className="block w-full scroll-mb-[204px] text-center [container-type:inline-size]">
+              <button type="button" aria-pressed={added} aria-label={theme.scenes[i].label} onClick={() => toggle(i)} className="block w-full scroll-mb-[222px] text-center [container-type:inline-size]">
                 <span className={`block transition-opacity duration-200 [--cm:5cqw] ${added ? "" : "opacity-35"}`}>
                   <Framed picture={{ src, crop: options.edits[i]?.crop }} width={20} height={20} frame={frame} />
                 </span>
@@ -62,7 +63,7 @@ export default function ChooseTiles({ theme, pictures: sources, options, change,
           <FrameChoice colours={["black", "white"]} value={frame} onChange={(frame) => change({ frame })} />
           <span className="text-sm font-bold">{count} selected</span>
         </div>
-        <DeliveryLine guess={location} country={country} item="portrait-tile" available={available} />
+        <DeliveryLine guess={location} country={country} item="portrait-tile" total={total} available={available} />
         {!available ? <Link className="photo-button" href="/portrait/royal-court">Try a framed print</Link>
           : <SaveGift {...cart} onSave={() => save()} />}
       </div>

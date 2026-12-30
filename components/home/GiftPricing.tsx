@@ -8,6 +8,7 @@ import {
   Sticker, Tablet, type LucideIcon,
 } from "lucide-react";
 import CountryButton from "@/components/CountryButton";
+import DeliveryRule from "@/components/DeliveryRule";
 import Reveal from "@/components/home/Reveal";
 import { itemsFor, type CatalogueId, type CatalogueItem } from "@/lib/catalogue";
 import { currencyOf, formatPrice, GIFT_PRICE_PLACEHOLDER, type Currency } from "@/lib/money";
@@ -39,13 +40,6 @@ const backdrops: Record<ShopProduct["id"], string> = {
   portrait: "bg-[#e3d7f7]",
   storybook: "bg-[#d3eee0]",
   "action-figure": "bg-[#d0e7f6]",
-};
-
-/** Below the prices. Delivery is free, except for an order with only stickers or cards (lib/catalogue.ts). */
-const deliveries: Record<ShopProduct["id"], string> = {
-  portrait: "Free delivery on tiles, prints, pillows, mugs and apparel",
-  storybook: "Free delivery on printed books",
-  "action-figure": "Delivery is added in the cart",
 };
 
 function PricesHere({ gift, guess }: { gift: ShopProduct["id"]; guess: Guess }) {
@@ -132,7 +126,7 @@ function GiftPrices({ guess }: { guess: Guess }) {
           </div>
         </section>
       </Reveal>
-      <p className="mt-4 text-center text-[13px] font-medium text-[#685e52]">{deliveries[selected.id]}</p>
+      <DeliveryRule guess={guess} className="mt-4 text-center text-[13px]/[1.5] text-[#685e52]" />
     </div>
   );
 }

@@ -1,10 +1,9 @@
 import type { CatalogueId } from "./catalogue";
 import type { Zone } from "./countries";
 import { makerOf, type GiftChoice } from "./gifts";
+import type { Delivery } from "./money";
 import type { PortraitItem } from "./portraitCart";
 import { PRODUCTS } from "./portraitOptions";
-
-type Delivery = { maker: "merchOne" | "Printful" | "Prodigi" | "Print.one" | "Thanks.io"; days: [number, number] };
 
 /**
  * How long a portrait takes to arrive: earliest and latest, in days after the order, weekends included.

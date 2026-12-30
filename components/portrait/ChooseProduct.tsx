@@ -47,7 +47,8 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const { name, item } = PRODUCTS.find(({ id }) => id === product)!;
   const detail = giftDetail(options);
   const currency = currencyOf(country);
-  const cart = { available, price: formatPrice(portraitPrice(detail, currency), currency, true), editing, adding, error };
+  const total = portraitPrice(detail, currency);
+  const cart = { available, price: formatPrice(total, currency, true), editing, adding, error };
 
   const parts: Part[] = [{
     id: "gift", title: "Gift", value: name, columns: "grid-cols-4",
@@ -98,7 +99,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   return (
     // Phones: everything on one screen, and the picture takes the height that is left.
     <div style={{ "--row": "clamp(56px, 10svh, 84px)" } as CSSProperties}
-      className="mx-auto flex max-w-6xl flex-col max-md:min-h-[calc(100svh-58px)] max-md:pb-[calc(114px+env(safe-area-inset-bottom))] md:grid md:grid-cols-[1.35fr_minmax(336px,1fr)] md:gap-7 md:px-6 md:pt-2 md:pb-10 lg:gap-13">
+      className="mx-auto flex max-w-6xl flex-col max-md:min-h-[calc(100svh-58px)] max-md:pb-[calc(132px+env(safe-area-inset-bottom))] md:grid md:grid-cols-[1.35fr_minmax(336px,1fr)] md:gap-7 md:px-6 md:pt-2 md:pb-10 lg:gap-13">
       <div className="relative min-h-[150px] flex-1 md:sticky md:top-[84px] md:h-[clamp(520px,100svh-124px,672px)] md:self-start">
         {framed
           ? <Room pictures={[{ src: source, crop }]} width={width} height={height} frame={frame} zoom={VIEW[size]} quality={90} eager
@@ -119,7 +120,7 @@ export default function ChooseProduct({ theme, picture: source, options, change,
         <h1 className={`max-md:sr-only ${pageTitle}`}>Make it yours</h1>
         <ChoiceTabs parts={parts} />
         <div className={`${buyBar} before:hidden md:mt-auto md:pt-7`}>
-          <DeliveryLine className="md:justify-start" guess={location} country={country} item={item} available={available} />
+          <DeliveryLine className="md:mx-0 md:justify-start md:text-left" guess={location} country={country} item={item} total={total} available={available} />
           <SaveGift {...cart} onSave={() => save()} />
         </div>
       </div>

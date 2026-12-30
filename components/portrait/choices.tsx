@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { hasFreeDelivery, type CatalogueId } from "@/lib/catalogue";
+import type { CatalogueId } from "@/lib/catalogue";
 import { zoneOf, type Country } from "@/lib/countries";
 import { deliveryFor } from "@/lib/delivery";
-import { deliveryDates } from "@/lib/money";
+import { currencyOf, deliveryDates } from "@/lib/money";
 import { PRODUCTS, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
+import { deliveryText, freeDeliveryFrom, untilFreeDelivery } from "@/lib/prices";
 import Link from "next/link";
 import CountryButton from "@/components/CountryButton";
 import PriceButton from "@/components/PriceButton";
@@ -61,26 +62,31 @@ export type ChoiceProps = {
   change: (patch: Partial<PortraitOptions>) => void;
 };
 
-type DeliveryProps = { guess: string | null; country: Country | null; available: boolean; className?: string };
+/** `country` is the one chosen, or the `guess`. `total` is what the gift costs. */
+type DeliveryProps = { guess: string | null; country: Country | null; total: number; available: boolean; className?: string };
 
-/** Where the gift goes and when it arrives. `country` is the one chosen, or the `guess`. */
+/** What delivery costs, where the gift goes and when it arrives. */
 export function DeliveryLine({ item, ...delivery }: DeliveryProps & { item: CatalogueId }) {
-  return <DeliveryTo {...delivery} download={item === "portrait-digital"} free={hasFreeDelivery(item)}
+  return <DeliveryTo {...delivery} download={item === "portrait-digital"}
     days={delivery.country ? deliveryFor(item, zoneOf(delivery.country))?.days : undefined} />;
 }
 
 /** The same line for any gift. `days` is how long it takes. */
-export function DeliveryTo({ guess, available, days, free = true, download, className = "" }: Omit<DeliveryProps, "country"> & {
-  days?: [number, number]; free?: boolean; download?: boolean;
+export function DeliveryTo({ guess, country, total, available, days, download, className = "" }: DeliveryProps & {
+  days?: [number, number]; download?: boolean;
 }) {
   const [today] = useState(() => new Date());
+  const currency = currencyOf(country);
   return (
-    <div role="status" className={`mb-2 flex min-h-7 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold text-ink/75 ${className}`}>
+    // Two lines: narrow enough that the amount for free delivery always goes below, with the dates when they don't fit above.
+    // It keeps that height when there is only one.
+    <div role="status" className={`mx-auto mb-2 flex min-h-[46px] max-w-[350px] flex-wrap content-center items-center justify-center gap-x-2 text-center text-[13px]/[18px] font-semibold text-ink/75 ${className}`}>
       {download ? "Digital download" : (
         <>
-          <span>{!available ? "No delivery to" : free ? "Free delivery to" : "Delivery to"}</span>
+          <span>{available ? deliveryText(total, currency) : "No delivery"} to</span>
           <CountryButton guess={guess} />
           {days && <span className="whitespace-nowrap">{deliveryDates(today, days, true)}</span>}
+          {available && <span className="font-medium">{untilFreeDelivery(total, currency) ? "Free delivery" : "On every order"} from {freeDeliveryFrom(currency)}</span>}
         </>
       )}
     </div>

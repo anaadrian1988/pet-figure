@@ -7,7 +7,7 @@ import { SHIPPING_IS_EXAMPLE } from "@/lib/pricing";
 
 /** Sends the cart to Stripe's payment page. Returns a message when something has to be fixed first. */
 export async function startOrder(_previous: string | null, formData: FormData): Promise<string | null> {
-  // Real money is only taken with real shipping fees (lib/pricing.ts).
+  // Real money is only taken once the makers' delivery times and costs are checked (lib/pricing.ts).
   if (SHIPPING_IS_EXAMPLE && !/^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY ?? "")) {
     return "Orders open soon. Your cart is saved in this browser.";
   }

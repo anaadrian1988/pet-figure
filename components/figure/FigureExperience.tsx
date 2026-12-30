@@ -14,11 +14,11 @@ import QuantityControl from "@/components/QuantityControl";
 import { buyBar } from "@/components/buyBar";
 import { addToCart } from "@/lib/cart";
 import { openCart } from "@/lib/cartWindow";
-import { zoneOf } from "@/lib/countries";
 import { currencyOf, formatPrice, priceFor, type Currency, type Product } from "@/lib/money";
 import { useCountry } from "@/lib/useCountry";
 import { figureName, type AccessoryPack } from "@/lib/presets";
 import type { Subject } from "@/lib/subject";
+import { deliveryText } from "@/lib/prices";
 import type { figureProducts } from "@/lib/pricing";
 import { FIGURE_FORMATS, type FigureFormat } from "@/lib/shop";
 import { loadingLines } from "./loadingLines";
@@ -107,7 +107,6 @@ export default function FigureExperience({ photo, subject, pack, phase, products
   const country = useCountry(result?.country);
   const currency = currencyOf(country);
   const order = priceFor(product, quantity, currency);
-  const rate = country && product.shipping?.[zoneOf(country)];
   const step = (direction: number) => {
     const index = FIGURE_FORMATS.indexOf(format);
     setFormat(FIGURE_FORMATS[(index + direction + FIGURE_FORMATS.length) % FIGURE_FORMATS.length]);
@@ -205,7 +204,7 @@ export default function FigureExperience({ photo, subject, pack, phase, products
                   <p className="flex min-h-7 items-center justify-center gap-1.5 whitespace-nowrap max-[350px]:text-[11.5px] md:justify-start"><LockKeyhole size={13} aria-hidden /> One-time payment · Secure checkout by Stripe</p>
                 ) : (
                   <div className="flex min-h-7 flex-wrap items-center justify-center gap-x-1.5 md:justify-start">
-                    Shipping to <CountryButton guess={result.country} /> {rate ? `from ${formatPrice(rate.first[currency], currency)}` : "added at checkout"}
+                    {deliveryText(order.total, currency)} to <CountryButton guess={result.country} />
                   </div>
                 )}
               </div>

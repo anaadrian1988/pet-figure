@@ -243,7 +243,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
     { id: "picture", name: "Picture", value: finding ? "Your photo" : made ? styleName(style) : faces.length ? `${people.length} chosen` : "Your photo" },
   ] as const;
 
-  const price = giftPriceText(shown.reduce((sum, { gift }) => sum + giftPrice(gift, currency), 0), currency);
+  const total = shown.reduce((sum, { gift }) => sum + giftPrice(gift, currency), 0);
+  const price = giftPriceText(total, currency);
   const count = pieces.length > 1 ? `${pieces.length} ` : "";
   const needsPhoto = !faces.length && !saved;
   const days = country ? giftDelivery(active.gift, zoneOf(country))?.days : undefined;
@@ -264,7 +265,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   return (
     <main className="flex flex-1 flex-col *:w-full">
       <SiteHeader back={saved ? <BackToWall icon editing /> : step === "gift" ? <BackLink icon fallback="/gifts" /> : <BackToWall icon editing={false} />} />
-      <section className="figure-page mx-auto flex max-w-6xl flex-col [--row:clamp(40px,5.8svh,48px)] max-md:min-h-[calc(100svh-58px)] max-md:pb-[calc(112px+env(safe-area-inset-bottom))] md:grid md:grid-cols-[1.35fr_minmax(368px,1fr)] md:gap-7 md:px-6 md:pt-2 md:pb-10 md:[--row:46px] lg:gap-11"
+      <section className="figure-page mx-auto flex max-w-6xl flex-col [--row:clamp(40px,5.8svh,48px)] max-md:min-h-[calc(100svh-58px)] max-md:pb-[calc(130px+env(safe-area-inset-bottom))] md:grid md:grid-cols-[1.35fr_minmax(368px,1fr)] md:gap-7 md:px-6 md:pt-2 md:pb-10 md:[--row:46px] lg:gap-11"
         onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}
         onDrop={(event) => {
@@ -352,8 +353,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
           </div>
 
           <div className={`${buyBar} before:hidden md:mt-auto md:pt-7`}>
-            {problem ? <p role="alert" className="mb-2 flex min-h-7 items-center justify-center text-center text-[13px] font-bold text-[#b8141b]">{problem}</p>
-              : <DeliveryTo guess={location} available={available} days={days} />}
+            {problem ? <p role="alert" className="mb-2 flex min-h-[46px] items-center justify-center text-center text-[13px] font-bold text-[#b8141b]">{problem}</p>
+              : <DeliveryTo guess={location} country={country} total={total} available={available} days={days} />}
             {button}
           </div>
         </div>

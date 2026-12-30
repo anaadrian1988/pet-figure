@@ -10,13 +10,13 @@ import { SavedProduct } from "@/components/portrait/ProductView";
 import PurchaseInfo from "@/components/PurchaseInfo";
 import QuantityControl from "@/components/QuantityControl";
 import { countItems, refreshCart, setQuantity, useCart, type CartItem, type PrintFormat } from "@/lib/cart";
-import { hasFreeDelivery, itemsFor } from "@/lib/catalogue";
+import { itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
 import { deliveryOf, portraitParcels, portraitProduct } from "@/lib/delivery";
-import { currencyOf, deliveryDates, formatPrice, priceFor, shippingFor, type Product } from "@/lib/money";
+import { currencyOf, deliveryDates, formatPrice, parcelsFor, priceFor, type Product } from "@/lib/money";
 import { countPortraits, editHref, setPortraitQuantity, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { figureName } from "@/lib/presets";
-import { giftPrice, giftPriceText, portraitPrice } from "@/lib/prices";
+import { deliveryFee, giftPrice, giftPriceText, portraitPrice, untilFreeDelivery } from "@/lib/prices";
 import type { FigureFormat } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
 import { startOrder } from "./actions";
@@ -82,7 +82,8 @@ export default function CartContents({ products, guess, known = true, today }: {
   const portraits = usePortraits() ?? [];
   const country = useCountry(guess);
   const currency = currencyOf(country);
-  const show = (cents: number, short = false) => (known || country ? formatPrice(cents, currency, short) : "\u00a0");
+  const priced = known || !!country;
+  const show = (cents: number, short = false) => (priced ? formatPrice(cents, currency, short) : "\u00a0");
   const [now] = useState(() => today ?? new Date().toISOString());
   const [problem, checkout, opening] = useActionState(startOrder, null);
   const expired = useFreshDesigns(items);
@@ -106,7 +107,7 @@ export default function CartContents({ products, guess, known = true, today }: {
     product: products[format],
     quantity: countItems((items ?? []).filter((item) => item.format === format)),
   }));
-  // A portrait on a card costs the same as a figure on one, and counts for the same discount and delivery.
+  // A portrait on a card costs the same as a figure on one, and counts for the same discount.
   const isCard = (item: PortraitItem) => !item.gift && portraitProduct(item) === "portrait-card";
   const portraitCards = countPortraits(portraits.filter(isCard));
   const lines = figures.map((line) => (line.format === "Card" ? { ...line, quantity: line.quantity + portraitCards } : line));
@@ -117,13 +118,11 @@ export default function CartContents({ products, guess, known = true, today }: {
   const portraitEach = (item: PortraitItem) => (item.gift ? giftPrice(item.gift, currency) : isCard(item) ? eachOf("Card") : portraitPrice(item.detail, currency, item.scenes.length));
   const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity, currency).total, 0) +
     portraits.reduce((sum, item) => sum + (isCard(item) ? 0 : portraitEach(item) * item.quantity), 0);
-  // Free for the whole order, unless it has only stickers and cards. Nothing until there is a country to send those to.
-  const free = portraits.some((item) => item.gift || hasFreeDelivery(portraitProduct(item)));
   const zone = country && zoneOf(country);
-  const parcels = zone ? [...portraitParcels(portraits, zone), ...shippingFor(figures, zone, currency).parcels] : [];
-  const delivery = free ? 0 : zone && shippingFor(lines, zone, currency).cents;
-  const total = subtotal + (delivery ?? 0);
-  const download = !!country && !parcels.length && !blocked;
+  const parcels = zone ? [...portraitParcels(portraits, zone), ...parcelsFor(figures, zone)] : [];
+  // Only downloads: nothing to send.
+  const download = figures.every(({ quantity }) => !quantity) && portraits.every((item) => !item.gift && portraitProduct(item) === "portrait-digital");
+  const delivery = download ? 0 : deliveryFee(subtotal, currency);
 
   return (
     <>
@@ -142,7 +141,7 @@ export default function CartContents({ products, guess, known = true, today }: {
                   const [title, ...choices] = item.detail.split(", ");
                   return (
                     <Gift key={item.key} title={title} detail={[item.name, choices.join(", ")].filter(Boolean).join(" · ")}
-                      price={item.gift && (known || country) ? giftPriceText(giftPrice(item.gift, currency) * item.quantity, currency) : show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
+                      price={item.gift && priced ? giftPriceText(giftPrice(item.gift, currency) * item.quantity, currency) : show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
                       edit={item.preview && editHref(item)} picture={<SavedProduct item={item} />} />
                   );
                 })}
@@ -177,8 +176,10 @@ export default function CartContents({ products, guess, known = true, today }: {
               </button>
               <dl className="grid gap-1.5 border-t border-ink/10 pt-3 text-[14px] text-ink/70 [&>div]:flex [&>div]:justify-between [&>div]:gap-3">
                 <div><dt>{count} {count === 1 ? "gift" : "gifts"}</dt><dd>{show(subtotal)}</dd></div>
-                {!download && <div><dt>Delivery</dt><dd>{free ? "Free" : delivery === null ? "–" : show(delivery)}</dd></div>}
+                {!download && <div><dt>Delivery</dt><dd>{priced && !delivery ? "Free" : show(delivery)}</dd></div>}
               </dl>
+              {/* Keeps its height when delivery becomes free, so nothing moves. */}
+              {!download && <p className="mt-1.5 min-h-[19px] text-[13px] text-ink/70">{priced && delivery > 0 && `Add ${show(untilFreeDelivery(subtotal, currency), true)} more for free delivery`}</p>}
               {parcels.length > 1 && (
                 <div className="mt-3"><Parcels parcels={parcels.map(({ names, days }) => ({ names, dates: deliveryDates(now, days, true) }))} /></div>
               )}
@@ -198,7 +199,7 @@ export default function CartContents({ products, guess, known = true, today }: {
       {count > 0 && (
         <div className="sticky bottom-0 flex-none bg-cream px-5 pt-1 pb-[max(18px,env(safe-area-inset-bottom))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-cream before:to-transparent sm:px-[30px] sm:pb-[30px]">
           {blocked && <p role="status" className="mb-2 text-[14px] font-bold">Some gifts can’t be shipped here. Choose a framed print or another country.</p>}
-          <p className="flex justify-between gap-3 text-lg/[1.3] font-extrabold">{delivery === null ? "Total before shipping" : "Total"} <span>{show(total)}</span></p>
+          <p className="flex justify-between gap-3 text-lg/[1.3] font-extrabold">Total <span>{show(subtotal + delivery)}</span></p>
           <div className="mt-1 mb-3.5 flex flex-wrap items-center gap-x-1.5 text-[14px]/[1.5] font-medium text-ink/70">
             {download ? "Digital download" : (
               <>

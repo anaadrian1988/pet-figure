@@ -36,15 +36,12 @@ export type Product = {
   detail: string;
   /** Buying at least `from` of this product, in any mix of designs, takes `off` from each. */
   many?: { from: number; off: Money };
-  /** Printed products: who makes it for each zone, and what shipping costs. */
-  shipping?: Record<Zone, ShippingRate>;
+  /** Printed products: who makes it for each zone. */
+  delivery?: Record<Zone, Delivery>;
 };
 
-export type ShippingRate = {
-  maker: "Prodigi" | "Gooten";
-  /** For the first one in a parcel, and for each one after it. */
-  first: Money;
-  more: Money;
+export type Delivery = {
+  maker: "merchOne" | "Printful" | "Prodigi" | "Gooten" | "Print.one" | "Thanks.io";
   /** Earliest and latest delivery, in days after the order. */
   days: [number, number];
 };
@@ -56,27 +53,19 @@ export function priceFor({ price, many }: Product, quantity: number, currency: C
   return { each, total: each * quantity, saved: off * quantity };
 }
 
-export type Parcel = { names: string[]; cents: number; days: [number, number] };
-
-/**
- * Shipping for a whole order. Everything from one maker travels in one parcel and is charged like Prodigi does:
- * the highest first-item rate once, then the smaller rate for every other item.
- */
-export function shippingFor(lines: readonly { product: Product; quantity: number }[], zone: Zone, currency: Currency): { cents: number; parcels: Parcel[] } {
-  const byMaker = new Map<string, { name: string; quantity: number; rate: ShippingRate }[]>();
+/** Everything from one maker travels in one parcel. What delivery costs is one fee for the whole order (lib/prices.ts). */
+export function parcelsFor(lines: readonly { product: Product; quantity: number }[], zone: Zone) {
+  const byMaker = new Map<string, { names: string[]; days: [number, number] }>();
   for (const { product, quantity } of lines) {
-    const rate = product.shipping?.[zone];
-    if (rate && quantity > 0) byMaker.set(rate.maker, [...(byMaker.get(rate.maker) ?? []), { name: product.name, quantity, rate }]);
+    const delivery = product.delivery?.[zone];
+    if (!delivery || quantity < 1) continue;
+    const { names, days } = byMaker.get(delivery.maker) ?? { names: [], days: delivery.days };
+    byMaker.set(delivery.maker, {
+      names: [...names, product.name],
+      days: [Math.max(days[0], delivery.days[0]), Math.max(days[1], delivery.days[1])],
+    });
   }
-  const parcels = [...byMaker.values()].map((group): Parcel => {
-    const first = group.reduce((a, b) => (b.rate.first[currency] > a.rate.first[currency] ? b : a));
-    return {
-      names: group.map((line) => line.name),
-      cents: group.reduce((sum, line) => sum + line.quantity * line.rate.more[currency], first.rate.first[currency] - first.rate.more[currency]),
-      days: [Math.max(...group.map((line) => line.rate.days[0])), Math.max(...group.map((line) => line.rate.days[1]))],
-    };
-  });
-  return { cents: parcels.reduce((sum, parcel) => sum + parcel.cents, 0), parcels };
+  return [...byMaker.values()];
 }
 
 const dates = (month: "long" | "short") => new Intl.DateTimeFormat("en-US", { month, day: "numeric", timeZone: "UTC" });

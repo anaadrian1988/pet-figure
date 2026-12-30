@@ -15,8 +15,6 @@ type Item = {
   short?: string;
   /** Where it can be sent (section 4 of docs/unboxd-plan.md). Left out for downloads, which work everywhere. */
   sentTo?: readonly Zone[];
-  /** Delivery is included in every other price. An order with only these pays for it. */
-  paysDelivery?: true;
   off?: boolean;
 };
 
@@ -33,14 +31,14 @@ const ITEMS = {
   "portrait-pillow": { gift: "portrait", name: "Pillow", sentTo: NOT_CANADA },
   "portrait-mug": { gift: "portrait", name: "Mug", sentTo: EVERYWHERE },
   "portrait-apparel": { gift: "portrait", name: "Apparel", sentTo: EVERYWHERE },
-  "portrait-card": { gift: "portrait", name: "Greeting card", short: "Card", sentTo: EVERYWHERE, paysDelivery: true },
+  "portrait-card": { gift: "portrait", name: "Greeting card", short: "Card", sentTo: EVERYWHERE },
 
   "storybook-digital": { gift: "storybook", name: "Digital storybook", short: "Digital book" },
   "storybook-print": { gift: "storybook", name: "Printed storybook", short: "Printed book", sentTo: EVERYWHERE },
 
   "figure-digital": { gift: "action-figure", name: "Digital download", note: "PNG file", short: "Digital" },
-  "figure-sticker": { gift: "action-figure", name: "Sticker", note: WITH_DOWNLOAD, sentTo: EVERYWHERE, paysDelivery: true },
-  "figure-card": { gift: "action-figure", name: "Greeting card", note: WITH_DOWNLOAD, short: "Card", sentTo: EVERYWHERE, paysDelivery: true },
+  "figure-sticker": { gift: "action-figure", name: "Sticker", note: WITH_DOWNLOAD, sentTo: EVERYWHERE },
+  "figure-card": { gift: "action-figure", name: "Greeting card", note: WITH_DOWNLOAD, short: "Card", sentTo: EVERYWHERE },
 } as const satisfies Record<string, Item>;
 
 export type CatalogueId = keyof typeof ITEMS;
@@ -48,12 +46,6 @@ export type CatalogueItem = Item & { id: CatalogueId };
 
 export const CATALOGUE: readonly CatalogueItem[] =
   (Object.entries(ITEMS) as [CatalogueId, Item][]).map(([id, item]) => ({ id, ...item })).filter((item) => !item.off);
-
-/** Sent with free delivery, and it makes the delivery of the whole order free. */
-export function hasFreeDelivery(id: CatalogueId) {
-  const item: Item = ITEMS[id];
-  return !!item.sentTo && !item.paysDelivery;
-}
 
 /** What a gift can be bought as. With a country, only what can be sent there; downloads are always included. */
 export function itemsFor(gift: ShopProduct["id"], country: Country | null = null): CatalogueItem[] {
