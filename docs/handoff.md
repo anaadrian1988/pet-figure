@@ -9,11 +9,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **What it does:** a few words and "Make it" send the words, the gift's name and the name on it to Claude, which answers with six designs. They are made from the editor's own parts, so everything can still be changed. The photo is never sent.
 - **The owner's choice:** the cheapest model, Claude Haiku 5.5, for less than $0.001 per use. A flat picture from an image model was turned down, because a visitor couldn't change it.
-- **It is off until `ANTHROPIC_API_KEY` is set.** Without the key, or when Claude is slow, busy or declines, the free list in `lib/giftIdeas.ts` answers instead. A visitor never sees an error, so keep that list.
+- **The key** (`ANTHROPIC_API_KEY`) is in the main folder's `.env.local` since 2026-12-30. Vercel needs it too before the gift page goes live. Without the key, or when Claude is slow, busy or declines, the free list in `lib/giftIdeas.ts` answers instead. A visitor never sees an error, so keep that list.
 - **Where:** the request and the check of the answer are in `lib/giftIdeasAi.ts`, the address is `/api/ideas`, the call is `lib/guard/providers/claude.ts`. Nothing from the answer is used unchecked: length, letters, colours that can be read, and only shapes and pictures we have.
-- **Limits:** 20 per visitor per hour, and the day's budget and ceiling. It uses no free picture tries. The guard counts whole cents, so each use counts as 1 cent, about ten times what it costs.
+- **Limits:** 20 per visitor per hour, and the day's budget and ceiling. It uses no free picture tries. The guard counts whole cents, so each use counts as 1 cent, about fifteen times what it costs. A test from one computer reaches the 20 quickly: the free list then shows until the next full hour.
 - **New little pictures** in `lib/giftShapes.ts` are offered to Claude by themselves.
-- Tested with a stand-in for Claude, in Chrome from 320 to 1280 pixels wide. Not tested: a real answer from Claude (needs the key), how long it takes, Safari and Android.
+- **The instructions** in `lib/giftIdeasAi.ts` were tuned on real answers: a twist instead of repeating what was typed, kind when the words are unkind, and nothing about loss when someone has died (the brand is happy). Turning Claude's thinking off was hardly faster and less kind, so it stays on. A line that is too long goes over two lines.
+- Tested with 22 real requests in English, Romanian and German: an answer takes 3 to 8 seconds and costs about $0.0006. Works in Chrome from 320 to 1280 pixels wide and in Safari on the iPhone simulator. Not tested: Android and real phones.
 
 ## 2026-12-30 · Claude · One editor for all gifts (branch `feature/gift-page`, not on the live site)
 
