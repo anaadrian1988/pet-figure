@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import Faq from "@/components/Faq";
+import DeliveryRule from "@/components/DeliveryRule";
 import GiftCards from "@/components/gifts/GiftCards";
 import GiftChoices from "@/components/home/GiftChoices";
 import HeroPhoto from "@/components/home/HeroPhoto";
@@ -88,6 +89,7 @@ export default function HomePage() {
       <section id="gifts" aria-labelledby="gifts-title" className="scroll-mt-12 section-line">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <h2 id="gifts-title" className="text-center font-display text-2xl text-balance sm:text-3xl md:text-4xl">Pick a gift, <span className="text-toy-red">add your photo</span></h2>
+          <DeliveryRule guess={country} className="mt-2 text-center text-sm text-ink/75 max-[350px]:text-[13px] sm:text-base" />
           <div className="mt-7 sm:mt-10"><GiftCards guess={country} /></div>
         </div>
       </section>
