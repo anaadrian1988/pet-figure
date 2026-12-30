@@ -1,5 +1,5 @@
 import type { CatalogueId } from "./catalogue";
-import type { Currency, Money } from "./money";
+import { formatPrice, GIFT_PRICE_PLACEHOLDER, type Currency, type Money } from "./money";
 import { PRINT_SIZES, PRODUCTS, type PortraitOptions } from "./portraitOptions";
 
 /** One amount for each currency, always in this order: US dollar, euro, pound, Canadian dollar, Romanian leu. */
@@ -53,6 +53,14 @@ export function portraitPrice(detail: string, currency: Currency, tiles = 0) {
   if (id === "print") return FRAMED[PRINT_SIZES.find((size) => detail.includes(size)) ?? "40 × 60"][currency];
   return PORTRAITS[id][currency];
 }
+
+/** The gifts of lib/gifts.ts, every model at the same price, with delivery included. A gift without a price here shows $00. */
+const GIFTS: Partial<Record<string, Money>> = {
+  mug: PORTRAITS.mug, tshirt: PORTRAITS.tshirt, hoodie: PORTRAITS.hoodie, pillow: PORTRAITS.pillow,
+};
+export const giftPrice = (kind: string, currency: Currency) => GIFTS[kind]?.[currency] ?? 0;
+export const giftPriceText = (kind: string, currency: Currency, count = 1) =>
+  GIFTS[kind] ? formatPrice(giftPrice(kind, currency) * count, currency, true) : GIFT_PRICE_PLACEHOLDER;
 
 /** The homepage's price list: the lowest price of each product. Nothing yet for the storybooks. */
 export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money>> = {
