@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { getGift, getModel, giftText, lookOn, validGift, type GiftChoice, type GiftLook } from "./gifts";
 import type { PortraitOptions } from "./portraitOptions";
-import { onGift, type Crop } from "./portraitPictures";
+import type { Crop } from "./portraitPictures";
 import { browserStore } from "./browserStore";
 import { MAX_QUANTITY } from "./money";
 
@@ -44,7 +44,8 @@ function asGift(item: PortraitItem): PortraitItem {
   const kind = !item?.gift && getGift(old?.product ?? "");
   if (!kind || !item.preview) return item;
   const look = lookOn(getModel(kind, "classic"), { colour: old?.colour, size: old?.clothesSize } as Partial<GiftLook>);
-  const gift: GiftChoice = { kind: kind.id, ...look, place: kind.places?.[0] ?? "", style: item.themeId, name: "", crop: onGift(old?.edits?.[0]?.crop) };
+  const crop = old?.edits?.[0]?.crop;
+  const gift: GiftChoice = { kind: kind.id, ...look, place: kind.places?.[0] ?? "", style: item.themeId, name: "", crop: crop && { ...crop, border: undefined } };
   return { ...item, gift, detail: giftText(gift), pictures: [], preview: { sources: item.preview.sources, expires: item.preview.expires } };
 }
 

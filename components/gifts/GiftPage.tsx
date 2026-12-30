@@ -21,7 +21,7 @@ import { getGift, getModel, GIFTS, giftsFor, giftText, lookOn, PENCIL, type Gift
 import { currencyOf } from "@/lib/money";
 import { photoProblem } from "@/lib/photoFile";
 import { daysFromNow, savePortrait, savePortraits, usePortraits, type PortraitItem } from "@/lib/portraitCart";
-import { readPhoto, takenPortrait, type Crop, type TakenPortrait } from "@/lib/portraitPictures";
+import { readPhoto, type Crop } from "@/lib/portraitPictures";
 import { giftPrice, giftPriceText } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 import { artRatio, giftRatio } from "./GiftPhoto";
@@ -46,12 +46,10 @@ export default function GiftPage(props: PageProps) {
 }
 
 function Requested(props: PageProps) {
-  const params = useSearchParams();
-  const key = params.get("edit");
-  const portrait = takenPortrait(params.get("portrait"));
+  const key = useSearchParams().get("edit");
   // Another gift chosen on the page changes the address only, so after Back the address knows best.
   const kind = getGift(usePathname().split("/").pop()!)?.id ?? props.kind;
-  return key ? <SavedGift {...props} itemKey={key} key={key} /> : <Flow {...props} kind={kind} portrait={portrait} key={portrait?.id} />;
+  return key ? <SavedGift {...props} itemKey={key} key={key} /> : <Flow {...props} kind={kind} />;
 }
 
 function SavedGift({ itemKey, ...props }: PageProps & { itemKey: string }) {
@@ -66,26 +64,12 @@ const change = <T,>(record: Readonly<Record<string, T>>, key: string, value: T) 
 /** A face that was moved needs a new picture. */
 const pictureKey = (faces: readonly Face[], style: string) => [style, ...faces.map(({ id, x, y }) => `${id}@${Math.round(x)},${Math.round(y)}`)].join("|");
 
-/** Everyone in a photo. Without the finder, or with nobody in sight, one circle in the middle can be moved to the face. */
-async function headsIn(photo: Photo) {
-  const found = await findFaces(photo).catch(() => []);
-  const places = found.length ? found : [{ x: photo.width / 2, y: photo.height * 0.42, size: Math.min(photo.width, photo.height) * 0.6 }];
-  return Promise.all(places.map((circle) => faceOf(photo, circle)));
-}
-async function openPhoto(src: string): Promise<Photo> {
-  const image = await openImage(src);
-  return { src, width: image.naturalWidth, height: image.naturalHeight };
-}
-
-/** `saved` is a gift from the cart, and `portrait` one that was just made. Both have their picture from the start. */
-function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps & { saved?: PortraitItem; portrait?: TakenPortrait }) {
+function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?: PortraitItem }) {
   const router = useRouter();
   const location = use(guess);
   const country = useCountry(location);
   const currency = currencyOf(country);
   const was = saved?.gift;
-  const given = was ? { src: saved?.preview?.sources[0], style: was.style, crop: was.crop }
-    : portrait && { src: portrait.src, style: portrait.themeId, crop: portrait.crop };
 
   // The gift. Each kind remembers its choices, and so does each face when everyone gets one.
   const [kindId, setKind] = useState(was?.kind ?? first);
@@ -96,9 +80,9 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
   const [chosen, setChosen] = useState<readonly string[]>([]);
   const [photo, setPhoto] = useState<Photo>();
   const [each, setEach] = useState(false);
-  const [style, setStyle] = useState(given?.style ?? PENCIL);
+  const [style, setStyle] = useState(was?.style ?? PENCIL);
   const [names, setNames] = useState<Readonly<Record<string, string>>>(was ? { [ALL]: was.name } : {});
-  const [crops, setCrops] = useState<Readonly<Record<string, Crop | undefined>>>(given ? { [ALL]: given.crop } : {});
+  const [crops, setCrops] = useState<Readonly<Record<string, Crop | undefined>>>(was ? { [ALL]: was.crop } : {});
   const [pictures, setPictures] = useState<Readonly<Record<string, string>>>({});
 
   const [step, setStep] = useState<"gift" | "picture">("gift");
@@ -109,9 +93,6 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
   const [problem, setProblem] = useState("");
   const [dragging, setDragging] = useState(false);
   const run = useRef(0);
-  /** Who is in the photo of a portrait that was taken along. */
-  const [looked, setLooked] = useState(!portrait?.photo);
-  const lookup = useRef(false);
 
   const kinds = giftsFor(country);
   const here = kinds.find(({ id }) => id === kindId);
@@ -129,10 +110,10 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
   const groups = separate ? people.map((face) => ({ id: face.id, faces: [face] })) : [{ id: ALL, faces: people }];
   const pieces = groups.map(({ id, faces }): Piece & { key: string } => {
     const key = faces.length ? pictureKey(faces, style) : "";
-    const src = key ? pictures[key] : style === given?.style ? given.src : undefined;
+    const src = key ? pictures[key] : saved?.preview?.sources[0];
     return { id, key, src, gift: { kind: kind.id, ...lookOf(id), place, style, name: (names[id] ?? "").trim(), crop: crops[key || ALL] } };
   });
-  const made = showing === "gift" && (people.length > 0 || !!given);
+  const made = showing === "gift" && (people.length > 0 || !!saved);
   const ready = pieces.every(({ src }) => src);
   const example: Piece = { id: ALL, src: EXAMPLE.src, gift: { kind: kind.id, ...lookOf(current ?? ALL), place, style: PENCIL, name: EXAMPLE.name } };
   const shown = made ? pieces : [example];
@@ -156,28 +137,10 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [missing]);
 
-  // Only on the second step, because the finder is a large download. The portrait stays the picture of everyone who is found.
-  useEffect(() => {
-    if (step !== "picture" || !portrait?.photo || lookup.current) return;
-    lookup.current = true;
-    openPhoto(portrait.photo)
-      .then(async (photo) => {
-        const heads = await headsIn(photo);
-        const key = pictureKey(heads, portrait.themeId);
-        setPictures((all) => change(all, key, portrait.src));
-        setCrops((all) => change(all, key, all[ALL]));
-        setFaces((all) => [...heads, ...all]);
-        setChosen((all) => [...heads.map(({ id }) => id), ...all]);
-        setPhoto((now) => now ?? photo);
-      })
-      .catch(() => {})
-      .finally(() => setLooked(true));
-  }, [step, portrait]);
-
   useEffect(() => {
     if (saved) return;
     // Refreshed on the second step: the photo is gone, so the page starts again.
-    if (window.location.hash === PICTURE) window.history.replaceState({ cart: window.history.state?.cart }, "", window.location.pathname + window.location.search);
+    if (window.location.hash === PICTURE) window.history.replaceState({ cart: window.history.state?.cart }, "", window.location.pathname);
     const onBack = () => setStep(window.location.hash === PICTURE ? "picture" : "gift");
     window.addEventListener("popstate", onBack);
     return () => window.removeEventListener("popstate", onBack);
@@ -196,7 +159,7 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
   function chooseKind(id: string) {
     setKind(id);
     // The address follows, so the page can be shared and comes back the same.
-    if (!saved) window.history.replaceState(null, "", `/gifts/${id}${window.location.search}`);
+    if (!saved) window.history.replaceState(null, "", `/gifts/${id}`);
   }
 
   function changeLook(patch: Partial<GiftLook>) {
@@ -215,11 +178,16 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
     setFinding(true);
     goTo("picture");
     try {
-      const added = await openPhoto(await readPhoto(file));
+      const src = await readPhoto(file);
+      const image = await openImage(src);
+      const added: Photo = { src, width: image.naturalWidth, height: image.naturalHeight };
       if (mine !== run.current) return;
       setPhoto(added);
       setShowing("photo");
-      const heads = await headsIn(added);
+      // Without the finder, or with nobody in sight, one circle in the middle can be moved to the face.
+      const found = await findFaces(added).catch(() => []);
+      const places = found.length ? found : [{ x: added.width / 2, y: added.height * 0.42, size: Math.min(added.width, added.height) * 0.6 }];
+      const heads = await Promise.all(places.map((circle) => faceOf(added, circle)));
       if (mine !== run.current) return;
       setFaces((all) => [...all, ...heads]);
       setChosen((all) => [...all, ...heads.map(({ id }) => id)]);
@@ -278,7 +246,7 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
   const total = shown.reduce((sum, { gift }) => sum + giftPrice(gift, currency), 0);
   const price = giftPriceText(total, currency);
   const count = pieces.length > 1 ? `${pieces.length} ` : "";
-  const needsPhoto = !faces.length && !given;
+  const needsPhoto = !faces.length && !saved;
   const days = country ? giftDelivery(active.gift, zoneOf(country))?.days : undefined;
   const onPhoto = step === "picture" && showing === "photo" && !!photo;
 
@@ -375,7 +343,7 @@ function Flow({ kind: first, guess, retentionDays, saved, portrait }: PageProps 
                   <div id="photo-tips" className="text-[12.5px] text-[#494640] md:text-[14px]"><PhotoPromise /></div>
                 </div>
               ) : (
-                <PictureChoices kind={kind} faces={faces} chosen={chosen} each={each} style={style} own={given?.style} looking={!looked} place={place} names={names} made={made} pieces={pieces.map(({ id }) => id)}
+                <PictureChoices kind={kind} faces={faces} chosen={chosen} each={each} style={style} place={place} names={names} made={made} pieces={pieces.map(({ id }) => id)}
                   onToggle={toggle} onFile={addPhoto} onEach={setEach} onStyle={setStyle} onPlace={(value) => setPlaces((all) => change(all, kind.id, value))}
                   onName={(id, name) => setNames((all) => change(all, id, name))} />
               )}

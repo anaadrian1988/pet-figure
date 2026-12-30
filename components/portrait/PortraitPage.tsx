@@ -10,7 +10,7 @@ import { backToCart, openCart } from "@/lib/cartWindow";
 import { photoProblem } from "@/lib/photoFile";
 import { savePortrait, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { validOptions, defaults, type PortraitOptions } from "@/lib/portraitOptions";
-import { thumbnail, getDraft, keepDraft, makePicture, readPhoto, takeAlong } from "@/lib/portraitPictures";
+import { thumbnail, getDraft, keepDraft, makePicture, readPhoto } from "@/lib/portraitPictures";
 import { getPortrait, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
 import { BackToWall, giftDetail } from "./choices";
@@ -212,8 +212,7 @@ function Flow({ themeId, guess, retentionDays, saved, sample }: PageProps & { sa
       {step === "wall" && <WallReady photo={photo} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"
         ? <ChooseTiles theme={theme} pictures={pictures} {...choices} />
-        : <ChooseProduct theme={theme} picture={pictures[0]} {...choices}
-            takeAlong={() => takeAlong({ themeId, src: pictures[0], photo: saved ? null : photo, crop: options.edits[0]?.crop })} />)}
+        : <ChooseProduct theme={theme} picture={pictures[0]} {...choices} />)}
     </main>
   );
 }

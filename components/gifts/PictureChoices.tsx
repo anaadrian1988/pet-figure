@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small pictures from the visitor's own photo */
-import { Check, LayoutGrid, LoaderCircle, Plus } from "lucide-react";
+import { Check, LayoutGrid, Plus } from "lucide-react";
 import { PhotoInput, PhotoPromise } from "@/components/AddPhoto";
 import AllPortraits from "@/components/portrait/AllPortraits";
 import type { Face } from "@/lib/findFaces";
@@ -21,25 +21,18 @@ function StylePicture({ style }: { style: string }) {
 type Names = Readonly<Record<string, string>>;
 
 /** Step 2: who goes on it, in which style and where, with a name. `made`: the picture is on the gift, so the rest can be chosen too. */
-export default function PictureChoices({ kind, faces, chosen, each, style, own, looking, place, names, pieces, made, onToggle, onFile, onEach, onStyle, onPlace, onName }: {
+export default function PictureChoices({ kind, faces, chosen, each, style, place, names, pieces, made, onToggle, onFile, onEach, onStyle, onPlace, onName }: {
   kind: GiftKind; faces: readonly Face[]; chosen: readonly string[]; each: boolean; style: string; place: string; names: Names;
-  /** The style the picture had from the start. `looking`: the faces in its photo are on their way. */
-  own?: string; looking: boolean;
   /** One for each gift. */
   pieces: readonly string[]; made: boolean;
   onToggle: (id: string) => void; onFile: (file?: File) => void; onEach: (each: boolean) => void; onStyle: (style: string) => void; onPlace: (place: string) => void; onName: (id: string, name: string) => void;
 }) {
-  const second = style !== PENCIL ? style : own && own !== PENCIL ? own : "royal-court";
+  const second = style === PENCIL ? "royal-court" : style;
   const several = chosen.length > 1;
   return (
     <>
       <Row label="Who" swipe>
         <div className="flex gap-2 py-0.5 pl-0.5">
-          {looking && (
-            <span role="status" aria-label="Looking for faces" className="grid size-[clamp(42px,6.3svh,54px)] flex-none place-items-center rounded-full bg-[#ece4d3] md:size-[52px]">
-              <LoaderCircle size={19} className="animate-spin text-ink/60" aria-hidden />
-            </span>
-          )}
           {faces.map(({ id, thumb }, i) => {
             const on = chosen.includes(id);
             return (
@@ -62,7 +55,7 @@ export default function PictureChoices({ kind, faces, chosen, each, style, own, 
           <Pill chosen={each} onChoose={() => onEach(true)}>One each</Pill>
         </Row>
       )}
-      {(faces.length > 0 || looking) && (
+      {faces.length > 0 && (
         <Row label="Style" swipe>
           {[PENCIL, second].map((option) => (
             <button key={option} type="button" aria-pressed={option === style} onClick={() => onStyle(option)}

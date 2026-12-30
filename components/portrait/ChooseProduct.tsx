@@ -1,8 +1,5 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { use, type CSSProperties } from "react";
 import { buyBar } from "@/components/buyBar";
 import ChoiceTabs, { Choice, type Part } from "@/components/ChoiceTabs";
@@ -11,7 +8,6 @@ import { itemsFor } from "@/lib/catalogue";
 import type { PortraitTheme } from "@/lib/portraits";
 import { currencyOf, formatPrice } from "@/lib/money";
 import { portraitPrice } from "@/lib/prices";
-import { GIFTS_LINK } from "@/lib/shop";
 import { useCountry } from "@/lib/useCountry";
 import { type ChoiceProps, BackToWall, DeliveryLine, FRAMES, SaveGift, giftDetail } from "./choices";
 import GiftIcon from "./GiftIcon";
@@ -30,18 +26,11 @@ function Dot({ colour }: { colour: string }) {
   return <span className="size-[clamp(34px,6svh,52px)] shrink-0 rounded-full shadow-[inset_0_0_0_1px_#14141433] md:size-6" style={{ background: colour }} />;
 }
 
-type Props = ChoiceProps & {
-  theme: PortraitTheme; picture: string;
-  /** Keeps the portrait for the gift page, and says where that is. */
-  takeAlong: () => string;
-};
-
 /**
  * The choice for a single picture: what to put it on, seen on the wall at its true size. A size and a frame are already chosen.
- * Mugs, clothes and the like have their own page, and the portrait goes along.
+ * Mugs, clothes and the like are bought on their own page (components/gifts).
  */
-export default function ChooseProduct({ theme, picture: source, options, change, guess, save, editing, adding, error, takeAlong }: Props) {
-  const router = useRouter();
+export default function ChooseProduct({ theme, picture: source, options, change, guess, save, editing, adding, error }: ChoiceProps & { theme: PortraitTheme; picture: string }) {
   const crop = options.edits[0]?.crop;
   const location = use(guess);
   const country = useCountry(location);
@@ -64,22 +53,12 @@ export default function ChooseProduct({ theme, picture: source, options, change,
 
   const parts: Part[] = [{
     id: "gift", title: "Gift", value: name, columns: "grid-cols-4",
-    choices: <>{products.map((gift) => (
+    choices: products.map((gift) => (
       <Choice key={gift.id} chosen={gift.id === product} onChoose={() => change(as(gift.id))} className="h-(--row) gap-1.5 text-[12px]/[1.2] max-[350px]:text-[11px]/[1.2] md:text-[11.5px]/[1.2] lg:text-[13px]/[1.2]">
         <GiftIcon gift={gift.id} />
         <span className="whitespace-nowrap">{gift.name}</span>
       </Choice>
-    ))}
-      <Link href={GIFTS_LINK.href} onNavigate={(event) => { event.preventDefault(); router.push(takeAlong()); }}
-        className="col-span-4 mt-1 flex h-[calc(var(--row)-6px)] items-center gap-3 rounded-[18px] bg-white px-4 shadow-[inset_0_0_0_1px_#14141417] hover:bg-white-hover md:h-16">
-        <span className="flex gap-2">{(["mug", "tshirt", "hoodie"] as const).map((gift) => <GiftIcon key={gift} gift={gift} size={24} />)}</span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[14.5px]/[1.3] font-extrabold">{GIFTS_LINK.label}</span>
-          <span className="block text-[12.5px]/[1.35] text-[#494640]">With the same portrait</span>
-        </span>
-        <ChevronRight size={20} className="flex-none" aria-hidden />
-      </Link>
-    </>,
+    )),
   }];
   const both = "h-[calc(var(--row)*2+6px)] gap-2.5 md:h-12";
   if (framed) parts.push({
