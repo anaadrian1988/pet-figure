@@ -11,6 +11,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **Photos instead of drawings:** `components/gifts/GiftPhoto.tsx` (it replaces `GiftDrawing.tsx`) lays the colour over one white photo per product, and the picture over that. To add a product: a photo in `public/gifts/products` and one line there that says where the picture and the name go.
 - **Don't push this branch before merchOne agrees to their photos** (or the owner exports their own from a merchOne account). GitHub is public. The photos are one commit, so they can be swapped.
 - **The price is on the picture until there is a picture to buy** (the owner, 2026-12-30). "Add your photo" has no price, because adding one is free. "Save to cart" has it.
+- **Prices for the last four gifts** (the owner, "for now"): `lib/prices.ts`. Blankets have one for each type and size, so ask `giftPrice(gift, currency)` with the whole gift, not only its kind. The owner wants to advertise with "Gifts made affordable", so a comparison with other shops comes before the final prices. Don't put that line on the site yet.
 - The glass is Printful's pint glass, the only one made in Europe and the US and sent to Canada.
 - Not tested: Android and real phones.
 
@@ -19,7 +20,6 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - The owner asked for this and for Astra's own version, to compare them and share the good parts. Everything here is on this branch only, until the owner's OK.
 - **The page:** `/gifts/mug` and so on, two steps. 1 Gift: which one, its type, colour and size. 2 Picture: who goes on it, all on one or one each, the style (Pencil first), the place and a name. With one each, every piece can have its own colour, size and name. It is `components/gifts/GiftPage.tsx`; the picture and the red button stay in place in both steps.
 - **The list:** `lib/gifts.ts`. Visitors see one list with the same names everywhere; only `made` says who makes each model in Europe, the UK, the US and Canada. A gift without a maker in a country isn't shown there. To add a product: one entry there and one photo.
-- Glasses, blankets, pet bowls and treat jars show `$00` until the owner gives prices (`lib/prices.ts`).
 - **Faces:** `lib/findFaces.ts` finds people and pets in the browser, free, and nothing is sent. Circles can be tapped, dragged and added. Someone turned away or cut off is sometimes missed.
 - **Placeholder:** `lib/giftPictures.ts` draws the pencil picture with a simple filter. It is the one function to replace by the AI, through `lib/guard`. The pictures are kept in the browser, up to about 200 KB each in Chrome and more in Safari, so a very full cart can say it couldn't save.
 - **Homepage:** a new section with all gifts after the first screen, asked for by the owner on 2026-12-30. `/gifts` shows the same cards. "Mugs & more" is in the top bar, the Create a gift window and the footer.
