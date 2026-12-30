@@ -13,6 +13,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **On the site:** `DeliveryTo` (`components/portrait/choices.tsx`) is the line above the red button, always two rows high, so the button stays in place. `DeliveryRule` is the line beside a price list.
 - `SHIPPING_IS_EXAMPLE` stays true until the makers' delivery days and costs are checked.
 - **The three buttons on the homepage** are Portrait, Storybook and Mugs & more (the owner, 2026-12-30). Action figure left that row only: it stays in the menu, the footer and the Create a gift window. The buttons have their own list in `components/home/GiftChoices.tsx`, no longer `SHOP_PRODUCTS`.
+- **Gift cards** (`components/gifts/GiftCards.tsx`): the price sits under the name up to 1023px and beside it from 1024px. Beside the name it was cut off on tablets.
 - Tested in all five currencies in Chrome, up to Stripe's test page. Not tested: Android and real phones.
 
 ## 2026-12-30 · Claude · Real products on the gift page (branch `feature/gift-page`, not on the live site)
