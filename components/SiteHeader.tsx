@@ -11,7 +11,7 @@ import { openCart } from "@/lib/cartWindow";
 import { isReturn } from "@/lib/pageReturn";
 import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
-import { productHref, SHOP_PRODUCTS } from "@/lib/shop";
+import { GIFTS_LINK, productHref, SHOP_PRODUCTS } from "@/lib/shop";
 import { useCountryOnce } from "@/lib/useCountry";
 import { CountryWindow, type CountryWindowHandle } from "./CountryButton";
 import FloatingButton from "./FloatingButton";
@@ -28,6 +28,7 @@ const HELP_LINKS = [
 /** On the web these are in the top bar, and there is no menu. */
 const BAR_LINKS = [
   ...SHOP_PRODUCTS.map((product) => ({ label: product.label, href: productHref(product) })),
+  GIFTS_LINK,
   { label: "Pricing", href: "/#pricing" },
 ];
 const barLink = "flex min-h-11 items-center whitespace-nowrap";

@@ -4,7 +4,9 @@ import { useEffect, useId, useState, type RefObject } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, X } from "lucide-react";
-import { SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
+import { GIFTS_LINK, SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
+import GiftDrawing from "./gifts/GiftDrawing";
+import { Ink } from "./gifts/GiftView";
 import { useHoldPage } from "./useHoldPage";
 import "./figure/Biscuit.css";
 import "./NewDesignPicker.css";
@@ -37,6 +39,10 @@ function Choice({ product }: { product: ShopProduct }) {
     </>
   );
 }
+
+const Example = ({ white = false }) => (
+  <Ink white={white}>{(filter) => <Image src="/gifts/example.webp" alt="" width={480} height={480} sizes="90px" className="size-full object-contain" style={{ filter }} />}</Ink>
+);
 
 export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
   const [example, setExample] = useState<ShopProduct>();
@@ -96,6 +102,20 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
                 <Choice product={product} />
               </button>
             ))}
+            {/* The other way in: the gift first, then the photo. On the web it is as wide as the three together. */}
+            <Link className="gift-picker-choice gift-picker-more" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
+              <span className="gift-picker-art bg-toy-peach" aria-hidden>
+                <span><GiftDrawing drawing="mug-inside" colour="Blue"><Example /></GiftDrawing></span>
+                <span className="gift-wide"><GiftDrawing drawing="tee" colour="Black"><Example white /></GiftDrawing></span>
+                <span className="gift-wide"><GiftDrawing drawing="bowl"><Example /></GiftDrawing></span>
+              </span>
+              <span className="gift-picker-copy">
+                <strong>{GIFTS_LINK.label}</strong>
+                <span>{GIFTS_LINK.blurb}</span>
+              </span>
+              <span className="gift-picker-arrow gift-wide"><ArrowRight size={19} aria-hidden /></span>
+              <ChevronRight className="gift-small" size={20} aria-hidden />
+            </Link>
           </div>
         )}
       </div>

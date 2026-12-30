@@ -45,5 +45,8 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
   },
 ];
 
+/** The gifts that start with the product (lib/gifts.ts), beside the products above. */
+export const GIFTS_LINK = { label: "Mugs & more", href: "/gifts", blurb: "Mugs, glasses, T-shirts, hoodies, pillows, blankets, pet bowls" };
+
 /** Where a product's links go: its own page, or its card on the home page. */
 export const productHref = (p: ShopProduct) => p.href ?? `/#${p.id}`;
