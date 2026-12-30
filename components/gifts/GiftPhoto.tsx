@@ -23,6 +23,8 @@ type Photo = {
   /** Has a photo of its back, and of its hanger. */
   back?: true;
   hanger?: true;
+  /** How much lower everything is on the back, in % of the height, so it stays below a hood. */
+  lower?: number;
   /** The photo of the part that has the colour, where that isn't all of it. */
   coloured?: string;
   /** Glass takes white only. */
@@ -57,10 +59,10 @@ const PHOTOS: Record<GiftPhotoId, Photo> = {
     print: [29.6, 28, 40.8] },
   "tee-washed": { size: [485, 634], wide: 202, wall: true, art: [31, 28, 43, 34], name: [52.5, 63.5, 7.5], back: true,
     print: [32, 25.5, 41] },
-  "hoodie-classic": { size: [542, 819], wide: 176, wall: true, art: [32, 32, 40, 28], name: [52, 60.5, 6.5], back: true,
-    print: [30, 33, 44] },
-  "hoodie-premium": { size: [630, 812], wide: 206, wall: true, art: [30, 30, 40, 32], name: [50, 63, 6.5], back: true, hanger: true,
-    print: [29.5, 32, 41] },
+  "hoodie-classic": { size: [701, 900], wide: 192, wall: true, art: [33.7, 24.9, 25, 19.5], name: [46.2, 43.4, 6], back: true, lower: 8,
+    print: [26, 25, 40.5] },
+  "hoodie-premium": { size: [630, 812], wide: 206, wall: true, art: [36.8, 33.4, 26.4, 20.5], name: [50, 53, 6], back: true, hanger: true,
+    print: [29, 33.5, 42] },
   pillow: { size: [900, 887], wide: 204, art: [16, 12, 68, 66], name: [50, 78, 8.5],
     print: [0, 0, 100] },
   "pillow-satin": { size: [900, 845], wide: 206, art: [17, 13, 66, 65], name: [50, 78.5, 8.5],
@@ -114,9 +116,9 @@ const coversAll = (photo: GiftPhotoId) => PHOTOS[photo].print?.[2] === 100;
 /** The photo's own shape, or that of the chosen size for a gift that is printed to the edge. */
 export const photoRatio = (photo: GiftPhotoId, print: Print) => (coversAll(photo) ? print.wide / print.high : giftRatio(photo));
 /** The place of the print on the photo, in %. */
-export function printArea(photo: GiftPhotoId, print: Print) {
-  const [left, top, width] = PHOTOS[photo].print ?? [0, 0, 100];
-  return { left, top, width, height: coversAll(photo) ? 100 : width * giftRatio(photo) * (print.high / print.wide) };
+export function printArea(photo: GiftPhotoId, print: Print, back = false) {
+  const { print: [left, top, width] = [0, 0, 100], lower = 0 } = PHOTOS[photo];
+  return { left, top: top + (back ? lower : 0), width, height: coversAll(photo) ? 100 : width * giftRatio(photo) * (print.high / print.wide) };
 }
 export const roundOf = (photo: GiftPhotoId) => PHOTOS[photo].round;
 
@@ -141,6 +143,7 @@ export default function GiftPhoto({ photo, colour = "", name = "", back = false,
 }) {
   const { size: [width, height], wall, art: [left, high, across, down], name: [middle, top, letters], front = [0, 100], alone, coloured, hanger, ...has } = PHOTOS[photo];
   const white = printsWhite(photo, colour);
+  const lower = back ? has.lower ?? 0 : 0;
   const source = file(back && has.back ? `${photo}-back` : photo);
   const cutTo = (name: string) => `url(${name}) 0 0 / 100% 100%`;
   const mask = cutTo(coloured ? file(coloured) : source);
@@ -164,12 +167,12 @@ export default function GiftPhoto({ photo, colour = "", name = "", back = false,
       {!design && <span className={`absolute inset-0 ${plain ? "" : "mix-blend-multiply"}`}
         style={around ? { clipPath: `inset(0 ${100 - front[1]}% 0 ${front[0]}%)` } : undefined}>
         {(around ? [-1, 0, 1] : [0]).map((step) => (
-          <span key={step} className="absolute" style={{ left: `${(name ? left : alone ?? left) + step * across * 0.8}%`, top: `${high}%`, width: `${across}%`, height: `${down}%` }}>{children}</span>
+          <span key={step} className="absolute" style={{ left: `${(name ? left : alone ?? left) + step * across * 0.8}%`, top: `${high + lower}%`, width: `${across}%`, height: `${down}%` }}>{children}</span>
         ))}
       </span>}
       {name && !design && (
         <span className={`${handwriting.className} absolute w-[88%] -translate-x-1/2 text-center leading-[1.1] whitespace-nowrap`}
-          style={{ left: `${middle}%`, top: `${top}%`, color: white ? "#fff" : "#2b2723", fontSize: `${letters * Math.min(1, 11 / name.length)}cqw` }}>
+          style={{ left: `${middle}%`, top: `${top + lower}%`, color: white ? "#fff" : "#2b2723", fontSize: `${letters * Math.min(1, 11 / name.length)}cqw` }}>
           {name}
         </span>
       )}

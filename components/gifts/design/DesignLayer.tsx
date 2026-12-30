@@ -19,8 +19,8 @@ export default function DesignLayer({ gift, sources }: { gift: GiftChoice; sourc
   const { design, kind, model, colour, size, style } = gift;
   const { photo } = getModel(getGift(kind)!, model);
   const print = printOf(gift);
-  const area = print.round ? undefined : printArea(photo, print);
   const back = showsBack(gift);
+  const area = print.round ? undefined : printArea(photo, print, back);
   const made = JSON.stringify(design);
   // Pictures are only ever added, so the first one and how many there are say it all.
   const pictures = `${sources.length} ${sources[0]}`;

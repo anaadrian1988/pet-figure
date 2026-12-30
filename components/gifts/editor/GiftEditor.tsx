@@ -294,7 +294,7 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
     gift, setting, side, part, ink, white, setSide, add, slider: editor.slider, typing: editor.typing,
     patch: (layer, change) => setSide(swap(layer.id, (old) => ({ ...old, ...change }) as Layer)),
   };
-  const area = print.round ? undefined : printArea(photo, print);
+  const area = print.round ? undefined : printArea(photo, print, face === "reverse");
   const spot: CSSProperties | undefined = area && { left: `${area.left}%`, top: `${area.top}%`, width: `${area.width}%`, height: `${area.height}%` };
   const long = widthOf(print) / 100;
   const shownPart = !part ? "" : part.kind === "picture" ? (part.picture ? "Your photo" : "Your picture") : part.kind === "text" ? part.text || "Words" : part.kind === "ink" ? "Your drawing" : SHAPES[part.sticker].name;
