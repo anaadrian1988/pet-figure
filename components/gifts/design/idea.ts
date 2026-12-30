@@ -17,11 +17,11 @@ export function makeIdea(idea: Idea, setting: Setting, { ink, layout: was, name,
 
   // What stays clear of the edges, in the units of a design.
   const unit = 100 / print.high;
-  const [, up, down] = print.trim;
+  const [, up, low] = print.trim;
   const middle = layout === "one" ? sideOf(photo) * quarterOf(print) : 0;
   // All of it can be read from the front, so it stays off the sides of a round gift.
   const wide = Math.min(roomAt(middle, layout, print) - 5, print.round ? quarterOf(print) * 1.45 : 1e4);
-  const [top, bottom] = [-50 + up * unit + 4, 50 - down * unit - 4];
+  const [top, bottom] = [-50 + up * unit + 4, 50 - low * unit - 4];
   let id = 1;
 
   const text = (value: string | undefined, high: number, room: number, more: Partial<TextLayer>): TextLayer[] => {
@@ -78,10 +78,12 @@ export function makeIdea(idea: Idea, setting: Setting, { ink, layout: was, name,
   const w = h * (a / b);
   const from = (top + bottom - (over + h + under)) / 2;
   const x = w / 2;
-  spark(2, high * 0.15, -x - high * 0.02, from + over + h * 0.8, -14);
+  // Bent words come down at both sides of the picture, so the little pictures stay below them.
+  const down = arch ? 0.36 : 0;
+  spark(2, high * 0.15, (arch ? 1 : -1) * (x + high * 0.02), from + over + h * (arch ? 0.9 : 0.8), -14);
   put({ ...picture, w }, 0, from + over + h / 2);
-  spark(0, high * 0.19, x + high * 0.03, from + over + h * 0.2, 14);
-  spark(1, high * 0.16, -x - high * 0.03, from + over + h * 0.28, -12);
+  spark(0, high * 0.19, x + high * 0.03, from + over + h * (0.2 + down), 14);
+  spark(1, high * 0.16, -x - high * 0.03, from + over + h * (0.28 + down), -12);
   if (main) put(main, 0, arch ? from + tall(main) / 2 : from + over + h + tall(main) / 2);
   if (second) put(second, 0, from + over + h + (arch ? 0 : tall(main)) + tall(second) / 2 + 1);
   return { layout, back, layers };
