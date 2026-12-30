@@ -46,6 +46,14 @@ The site is live but not advertised, and the owner only shows it once everything
 - **Safety stays in the code:** an unfinished product still can't be paid for. What isn't built goes in `docs/handoff.md` and to the owner, not on the site.
 - **Don't replace wording the owner has approved.** Propose it first.
 
+## Gifts: offer only what the maker can print
+
+The owner's rule (2026-12-30): an option is shown, drawn or proposed only after it is confirmed with the maker.
+
+- **Look it up first:** the print guide on merchOne's product page, or "File guidelines" on Printful's. Check the size, the sides that can be printed, fades and see-through parts, and the countries.
+- **The numbers live in `lib/giftPrints.ts`**, with where they come from. The picture and the name stay inside the maker's print area, on the first page as well as in the editor.
+- **No guide found?** Leave the option out and tell the owner. Never guess a size.
+
 ## Styling: Tailwind first, small CSS files where they help
 
 - **Tailwind classes in the component** for ordinary styling: layout, spacing, text, colours, borders, hover, screen sizes. This is the default for anything new.
