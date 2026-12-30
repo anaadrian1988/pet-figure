@@ -1,5 +1,5 @@
 import type { CatalogueId } from "./catalogue";
-import type { GiftChoice } from "./gifts";
+import type { GiftChoice, GiftKind } from "./gifts";
 import { formatPrice, GIFT_PRICE_PLACEHOLDER, type Currency, type Money } from "./money";
 import { PRINT_SIZES, PRODUCTS, type PortraitOptions } from "./portraitOptions";
 
@@ -23,10 +23,10 @@ export const PRICES = {
 
 /** Portrait gifts, with delivery included (agreed 2026-12-28, section 5 of docs/unboxd-plan.md). A card pays delivery. */
 const PORTRAITS: Record<Exclude<PortraitOptions["product"], "print" | "tile">, Money> = {
-  pillow: money(39, 39, 32, 55, 169),
-  mug: money(24, 24, 19, 34, 99),
-  tshirt: money(34, 34, 27, 49, 139),
-  hoodie: money(59, 59, 49, 85, 249),
+  pillow: money(34, 34, 27, 49, 149),
+  mug: money(20, 20, 16, 29, 89),
+  tshirt: money(27, 27, 22, 39, 119),
+  hoodie: money(49, 49, 39, 69, 209),
   card: PRICES.card,
   digital: PRICES.digital,
 };
@@ -55,11 +55,22 @@ export function portraitPrice(detail: string, currency: Currency, tiles = 0) {
   return PORTRAITS[id][currency];
 }
 
-/** One price for every model and size of a gift, or one for each: "fleece, 100 × 70 cm". */
+/** One price for the whole gift, or one for each type ("magic") or type and size ("fleece, 100 × 70 cm"). */
 type GiftPrices = Money | Record<string, Money>;
-/** The gifts of lib/gifts.ts, with delivery included. The last four are for now (2026-12-30), until we have compared with other shops. */
+const SPECIAL_MUG = money(24, 24, 19, 34, 99);
+const SPECIAL_SHIRT = money(34, 34, 27, 49, 139);
+/**
+ * The gifts of lib/gifts.ts, with delivery included. The basic types are cheap on purpose (2026-12-30): we advertise with
+ * "Gifts made affordable". The others cost us more. A type that isn't here shows $00, so nothing is sold too cheap by mistake.
+ */
 const GIFTS: Record<string, GiftPrices> = {
-  mug: PORTRAITS.mug, tshirt: PORTRAITS.tshirt, hoodie: PORTRAITS.hoodie, pillow: PORTRAITS.pillow,
+  mug: { inside: PORTRAITS.mug, classic: PORTRAITS.mug, heart: PORTRAITS.mug, magic: SPECIAL_MUG, enamel: SPECIAL_MUG, porcelain: SPECIAL_MUG },
+  tshirt: { classic: PORTRAITS.tshirt, soft: SPECIAL_SHIRT, organic: SPECIAL_SHIRT, washed: SPECIAL_SHIRT },
+  hoodie: { classic: PORTRAITS.hoodie, premium: money(59, 59, 49, 85, 249) },
+  pillow: {
+    "pillow, 30 × 30 cm": PORTRAITS.pillow, "pillow, 40 × 40 cm": PORTRAITS.pillow, "pillow, 60 × 60 cm": money(39, 39, 32, 55, 169),
+    satin: PORTRAITS.pillow,
+  },
   glass: money(34, 34, 27, 49, 149),
   blanket: {
     "fleece, 100 × 70 cm": money(39, 39, 32, 55, 169),
@@ -74,20 +85,19 @@ const GIFTS: Record<string, GiftPrices> = {
 };
 const isOne = (prices: GiftPrices): prices is Money => "eur" in prices;
 
-/** What a gift costs. 0 when it has no price here, and then it can't be bought. */
+/** What a gift costs. 0 when it has no price here. */
 export function giftPrice({ kind, model, size }: Pick<GiftChoice, "kind" | "model" | "size">, currency: Currency) {
   const prices = GIFTS[kind];
   if (!prices) return 0;
-  return (isOne(prices) ? prices : prices[`${model}, ${size}`])?.[currency] ?? 0;
+  return (isOne(prices) ? prices : prices[`${model}, ${size}`] ?? prices[model])?.[currency] ?? 0;
 }
 /** An amount of `giftPrice`, or several added up, as text. `$00` when there is no price yet. */
 export const giftPriceText = (amount: number, currency: Currency) => (amount ? formatPrice(amount, currency, true) : GIFT_PRICE_PLACEHOLDER);
-/** For a list of gifts: "39 €", or "From 39 €" when its sizes differ in price. */
-export function giftPriceFrom(kind: string, currency: Currency) {
-  const prices = GIFTS[kind];
-  if (!prices) return GIFT_PRICE_PLACEHOLDER;
-  if (isOne(prices)) return formatPrice(prices[currency], currency, true);
-  return `From ${formatPrice(Math.min(...Object.values(prices).map((price) => price[currency])), currency, true)}`;
+/** For a list of gifts: "39 €", or "From 39 €" when the types and sizes sold there differ in price. */
+export function giftPriceFrom({ id, models }: GiftKind, currency: Currency) {
+  const all = models.flatMap(({ id: model, sizes = [""] }) => sizes.map((size) => giftPrice({ kind: id, model, size }, currency)));
+  const lowest = Math.min(...all);
+  return `${all.some((price) => price > lowest) ? "From " : ""}${giftPriceText(lowest, currency)}`;
 }
 
 /** The homepage's price list: the lowest price of each product. Nothing yet for the storybooks. */
