@@ -9,7 +9,7 @@ import type { Subject } from "@/lib/subject";
  */
 
 /** Detector labels (COCO) that are a subject we know; other animals count as "other". */
-const LABELS: Record<string, Subject> = {
+export const LABELS: Record<string, Subject> = {
   person: "human",
   dog: "dog",
   cat: "cat",
@@ -28,7 +28,7 @@ const MIN_SCORE = 0.45;
 
 let detector: Promise<ObjectDetector> | null = null;
 
-function loadDetector(): Promise<ObjectDetector> {
+export function loadDetector(): Promise<ObjectDetector> {
   detector ??= (async () => {
     const { FilesetResolver, ObjectDetector } = await import("@mediapipe/tasks-vision");
     const fileset = await FilesetResolver.forVisionTasks("/mediapipe/wasm");
