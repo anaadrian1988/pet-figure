@@ -72,10 +72,19 @@ const contrast = (a: string, b: string) => {
 const INK = "#2b2723";
 const colourOf = (value: unknown) => (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : undefined);
 
-/** Words that can be printed: on one line, without emoji, and short enough. `null`: too long. */
-function line(value: unknown) {
-  const words = (typeof value === "string" ? value : "").replace(/[\p{Extended_Pictographic}\p{Cc}\u200d\ufe0f"“”]/gu, " ").replace(/\s+/g, " ").trim();
-  return words.length > OWN ? null : words;
+/** Words that can be printed: on one line, without emoji. */
+const clean = (value: unknown) => (typeof value === "string" ? value : "").replace(/[\p{Extended_Pictographic}\p{Cc}\u200d\ufe0f"“”]/gu, " ").replace(/\s+/g, " ").trim();
+
+/** The two lines of a design. Words too long for one line are broken over both: after a comma, or near the middle. `null`: they don't fit. */
+function linesOf(text: unknown, small: unknown): readonly [string, string] | null {
+  const [main, second] = [clean(text), clean(small)];
+  if (!main) return null;
+  // A design is still good without its smaller line.
+  if (main.length <= OWN) return [main, second === main || second.length > OWN ? "" : second];
+  const breaks = [...main.matchAll(/ /g)].map(({ index }) => index).filter((at) => at <= OWN && main.length - at - 1 <= OWN);
+  const from = (at: number) => Math.abs(at - main.length / 2) - (main[at - 1] === "," ? OWN : 0);
+  const at = breaks.sort((a, b) => from(a) - from(b))[0];
+  return at ? [main.slice(0, at), main.slice(at + 1)] : null;
 }
 
 /** The site's own two fonts come without the letters of, for example, Romanian and Polish. */
@@ -85,8 +94,9 @@ const PLAIN = { toy: "hand", clean: "classic", hand: "hand", classic: "classic" 
 function ideaOf(value: unknown): Idea | null {
   if (!value || typeof value !== "object") return null;
   const part = value as Record<keyof typeof parts, unknown>;
-  const [main, second] = [line(part.text), line(part.second)];
-  if (!main || second === null || !Object.hasOwn(FONTS, String(part.font))) return null;
+  const lines = linesOf(part.text, part.second);
+  if (!lines || !Object.hasOwn(FONTS, String(part.font))) return null;
+  const [main, second] = lines;
   const font = part.font as Idea["font"];
   const cut = CUTS.find((id) => id === part.cut);
   // Words in black can be read on it, or it isn't used.
@@ -96,7 +106,7 @@ function ideaOf(value: unknown): Idea | null {
   const colour = wanted && contrast(wanted, back ?? "#ffffff") >= 3 ? wanted : INK;
   const stickers = Array.isArray(part.stickers) ? STICKERS.filter((id) => (part.stickers as unknown[]).includes(id)).slice(0, 3) : [];
   return {
-    text: main, ...(second && second !== main && { second }), font: FAR.test(main + second) ? PLAIN[font] : font, colour, stickers,
+    text: main, ...(second && { second }), font: FAR.test(main + second) ? PLAIN[font] : font, colour, stickers,
     ...(cut && { cut }), ...(back && { back }), ...(part.arch === true && main.length <= 18 && { arch: true }),
     ...(part.outline === true && cut && { outline: true }), ...(part.pattern === true && { layout: "pattern" as const }),
   };
