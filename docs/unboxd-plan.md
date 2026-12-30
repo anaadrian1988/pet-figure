@@ -280,18 +280,20 @@ Agreed on 2026-12-28 and on the site since then (`lib/prices.ts`). To be checked
 | Framed print 30 × 40 | $49 |
 | Framed print 40 × 60 | $79 |
 | Framed print 60 × 80 | $99 |
-| Pillow 40 × 40 | $39 |
-| Mug | $24 |
-| T-shirt | $34 |
-| Hoodie | $59 |
+| Pillow | $34, and $39 for 60 × 60 |
+| Mug | $20, and $24 for magic, enamel and porcelain |
+| T-shirt | $27, and $34 for soft, organic and washed |
+| Hoodie | $49, and $59 for premium |
 | Glass, for now | $34 |
 | Blanket, fleece, for now | $39, $55, $75 (100 × 70, 150 × 100, 200 × 150 cm) |
 | Blanket, extra soft, for now | $59, $79, $125 |
 | Pet bowl, for now | $49 |
 | Treat jar, for now | $39 |
 
-- **The direction: "Gifts made affordable"** (the owner, 2026-12-30). It is what we want to advertise with, so our prices have to hold up next to other shops first. A first comparison on 2026-12-30 says: our glass and pet bowl are in the middle, and our mug, clothes and pillow are above the cheapest shops that do the same with free delivery. New prices wait for the owner's OK, and "for now" above means they may change with them.
+- **The direction: "Gifts made affordable"** (the owner, 2026-12-30). It is what we want to advertise with, so our prices have to hold up next to other shops. The basic mug, T-shirt, hoodie and pillow became cheaper for it on 2026-12-30, in the shared list, so on the portrait pages too. The special types cost more to make and keep their price.
 - **Several in one parcel is where a low price still earns:** the second gift costs about €1 to send instead of €4.
+- **Proposed on 2026-12-30, waits for the owner's OK: one delivery fee for the whole order, free from €50.** Today delivery is hidden in every price, so somebody who buys four gifts pays for it four times. Everything under €50 would cost €5 less, with €4.99 delivery per order: a mug €15, a T-shirt €22, a pillow €29, a hoodie €44, a framed print 30 × 40 €44, a tile €19. What costs €50 or more keeps its price, with free delivery. Tile sets need new prices, about €55 for three and €99 for six, or three single ones would be cheaper than a set. The same rule for every product, tiles included, because two rules in one cart confuse. Three mugs and a T-shirt would be €67 instead of €87, and leave about €22 instead of €39 (Europe, after VAT, maker and delivery).
+  - The fee and "free from" go beside the price on the product page, and in the cart from the first item. In the UK, an advert for one gift must show the price with delivery (CMA209, 5.14 to 5.18).
 
 - **The same price in every country.** The country decides what can be bought, when it arrives and the currency, never a different price. Each item is made in the buyer's own region, so our cost with delivery is close everywhere, and the tax inside European prices is about as much as the higher delivery to the US and Canada.
 - **Delivery is free, except when an order has only stickers or cards.** Their prices stay $3.99 and $4.99, with delivery added.
