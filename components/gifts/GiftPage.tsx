@@ -24,7 +24,7 @@ import { daysFromNow, savePortrait, savePortraits, usePortraits, type PortraitIt
 import { readPhoto, type Crop } from "@/lib/portraitPictures";
 import { giftPriceText } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
-import { artRatio, giftRatio } from "./GiftDrawing";
+import { artRatio, giftRatio } from "./GiftPhoto";
 import GiftScene, { type Piece } from "./GiftScene";
 import GiftView, { Ink, printed } from "./GiftView";
 import PeoplePhoto from "./PeoplePhoto";
@@ -294,10 +294,10 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
             <PortraitDialog editor title="Edit picture" label={<><Maximize2 size={18} aria-hidden /><span className="sr-only">Edit picture</span></>}
               className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-white shadow-sm hover:bg-white-hover md:top-4 md:right-4">
               <Ink white={printed(active.gift)}>{(filter) => (
-                <EditGift src={active.src!} filter={filter} ratio={1 / artRatio(getModel(kind, active.gift.model).drawing)} crop={active.gift.crop}
+                <EditGift src={active.src!} filter={filter} ratio={1 / artRatio(getModel(kind, active.gift.model).photo)} crop={active.gift.crop}
                   onDone={(crop) => setCrops((all) => change(all, pieces.find(({ id }) => id === active.id)?.key || ALL, crop))}
                   view={(picture) => (
-                    <span className="block" style={{ width: `min(92cqw, 92cqh * ${giftRatio(getModel(kind, active.gift.model).drawing)})` }}>
+                    <span className="block" style={{ width: `min(92cqw, 92cqh * ${giftRatio(getModel(kind, active.gift.model).photo)})` }}>
                       <GiftView gift={active.gift as GiftChoice}>{picture}</GiftView>
                     </span>
                   )} />

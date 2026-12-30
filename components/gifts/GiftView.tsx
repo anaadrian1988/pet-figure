@@ -2,31 +2,31 @@
 import { useId, type ReactNode } from "react";
 import { getGift, getModel, PENCIL, type GiftChoice } from "@/lib/gifts";
 import { photoStyle, type Crop } from "@/lib/portraitPictures";
-import GiftDrawing, { giftRatio, printsWhite } from "./GiftDrawing";
+import GiftPhoto, { giftRatio, printsWhite } from "./GiftPhoto";
 
 /** The whole picture shows on a gift to begin with, so nobody's ears are cut off. */
 export const whole: Crop = { x: 0.5, y: 0.5, zoom: 1, fit: true };
 
 /** The picture as it is printed: a pencil drawing turns white on dark fabric and on glass. */
 export function printed({ kind, model, colour, style }: GiftChoice) {
-  return style === PENCIL && printsWhite(getModel(getGift(kind)!, model).drawing, colour);
+  return style === PENCIL && printsWhite(getModel(getGift(kind)!, model).photo, colour);
 }
 
 /** The finished gift, as wide as its space, or as large as fits in it (`fit`). `children` takes the place of the picture, for the editor. */
-export default function GiftView({ gift, src, fit, children }: { gift: GiftChoice; src?: string; fit?: boolean; children?: ReactNode }) {
-  const { drawing } = getModel(getGift(gift.kind)!, gift.model);
+export default function GiftView({ gift, src, fit, eager, children }: { gift: GiftChoice; src?: string; fit?: boolean; eager?: boolean; children?: ReactNode }) {
+  const { photo } = getModel(getGift(gift.kind)!, gift.model);
   const crop = gift.crop ?? whole;
   const view = (
-    <GiftDrawing drawing={drawing} colour={gift.colour} name={gift.name} back={gift.place === "Back"} around={gift.place === "All around"}>
+    <GiftPhoto photo={photo} eager={eager} colour={gift.colour} name={gift.name} back={gift.place === "Back"} around={gift.place === "All around"}>
       {children ?? (src && (
         <span className="block size-full overflow-hidden"><Ink white={printed(gift)}>{(ink) => <img src={src} alt="" className="size-full" style={withInk(photoStyle(crop), ink)} />}</Ink></span>
       ))}
-    </GiftDrawing>
+    </GiftPhoto>
   );
   if (!fit) return view;
   return (
     <span className="grid [container-type:size] size-full place-items-center">
-      <span className="block" style={{ width: `min(100cqw, 100cqh * ${giftRatio(drawing)})` }}>{view}</span>
+      <span className="block" style={{ width: `min(100cqw, 100cqh * ${giftRatio(photo)})` }}>{view}</span>
     </span>
   );
 }

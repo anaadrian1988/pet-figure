@@ -1,6 +1,6 @@
 import type { CatalogueId } from "./catalogue";
 import type { Zone } from "./countries";
-import { getGift, getModel, type GiftChoice } from "./gifts";
+import { makerOf, type GiftChoice } from "./gifts";
 import type { PortraitItem } from "./portraitCart";
 import { PRODUCTS } from "./portraitOptions";
 
@@ -42,9 +42,8 @@ const PORTRAITS: Partial<Record<CatalogueId, Partial<Record<Zone, Delivery>>>> =
 export const deliveryFor = (id: CatalogueId, zone: Zone) => PORTRAITS[id]?.[zone];
 
 /** The same for a gift that started with the product. The maker is in lib/gifts.ts. */
-export function giftDelivery({ kind, model }: Pick<GiftChoice, "kind" | "model">, zone: Zone): Delivery | undefined {
-  const gift = getGift(kind);
-  const maker = gift && getModel(gift, model).made[zone]?.[0];
+export function giftDelivery(gift: Pick<GiftChoice, "kind" | "model" | "colour">, zone: Zone): Delivery | undefined {
+  const maker = makerOf(gift, zone);
   if (maker === "merchOne") return merchOne[zone];
   if (maker === "Printful") return printful[zone];
   return maker && { maker, days: zone === "Canada" ? [9, 16] : [5, 9] };

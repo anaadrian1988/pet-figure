@@ -1,6 +1,6 @@
 import { getModel, GIFT_COLOURS, type GiftColour, type GiftKind, type GiftLook } from "@/lib/gifts";
 import GiftIcon from "@/components/portrait/GiftIcon";
-import GiftDrawing, { giftRatio } from "./GiftDrawing";
+import GiftPhoto, { giftRatio } from "./GiftPhoto";
 import { Pill, pill, Row } from "./rows";
 
 /** Brings the chosen gift into sight when the row appears, without moving the page itself. A later choice moves nothing. */
@@ -26,12 +26,12 @@ export default function ProductChoices({ kinds, kind, look, onKind, onLook }: {
       </div>
       {kind.models.length > 1 && (
         <Row label="Type" swipe>
-          {kind.models.map(({ id, name, drawing, colours }) => (
+          {kind.models.map(({ id, name, photo, tile = photo, colours }) => (
             <button key={id} type="button" aria-pressed={id === look.model} onClick={() => onLook({ model: id })}
               className={`${pill} flex h-[clamp(56px,8.6svh,74px)] flex-[1_0_auto] flex-col items-center justify-between px-2.5 pt-1.5 pb-[7px] text-[12px]/[1.2] md:h-[78px] md:text-[12.5px]/[1.2]`}>
               <span className="flex min-h-0 flex-1 items-center">
-                <span className="block" style={{ width: `calc(clamp(27px, 4.5svh, 42px) * ${giftRatio(drawing)})` }}>
-                  <GiftDrawing drawing={drawing} colour={colours?.find((colour) => colour === look.colour) ?? colours?.[0]} />
+                <span className="block" style={{ width: `calc(clamp(27px, 4.5svh, 42px) * ${Math.min(giftRatio(tile), 1.5)})` }}>
+                  <GiftPhoto photo={tile} colour={colours?.find((colour) => colour === look.colour) ?? colours?.[0]} />
                 </span>
               </span>
               {name}

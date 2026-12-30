@@ -9,7 +9,7 @@ import { useCountry } from "@/lib/useCountry";
 import GiftScene from "./GiftScene";
 
 /** How a gift looks in the overview, where its first model and colour isn't the nicest. */
-const SHOWN: Partial<Record<string, Partial<GiftLook>>> = { tshirt: { colour: "Black" }, glass: { model: "can" } };
+const SHOWN: Partial<Record<string, Partial<GiftLook>>> = { tshirt: { colour: "Black" } };
 
 type GiftCardsProps = { guess: Promise<string | null>; eager?: boolean };
 

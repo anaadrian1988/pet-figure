@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, X } from "lucide-react";
 import { GIFTS_LINK, SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
-import GiftDrawing from "./gifts/GiftDrawing";
+import GiftPhoto from "./gifts/GiftPhoto";
 import { Ink } from "./gifts/GiftView";
 import { useHoldPage } from "./useHoldPage";
 import "./figure/Biscuit.css";
@@ -105,9 +105,9 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
             {/* The other way in: the gift first, then the photo. On the web it is as wide as the three together. */}
             <Link className="gift-picker-choice gift-picker-more" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
               <span className="gift-picker-art bg-toy-peach" aria-hidden>
-                <span><GiftDrawing drawing="mug-inside" colour="Blue"><Example /></GiftDrawing></span>
-                <span className="gift-wide"><GiftDrawing drawing="tee" colour="Black"><Example white /></GiftDrawing></span>
-                <span className="gift-wide"><GiftDrawing drawing="bowl"><Example /></GiftDrawing></span>
+                <span><GiftPhoto photo="mug-inside" colour="Blue"><Example /></GiftPhoto></span>
+                <span className="gift-wide"><GiftPhoto photo="tee-organic" colour="Black"><Example white /></GiftPhoto></span>
+                <span className="gift-wide"><GiftPhoto photo="bowl"><Example /></GiftPhoto></span>
               </span>
               <span className="gift-picker-copy">
                 <strong>{GIFTS_LINK.label}</strong>

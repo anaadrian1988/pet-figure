@@ -7,35 +7,44 @@ import type { Crop } from "./portraitPictures";
  * Buyers see one list, with the same names, colours and sizes everywhere. Only `made` differs per region: who makes it.
  *
  * To add a model, add it here: its button, choices and price follow by themselves. Prices are in lib/prices.ts and the
- * drawings in components/gifts/GiftDrawing.tsx.
- * EXAMPLES until the makers' accounts exist: the models, their colours and sizes, and the makers below.
+ * product photos in components/gifts/GiftPhoto.tsx.
+ * Models, colours and sizes are what merchOne and Printful list on their sites (read 2026-12-30). Check them again when
+ * their accounts are connected.
  */
 
 /** `dark`: a drawing on it is printed in white. */
 export const GIFT_COLOURS = {
-  White: { hex: "#ffffff" }, Ivory: { hex: "#f3ecd9" }, Black: { hex: "#23211f", dark: true }, Grey: { hex: "#bdbab4" },
-  Navy: { hex: "#22304f", dark: true }, Denim: { hex: "#67809c", dark: true }, Moss: { hex: "#5f6650", dark: true },
-  Pink: { hex: "#f1c4cd" }, Red: { hex: "#d8323a" }, Blue: { hex: "#2f6fb5" }, Green: { hex: "#3f7d5a" }, Yellow: { hex: "#f2b929" },
+  White: { hex: "#ffffff" }, Ivory: { hex: "#f3ecd9" }, Sand: { hex: "#dccdb2" }, Grey: { hex: "#c3c1bd" },
+  "Dark grey": { hex: "#4b4b4e", dark: true }, Black: { hex: "#232124", dark: true }, Navy: { hex: "#22304f", dark: true },
+  Blue: { hex: "#2b5fb0", dark: true }, Denim: { hex: "#67809c", dark: true }, Green: { hex: "#24573f", dark: true },
+  "Light green": { hex: "#86b84a" }, Sage: { hex: "#a9b8a0" }, Moss: { hex: "#5f6650", dark: true }, Brown: { hex: "#6d4b39", dark: true },
+  Red: { hex: "#d0202c", dark: true }, Coral: { hex: "#f0705f" }, Orange: { hex: "#ee6a26" }, Yellow: { hex: "#f2b929" }, Pink: { hex: "#f1c4cd" },
 } as const satisfies Record<string, { hex: string; dark?: true }>;
 export type GiftColour = keyof typeof GIFT_COLOURS;
 
-export type GiftDrawingId = "mug" | "mug-inside" | "heart-mug" | "enamel" | "whiskey" | "can" | "pint" | "wine" | "tee" | "fitted" | "boxy" | "hoodie" | "pillow" | "blanket" | "bowl" | "jar";
+export type GiftPhotoId =
+  | "mug" | "mug-inside" | "mug-heart" | "mug-magic" | "mug-enamel" | "mug-porcelain" | "glass-pint"
+  | "tee-classic" | "tee-soft" | "tee-organic" | "tee-washed" | "hoodie-classic" | "hoodie-premium"
+  | "pillow" | "pillow-satin" | "blanket" | "blanket-soft" | "blanket-soft-tile" | "bowl" | "jar";
 
 export type Maker = "merchOne" | "Printful" | "Prodigi";
 /** Who makes a model in each region, and what they call it. A model with no maker in a region isn't shown there. */
 type Made = Partial<Record<Zone, readonly [maker: Maker, product?: string]>>;
-const everywhere = (...by: readonly [Maker, string?]): Made => ({ Europe: by, UK: by, US: by, Canada: by });
-/** merchOne in Europe and the UK, Printful in the US and Canada. */
-const shared = (merchOne: string, printful: string): Made =>
-  ({ Europe: ["merchOne", merchOne], UK: ["merchOne", merchOne], US: ["Printful", printful], Canada: ["Printful", printful] });
+const merchOne = (product: string): Made => ({ Europe: ["merchOne", product], UK: ["merchOne", product] });
+/** merchOne has no address in Canada on its delivery list (asked for in docs/unboxd-plan.md), and makes mugs and pet things in Europe only. */
+const printful = (product: string, ...zones: readonly Zone[]): Made => Object.fromEntries(zones.map((zone) => [zone, ["Printful", product]]));
 
 export type GiftModel = {
   id: string;
   /** What a buyer notices about it, never the maker's own code. */
   name: string;
-  drawing: GiftDrawingId;
+  photo: GiftPhotoId;
+  /** On its button, where the usual photo doesn't tell it apart. */
+  tile?: GiftPhotoId;
   made: Made;
   colours?: readonly GiftColour[];
+  /** Colours a region doesn't make. They aren't shown there. */
+  without?: Partial<Record<Zone, readonly GiftColour[]>>;
   sizes?: readonly string[];
 };
 export type GiftKind = {
@@ -48,63 +57,94 @@ export type GiftKind = {
   models: readonly [GiftModel, ...GiftModel[]];
 };
 
-const ADULT = ["S", "M", "L", "XL", "XXL"];
-const KIDS = ["3–4", "5–6", "7–8", "9–11"];
+/** Every colour is made in these. Some also come larger, but not everywhere. */
+const CLOTHES = ["S", "M", "L", "XL", "XXL"];
+const BLANKETS = ["100 × 70 cm", "150 × 100 cm", "200 × 150 cm"];
 
 export const GIFTS: readonly [GiftKind, ...GiftKind[]] = [
   {
     id: "mug", name: "Mug", many: "Mugs", places: ["One side", "Both sides", "All around"],
     models: [
-      { id: "inside", name: "Colour inside", drawing: "mug-inside", colours: ["Blue", "Red", "Green", "Yellow", "Black"], sizes: ["11 oz"], made: shared("Inner Colored Mug with Colored Handle", "White Ceramic Mug with Color Inside") },
-      { id: "classic", name: "Classic", drawing: "mug", colours: ["White", "Black"], sizes: ["11 oz", "15 oz"], made: everywhere("Printful", "Glossy Mug") },
-      { id: "heart", name: "Heart handle", drawing: "heart-mug", sizes: ["11 oz"], made: { Europe: ["merchOne", "Heart Mug"], UK: ["merchOne", "Heart Mug"] } },
-      { id: "enamel", name: "Enamel", drawing: "enamel", sizes: ["10 oz"], made: shared("Enamel Mug", "Enamel Mug") },
+      {
+        id: "inside", name: "Colour inside", photo: "mug-inside", sizes: ["11 oz"],
+        colours: ["Blue", "Red", "Yellow", "Orange", "Pink", "Light green", "Black"], without: { Canada: ["Orange", "Pink", "Light green"] },
+        made: { ...merchOne("Inner Colored Mug with Colored Handle"), ...printful("White Ceramic Mug with Color Inside", "US", "Canada") },
+      },
+      { id: "classic", name: "Classic", photo: "mug", sizes: ["11 oz"], made: { ...merchOne("Classic Mug"), ...printful("White Glossy Mug", "US", "Canada") } },
+      { id: "heart", name: "Heart handle", photo: "mug-heart", sizes: ["11 oz"], made: merchOne("Heart Mug") },
+      { id: "magic", name: "Magic", photo: "mug-magic", sizes: ["11 oz"], made: merchOne("Magic Mug") },
+      { id: "enamel", name: "Enamel", photo: "mug-enamel", made: { ...merchOne("Enamel Mug"), ...printful("Enamel Mug", "US", "Canada") } },
+      { id: "porcelain", name: "Porcelain", photo: "mug-porcelain", sizes: ["8 oz"], made: merchOne("Premium Mug") },
     ],
   },
   {
+    // merchOne makes no glasses. This is the only one Printful makes in both Europe and the US, and it also goes to Canada.
     id: "glass", name: "Glass", many: "Glasses", places: ["One side", "Both sides"],
-    models: [
-      { id: "whiskey", name: "Whiskey", drawing: "whiskey", made: everywhere("Printful") },
-      { id: "can", name: "Can", drawing: "can", made: everywhere("Printful", "Can-Shaped Glass") },
-      { id: "pint", name: "Pint", drawing: "pint", made: everywhere("Printful", "Shaker Pint Glass") },
-      { id: "wine", name: "Wine", drawing: "wine", made: everywhere("Printful", "Stemless Wine Glass") },
-    ],
+    models: [{ id: "pint", name: "Pint", photo: "glass-pint", sizes: ["16 oz"], made: printful("Shaker Pint Glass", "Europe", "UK", "US", "Canada") }],
   },
   {
     id: "tshirt", name: "T-shirt", many: "T-shirts", places: ["Front", "Back"],
     models: [
-      { id: "classic", name: "Classic", drawing: "tee", colours: ["White", "Black", "Grey", "Navy", "Pink"], sizes: ADULT, made: everywhere("Printful", "Bella + Canvas 3001") },
-      { id: "womens", name: "Women’s", drawing: "fitted", colours: ["White", "Black", "Navy", "Pink"], sizes: ADULT, made: everywhere("Printful") },
-      { id: "heavy", name: "Heavyweight", drawing: "boxy", colours: ["Ivory", "Black", "Denim", "Moss", "Pink"], sizes: ADULT, made: everywhere("Printful", "Comfort Colors 1717") },
-      { id: "kids", name: "Kids", drawing: "tee", colours: ["White", "Black", "Navy", "Pink", "Yellow"], sizes: KIDS, made: everywhere("Printful") },
+      {
+        id: "classic", name: "Classic", photo: "tee-classic", sizes: CLOTHES,
+        colours: ["White", "Black", "Grey", "Navy", "Dark grey", "Red", "Blue", "Green", "Pink", "Sand"],
+        without: { Canada: ["Dark grey", "Red", "Blue", "Green", "Pink", "Sand"] },
+        made: { ...merchOne("Gildan 5000"), US: ["merchOne", "Gildan 5000"], ...printful("Gildan 5000", "Canada") },
+      },
+      {
+        id: "soft", name: "Soft", photo: "tee-soft", sizes: CLOTHES,
+        colours: ["White", "Black", "Dark grey", "Navy", "Red", "Green", "Coral"], without: { Canada: ["Coral"] },
+        made: { ...merchOne("Bella + Canvas 3001"), US: ["merchOne", "Bella + Canvas 3001"], ...printful("Bella + Canvas 3001", "Canada") },
+      },
+      {
+        id: "organic", name: "Organic", photo: "tee-organic", sizes: CLOTHES,
+        colours: ["White", "Black", "Grey", "Dark grey", "Navy", "Red", "Pink", "Sand", "Sage"], made: merchOne("Stanley/Stella Creator 2.0"),
+      },
+      {
+        id: "washed", name: "Washed", photo: "tee-washed", sizes: CLOTHES,
+        colours: ["White", "Ivory", "Black", "Dark grey", "Denim", "Sage", "Moss", "Pink"], made: { US: ["merchOne", "Comfort Colors 1717"] },
+      },
     ],
   },
   {
+    // Not here: the Stanley/Stella Cruiser. It costs €41 to make, which leaves nothing at our price.
     id: "hoodie", name: "Hoodie", many: "Hoodies", places: ["Front", "Back"],
     models: [
-      { id: "classic", name: "Classic", drawing: "hoodie", colours: ["Grey", "Black", "White", "Navy"], sizes: ADULT, made: everywhere("Printful", "Gildan 18500") },
-      { id: "organic", name: "Organic", drawing: "hoodie", colours: ["Ivory", "Black", "Moss"], sizes: ADULT, made: everywhere("Printful", "Stanley/Stella Cruiser") },
-      { id: "kids", name: "Kids", drawing: "hoodie", colours: ["Grey", "Black", "Pink"], sizes: KIDS, made: everywhere("Printful") },
+      {
+        id: "classic", name: "Classic", photo: "hoodie-classic", sizes: CLOTHES,
+        colours: ["Grey", "Black", "White", "Navy", "Dark grey", "Red", "Blue", "Pink", "Green", "Sand"],
+        without: { US: ["Pink", "Green", "Sand"], Canada: ["Green", "Sand"] },
+        made: { ...merchOne("Gildan SF500"), US: ["merchOne", "Gildan 18500"], ...printful("Gildan 18500", "Canada") },
+      },
+      {
+        id: "premium", name: "Premium", photo: "hoodie-premium", sizes: CLOTHES,
+        colours: ["Grey", "Black", "White", "Navy", "Blue", "Green", "Pink", "Red", "Brown", "Sand"],
+        without: { Europe: ["Sand"], UK: ["Sand"], US: ["Grey", "Red", "Brown"] },
+        made: { ...merchOne("B&C WU33B"), US: ["merchOne", "Lane Seven 14001"] },
+      },
     ],
   },
   {
     id: "pillow", name: "Pillow", many: "Pillows", places: ["One side", "Both sides"],
-    models: [{ id: "pillow", name: "Pillow", drawing: "pillow", sizes: ["30 × 30 cm", "40 × 40 cm"], made: { Europe: ["merchOne", "Premium Pillow"], UK: ["Prodigi"], US: ["Printful"] } }],
+    models: [
+      { id: "pillow", name: "Plush", photo: "pillow", sizes: ["30 × 30 cm", "40 × 40 cm", "60 × 60 cm"], made: { ...merchOne("Premium Pillow"), US: ["merchOne", "Premium Pillow"] } },
+      { id: "satin", name: "Satin", photo: "pillow-satin", sizes: ["40 × 40 cm"], made: { ...merchOne("Standard Pillow"), US: ["merchOne", "Standard Pillow"] } },
+    ],
   },
   {
     id: "blanket", name: "Blanket", many: "Blankets",
     models: [
-      { id: "fleece", name: "Fleece", drawing: "blanket", sizes: ["100 × 70 cm", "150 × 100 cm"], made: { Europe: ["merchOne", "Standard Blanket"], UK: ["merchOne", "Standard Blanket"], US: ["merchOne", "Standard Blanket"] } },
-      { id: "plush", name: "Extra soft", drawing: "blanket", sizes: ["100 × 70 cm", "150 × 100 cm"], made: { Europe: ["merchOne", "Premium Blanket"], UK: ["merchOne", "Premium Blanket"], US: ["merchOne", "Premium Blanket"] } },
+      { id: "fleece", name: "Fleece", photo: "blanket", sizes: BLANKETS, made: { ...merchOne("Standard Blanket"), US: ["merchOne", "Standard Blanket"] } },
+      { id: "plush", name: "Extra soft", photo: "blanket-soft", tile: "blanket-soft-tile", sizes: BLANKETS, made: { ...merchOne("Premium Blanket"), US: ["merchOne", "Premium Blanket"] } },
     ],
   },
   {
     id: "bowl", name: "Pet bowl", many: "Pet bowls", places: ["One side", "Both sides"],
-    models: [{ id: "steel", name: "Steel", drawing: "bowl", made: shared("Dog Bowl", "Pet Bowl") }],
+    models: [{ id: "steel", name: "Steel", photo: "bowl", made: { ...merchOne("Dog Bowl"), ...printful("Pet Bowl", "US") } }],
   },
   {
     id: "treat-jar", name: "Treat jar", many: "Treat jars", places: ["One side", "Both sides"],
-    models: [{ id: "bamboo", name: "Bamboo lid", drawing: "jar", made: { Europe: ["merchOne", "Treat Jar"], UK: ["merchOne", "Treat Jar"] } }],
+    models: [{ id: "bamboo", name: "Bamboo lid", photo: "jar", made: merchOne("Treat Jar") }],
   },
 ];
 
@@ -129,8 +169,19 @@ export const PENCIL = "pencil";
 export const getGift = (kind: string) => GIFTS.find(({ id }) => id === kind);
 export const getModel = (kind: GiftKind, model: string) => kind.models.find(({ id }) => id === model) ?? kind.models[0];
 
-/** What is made for a country. Without one, everything. */
-const modelsFor = (kind: GiftKind, country: Country | null) => country ? kind.models.filter(({ made }) => made[zoneOf(country)]) : [...kind.models];
+/** What is made for a country, in the colours made there. Without a country, everything. */
+function modelsFor(kind: GiftKind, country: Country | null): GiftModel[] {
+  if (!country) return [...kind.models];
+  const zone = zoneOf(country);
+  return kind.models.filter(({ made }) => made[zone])
+    .map((model) => ({ ...model, colours: model.colours?.filter((colour) => !model.without?.[zone]?.includes(colour)) }));
+}
+/** Who makes this one for a region. Nothing when it isn't made there. */
+export function makerOf({ kind: id, model: modelId, colour }: Pick<GiftChoice, "kind" | "model" | "colour">, zone: Zone) {
+  const kind = getGift(id);
+  const model = kind && getModel(kind, modelId);
+  return colour && model?.without?.[zone]?.includes(colour) ? undefined : model?.made[zone]?.[0];
+}
 export const giftsFor = (country: Country | null) => GIFTS.flatMap((kind) => {
   const [first, ...rest] = modelsFor(kind, country);
   return first ? [{ ...kind, models: [first, ...rest] } satisfies GiftKind] : [];
