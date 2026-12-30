@@ -22,7 +22,7 @@ import { currencyOf } from "@/lib/money";
 import { photoProblem } from "@/lib/photoFile";
 import { daysFromNow, savePortrait, savePortraits, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { readPhoto, type Crop } from "@/lib/portraitPictures";
-import { giftPriceText } from "@/lib/prices";
+import { giftPrice, giftPriceText } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 import { artRatio, giftRatio } from "./GiftPhoto";
 import GiftScene, { type Piece } from "./GiftScene";
@@ -243,7 +243,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
     { id: "picture", name: "Picture", value: finding ? "Your photo" : made ? styleName(style) : faces.length ? `${people.length} chosen` : "Your photo" },
   ] as const;
 
-  const price = giftPriceText(kind.id, currency, made ? pieces.length : 1);
+  const price = giftPriceText(shown.reduce((sum, { gift }) => sum + giftPrice(gift, currency), 0), currency);
   const count = pieces.length > 1 ? `${pieces.length} ` : "";
   const needsPhoto = !faces.length && !saved;
   const days = country ? giftDelivery(active.gift, zoneOf(country))?.days : undefined;

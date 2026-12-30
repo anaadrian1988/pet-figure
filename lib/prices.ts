@@ -1,4 +1,5 @@
 import type { CatalogueId } from "./catalogue";
+import type { GiftChoice } from "./gifts";
 import { formatPrice, GIFT_PRICE_PLACEHOLDER, type Currency, type Money } from "./money";
 import { PRINT_SIZES, PRODUCTS, type PortraitOptions } from "./portraitOptions";
 
@@ -54,13 +55,40 @@ export function portraitPrice(detail: string, currency: Currency, tiles = 0) {
   return PORTRAITS[id][currency];
 }
 
-/** The gifts of lib/gifts.ts, every model at the same price, with delivery included. A gift without a price here shows $00. */
-const GIFTS: Partial<Record<string, Money>> = {
+/** One price for every model and size of a gift, or one for each: "fleece, 100 × 70 cm". */
+type GiftPrices = Money | Record<string, Money>;
+/** The gifts of lib/gifts.ts, with delivery included. The last four are for now (2026-12-30), until we have compared with other shops. */
+const GIFTS: Record<string, GiftPrices> = {
   mug: PORTRAITS.mug, tshirt: PORTRAITS.tshirt, hoodie: PORTRAITS.hoodie, pillow: PORTRAITS.pillow,
+  glass: money(34, 34, 27, 49, 149),
+  blanket: {
+    "fleece, 100 × 70 cm": money(39, 39, 32, 55, 169),
+    "fleece, 150 × 100 cm": money(55, 55, 45, 79, 239),
+    "fleece, 200 × 150 cm": money(75, 75, 62, 109, 319),
+    "plush, 100 × 70 cm": money(59, 59, 49, 85, 249),
+    "plush, 150 × 100 cm": money(79, 79, 65, 115, 339),
+    "plush, 200 × 150 cm": money(125, 125, 105, 179, 529),
+  },
+  bowl: money(49, 49, 39, 69, 209),
+  "treat-jar": money(39, 39, 32, 55, 169),
 };
-export const giftPrice = (kind: string, currency: Currency) => GIFTS[kind]?.[currency] ?? 0;
-export const giftPriceText = (kind: string, currency: Currency, count = 1) =>
-  GIFTS[kind] ? formatPrice(giftPrice(kind, currency) * count, currency, true) : GIFT_PRICE_PLACEHOLDER;
+const isOne = (prices: GiftPrices): prices is Money => "eur" in prices;
+
+/** What a gift costs. 0 when it has no price here, and then it can't be bought. */
+export function giftPrice({ kind, model, size }: Pick<GiftChoice, "kind" | "model" | "size">, currency: Currency) {
+  const prices = GIFTS[kind];
+  if (!prices) return 0;
+  return (isOne(prices) ? prices : prices[`${model}, ${size}`])?.[currency] ?? 0;
+}
+/** An amount of `giftPrice`, or several added up, as text. `$00` when there is no price yet. */
+export const giftPriceText = (amount: number, currency: Currency) => (amount ? formatPrice(amount, currency, true) : GIFT_PRICE_PLACEHOLDER);
+/** For a list of gifts: "39 €", or "From 39 €" when its sizes differ in price. */
+export function giftPriceFrom(kind: string, currency: Currency) {
+  const prices = GIFTS[kind];
+  if (!prices) return GIFT_PRICE_PLACEHOLDER;
+  if (isOne(prices)) return formatPrice(prices[currency], currency, true);
+  return `From ${formatPrice(Math.min(...Object.values(prices).map((price) => price[currency])), currency, true)}`;
+}
 
 /** The homepage's price list: the lowest price of each product. Nothing yet for the storybooks. */
 export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money>> = {

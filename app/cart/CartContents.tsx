@@ -114,7 +114,7 @@ export default function CartContents({ products, guess, known = true, today }: {
     const { product, quantity } = lines.find((line) => line.format === format)!;
     return priceFor(product, quantity, currency).each;
   };
-  const portraitEach = (item: PortraitItem) => (item.gift ? giftPrice(item.gift.kind, currency) : isCard(item) ? eachOf("Card") : portraitPrice(item.detail, currency, item.scenes.length));
+  const portraitEach = (item: PortraitItem) => (item.gift ? giftPrice(item.gift, currency) : isCard(item) ? eachOf("Card") : portraitPrice(item.detail, currency, item.scenes.length));
   const subtotal = lines.reduce((sum, { product, quantity }) => sum + priceFor(product, quantity, currency).total, 0) +
     portraits.reduce((sum, item) => sum + (isCard(item) ? 0 : portraitEach(item) * item.quantity), 0);
   // Free for the whole order, unless it has only stickers and cards. Nothing until there is a country to send those to.
@@ -142,7 +142,7 @@ export default function CartContents({ products, guess, known = true, today }: {
                   const [title, ...choices] = item.detail.split(", ");
                   return (
                     <Gift key={item.key} title={title} detail={[item.name, choices.join(", ")].filter(Boolean).join(" · ")}
-                      price={item.gift && (known || country) ? giftPriceText(item.gift.kind, currency, item.quantity) : show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
+                      price={item.gift && (known || country) ? giftPriceText(giftPrice(item.gift, currency) * item.quantity, currency) : show(portraitEach(item) * item.quantity, true)} quantity={item.quantity} onQuantity={(quantity) => setPortraitQuantity(item.key, quantity)}
                       edit={item.preview && editHref(item)} picture={<SavedProduct item={item} />} />
                   );
                 })}
