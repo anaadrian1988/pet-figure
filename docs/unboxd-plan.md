@@ -72,7 +72,7 @@ Royal Court gets real pictures first; the others use placeholders until their pr
 - **What costs AI money:** only making a new picture. Moving, zooming, cropping, frames, lining up tiles and the room view are done by our own code. A crop always uses the same picture.
 - **People stay covered:** prompts ask for closed, high-collared clothes, and every theme with people is checked for it. In the test, the AI lowered necklines on its own.
 - **Real photo keeps the real subject:** remove the background and leave the pet or person untouched. Black and white, cropping and the name need no AI.
-- **One editor for every product,** showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
+- **One editor for every gift, and one for portraits** (the owner, 2026-12-30), showing only the controls it needs. All: move, zoom, colour or black and white, name. Mug: one side, both sides, all around. Wall tile and print: frame colour. T-shirt and hoodie: colour and size. It shows the printed area and warns when a picture is too small to print well. Editing costs nothing.
 - **Each gift has its own choices (the owner, 2026-12-28).** A mug, T-shirt or pillow needs more steps than a tile, which only has a frame colour, a border and the number of tiles. On "Make it yours" every choice is a tab beside Gift, so each gift can have its own: size and frame for prints and tiles. Mugs, clothes and the like have theirs on the page of "Start with the product" below. The rest is decided when each maker is connected, from what it really offers in every region:
   - Mug: picture on one side, both sides or all around, colour of the inside and handle, size.
   - T-shirt and hoodie: more colours, cuts for women, men and children, picture with its background or cut out, on the front or the back.
@@ -123,7 +123,7 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
   - Today's finder (`lib/detectSubject.ts`) is too weak: in the test of 2026-12-28 it found 2 of 4 and missed the dog. It needs a better one for faces and for pets, and a way to draw a ring by hand when somebody is missed.
 - **Which picture the visitor sees** (researched at other shops, 2026-12-30):
   - **Before the photo:** our own ready-made pictures of the finished product with an example pet, and the photo it was made from in a small white frame beside it. Clothes are shown on a person, so the size of the print is clear.
-  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The "Edit" button on the picture opens it close up, to move and zoom, the same as on a portrait.
+  - **After the photo:** the visitor's own picture on the product they chose, with their colour and name. The "Edit" button on the picture opens the gift editor: layout, shape, words, colours, effects, a visitor's own touch (a signature, a photo, a little picture) and "Make it for me". Portraits keep their own editor (the owner, 2026-12-30).
   - **Without AI:** one AI picture is placed by our own code on real photos of the exact product, so every colour and product shows their own pet at no extra cost.
 
 #### How we write prompts
@@ -155,7 +155,7 @@ From the model maker's guide (docs.bfl.ml) and our own test. The same photo and 
 | My designs | Guests can revisit previews and purchases saved in this browser. Account sync is planned below. |
 | **Cart** and **Sign in** | Buttons only |
 | **Homepage pricing** | Built above “Got questions?”, with three tabs like the buttons at the top: Portrait, Storybook, and Mugs & more. Portrait is selected first. |
-| Photo editor (crop, zoom, frame style and colour, mug styles) | Agreed for the merch step |
+| Photo editor for portraits, and one editor for all gifts | Built. The gift editor is on `feature/gift-page`, which goes live with the makers' API |
 | Bot check on free previews | Agreed, not built |
 
 ## 3. Tools in use today

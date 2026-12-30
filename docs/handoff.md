@@ -5,6 +5,18 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · One editor for all gifts (branch `feature/gift-page`, not on the live site)
+
+- **The owner's decision:** Edit on the gift page opens one editor for every gift, easy first, with more for who wants it. It replaces the shared portrait editor there and the Shape step that was drawn. The portrait page keeps its own editor, which is the same as on the live site again.
+- **The gift is only a preview.** Parts are moved, sized and turned on the flat print. A mug, glass, bowl or jar turns only when the visitor turns it: never turn it from code when a part is touched. Clothes and the plush pillow have Front and Back.
+- **Konva** (free, MIT) handles the fingers and the mouse, only in `editor/Board.ts`. Everything seen is drawn by `design/draw.ts`, the same in the editor, on the page and in the cart. The turning gift is our own WebGL in `editor/round.ts`.
+- **A design is plain data** (`lib/giftDesign.ts`), in millimetres of the maker's print (`lib/giftPrints.ts`). A new gift needs a line there. `sure` is missing where the maker's size isn't confirmed.
+- **Your touch:** a drawing or signature, an added photo, or a little picture. The little pictures are our own drawings, in `lib/giftShapes.ts`.
+- **Make it for me** looks a few words up in a list, so it is free and sends nothing. `ideasFor` in `lib/giftIdeas.ts` is the one function to replace for a real AI, through `guardedCall`, after the owner approved the cost.
+- **Safari:** `ctx.filter` does nothing on a canvas there, so colours are changed per pixel in `draw.ts`.
+- **To settle before selling:** the price of a printed back on clothes, the maker's print sizes for the glass and for gifts made in the US and Canada, and a larger picture. The picture is 520 pixels wide now, which is too small for print.
+- Tested in Chrome from 320 to 1280 pixels wide and in Safari on the iPhone simulator. Not tested: Android and real phones.
+
 ## 2026-12-30 · Claude · Portraits and Mugs & more, each with its own page (branch `feature/gift-page`, not on the live site)
 
 - **The owner's decision:** "Make it yours" sells a portrait as a framed print, wall tile, card or download. Mugs, pillows and clothes are sold only on the gift page. Don't put them back on the portrait page.
