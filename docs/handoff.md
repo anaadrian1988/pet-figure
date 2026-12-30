@@ -10,6 +10,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **The owner's decision:** start with merchOne's real range, and Printful only where merchOne has nothing. The Type row is now exactly what they offer, with real colours and sizes per region: `lib/gifts.ts`, and "What each gift is" in section 4 of the plan.
 - **Photos instead of drawings:** `components/gifts/GiftPhoto.tsx` (it replaces `GiftDrawing.tsx`) lays the colour over one white photo per product, and the picture over that. To add a product: a photo in `public/gifts/products` and one line there that says where the picture and the name go.
 - **Don't push this branch before merchOne agrees to their photos** (or the owner exports their own from a merchOne account). GitHub is public. The photos are one commit, so they can be swapped.
+- **The price is on the picture until there is a picture to buy** (the owner, 2026-12-30). "Add your photo" has no price, because adding one is free. "Save to cart" has it.
 - The glass is Printful's pint glass, the only one made in Europe and the US and sent to Canada.
 - Not tested: Android and real phones.
 
