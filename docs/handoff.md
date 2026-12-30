@@ -14,6 +14,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - `SHIPPING_IS_EXAMPLE` stays true until the makers' delivery days and costs are checked.
 - **The three buttons on the homepage** are Portrait, Storybook and Mugs & more (the owner, 2026-12-30). Action figure left that row only: it stays in the menu, the footer and the Create a gift window. The buttons have their own list in `components/home/GiftChoices.tsx`, no longer `SHOP_PRODUCTS`.
 - **Gift cards** (`components/gifts/GiftCards.tsx`): the price sits under the name up to 1023px and beside it from 1024px. Beside the name it was cut off on tablets.
+- **The price list on the homepage** has the same three tabs as those buttons (the owner, 2026-12-30). Mugs & more reads its gifts from `lib/gifts.ts` and its prices from `lowestGiftPrice`, the same as the gift cards. Mug, pillow and apparel stay in `lib/catalogue.ts`, because a portrait can still go on them: `withGifts` only keeps them out of the Portrait tab. A new gift needs an icon in `giftLooks` (`components/home/GiftPricing.tsx`). Action figure prices are on the action figure page.
 - Tested in all five currencies in Chrome, up to Stripe's test page. Not tested: Android and real phones.
 
 ## 2026-12-30 · Claude · Real products on the gift page (branch `feature/gift-page`, not on the live site)
