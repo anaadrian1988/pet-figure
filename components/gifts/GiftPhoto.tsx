@@ -70,7 +70,7 @@ const PHOTOS: Record<GiftPhotoId, Photo> = {
   "blanket-soft": { size: [771, 1000], wide: 194, wall: true, art: [10, 11, 80, 64], name: [50, 77, 10],
     print: [0, 0, 100] },
   "blanket-soft-tile": { size: [300, 134], wide: 194, art: [0, 0, 1, 1], name: [50, 77, 10] },
-  bowl: { size: [820, 470], wide: 246, art: [24, 55, 25, 38], name: [61, 65, 8.5], alone: 37.5,
+  bowl: { size: [820, 470], wide: 246, art: [27.5, 64.5, 17, 28], name: [58.5, 70.5, 8.5], alone: 41.5,
     round: { left: 0.6, right: 99.4, top: 54, bottom: 99.5, sag: [20, 23], side: 0 } },
   jar: { size: [581, 615], wide: 170, art: [38, 22, 52, 54], name: [64, 78, 9.5],
     round: { left: 28.2, right: 99.4, top: 10, bottom: 99.5, sag: [4.5, 9], side: 0 } },
