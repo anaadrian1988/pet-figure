@@ -5,6 +5,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · Edit in the cart closes the cart again
+
+- When the gift was on the page underneath (save a portrait, then press Edit straight away), the cart stayed open on top of the editor. It came with the legal texts of 2026-12-28. `components/CartWindow.tsx` now asks `clickedLegalPage` which link was pressed: only a legal text leaves the cart open. Don't use `event.defaultPrevented` there, because every `Link` sets it.
+
 ## 2026-12-28 · Claude · Terms, Privacy, Refunds and Support open on top
 
 - **They open on top of whatever the visitor is looking at, and the X or Back only closes them.** The owner's rule: nothing underneath may reload, move or play its entrance again. Don't turn them back into pages that a link goes to.
