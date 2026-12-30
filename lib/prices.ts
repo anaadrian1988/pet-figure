@@ -38,12 +38,8 @@ export const freeDeliveryFrom = (currency: Currency) => formatPrice(DELIVERY.fre
 /** What is still missing for free delivery. 0 when it is free. */
 export const untilFreeDelivery = (total: number, currency: Currency) => Math.max(DELIVERY.freeFrom[currency] - total, 0);
 
-/** Portrait gifts. */
+/** A portrait that doesn't go on the wall. */
 const PORTRAITS: Record<Exclude<PortraitOptions["product"], "print" | "tile">, Money> = {
-  pillow: money(29, 29, 23, 42, 129),
-  mug: money(15, 15, 12, 22, 69),
-  tshirt: money(22, 22, 18, 32, 99),
-  hoodie: money(44, 44, 35, 62, 189),
   card: PRICES.card,
   digital: PRICES.digital,
 };
@@ -79,19 +75,22 @@ export function portraitPrice(detail: string, currency: Currency, tiles = 0) {
 
 /** One price for the whole gift, or one for each type ("magic") or type and size ("fleece, 100 × 70 cm"). */
 type GiftPrices = Money | Record<string, Money>;
+const MUG = money(15, 15, 12, 22, 69);
 const SPECIAL_MUG = money(19, 19, 15, 27, 79);
+const SHIRT = money(22, 22, 18, 32, 99);
 const SPECIAL_SHIRT = money(29, 29, 23, 42, 119);
+const PILLOW = money(29, 29, 23, 42, 129);
 /**
  * The gifts of lib/gifts.ts. The basic types are cheap on purpose (2026-12-30): we advertise with
  * "Gifts made affordable". The others cost us more. A type that isn't here shows $00, so nothing is sold too cheap by mistake.
  */
 const GIFTS: Record<string, GiftPrices> = {
-  mug: { inside: PORTRAITS.mug, classic: PORTRAITS.mug, heart: PORTRAITS.mug, magic: SPECIAL_MUG, enamel: SPECIAL_MUG, porcelain: SPECIAL_MUG },
-  tshirt: { classic: PORTRAITS.tshirt, soft: SPECIAL_SHIRT, organic: SPECIAL_SHIRT, washed: SPECIAL_SHIRT },
-  hoodie: { classic: PORTRAITS.hoodie, premium: money(59, 59, 49, 85, 249) },
+  mug: { inside: MUG, classic: MUG, heart: MUG, magic: SPECIAL_MUG, enamel: SPECIAL_MUG, porcelain: SPECIAL_MUG },
+  tshirt: { classic: SHIRT, soft: SPECIAL_SHIRT, organic: SPECIAL_SHIRT, washed: SPECIAL_SHIRT },
+  hoodie: { classic: money(44, 44, 35, 62, 189), premium: money(59, 59, 49, 85, 249) },
   pillow: {
-    "pillow, 30 × 30 cm": PORTRAITS.pillow, "pillow, 40 × 40 cm": PORTRAITS.pillow, "pillow, 60 × 60 cm": money(34, 34, 28, 48, 149),
-    satin: PORTRAITS.pillow,
+    "pillow, 30 × 30 cm": PILLOW, "pillow, 40 × 40 cm": PILLOW, "pillow, 60 × 60 cm": money(34, 34, 28, 48, 149),
+    satin: PILLOW,
   },
   glass: money(29, 29, 23, 42, 129),
   blanket: {
@@ -132,9 +131,6 @@ export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money & { from?: true
   "portrait-digital": PORTRAITS.digital,
   "portrait-tile": TILES[0],
   "portrait-print": { ...FRAMED["30 × 40"], from: true },
-  "portrait-pillow": PORTRAITS.pillow,
-  "portrait-mug": PORTRAITS.mug,
-  "portrait-apparel": PORTRAITS.tshirt,
   "portrait-card": PORTRAITS.card,
   "figure-digital": PRICES.digital,
   "figure-sticker": PRICES.sticker,

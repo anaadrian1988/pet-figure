@@ -19,13 +19,12 @@ import ProductView, { dimensions } from "./ProductView";
 import EditPicture from "./EditPicture";
 import { Room } from "./Wall";
 import { CloseUp } from "./PortraitDialog";
-import { PRODUCTS, PRINT_SIZES, TILE_SIZE, type PortraitOptions, CLOTHES_COLOURS, CLOTHES_SIZES } from "@/lib/portraitOptions";
+import { PRODUCTS, PRINT_SIZES, TILE_SIZE, type PortraitOptions } from "@/lib/portraitOptions";
 
 /** The same sizes in every country: only the maker behind them differs. */
 const SIZES = [TILE_SIZE, ...PRINT_SIZES] as const;
 /** The gift hangs at its true size, so the view comes closer for the small ones. */
 const VIEW: Record<(typeof SIZES)[number], number> = { "20 × 20": 3.4, "30 × 40": 2.3, "40 × 60": 1.9, "60 × 80": 1.5 };
-const CLOTH = { White: "#fdfbf6", Black: "#171412" };
 
 function Dot({ colour }: { colour: string }) {
   return <span className="size-[clamp(34px,6svh,52px)] shrink-0 rounded-full shadow-[inset_0_0_0_1px_#14141433] md:size-6" style={{ background: colour }} />;
@@ -46,12 +45,11 @@ export default function ChooseProduct({ theme, picture: source, options, change,
   const crop = options.edits[0]?.crop;
   const location = use(guess);
   const country = useCountry(location);
-  const { product, printSize, frame, clothesSize, colour } = options;
+  const { product, printSize, frame } = options;
 
-  const sent = new Set(itemsFor("portrait", country).flatMap((item) => (item.withGifts ? [] : [item.id])));
+  const sent = new Set(itemsFor("portrait", country).map((item) => item.id));
   const products = PRODUCTS.filter(({ item }) => sent.has(item));
   const available = products.some((gift) => gift.id === product);
-  const clothes = product === "tshirt" || product === "hoodie";
   const tile = product === "tile";
   const framed = tile || product === "print";
   const size = tile ? TILE_SIZE : printSize;
@@ -103,19 +101,6 @@ export default function ChooseProduct({ theme, picture: source, options, change,
     choices: (tile ? ["black", "white"] as const : ["black", "white", "oak"] as const).map((option) => (
       <Choice key={option} chosen={option === frame} onChoose={() => change({ frame: option })} className={`${both} text-[13.5px] md:flex-row`}>
         <Dot colour={FRAMES[option].colour} />{FRAMES[option].name}
-      </Choice>
-    )),
-  });
-  if (clothes) parts.push({
-    id: "size", title: "Size", value: clothesSize, columns: "grid-cols-5",
-    choices: CLOTHES_SIZES.map((option) => (
-      <Choice key={option} chosen={option === clothesSize} onChoose={() => change({ clothesSize: option })} className={`${both} text-[17px] md:text-[14px]`}>{option}</Choice>
-    )),
-  }, {
-    id: "colour", title: "Colour", value: colour, columns: "grid-cols-2",
-    choices: CLOTHES_COLOURS.map((option) => (
-      <Choice key={option} chosen={option === colour} onChoose={() => change({ colour: option })} className={`${both} text-[13.5px] md:flex-row`}>
-        <Dot colour={CLOTH[option]} />{option}
       </Choice>
     )),
   });

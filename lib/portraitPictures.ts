@@ -17,9 +17,12 @@ export const keepDraft = (next: PortraitDraft) => {
 export type TakenPortrait = { id: string; themeId: string; src: string; photo: string | null; crop?: Crop };
 let taken: TakenPortrait | undefined;
 
-/** Takes a portrait along, and says where to. The whole picture fits on a gift; its zoom and colours stay as they were edited. */
+/** The whole picture fits on a gift; its zoom and colours stay as they were edited. */
+export const onGift = (crop?: Crop): Crop | undefined => crop && { ...crop, fit: true, border: undefined };
+
+/** Takes a portrait along, and says where to. */
 export function takeAlong({ crop, ...portrait }: Omit<TakenPortrait, "id">) {
-  taken = { ...portrait, id: crypto.randomUUID(), crop: crop && { ...crop, fit: true, border: undefined } };
+  taken = { ...portrait, id: crypto.randomUUID(), crop: onGift(crop) };
   return `/gifts/mug?portrait=${taken.id}`;
 }
 export const takenPortrait = (id: string | null) => (id && taken?.id === id ? taken : undefined);

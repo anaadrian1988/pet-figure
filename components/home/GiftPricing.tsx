@@ -23,9 +23,6 @@ export const looks: Record<CatalogueId, [LucideIcon, string]> = {
   "portrait-digital": [Download, "bg-toy-sky"],
   "portrait-tile": [LayoutGrid, "bg-toy-peach"],
   "portrait-print": [Frame, "bg-toy-lavender"],
-  "portrait-pillow": [RectangleHorizontal, "bg-toy-mint"],
-  "portrait-mug": [Coffee, "bg-cream-deep"],
-  "portrait-apparel": [Shirt, "bg-toy-sky"],
   "portrait-card": [Mail, "bg-toy-peach"],
   "storybook-digital": [Tablet, "bg-toy-lavender"],
   "storybook-print": [BookOpen, "bg-toy-mint"],
@@ -83,7 +80,7 @@ function rowsFor(tab: Tab["id"], country: Country | null, currency?: Currency): 
       ...(currency ? lowestGiftPrice(kind, currency) : { amount: 0 }),
     }));
   }
-  return itemsFor(tab, country).filter((item) => !item.withGifts).map(({ id, name, note }) => {
+  return itemsFor(tab, country).map(({ id, name, note }) => {
     const price = CATALOGUE_PRICES[id];
     return { id, name, note, look: looks[id], amount: (currency && price?.[currency]) ?? 0, from: price?.from };
   });

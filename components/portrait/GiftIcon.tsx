@@ -1,7 +1,7 @@
 import type { PortraitOptions } from "@/lib/portraitOptions";
 
-/** The ids of lib/gifts.ts that aren't portrait products too. */
-type Gift = PortraitOptions["product"] | "sticker" | "glass" | "blanket" | "bowl" | "treat-jar";
+/** What a portrait is sold as, a figure's sticker, and the ids of lib/gifts.ts. */
+type Gift = PortraitOptions["product"] | "sticker" | "mug" | "glass" | "tshirt" | "hoodie" | "pillow" | "blanket" | "bowl" | "treat-jar";
 
 /** One line drawing for each gift, in the style of the site's other icons. */
 const DRAWINGS: Record<Gift, string> = {

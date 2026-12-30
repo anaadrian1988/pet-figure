@@ -27,7 +27,7 @@ export default function EditPicture(props: Props) {
 
 /** The same editor for a gift of components/gifts, inside its own window. */
 export function EditGift({ src, ...gift }: { src: string } & NonNullable<Props["gift"]>) {
-  return <CropForm src={src} index={0} options={{ ...defaults, product: "mug" }} change={() => {}} save={() => {}} gift={gift} />;
+  return <CropForm src={src} index={0} options={{ ...defaults, product: "digital" }} change={() => {}} save={() => {}} gift={gift} />;
 }
 
 const icon = "grid size-11 shrink-0 place-items-center rounded-full enabled:hover:bg-cream-deep disabled:text-ink/35";

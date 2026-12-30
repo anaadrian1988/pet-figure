@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { validGift, type GiftChoice } from "./gifts";
+import { getGift, getModel, giftText, lookOn, validGift, type GiftChoice, type GiftLook } from "./gifts";
 import type { PortraitOptions } from "./portraitOptions";
+import { onGift, type Crop } from "./portraitPictures";
 import { browserStore } from "./browserStore";
 import { MAX_QUANTITY } from "./money";
 
@@ -34,8 +35,21 @@ const isItem = (item: unknown): item is PortraitItem => {
     (gift === undefined || (validGift(gift) && !!preview?.sources?.[0]?.startsWith?.("data:image/")));
 };
 
+/**
+ * Mugs, pillows and clothes used to be sold on the portrait's own page. One that was saved there becomes the same gift
+ * from Mugs & more. Portraits stay in the cart for a week, so this can go a week after the gift page is live.
+ */
+function asGift(item: PortraitItem): PortraitItem {
+  const old = item?.preview?.options as { product?: string; colour?: string; clothesSize?: string; edits?: Record<number, { crop?: Crop }> } | undefined;
+  const kind = !item?.gift && getGift(old?.product ?? "");
+  if (!kind || !item.preview) return item;
+  const look = lookOn(getModel(kind, "classic"), { colour: old?.colour, size: old?.clothesSize } as Partial<GiftLook>);
+  const gift: GiftChoice = { kind: kind.id, ...look, place: kind.places?.[0] ?? "", style: item.themeId, name: "", crop: onGift(old?.edits?.[0]?.crop) };
+  return { ...item, gift, detail: giftText(gift), pictures: [], preview: { sources: item.preview.sources, expires: item.preview.expires } };
+}
+
 const EMPTY: PortraitItem[] = [];
-const store = browserStore<PortraitItem[]>("unboxd:portraits:v1", EMPTY, (stored) => (Array.isArray(stored) ? stored.filter(isItem) : EMPTY));
+const store = browserStore<PortraitItem[]>("unboxd:portraits:v1", EMPTY, (stored) => (Array.isArray(stored) ? stored.map(asGift).filter(isItem) : EMPTY));
 
 export function usePortraits() {
   const items = store.useValue();

@@ -95,7 +95,7 @@ export function DeliveryTo({ guess, country, total, available, days, download, c
 
 /** Build the cart label from the selection being saved, including pending editor changes. */
 export function giftDetail(options: PortraitOptions, tileCount?: number) {
-  const { product, frame, printSize, colour, clothesSize } = options;
+  const { product, frame, printSize } = options;
   if (tileCount !== undefined) return `${tileCount} ${tileCount === 1 ? "tile" : "tiles"}, ${TILE_SIZE} cm, ${frame} frame`;
   const name = PRODUCTS.find(({ id }) => id === product)!.name;
   if (product === "print" || product === "tile") {
@@ -103,7 +103,6 @@ export function giftDetail(options: PortraitOptions, tileCount?: number) {
     return `${name}, ${product === "tile" ? TILE_SIZE : printSize} cm, ${frame} frame` +
       (border && border !== "None" ? `, ${border.toLowerCase()} white border` : "");
   }
-  if (product === "tshirt" || product === "hoodie") return `${name}, ${colour.toLowerCase()}, size ${clothesSize}`;
   return name;
 }
 

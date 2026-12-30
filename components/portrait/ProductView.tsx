@@ -15,7 +15,7 @@ export function coverRatio(options: PortraitOptions, tile: boolean, border: Crop
   if (tile) return 1;
   const [w, h] = dimensions(options, tile);
   const edges = 2 * railWidth(w) + 2 * w * BORDERS[border ?? "None"];
-  const ratios = { print: (w - edges) / (h - edges), tile: 1, pillow: 1, mug: 92 / 122, tshirt: 64 / 84, hoodie: 64 / 84, digital: 0.75, card: 0.75 };
+  const ratios = { print: (w - edges) / (h - edges), tile: 1, digital: 0.75, card: 0.75 };
   return 0.75 / ratios[options.product];
 }
 
@@ -24,7 +24,7 @@ export default function ProductView({ options, tile = false, src, children, thum
   crop?: Crop; thumbnail?: boolean; index?: number; options: PortraitOptions; tile?: boolean; src: string; children?: ReactNode;
 }) {
   const gap = thumbnail ? 4 : 40;
-  const { product, frame, colour } = options;
+  const { product, frame } = options;
   const [width, height] = dimensions(options, tile);
   return (
     <div className="flex size-full items-center justify-center [container-type:size]">
@@ -32,7 +32,7 @@ export default function ProductView({ options, tile = false, src, children, thum
         <div style={{ "--cm": `min((100cqw - ${gap}px) / ${width}, (100cqh - ${gap}px) / ${height})` } as CSSProperties}>
           <Framed picture={{ src, crop }} width={width} height={height} frame={frame} sizes="640px" eager>{children}</Framed>
         </div>
-      ) : <div className="flex h-[min(100cqh,100cqw)] w-full justify-center"><Mockup kind={product} src={src} dark={colour === "Black"} crop={crop}>{children}</Mockup></div>}
+      ) : <div className="flex h-[min(100cqh,100cqw)] w-full justify-center"><Mockup kind={product} src={src} crop={crop}>{children}</Mockup></div>}
     </div>
   );
 }

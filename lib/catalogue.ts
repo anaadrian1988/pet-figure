@@ -14,16 +14,12 @@ type Item = {
   note?: string;
   /** A shorter name for the gift cards, when `name` is too long there. */
   short?: string;
-  /** Its price is in the homepage's list under Mugs & more, so not here too. */
-  withGifts?: true;
   /** Where it can be sent (section 4 of docs/unboxd-plan.md). Left out for downloads, which work everywhere. */
   sentTo?: readonly Zone[];
   off?: boolean;
 };
 
 const EVERYWHERE = ["Europe", "UK", "US", "Canada"] as const satisfies readonly Zone[];
-/** No maker found in Canada yet. */
-const NOT_CANADA = ["Europe", "UK", "US"] as const satisfies readonly Zone[];
 const WITH_DOWNLOAD = "Includes the digital download";
 
 /** The ids are stable. Never rename an existing one. */
@@ -31,9 +27,6 @@ const ITEMS = {
   "portrait-digital": { gift: "portrait", name: "Digital download", short: "Digital" },
   "portrait-tile": { gift: "portrait", name: "Wall tile", note: "Sticks on, no nails needed", sentTo: EVERYWHERE },
   "portrait-print": { gift: "portrait", name: "Framed print", note: "Black, white or oak", sentTo: EVERYWHERE },
-  "portrait-pillow": { gift: "portrait", name: "Pillow", withGifts: true, sentTo: NOT_CANADA },
-  "portrait-mug": { gift: "portrait", name: "Mug", withGifts: true, sentTo: EVERYWHERE },
-  "portrait-apparel": { gift: "portrait", name: "Apparel", withGifts: true, sentTo: EVERYWHERE },
   "portrait-card": { gift: "portrait", name: "Greeting card", short: "Card", sentTo: EVERYWHERE },
 
   "storybook-digital": { gift: "storybook", name: "Digital storybook", short: "Digital book" },
