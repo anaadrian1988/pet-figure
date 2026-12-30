@@ -110,7 +110,8 @@ function pencil(pen: CanvasRenderingContext2D, heads: readonly Head[]) {
     colours.forEach((value, c) => {
       data[i * 4 + c] = clamp((255 - (255 - (grey + (value - grey) * 1.3)) * 0.66) * (0.4 + 0.6 * grain) * (0.22 + 0.78 * line), 18, 255);
     });
-    data[i * 4 + 3] = 255 * clamp((m - 0.2) * 1.6 + (stroke - 0.5) * (m > 0.93 ? 0 : 0.75));
+    // Quite clear away from the heads, or a faint square is printed around them.
+    data[i * 4 + 3] = 255 * Math.min(clamp(m * 6), clamp((m - 0.2) * 1.6 + (stroke - 0.5) * (m > 0.93 ? 0 : 0.75)));
   }
   pen.putImageData(picture, 0, 0);
 }
