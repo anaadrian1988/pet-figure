@@ -253,8 +253,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   if (!available) button = <PriceButton disabled>Gift unavailable</PriceButton>;
   else if (finding) button = <PriceButton disabled price="Free">Make my picture</PriceButton>;
   else if (needsPhoto) button = (
-    <label className="photo-button relative cursor-pointer justify-between! rounded-full px-6 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-toy-blue max-[379px]:text-[14px]">
-      Add your photo<span className="font-sans text-[18px] font-extrabold tabular-nums">{price}</span>
+    <label className="photo-button relative cursor-pointer rounded-full px-6 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-toy-blue max-[379px]:text-[14px]">
+      Add your photo
       <PhotoInput onFile={addPhoto} />
     </label>
   );
@@ -276,6 +276,10 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
         <div className="relative min-h-[150px] flex-1 overflow-hidden bg-[#e6d8c4] md:sticky md:top-[84px] md:h-[clamp(558px,100svh-124px,672px)] md:self-start md:rounded-[34px]">
           <GiftScene className="absolute! inset-0" pieces={shown} current={current} photo={made ? undefined : EXAMPLE.photo} eager sizes="(max-width: 767px) 160vw, 1060px"
             label={`${made ? "Your gift" : "Example"}: ${shown.map(({ gift }) => giftText(gift)).join("; ")}`} />
+          {/* What the gift costs, beside it. Once the picture is made, the red button says it. */}
+          {!made && !onPhoto && available && (
+            <p className="absolute right-3 bottom-3 rounded-full bg-white px-4 py-1.5 text-[18px]/[1.3] font-extrabold tabular-nums shadow-sm md:right-5 md:bottom-5 md:px-5 md:py-2 md:text-[22px]/[1.3]"><span className="sr-only">Price: </span>{price}</p>
+          )}
           {onPhoto && <PeoplePhoto key={`${photo.src.length}-${finding}`} photo={photo} faces={finding ? [] : faces} chosen={chosen} onToggle={toggle} onMove={moveFace} onAdd={addFace} />}
           {onPhoto && (
             <p role="status" className="pointer-events-none absolute bottom-3 left-1/2 flex min-h-9 -translate-x-1/2 items-center gap-2 rounded-full bg-white px-4 text-[13.5px] font-bold whitespace-nowrap shadow-sm">
