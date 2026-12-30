@@ -1,9 +1,9 @@
 import type { GiftChoice } from "./gifts";
 
 /**
- * What the maker prints on a gift, in mm: the size of the file they ask for. Read from merchOne's print guides on
- * 2026-12-30 (on each product page). `sure: false`: not from a guide. Printful only shows its sizes with an account, so
- * check those, and the US and Canada versions of the mugs, when the accounts are connected.
+ * What the maker prints on a gift, in mm: the size of the file they ask for. Read on 2026-12-30 from merchOne's print guides
+ * and Printful's "File guidelines" (both on each product page). Outside Europe some prints are a little smaller, and the
+ * design is scaled to fit: mugs 228.6 × 88.9, enamel 203.2 × 61, bowl 550 × 68, T-shirts in Canada 304.8 × 406.4.
  */
 export type Print = {
   wide: number;
@@ -16,7 +16,6 @@ export type Print = {
   reverse?: true;
   /** Only the picture is printed, on fabric or glass, so there is no background to colour. */
   bare?: true;
-  sure?: false;
 };
 
 const wrap = (wide: number, high: number, trim: Print["trim"], across: number, tall: number, up: number): Print =>
@@ -34,7 +33,8 @@ const PRINTS: Record<string, Print> = {
   "mug/enamel": wrap(190, 63, [1.5, 1.5, 1.5], 80, 76, 7),
   // The guide's file is higher than the mug on their page (80 mm), so its edges are left free.
   "mug/porcelain": wrap(200, 85, [1.5, 4, 4], 70, 80, -2.5),
-  "glass/pint": { ...wrap(220, 110, [2, 2, 2], 75, 150, 22), bare: true, sure: false },
+  // From Printful's template for this glass. The two ends meet at the back.
+  "glass/pint": { ...wrap(243.3, 128, [2, 2, 2], 77.4, 149, 14), bare: true },
   "tshirt/washed": { ...TEE, high: 444.5 },
   tshirt: TEE,
   hoodie: HOODIE,
