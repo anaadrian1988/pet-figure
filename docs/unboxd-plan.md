@@ -284,6 +284,14 @@ Agreed on 2026-12-28 and on the site since then (`lib/prices.ts`). To be checked
 | Mug | $24 |
 | T-shirt | $34 |
 | Hoodie | $59 |
+| Glass, for now | $34 |
+| Blanket, fleece, for now | $39, $55, $75 (100 × 70, 150 × 100, 200 × 150 cm) |
+| Blanket, extra soft, for now | $59, $79, $125 |
+| Pet bowl, for now | $49 |
+| Treat jar, for now | $39 |
+
+- **The direction: "Gifts made affordable"** (the owner, 2026-12-30). It is what we want to advertise with, so our prices have to hold up next to other shops first. A first comparison on 2026-12-30 says: our glass and pet bowl are in the middle, and our mug, clothes and pillow are above the cheapest shops that do the same with free delivery. New prices wait for the owner's OK, and "for now" above means they may change with them.
+- **Several in one parcel is where a low price still earns:** the second gift costs about €1 to send instead of €4.
 
 - **The same price in every country.** The country decides what can be bought, when it arrives and the currency, never a different price. Each item is made in the buyer's own region, so our cost with delivery is close everywhere, and the tax inside European prices is about as much as the higher delivery to the US and Canada.
 - **Delivery is free, except when an order has only stickers or cards.** Their prices stay $3.99 and $4.99, with delivery added.
