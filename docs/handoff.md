@@ -79,6 +79,9 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - Proposal only, awaiting the owner's choice. Keep Portrait and add a “Shop by product” link inside Create a gift. Start with a mug page, carry the selected gift and suggested style through upload, then show the visitor's portrait on that gift in Make it yours. Keep the homepage shelf removed.
 - Compared Wander Prints, PortraitAnimal, Retrouvelle and Crown & Paw. Tried a separate concept in chat with existing artwork and different layouts per product. No storefront changes, paid calls or deployment. Confirm print areas and options with each maker before building.
+## 2026-12-30 · Claude · Edit in the cart closes the cart again
+
+- When the gift was on the page underneath (save a portrait, then press Edit straight away), the cart stayed open on top of the editor. It came with the legal texts of 2026-12-28. `components/CartWindow.tsx` now asks `clickedLegalPage` which link was pressed: only a legal text leaves the cart open. Don't use `event.defaultPrevented` there, because every `Link` sets it.
 
 ## 2026-12-28 · Claude · Terms, Privacy, Refunds and Support open on top
 
