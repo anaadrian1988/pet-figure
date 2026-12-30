@@ -153,7 +153,7 @@ From the model maker's guide (docs.bfl.ml) and our own test. The same photo and 
 | **Stickers, cards and all printed products** | Not built: shown as examples, can't be ordered |
 | My designs | Guests can revisit previews and purchases saved in this browser. Account sync is planned below. |
 | **Cart** and **Sign in** | Buttons only |
-| **Homepage pricing** | Local template above “Got questions?” with Portrait selected first. Buyers switch gift types manually. |
+| **Homepage pricing** | Built above “Got questions?”, with three tabs like the buttons at the top: Portrait, Storybook, and Mugs & more. Portrait is selected first. |
 | Photo editor (crop, zoom, frame style and colour, mug styles) | Agreed for the merch step |
 | Bot check on free previews | Agreed, not built |
 
@@ -334,7 +334,7 @@ Asked for on 2026-12-28, from the owner's own research, compared with what is bu
 
 ### How buyers see prices
 
-1. **Homepage.** Show one indicative amount per product without “From”. Keep the $00 placeholders in the design preview until prices are confirmed. Use the lowest available price for each product once pricing is live.
+1. **Homepage.** Show the lowest price of each product in the visitor's country, with a small “From” where another type or size costs more (the owner, 2026-12-30; before that there was no “From”). Keep $00 until a price is confirmed.
 2. **Product selection.** When buyers choose what to put their design on, show “From” for products with price options, such as Apparel and Wall print. Show a single price for fixed-price products.
 3. **Configuration.** Keep “From” until the buyer has made every choice that affects the price. For wall prints, that includes choosing 1, 2, 4 or 6 portraits and a print size. Review competitor flows and supplier options before designing this step.
 4. **Final product price.** Show the exact price for the chosen configuration before adding it to the cart. Recalculate it whenever a selection changes.
