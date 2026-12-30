@@ -5,6 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · One delivery fee, free from €50 (branch `feature/gift-page`, not on the live site)
+
+- **The owner's decision:** €4.99 for the whole order and free from €50, for every product, tiles, stickers and cards included. Gifts under €50 cost about €5 less, because delivery is no longer in their price. The amounts for each currency, and why, are in section 5 of the plan.
+- **One place:** `DELIVERY` in `lib/prices.ts`. Ask `deliveryFee(total, currency)` there, in the cart and the checkout too. Don't add a fee per product or per maker again.
+- **A new price under €50 must not include delivery, one from €50 must.** Set all five currencies, and keep each on the same side of its own free amount.
+- **On the site:** `DeliveryTo` (`components/portrait/choices.tsx`) is the line above the red button, always two rows high, so the button stays in place. `DeliveryRule` is the line beside a price list.
+- `SHIPPING_IS_EXAMPLE` stays true until the makers' delivery days and costs are checked.
+- Tested in all five currencies in Chrome, up to Stripe's test page. Not tested: Android and real phones.
+
 ## 2026-12-30 · Claude · Real products on the gift page (branch `feature/gift-page`, not on the live site)
 
 - **The owner's decision:** start with merchOne's real range, and Printful only where merchOne has nothing. The Type row is now exactly what they offer, with real colours and sizes per region: `lib/gifts.ts`, and "What each gift is" in section 4 of the plan.
@@ -12,7 +21,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **Don't push this branch before merchOne agrees to their photos** (or the owner exports their own from a merchOne account). GitHub is public. The photos are one commit, so they can be swapped.
 - **The price is on the picture until there is a picture to buy** (the owner, 2026-12-30). "Add your photo" has no price, because adding one is free. "Save to cart" has it.
 - **Prices** (the owner, 2026-12-30): the last four gifts have one, and the basic mug, T-shirt, hoodie and pillow became cheaper, on the portrait pages and the homepage too. All in `lib/prices.ts`. A type or size can have its own price, so ask `giftPrice(gift, currency)` with the whole gift, not only its kind. On phones the gift cards show the price under the name.
-- The owner wants to advertise with "Gifts made affordable". Don't put that line on the site yet. One delivery fee, free from €50, is proposed in section 5 of the plan and waits for their OK. Until then delivery stays free.
+- The owner wants to advertise with "Gifts made affordable". Don't put that line on the site yet.
 - The glass is Printful's pint glass, the only one made in Europe and the US and sent to Canada.
 - Not tested: Android and real phones.
 
