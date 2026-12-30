@@ -5,6 +5,15 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · Portraits and Mugs & more, each with its own page (branch `feature/gift-page`, not on the live site)
+
+- **The owner's decision:** "Make it yours" sells a portrait as a framed print, wall tile, card or download. Mugs, pillows and clothes are sold only on the gift page. Don't put them back on the portrait page.
+- **The picture travels:** "Mugs & more" on "Make it yours" calls `takeAlong` (`lib/portraitPictures.ts`), which keeps the portrait and its photo for this tab and gives the address `/gifts/mug?portrait=…`. The gift page starts with that picture, so no new AI picture is made. After a refresh it is gone and the page starts normally, like the portrait's own draft.
+- **Who is in that photo** is looked up on step 2 only, because the finder is a large download. Everyone who is found keeps the portrait as their picture, so another style and back again shows the same one. A portrait opened from the cart has no photo any more, so there the style can't change.
+- **Old carts:** a mug, pillow, T-shirt or hoodie saved on the portrait page becomes the same gift of the gift page (`asGift` in `lib/portraitCart.ts`). It can be removed a week after the gift page is live.
+- **Edit:** the gift page has the same "Edit" button as the portrait page, bottom left of the picture.
+- Tested in Chrome on phone, small phone and web, and in Safari on the iPhone simulator. Not tested: Android and real phones.
+
 ## 2026-12-30 · Claude · One delivery fee, free from €50 (branch `feature/gift-page`, not on the live site)
 
 - **The owner's decision:** €4.99 for the whole order and free from €50, for every product, tiles, stickers and cards included. Gifts under €50 cost about €5 less, because delivery is no longer in their price. The amounts for each currency, and why, are in section 5 of the plan.
@@ -14,7 +23,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - `SHIPPING_IS_EXAMPLE` stays true until the makers' delivery days and costs are checked.
 - **The three buttons on the homepage** are Portrait, Storybook and Mugs & more (the owner, 2026-12-30). Action figure left that row only: it stays in the menu, the footer and the Create a gift window. The buttons have their own list in `components/home/GiftChoices.tsx`, no longer `SHOP_PRODUCTS`.
 - **Gift cards** (`components/gifts/GiftCards.tsx`): the price sits under the name up to 1023px and beside it from 1024px. Beside the name it was cut off on tablets.
-- **The price list on the homepage** has the same three tabs as those buttons (the owner, 2026-12-30). Mugs & more reads its gifts from `lib/gifts.ts` and its prices from `lowestGiftPrice`, the same as the gift cards. Mug, pillow and apparel stay in `lib/catalogue.ts`, because a portrait can still go on them: `withGifts` only keeps them out of the Portrait tab. A new gift needs an icon in `giftLooks` (`components/home/GiftPricing.tsx`). Action figure prices are on the action figure page.
+- **The price list on the homepage** has the same three tabs as those buttons (the owner, 2026-12-30). Mugs & more reads its gifts from `lib/gifts.ts` and its prices from `lowestGiftPrice`, the same as the gift cards. A new gift needs an icon in `giftLooks` (`components/home/GiftPricing.tsx`). Action figure prices are on the action figure page.
 - Tested in all five currencies in Chrome, up to Stripe's test page. Not tested: Android and real phones.
 
 ## 2026-12-30 · Claude · Real products on the gift page (branch `feature/gift-page`, not on the live site)
