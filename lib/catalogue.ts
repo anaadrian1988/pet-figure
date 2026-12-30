@@ -2,7 +2,8 @@ import { zoneOf, type Country, type Zone } from "./countries";
 import type { ShopProduct } from "./shop";
 
 /**
- * Everything a finished design can be bought as, in the order buyers see it. The homepage reads from this list.
+ * Everything a finished design can be bought as, in the order buyers see it. The homepage's price list reads from it.
+ * The gifts that start with the product (Mugs & more) have their own list in lib/gifts.ts.
  * To add a product, add it here and give it an icon in components/home/GiftPricing.tsx (the type check asks for it).
  * To hide one everywhere without losing it, add `off: true`.
  */
@@ -13,6 +14,8 @@ type Item = {
   note?: string;
   /** A shorter name for the gift cards, when `name` is too long there. */
   short?: string;
+  /** Its price is in the homepage's list under Mugs & more, so not here too. */
+  withGifts?: true;
   /** Where it can be sent (section 4 of docs/unboxd-plan.md). Left out for downloads, which work everywhere. */
   sentTo?: readonly Zone[];
   off?: boolean;
@@ -28,9 +31,9 @@ const ITEMS = {
   "portrait-digital": { gift: "portrait", name: "Digital download", short: "Digital" },
   "portrait-tile": { gift: "portrait", name: "Wall tile", note: "Sticks on, no nails needed", sentTo: EVERYWHERE },
   "portrait-print": { gift: "portrait", name: "Framed print", note: "Black, white or oak", sentTo: EVERYWHERE },
-  "portrait-pillow": { gift: "portrait", name: "Pillow", sentTo: NOT_CANADA },
-  "portrait-mug": { gift: "portrait", name: "Mug", sentTo: EVERYWHERE },
-  "portrait-apparel": { gift: "portrait", name: "Apparel", sentTo: EVERYWHERE },
+  "portrait-pillow": { gift: "portrait", name: "Pillow", withGifts: true, sentTo: NOT_CANADA },
+  "portrait-mug": { gift: "portrait", name: "Mug", withGifts: true, sentTo: EVERYWHERE },
+  "portrait-apparel": { gift: "portrait", name: "Apparel", withGifts: true, sentTo: EVERYWHERE },
   "portrait-card": { gift: "portrait", name: "Greeting card", short: "Card", sentTo: EVERYWHERE },
 
   "storybook-digital": { gift: "storybook", name: "Digital storybook", short: "Digital book" },

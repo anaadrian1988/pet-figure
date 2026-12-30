@@ -115,18 +115,23 @@ export function giftPrice({ kind, model, size }: Pick<GiftChoice, "kind" | "mode
 }
 /** An amount of `giftPrice`, or several added up, as text. `$00` when there is no price yet. */
 export const giftPriceText = (amount: number, currency: Currency) => (amount ? formatPrice(amount, currency, true) : GIFT_PRICE_PLACEHOLDER);
-/** For a list of gifts: "39 €", or "From 39 €" when the types and sizes sold there differ in price. */
-export function giftPriceFrom({ id, models }: GiftKind, currency: Currency) {
+/** The lowest price of a gift, and whether another type or size sold there costs more. */
+export function lowestGiftPrice({ id, models }: GiftKind, currency: Currency) {
   const all = models.flatMap(({ id: model, sizes = [""] }) => sizes.map((size) => giftPrice({ kind: id, model, size }, currency)));
-  const lowest = Math.min(...all);
-  return `${all.some((price) => price > lowest) ? "From " : ""}${giftPriceText(lowest, currency)}`;
+  const amount = Math.min(...all);
+  return { amount, from: all.some((price) => price > amount) };
+}
+/** For the gift cards: "39 €", or "From 39 €" when the types and sizes sold there differ in price. */
+export function giftPriceFrom(kind: GiftKind, currency: Currency) {
+  const { amount, from } = lowestGiftPrice(kind, currency);
+  return `${from ? "From " : ""}${giftPriceText(amount, currency)}`;
 }
 
-/** The homepage's price list: the lowest price of each product. Nothing yet for the storybooks. */
-export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money>> = {
+/** The homepage's price list: the lowest price of each product, with `from` where a bigger size costs more. Nothing yet for the storybooks. */
+export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money & { from?: true }>> = {
   "portrait-digital": PORTRAITS.digital,
   "portrait-tile": TILES[0],
-  "portrait-print": FRAMED["30 × 40"],
+  "portrait-print": { ...FRAMED["30 × 40"], from: true },
   "portrait-pillow": PORTRAITS.pillow,
   "portrait-mug": PORTRAITS.mug,
   "portrait-apparel": PORTRAITS.tshirt,
