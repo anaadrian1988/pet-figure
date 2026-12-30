@@ -1,0 +1,56 @@
+@layer components {
+  /* The room behind a gift. Its picture is a part of the full photo, whose side is --z; --line is where the table's top is. */
+  .gift-scene {
+    /* At least as large as the scene needs from its top to that line, for a tall picture on a tablet. */
+    --z: max(231cqw, var(--line) * 1.75);
+    --line: 86cqh;
+    --from: 38cqw;
+    /* One step of a drawing: the scene is about 350 steps wide, and at least 275 high. */
+    --step: min(100cqw / 350, 100cqh / 275);
+    container-type: size;
+    position: relative;
+    overflow: hidden;
+    background: #e6d8c4;
+  }
+  /* Clothes hang on the wall, so the table is out of sight. */
+  .gift-scene[data-wall=true] { --line: 128cqh; --from: 48cqw; }
+  .gift-scene > img {
+    position: absolute;
+    max-width: none;
+    width: calc(var(--z) * .66);
+    height: calc(var(--z) * .7);
+    left: calc(var(--z) * .06 - var(--from));
+    top: calc(var(--line) - var(--z) * .572);
+  }
+  .gift-row {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 0 14px calc(100cqh - var(--line));
+  }
+  .gift-scene[data-wall=true] .gift-row { align-items: center; padding-bottom: 0; }
+  .gift-scene[data-photo=true] .gift-row { padding-left: calc(var(--step) * 44); }
+  .gift-piece {
+    flex: none;
+    width: min(var(--step) * var(--wide) * var(--share), (100cqw - 28px - 8px * (var(--count) - 1)) / var(--count));
+    transition: opacity 150ms ease-out;
+  }
+  /* The photo a gift was made from. */
+  .gift-photo {
+    position: absolute;
+    left: calc(var(--step) * 21);
+    bottom: calc(var(--step) * 20);
+    width: calc(var(--step) * 64);
+    padding: calc(var(--step) * 4);
+    background: white;
+    box-shadow: 0 1px 2px #3a240e33, 0 5px 14px #3a240e4d;
+  }
+
+  @media (min-width: 768px) {
+    .gift-scene { --line: 82cqh; --from: 28cqw; }
+    .gift-scene[data-wall=true] { --line: 118cqh; --from: 47cqw; }
+  }
+}
