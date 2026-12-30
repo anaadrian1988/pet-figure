@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Astra · Gift shopping research
+
+- Proposal only, awaiting the owner's choice. Keep Portrait and add a “Shop by product” link inside Create a gift. Start with a mug page, carry the selected gift and suggested style through upload, then show the visitor's portrait on that gift in Make it yours. Keep the homepage shelf removed.
+- Compared Wander Prints, PortraitAnimal, Retrouvelle and Crown & Paw. Tried a separate concept in chat with existing artwork and different layouts per product. No storefront changes, paid calls or deployment. Confirm print areas and options with each maker before building.
+
 ## 2026-12-28 · Claude · Terms, Privacy, Refunds and Support open on top
 
 - **They open on top of whatever the visitor is looking at, and the X or Back only closes them.** The owner's rule: nothing underneath may reload, move or play its entrance again. Don't turn them back into pages that a link goes to.
