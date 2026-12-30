@@ -106,7 +106,7 @@ The owner's idea, 2026-12-30. Mugs, clothes and pillows are buried: today a visi
   - "One each" makes one gift for every face the visitor picked, side by side in the picture. Each has its own name, type, colour and size. One button saves them all to the cart.
   - The same picture again: change the size or colour and save again, or change the number in the cart.
   - Another photo, or the same photo in another style, costs one more AI picture and counts as one free try. Another number, size or colour costs nothing.
-  - **A lower price for more than one, any mix of pictures.** Proposed for mugs: 1 for $24, 2 for $42, 3 for $57, then $19 each. Sending mugs together costs little extra (€0.99 each at merchOne in Germany, against €3.99 for the first). Check the same fee at Printful before it goes live. Clothes and pillows once their delivery fees are known. *(Waits for the owner's OK)*
+  - **A lower price for more than one:** since 2026-12-30 the one delivery fee does this (section 5). Every gift after the first has no delivery to pay, and from €50 the whole order has none. The proposal of 2026-12-30 for cheaper mugs from the second one on would come on top of that, and there is little left for both. *(Not built, the owner decides)*
 - **How maker products get on the site:** we don't import a maker's catalogue. We keep our own short list (`lib/gifts.ts`) with our names, pictures and prices. The owner picks the products. Orders go to the maker automatically after payment.
 - **Several models per gift** (the owner, 2026-12-30). A gift, such as T-shirt, has a few models, such as Classic, Soft and Organic. Each model has its own picture, colours, sizes and, if needed, price. We name them by what a buyer notices, never by the maker's brand code. Two to five per gift: they are small pictures in one row that slides sideways.
 - **One list for the visitor, the maker per region in the code.** Each model says who makes it in Europe, the UK, the US and Canada, with the maker's product name. A model with no maker in a region isn't shown there. Names and sizes stay the same everywhere. A colour that isn't made in a region is left out there (`without`).
@@ -245,7 +245,7 @@ One item delivered (maker's price plus shipping), in US dollars, before tax and 
 - **Dropped:** keychains and ornaments. **No memorials:** Unboxd is a happy brand (decided 2026-12-28). **Not now:** magnets, puzzles and playing cards.
 - **Later, maybe:** the funny licence as a real plastic card, €7.90 in Europe and $12 in the US before shipping. Similar cards sell for about $16 to $20 on Etsy.
 - **One list in the code:** `lib/catalogue.ts` holds every product, the places it can be sent to and an on/off switch. The homepage reads from it.
-- `lib/pricing.ts` still names Prodigi and Gooten with example fees. Change it once there are real quotes.
+- `lib/pricing.ts` still names Prodigi and Gooten, with example delivery days. Change it once their accounts exist.
 
 **Check first, with free maker accounts and samples:**
 
@@ -264,42 +264,48 @@ Action figures peaked in spring 2025 (Google Trends), so they stay as one style 
 
 ## 5. Prices and spending limits
 
-- **Prices set** (all in `lib/pricing.ts`, US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. The sticker stays at $3.99 because the products are sold as affordable (decided 2026-12-27). A small increase can be considered once there are sales. Portrait gifts: see the next part.
+- **Prices set** (all in `lib/prices.ts`; here in US dollars): digital figure **$2.99**, sticker **$3.99**, card **$4.99**. The sticker stays at $3.99 because the products are sold as affordable (decided 2026-12-27). A small increase can be considered once there are sales. Portrait gifts: see the next part.
 - Free previews: a hidden limit of 10 per visitor per day, $3 of free previews per day for the whole site plus 20% of that day's sales, and a hard stop at $25 per day for all AI spending.
 - One free picture per try, shown on every product. Never a new AI picture per product before payment.
 - Video is only ever a paid extra after purchase.
 
-### One price everywhere, with free delivery
+### One price everywhere, and one delivery fee
 
-Agreed on 2026-12-28 and on the site since then (`lib/prices.ts`). To be checked again when the maker accounts exist.
+The prices were agreed on 2026-12-28. The delivery fee was agreed on 2026-12-30 and changed most of them. Everything is in `lib/prices.ts`. To be checked again when the maker accounts exist.
 
-| Product | Price, delivery included |
+**Delivery: one fee for the whole order, free from an amount.** The same rule for every product, tiles, stickers and cards included.
+
+| | US dollar | Euro | Pound | Canadian dollar | Leu |
+|---|---|---|---|---|---|
+| Delivery, once per order | $4.99 | €4.99 | £3.99 | CA$6.99 | 19.99 lei |
+| Free from | $50 | €50 | £40 | CA$70 | 200 lei |
+
+| Product | Price, without delivery |
 |---|---|
-| Wall tile 20 × 20 | $24 |
-| Set of wall tiles | 2 for $44, 3 for $63, 4 for $80, 5 for $95, 6 for $108 |
-| Framed print 30 × 40 | $49 |
-| Framed print 40 × 60 | $79 |
-| Framed print 60 × 80 | $99 |
-| Pillow | $34, and $39 for 60 × 60 |
-| Mug | $20, and $24 for magic, enamel and porcelain |
-| T-shirt | $27, and $34 for soft, organic and washed |
-| Hoodie | $49, and $59 for premium |
-| Glass, for now | $34 |
-| Blanket, fleece, for now | $39, $55, $75 (100 × 70, 150 × 100, 200 × 150 cm) |
-| Blanket, extra soft, for now | $59, $79, $125 |
-| Pet bowl, for now | $49 |
-| Treat jar, for now | $39 |
+| Wall tile 20 × 20 | €19 |
+| Set of wall tiles | 2 for €37, 3 for €55, 4 for €71, 5 for €86, 6 for €99 |
+| Framed print 30 × 40 | €44 |
+| Framed print 40 × 60 | €79 |
+| Framed print 60 × 80 | €99 |
+| Pillow | €29, and €34 for 60 × 60 |
+| Mug | €15, and €19 for magic, enamel and porcelain |
+| T-shirt | €22, and €29 for soft, organic and washed |
+| Hoodie | €44, and €59 for premium |
+| Glass, for now | €29 |
+| Blanket, fleece, for now | €34, €55, €75 (100 × 70, 150 × 100, 200 × 150 cm) |
+| Blanket, extra soft, for now | €59, €79, €125 |
+| Pet bowl, for now | €44 |
+| Treat jar, for now | €34 |
 
-- **The direction: "Gifts made affordable"** (the owner, 2026-12-30). It is what we want to advertise with, so our prices have to hold up next to other shops. The basic mug, T-shirt, hoodie and pillow became cheaper for it on 2026-12-30, in the shared list, so on the portrait pages too. The special types cost more to make and keep their price.
-- **Several in one parcel is where a low price still earns:** the second gift costs about €1 to send instead of €4.
-- **Proposed on 2026-12-30, waits for the owner's OK: one delivery fee for the whole order, free from €50.** Today delivery is hidden in every price, so somebody who buys four gifts pays for it four times. Everything under €50 would cost €5 less, with €4.99 delivery per order: a mug €15, a T-shirt €22, a pillow €29, a hoodie €44, a framed print 30 × 40 €44, a tile €19. What costs €50 or more keeps its price, with free delivery. Tile sets need new prices, about €55 for three and €99 for six, or three single ones would be cheaper than a set. The same rule for every product, tiles included, because two rules in one cart confuse. Three mugs and a T-shirt would be €67 instead of €87, and leave about €22 instead of €39 (Europe, after VAT, maker and delivery).
-  - The fee and "free from" go beside the price on the product page, and in the cart from the first item. In the UK, an advert for one gift must show the price with delivery (CMA209, 5.14 to 5.18).
-
-- **The same price in every country.** The country decides what can be bought, when it arrives and the currency, never a different price. Each item is made in the buyer's own region, so our cost with delivery is close everywhere, and the tax inside European prices is about as much as the higher delivery to the US and Canada.
-- **Delivery is free, except when an order has only stickers or cards.** Their prices stay $3.99 and $4.99, with delivery added.
-- **Show "Free delivery" from the start,** beside the price and the date, and again in the cart. Not only after the address.
-- Each other currency has its own round amounts in `lib/prices.ts`, at about the same level (see "Currencies"). **Romania is lower on purpose** (2026-12-28): local shops sell a framed 30 × 40 pet portrait for 99 to 169 lei. Ours is 169, and every price still leaves something after VAT, maker, delivery and card fees. Check again when the maker accounts exist, with a Romanian print shop too.
-- **Check before selling:** what merchOne and Prodigi charge to deliver wall products in the UK, the US and Canada, tax with the accountant, and the prices for the other pillow sizes and the printed storybook.
+- **The direction: "Gifts made affordable"** (the owner, 2026-12-30). It is what we want to advertise with, so our prices have to hold up next to other shops.
+- **Why one fee.** Delivery was hidden in every price, so somebody who bought four gifts paid for it four times, while sending a second gift costs us about €1 instead of €4. One gift costs the same as before (a mug €15 + €4.99). Three mugs and a T-shirt went from €87 to €67.
+- **Why €50.** One small gift doesn't reach it, one more gift usually does, and three tiles do. From €40, a single hoodie would already be free. We have no orders yet: once there are some, set it a little above what people usually spend.
+- **A gift that costs the free amount or more has delivery in its price.** So a new price under €50 has none in it, and one above it has.
+- **What is left** (Europe, after VAT, maker and delivery, before card fees, AI and ads): about €6 on one mug, €10 on a T-shirt, €22 on three mugs and a T-shirt, €16 on three tiles, €26 on six. The lowest in Romania are one enamel mug (about €3) and one tile (about €4). No gift, pair of gifts or tile set loses money in any currency, with merchOne's fees for Europe. **Not checked: what delivery costs in the UK, the US and Canada.**
+- **Where a buyer sees it:** above the gift lists, under the homepage prices, beside the price on every product page, and in the cart from the first item ("Add €35 more for free delivery"). In the UK, an advert for one gift must show the price with delivery (CMA209, 5.14 to 5.18).
+- **The same price in every country.** The country decides what can be bought, when it arrives and the currency, never a different price. Each item is made in the buyer's own region.
+- Each other currency has its own round amounts, at about the same level (see "Currencies"). **Romania is lower on purpose** (2026-12-28): local shops sell a framed 30 × 40 pet portrait for 99 to 169 lei. Ours is 149, plus delivery. Check again when the maker accounts exist, with a Romanian print shop too.
+- **Check before selling:** what merchOne and Prodigi charge to deliver wall products in the UK, the US and Canada, tax with the accountant, and the price of the printed storybook.
 
 ### Protection before going live
 
@@ -335,11 +341,11 @@ Asked for on 2026-12-28, from the owner's own research, compared with what is bu
 
 ### How buyers see shipping
 
-Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:** product prices, discounts and shipping per maker and zone (Europe, UK, US, Canada) are all in `lib/pricing.ts`. While `SHIPPING_IS_EXAMPLE` is true there, printed products can only be ordered in Stripe's test mode.
+Chosen on 2026-12-27 and built with the cart. The fee is in `lib/prices.ts` (see "One price everywhere, and one delivery fee"). **Some delivery days are examples:** those of stickers and cards are in `lib/pricing.ts`, the others in `lib/delivery.ts`. While `SHIPPING_IS_EXAMPLE` is true, printed products can only be ordered in Stripe's test mode.
 
-1. **Results page, printed products only.** "Delivery to [flag] **Germany** ▾" with the dates, and "Free" for portrait gifts. The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
+1. **Results page, printed products only.** "€4.99 delivery to [flag] **Germany** ▾" with the dates, and "Free delivery from €50" below it. When the gift itself costs that much: "Free delivery to Germany", "On every order from €50". The country is the button. Guess it from the visitor's connection and remember their choice. If there is no guess, ask them to choose. Digital has no shipping line.
 2. **Country list.** Searchable, with a flag and the full name, and only countries we deliver to. Flags are small images, because Chrome on Windows doesn't show flag emojis.
-3. **Cart.** Free delivery, or the fee when there are only stickers or cards, with the dates and the full total, before payment. Use "Shipping" for the price and "Delivery" for the date.
+3. **Cart.** The fee or "Free", what is still missing for free delivery, the dates and the full total, before payment. Use "Shipping" for the price and "Delivery" for the date.
 4. **Checkout.** Accept only an address in the country chosen in the cart, so a VPN or a wrong guess can't change what is paid. Stripe's hosted page can't change shipping once the address is typed.
 
 **Choosing the country**, agreed on 2026-12-28:
@@ -352,9 +358,7 @@ Chosen on 2026-12-27 and built with the cart. **The fees are examples for now:**
 - The homepage pricing has the same "Shipping to" line, and lists only what we can send to that country. *(Built)*
 - Why: in Baymard's tests, people took country pop-ups for ads and closed them unread (baymard.com/blog/ecommerce-homepage-ux).
 
-**Where the price comes from:** the makers' APIs return it before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Save the "from" price per product and country and refresh it on a schedule. Ask for a fresh quote for the cart.
-
-**Decided on 2026-12-28:** delivery is inside the price of every portrait gift (see "One price everywhere, with free delivery"). Makers' quotes are for checking our costs, not for changing what a buyer sees.
+**Decided on 2026-12-30:** a buyer pays our own fee, never a maker's quote. The makers' APIs return what delivery costs us before an order is placed (Prodigi quotes, Gooten `shippriceestimate` and `shippingprices`). Use those to check that the fee covers it.
 
 ### Currencies
 
