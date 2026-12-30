@@ -5,12 +5,20 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-30 · Claude · Real products on the gift page (branch `feature/gift-page`, not on the live site)
+
+- **The owner's decision:** start with merchOne's real range, and Printful only where merchOne has nothing. The Type row is now exactly what they offer, with real colours and sizes per region: `lib/gifts.ts`, and "What each gift is" in section 4 of the plan.
+- **Photos instead of drawings:** `components/gifts/GiftPhoto.tsx` (it replaces `GiftDrawing.tsx`) lays the colour over one white photo per product, and the picture over that. To add a product: a photo in `public/gifts/products` and one line there that says where the picture and the name go.
+- **Don't push this branch before merchOne agrees to their photos** (or the owner exports their own from a merchOne account). GitHub is public. The photos are one commit, so they can be swapped.
+- The glass is Printful's pint glass, the only one made in Europe and the US and sent to Canada.
+- Not tested: Android and real phones.
+
 ## 2026-12-30 · Claude · Gifts that start with the product (branch `feature/gift-page`, not on the live site)
 
 - The owner asked for this and for Astra's own version, to compare them and share the good parts. Everything here is on this branch only, until the owner's OK.
 - **The page:** `/gifts/mug` and so on, two steps. 1 Gift: which one, its type, colour and size. 2 Picture: who goes on it, all on one or one each, the style (Pencil first), the place and a name. With one each, every piece can have its own colour, size and name. It is `components/gifts/GiftPage.tsx`; the picture and the red button stay in place in both steps.
-- **The list:** `lib/gifts.ts`. Visitors see one list with the same names everywhere; only `made` says who makes each model in Europe, the UK, the US and Canada. A gift without a maker in a country isn't shown there. To add a product: one entry there and one drawing in `components/gifts/GiftDrawing.tsx`.
-- **Examples until the makers' accounts exist:** the models, colours, sizes and makers. Glasses, blankets, pet bowls and treat jars show `$00` until the owner gives prices (`lib/prices.ts`).
+- **The list:** `lib/gifts.ts`. Visitors see one list with the same names everywhere; only `made` says who makes each model in Europe, the UK, the US and Canada. A gift without a maker in a country isn't shown there. To add a product: one entry there and one photo.
+- Glasses, blankets, pet bowls and treat jars show `$00` until the owner gives prices (`lib/prices.ts`).
 - **Faces:** `lib/findFaces.ts` finds people and pets in the browser, free, and nothing is sent. Circles can be tapped, dragged and added. Someone turned away or cut off is sometimes missed.
 - **Placeholder:** `lib/giftPictures.ts` draws the pencil picture with a simple filter. It is the one function to replace by the AI, through `lib/guard`. The pictures are kept in the browser, up to about 200 KB each in Chrome and more in Safari, so a very full cart can say it couldn't save.
 - **Homepage:** a new section with all gifts after the first screen, asked for by the owner on 2026-12-30. `/gifts` shows the same cards. "Mugs & more" is in the top bar, the Create a gift window and the footer.
