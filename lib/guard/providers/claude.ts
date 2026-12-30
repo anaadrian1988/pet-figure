@@ -29,6 +29,7 @@ export const claudeProvider = {
       max_tokens: maxTokens,
       system,
       messages: [{ role: "user", content: message }],
+      // Low effort: it thinks first only when the words are difficult. Without thinking it was hardly faster, and less kind.
       output_config: { effort: "low", format: { type: "json_schema", schema } },
     });
     if (answer.stop_reason === "refusal") throw new UnsafeContentError();
