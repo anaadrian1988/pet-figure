@@ -122,7 +122,7 @@ function FigureCard({ figure, now, retentionDays }: { figure: FigureSummary; now
 const SAMPLE_LOOKS = {
   "action-figure": { description: "Superhero figure", theme: "collector-blue" },
   portrait: { description: "Royal Court portrait", theme: "collector-purple" },
-  gifts: { description: "Photo gifts", theme: "collector-blue" },
+  gifts: { description: "Photo gifts", theme: "[--tint:#ffd9b0]" },
   storybook: { description: "Storybook", theme: "collector-green" },
 };
 

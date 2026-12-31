@@ -96,7 +96,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
             {choice(SHOP_PRODUCTS[0])}
             {/* The other way in: the gift first, then the photo. */}
             <Link className="gift-picker-choice" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
-              <Choice id="gifts" label={GIFTS_LINK.label} tint="bg-toy-sky" />
+              <Choice id="gifts" label={GIFTS_LINK.label} tint="bg-[#ffd9b0]" />
             </Link>
             {SHOP_PRODUCTS.slice(1).map(choice)}
           </div>
