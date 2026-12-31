@@ -5,6 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · The three windows with pictures open and close smoothly
+
+- **Which:** Create a gift, all portraits (also "All styles" on the gift page) and Choose a pack. They share `.gift-window` in `NewDesignPicker.css`: open in 200 ms as before, close in 180 ms like the cart. The country window and Add a sticker use `.gift-picker` only and are unchanged.
+- **Pictures ready:** `useReadyWindow` draws the inside of a window shortly after the page has loaded, and only the pictures in sight at opening are loaded early (`eager`). The rest still load on scrolling. Don't go back to drawing them on opening: that is what made them pop in.
+- **Always `openWindow` and `closeWindow`** (`lib/giftWindow.ts`) for these three, never `showModal()` or `.close()`. Safari takes a closing window away at once, so it has to fade before it closes. The cart still closes with CSS alone, so on iPhones it goes at once.
+- **Flowstep** reviewed the whole design. Its other ideas, and ours, wait for the owner.
+
 ## 2026-12-31 · Claude · The new homepage (branch `feature/gift-page`, not on the live site)
 
 - **Where it comes from:** the owner had the design reviewed in Google Stitch and chose that version, drawn on the canvas as "Homepage, from Stitch". Keep the title and the Create a gift font.

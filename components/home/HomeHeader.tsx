@@ -3,13 +3,14 @@
 import { createContext, useContext, useRef } from "react";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import SiteHeader from "@/components/SiteHeader";
+import { openWindow } from "@/lib/giftWindow";
 
 const OpenGifts = createContext(() => {});
 
 /** The homepage around its content: the top bar, the floating "Create a gift" and its window. */
 export default function HomeHeader({ children }: { children: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const open = () => dialog.current?.showModal();
+  const open = () => openWindow(dialog.current);
 
   return (
     <OpenGifts value={open}>

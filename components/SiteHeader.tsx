@@ -8,6 +8,7 @@ import { fadeIn } from "@/lib/fadeIn";
 import { countItems, useCart } from "@/lib/cart";
 import { COUNTRIES } from "@/lib/countries";
 import { openCart } from "@/lib/cartWindow";
+import { openWindow } from "@/lib/giftWindow";
 import { isReturn } from "@/lib/pageReturn";
 import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
@@ -347,7 +348,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
   const shade = useStillPage(open, panelId);
   const close = () => setOpen(false);
   const gifts = useRef<HTMLDialogElement>(null);
-  const createGift = onCreateGift ?? (() => gifts.current?.showModal());
+  const createGift = onCreateGift ?? (() => openWindow(gifts.current));
   const countries = useRef<CountryWindowHandle>(null);
   const country = useCountryOnce(open);
   // Take over from EarlyMenu, keeping the menu open if the visitor clicked before this code had loaded.

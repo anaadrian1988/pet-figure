@@ -4,6 +4,7 @@ import { useEffect, useId, useState, type RefObject } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, X } from "lucide-react";
+import { closeWindow, openWindow } from "@/lib/giftWindow";
 import { GIFTS_LINK, SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 import { useHoldPage } from "./useHoldPage";
 import "./NewDesignPicker.css";
@@ -42,7 +43,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
 
   const choice = (product: ShopProduct) => product.href ? (
     <Link key={product.id} className="gift-picker-choice" href={product.href}
-      onNavigate={() => dialog.current?.close()}>
+      onNavigate={() => closeWindow(dialog.current)}>
       <Choice {...product} />
     </Link>
   ) : (
@@ -55,18 +56,22 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
   useEffect(() => {
     if (process.env.NODE_ENV === "development" && location.pathname === "/my-designs" && new URLSearchParams(location.search).has("new-design") && !document.querySelector("dialog[open]")) {
       dialog.current?.toggleAttribute("data-review", window !== window.top);
-      dialog.current?.showModal();
+      openWindow(dialog.current);
     }
   }, [dialog]);
 
   return (
     <dialog
       ref={dialog}
-      className="gift-picker max-md:rounded-t-[30px]"
+      className="gift-picker gift-window max-md:rounded-t-[30px]"
       aria-labelledby={titleId}
       onClose={() => setExample(undefined)}
+      onCancel={(event) => {
+        event.preventDefault();
+        closeWindow(event.currentTarget);
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (event.target === event.currentTarget) closeWindow(event.currentTarget);
       }}
     >
       <div className="gift-picker-body max-md:px-5 max-md:pt-3.5">
@@ -75,7 +80,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
           <h2 id={titleId} tabIndex={-1} className="outline-none font-display text-[clamp(17px,5.4vw,21px)]/[1.18] tracking-[-.03em] md:text-[29px]/[1.18]">
             {example?.label ?? "What should we make?"}
           </h2>
-          <button type="button" className="-mr-2.5 grid size-11 place-items-center md:absolute md:-top-2 md:-right-2 md:mr-0" aria-label="Close" onClick={() => dialog.current?.close()}>
+          <button type="button" className="-mr-2.5 grid size-11 place-items-center md:absolute md:-top-2 md:-right-2 md:mr-0" aria-label="Close" onClick={() => closeWindow(dialog.current)}>
             <X size={23} aria-hidden />
           </button>
         </div>
@@ -95,7 +100,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
           <div className="gift-picker-choices">
             {choice(SHOP_PRODUCTS[0])}
             {/* The other way in: the gift first, then the photo. */}
-            <Link className="gift-picker-choice" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
+            <Link className="gift-picker-choice" href={GIFTS_LINK.href} onNavigate={() => closeWindow(dialog.current)}>
               <Choice id="gifts" label={GIFTS_LINK.label} tint="bg-[#ffd9b0]" />
             </Link>
             {SHOP_PRODUCTS.slice(1).map(choice)}

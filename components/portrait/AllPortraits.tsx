@@ -1,24 +1,23 @@
 import Link from "next/link";
 import { X } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { useHoldPage } from "@/components/useHoldPage";
+import { useReadyWindow } from "@/components/useReadyWindow";
+import { closeWindow, openWindow } from "@/lib/giftWindow";
 import { PORTRAIT_GROUPS, type PortraitTheme } from "@/lib/portraits";
 import { ThemeRoom } from "./Wall";
 import "@/components/NewDesignPicker.css";
 
-/** Open at the kind on screen. */
-const showKind = (element: HTMLElement | null) => element?.scrollIntoView({ block: "start", behavior: "instant" });
-
-/** Open at the theme on screen, also when it is far down the list. */
-const showCurrent = (element: HTMLElement | null) => element?.scrollIntoView({ block: "center", behavior: "instant" });
+const THEMES = PORTRAIT_GROUPS.flatMap(({ id, themes }) => themes.map((theme) => ({ theme, group: id })));
 
 const card = "group flex h-full flex-col rounded-[18px]";
 
-function Theme({ theme, action }: { theme: PortraitTheme; action: string }) {
+function Theme({ theme, action, eager }: { theme: PortraitTheme; action: string; eager: boolean }) {
   return (
     <>
       <span className="block w-full overflow-hidden rounded-[18px] outline-offset-2 group-aria-[current]:outline-2 group-aria-[current]:outline-toy-red group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red">
-        <ThemeRoom theme={theme} view="tall" sizes="(max-width: 767px) 50vw, 250px"
+        <ThemeRoom theme={theme} view="tall" sizes="(max-width: 767px) 50vw, 250px" eager={eager}
           className="aspect-[3/4] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]" />
       </span>
       <span className="mt-2 font-display text-[clamp(12px,3.6vw,16px)]/[1.2]">{theme.name}</span>
@@ -38,8 +37,13 @@ export default function AllPortraits({ label, className, current, start, onPick 
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  // The themes are drawn only while the window is open, so they add nothing to the page before that.
-  const [open, setOpen] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useReadyWindow();
+  // The themes in sight when the window opens: around the one on screen, or the first ones of the kind.
+  const themes = onPick ? THEMES.filter(({ theme }) => theme.kind === "single") : THEMES;
+  const at = Math.max(0, themes.findIndex(({ theme, group }) => (current ? theme.id === current : group === start)));
+  const first = Math.max(0, Math.min(at - 5, themes.length - 14));
+  const inSight = new Set(themes.slice(first, first + 14).map(({ theme }) => theme.id));
   // The window has its own place in the browser's history, so the phone's Back closes it instead of leaving the page.
   const inHistory = useRef(false);
   useHoldPage(dialog);
@@ -48,47 +52,63 @@ export default function AllPortraits({ label, className, current, start, onPick 
     const onBack = () => {
       if (!inHistory.current) return;
       inHistory.current = false;
-      dialog.current?.close();
+      closeWindow(dialog.current);
     };
     window.addEventListener("popstate", onBack);
     return () => window.removeEventListener("popstate", onBack);
   }, []);
+
+  // Its step in the history goes first, so that it is gone when the window opens again.
+  const close = () => {
+    if (inHistory.current) window.history.back();
+    inHistory.current = false;
+    closeWindow(dialog.current);
+  };
 
   return (
     <>
       <button type="button" aria-haspopup="dialog"
         className={className}
         onClick={() => {
-          setOpen(true);
+          flushSync(setReady);
           window.history.pushState(null, "");
           inHistory.current = true;
-          dialog.current?.showModal();
+          openWindow(dialog.current);
+          // Open at the theme on screen, also when it is far down the list, or at the kind on screen. Otherwise at the top.
+          const chosen = list.current?.querySelector("[aria-current], [aria-pressed=true]");
+          const kind = list.current?.querySelector("[data-start]");
+          if (chosen) chosen.scrollIntoView({ block: "center", behavior: "instant" });
+          else if (kind) kind.scrollIntoView({ block: "start", behavior: "instant" });
+          else list.current?.scrollTo({ top: 0, behavior: "instant" });
           // Otherwise Safari puts a focus ring around the close button after a tap.
           title.current?.focus();
         }}>
         {label}
       </button>
-      <dialog ref={dialog} className="gift-picker open:flex flex-col overflow-hidden text-left max-md:h-[88dvh]" aria-labelledby="all-portraits-title"
+      <dialog ref={dialog} className="gift-picker gift-window open:flex flex-col overflow-hidden text-left max-md:h-[88dvh]" aria-labelledby="all-portraits-title"
         onClose={() => {
-          setOpen(false);
           if (inHistory.current) window.history.back();
           inHistory.current = false;
         }}
+        onCancel={(event) => {
+          event.preventDefault();
+          close();
+        }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+          if (event.target === event.currentTarget) close();
         }}>
         <div className="relative flex flex-none items-center justify-between bg-cream py-3 pr-4 pl-5 md:justify-center md:pt-6 md:pb-4">
           <h2 ref={title} tabIndex={-1} id="all-portraits-title" className="font-display text-[23px]/[1.18] tracking-[-.03em] outline-none md:text-[29px]/[1.18]">
             All <span className="text-toy-red">{onPick ? "styles" : "portraits"}</span>
           </h2>
-          <button type="button" className="gift-picker-close md:top-5 md:right-6" aria-label="Close" onClick={() => dialog.current?.close()}>
+          <button type="button" className="gift-picker-close md:top-5 md:right-6" aria-label="Close" onClick={close}>
             <X size={20} aria-hidden />
           </button>
         </div>
         {/* Only the list scrolls, with a thin bar inside the window. */}
-        <div data-scrolls className="overflow-y-auto overscroll-contain px-4 pb-8 [scrollbar-width:thin] md:px-8">
-          {open && PORTRAIT_GROUPS.map((group) => (
-            <section key={group.id} ref={group.id === start ? showKind : undefined} aria-labelledby={`all-${group.id}`} className="not-first:mt-8">
+        <div ref={list} data-scrolls className="overflow-y-auto overscroll-contain px-4 pb-8 [scrollbar-width:thin] md:px-8">
+          {ready && PORTRAIT_GROUPS.map((group) => (
+            <section key={group.id} data-start={group.id === start || undefined} aria-labelledby={`all-${group.id}`} className="not-first:mt-8">
               <h3 id={`all-${group.id}`} className="mb-2.5 text-[15px] font-bold md:text-[17px]">{group.title}</h3>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
                 {group.themes.map((theme) => onPick ? theme.kind === "single" && (
@@ -96,19 +116,19 @@ export default function AllPortraits({ label, className, current, start, onPick 
                     <button type="button" aria-pressed={theme.id === current} className={`${card} w-full text-left`}
                       onClick={() => {
                         onPick(theme.id);
-                        dialog.current?.close();
-                      }}><Theme theme={theme} action="Choose" /></button>
+                        close();
+                      }}><Theme theme={theme} action="Choose" eager={inSight.has(theme.id)} /></button>
                   </li>
                 ) : (
                   <li key={theme.id}>
                     {/* It takes the window's place in the history, so Back returns to this page. */}
-                    <Link href={`/portrait/${theme.id}`} replace ref={theme.id === current ? showCurrent : undefined} aria-current={theme.id === current || undefined}
+                    <Link href={`/portrait/${theme.id}`} replace aria-current={theme.id === current || undefined}
                       onNavigate={() => {
                         inHistory.current = false;
-                        dialog.current?.close();
+                        closeWindow(dialog.current);
                       }}
                       className={card}>
-                      <Theme theme={theme} action="Create" />
+                      <Theme theme={theme} action="Create" eager={inSight.has(theme.id)} />
                     </Link>
                   </li>
                 ))}

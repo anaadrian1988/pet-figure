@@ -159,6 +159,22 @@
       .gift-picker[open] { animation-name: gift-sheet-in; }
     }
   }
+  /* The three windows with pictures (Create a gift, all portraits, all packs) also close smoothly, in the time the cart
+     takes. lib/giftWindow.ts opens and closes them, and sets `data-opening` and `data-closing`. */
+  @media (prefers-reduced-motion: no-preference) {
+    .gift-window[open], .gift-window[open]::backdrop { animation: none; }
+    .gift-window {
+      --away: translateY(8px) scale(.98);
+      transition: opacity 200ms cubic-bezier(.2,.8,.25,1), transform 200ms cubic-bezier(.2,.8,.25,1);
+    }
+    .gift-window::backdrop { transition: opacity 180ms ease-out; }
+    .gift-window[data-opening], .gift-window[data-closing] { opacity: 0; transform: var(--away); }
+    .gift-window[data-opening]::backdrop, .gift-window[data-closing]::backdrop { opacity: 0; }
+    .gift-window[data-closing] { transition-duration: 180ms; transition-timing-function: ease-out; }
+    @media (max-width: 767px) {
+      .gift-window { --away: translateY(30px); }
+    }
+  }
   @keyframes gift-picker-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
   @keyframes gift-sheet-in { from { opacity: 0; transform: translateY(30px); } }
   @keyframes gift-picker-shade { from { opacity: 0; } }

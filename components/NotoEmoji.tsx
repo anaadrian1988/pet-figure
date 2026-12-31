@@ -13,12 +13,13 @@ export function notoSrc(emoji: string): string {
 }
 
 /** Shows an emoji as its Noto Emoji image, so it looks the same on every phone and computer. */
-export default function NotoEmoji({ emoji, size, className = "" }: { emoji: string; size: number; className?: string }) {
+export default function NotoEmoji({ emoji, size, className = "", eager }: { emoji: string; size: number; className?: string; eager?: boolean }) {
   return (
     <Image
       src={notoSrc(emoji)}
       alt=""
       aria-hidden
+      loading={eager ? "eager" : "lazy"}
       draggable={false}
       width={size}
       height={size}

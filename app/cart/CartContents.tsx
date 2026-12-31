@@ -13,6 +13,7 @@ import { countItems, refreshCart, setQuantity, useCart, type CartItem, type Prin
 import { itemsFor } from "@/lib/catalogue";
 import { zoneOf } from "@/lib/countries";
 import { deliveryOf, portraitParcels, portraitProduct } from "@/lib/delivery";
+import { openWindow } from "@/lib/giftWindow";
 import { currencyOf, deliveryDates, formatPrice, parcelsFor, priceFor, type Product } from "@/lib/money";
 import { countPortraits, editHref, setPortraitQuantity, usePortraits, type PortraitItem } from "@/lib/portraitCart";
 import { figureName } from "@/lib/presets";
@@ -171,7 +172,7 @@ export default function CartContents({ products, guess, known = true, today }: {
                   ];
                 })}
               </ul>
-              <button type="button" aria-haspopup="dialog" onClick={() => gifts.current?.showModal()} className="flex min-h-[58px] w-full items-center gap-2.5 text-left text-[15px] font-bold">
+              <button type="button" aria-haspopup="dialog" onClick={() => openWindow(gifts.current)} className="flex min-h-[58px] w-full items-center gap-2.5 text-left text-[15px] font-bold">
                 <Plus size={19} aria-hidden /> Add another gift
               </button>
               <dl className="grid gap-1.5 border-t border-ink/10 pt-3 text-[14px] text-ink/70 [&>div]:flex [&>div]:justify-between [&>div]:gap-3">
@@ -190,7 +191,7 @@ export default function CartContents({ products, guess, known = true, today }: {
             <section aria-label="Empty cart" className="grid flex-1 content-center justify-items-center py-8 text-center">
               <span className="grid size-14 place-items-center rounded-full bg-cream-deep"><ShoppingBag size={24} aria-hidden /></span>
               <p className="mt-3 mb-5 text-[17px] font-extrabold">Your cart is empty</p>
-              <button type="button" aria-haspopup="dialog" onClick={() => gifts.current?.showModal()}
+              <button type="button" aria-haspopup="dialog" onClick={() => openWindow(gifts.current)}
                 className="btn-tint h-[58px] w-full max-w-[340px] rounded-full bg-toy-red font-display text-base text-white">Create a gift</button>
             </section>
           )}

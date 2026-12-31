@@ -11,6 +11,7 @@ import LinkProgress from "@/components/LinkProgress";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import { pageTitle } from "@/components/pageTitle";
 import { SavedProduct } from "@/components/portrait/ProductView";
+import { openWindow } from "@/lib/giftWindow";
 import { forgetFigures } from "@/lib/myFigures";
 import { editHref, usePortraits } from "@/lib/portraitCart";
 import { figureName, getPreset } from "@/lib/presets";
@@ -151,7 +152,7 @@ export default function MyDesigns({ retentionDays, examples }: { retentionDays: 
   const { figures, now, loading, error, retry } = useFigureSummaries();
   const portraits = (usePortraits() ?? []).filter((item) => item.preview);
   const picker = useRef<HTMLDialogElement>(null);
-  const openPicker = () => picker.current?.showModal();
+  const openPicker = () => openWindow(picker.current);
 
   const count = figures.length + portraits.length;
   const samples = !loading && !error && !count ? examples : undefined;

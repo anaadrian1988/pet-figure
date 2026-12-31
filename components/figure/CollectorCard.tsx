@@ -63,8 +63,8 @@ export const boxes: Record<string, Box> = {
   grandparent: [39, "gold", "A cosy cardigan, a tiny teapot and a comfy chair.", Glasses, Armchair],
 };
 
-/** The gallery and spotlight share one picture. Only show a source photo with its matching result. */
-export default function CollectorCard({ pack, src }: { pack: AccessoryPack; src?: string }) {
+/** The gallery and spotlight share one picture. Only show a source photo with its matching result. `eager` loads it before it is in sight. */
+export default function CollectorCard({ pack, src, eager }: { pack: AccessoryPack; src?: string; eager?: boolean }) {
   if (src) {
     return (
       <Image
@@ -74,6 +74,7 @@ export default function CollectorCard({ pack, src }: { pack: AccessoryPack; src?
         width={896}
         height={1152}
         sizes="(max-width: 640px) 200px, 250px"
+        loading={eager ? "eager" : "lazy"}
         draggable={false}
         className="collector-art"
       />
@@ -91,7 +92,7 @@ export default function CollectorCard({ pack, src }: { pack: AccessoryPack; src?
       </span>
       <span className="collector-tray">
         <span className="collector-figure">
-          <NotoEmoji emoji={pack.emoji} size={160} className="!size-[85%] object-contain" />
+          <NotoEmoji emoji={pack.emoji} size={160} eager={eager} className="!size-[85%] object-contain" />
         </span>
         <span className="collector-props">
           <First />
