@@ -5,6 +5,7 @@ import GiftCards from "@/components/gifts/GiftCards";
 import HeroGifts from "@/components/home/HeroGifts";
 import HomeHeader, { CreateGiftButton } from "@/components/home/HomeHeader";
 import GiftPricing from "@/components/home/GiftPricing";
+import PhoneToWall from "@/components/home/PhoneToWall";
 import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
 import SiteFooter from "@/components/SiteFooter";
@@ -77,6 +78,8 @@ export default function HomePage() {
           </div>
           <div id="gift-cards" className="hero-rise [--hero-order:3] mt-[18px] min-w-0 md:mt-0"><HeroGifts guess={country} /></div>
         </div>
+
+        <PhoneToWall guess={country} />
 
         {/* The other way in: the gift first, then the photo */}
         <section id="gifts" aria-labelledby="gifts-title" className="scroll-mt-12 section-line">
