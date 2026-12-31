@@ -50,6 +50,18 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
 
   useHoldPage(dialog);
 
+  const choice = (product: ShopProduct) => product.href ? (
+    <Link key={product.id} className="gift-picker-choice" href={product.href}
+      onNavigate={() => dialog.current?.close()}>
+      <Choice product={product} />
+    </Link>
+  ) : (
+    <button type="button" className="gift-picker-choice" key={product.id} data-product={product.id}
+      onClick={() => setExample(product)}>
+      <Choice product={product} />
+    </button>
+  );
+
   useEffect(() => {
     if (process.env.NODE_ENV === "development" && location.pathname === "/my-designs" && new URLSearchParams(location.search).has("new-design") && !document.querySelector("dialog[open]")) {
       dialog.current?.toggleAttribute("data-review", window !== window.top);
@@ -91,19 +103,9 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
           </div>
         ) : (
           <div className="gift-picker-choices">
-            {SHOP_PRODUCTS.map((product) => product.href ? (
-              <Link key={product.id} className="gift-picker-choice" href={product.href}
-                onNavigate={() => dialog.current?.close()}>
-                <Choice product={product} />
-              </Link>
-            ) : (
-              <button type="button" className="gift-picker-choice" key={product.id} data-product={product.id}
-                onClick={() => setExample(product)}>
-                <Choice product={product} />
-              </button>
-            ))}
-            {/* The other way in: the gift first, then the photo. On the web it is as wide as the three together. */}
-            <Link className="gift-picker-choice gift-picker-more" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
+            {choice(SHOP_PRODUCTS[0])}
+            {/* The other way in: the gift first, then the photo. On the web it comes last, as wide as the three together. */}
+            <Link className="gift-picker-choice gift-picker-more md:order-last" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
               <span className="gift-picker-art bg-toy-peach" aria-hidden>
                 <span><GiftPhoto photo="mug-inside" colour="Blue"><Example /></GiftPhoto></span>
                 <span className="gift-wide"><GiftPhoto photo="tee-organic" colour="Black"><Example white /></GiftPhoto></span>
@@ -116,6 +118,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
               <span className="gift-picker-arrow gift-wide"><ArrowRight size={19} aria-hidden /></span>
               <ChevronRight className="gift-small" size={20} aria-hidden />
             </Link>
+            {SHOP_PRODUCTS.slice(1).map(choice)}
           </div>
         )}
       </div>

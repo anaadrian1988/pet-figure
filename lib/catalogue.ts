@@ -3,7 +3,7 @@ import type { ShopProduct } from "./shop";
 
 /**
  * Everything a finished design can be bought as, in the order buyers see it. The homepage's price list reads from it.
- * The gifts that start with the product (Mugs & more) have their own list in lib/gifts.ts.
+ * The gifts that start with the product (Photo gifts) have their own list in lib/gifts.ts.
  * To add a product, add it here and give it an icon in components/home/GiftPricing.tsx (the type check asks for it).
  * To hide one everywhere without losing it, add `off: true`.
  */

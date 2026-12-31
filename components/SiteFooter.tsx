@@ -3,7 +3,7 @@ import Link from "next/link";
 import CatBubble from "@/components/CatBubble";
 import { BrandMark, SiteLink } from "@/components/SiteHeader";
 import { LEGAL } from "@/lib/legal";
-import { GIFTS_LINK, productHref, SHOP_PRODUCTS } from "@/lib/shop";
+import { SHOP_LINKS } from "@/lib/shop";
 import "./SiteFooter.css";
 
 /** Add the profile URLs here when the accounts are ready. */
@@ -34,7 +34,7 @@ const SOCIAL_LINKS: { name: string; href: string; color: string; icon: React.Rea
 
 /** The footer's link columns: the products first, then help and legal pages. */
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
-  { title: "Gifts", links: [...SHOP_PRODUCTS.map((p) => ({ label: p.label, href: productHref(p) })), GIFTS_LINK] },
+  { title: "Gifts", links: SHOP_LINKS },
   {
     title: "Help",
     links: [

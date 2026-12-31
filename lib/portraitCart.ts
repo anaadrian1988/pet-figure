@@ -36,7 +36,7 @@ const isItem = (item: unknown): item is PortraitItem => {
 
 /**
  * Mugs, pillows and clothes used to be sold on the portrait's own page. One that was saved there becomes the same gift
- * from Mugs & more. Portraits stay in the cart for a week, so this can go a week after the gift page is live.
+ * from Photo gifts. Portraits stay in the cart for a week, so this can go a week after the gift page is live.
  */
 function asGift(item: PortraitItem): PortraitItem {
   const old = item?.preview?.options as { product?: string; colour?: string; clothesSize?: string } | undefined;
