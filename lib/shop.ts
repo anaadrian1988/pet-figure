@@ -52,5 +52,7 @@ export const GIFTS_LINK = { label: "Photo gifts", href: "/gifts", blurb: "Mugs, 
 export const productHref = (p: ShopProduct) => p.href ?? `/#${p.id}`;
 
 const [first, ...others] = SHOP_PRODUCTS.map((product) => ({ label: product.label, href: productHref(product) }));
-/** Everything we make, for the top bar and the footer: Portrait first, then the photo gifts. */
-export const SHOP_LINKS = [first, { label: GIFTS_LINK.label, href: GIFTS_LINK.href }, ...others];
+/** What we lead with, for the top bar: Portrait, then the photo gifts. */
+export const MAIN_LINKS = [first, { label: GIFTS_LINK.label, href: GIFTS_LINK.href }];
+/** Everything we make, for the footer. */
+export const SHOP_LINKS = [...MAIN_LINKS, ...others];

@@ -11,7 +11,7 @@ import { openCart } from "@/lib/cartWindow";
 import { isReturn } from "@/lib/pageReturn";
 import { countPortraits, usePortraits } from "@/lib/portraitCart";
 import { useSavedFigures } from "@/lib/myFigures";
-import { SHOP_LINKS } from "@/lib/shop";
+import { MAIN_LINKS } from "@/lib/shop";
 import { useCountryOnce } from "@/lib/useCountry";
 import { CountryWindow, type CountryWindowHandle } from "./CountryButton";
 import FloatingButton from "./FloatingButton";
@@ -403,7 +403,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
           </Link>
           <nav aria-label="Main" className="flex flex-1 items-center justify-end gap-1.5 text-[15px] font-bold tracking-[-.02em] sm:gap-4 lg:gap-6">
             <div className="mr-auto ml-6 flex gap-6 max-lg:hidden">
-              {SHOP_LINKS.map(({ href, label }) => <SiteLink key={href} href={href} className={barLink}>{label}</SiteLink>)}
+              {MAIN_LINKS.map(({ href, label }) => <SiteLink key={href} href={href} className={barLink}>{label}</SiteLink>)}
             </div>
             <DesignsLink designs={counts.designs} className={`${barLink} max-lg:hidden`}>My designs</DesignsLink>
             <button type="button" className={`${barLink} pointer-events-none max-lg:hidden`} disabled>Sign in</button>
