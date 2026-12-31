@@ -149,7 +149,7 @@
 
   .pack-photo > div {
     aspect-ratio: 1;
-    background: url("/home/gift-shelf-two-rows.webp") 3.2% 11.6% / 1250% auto;
+    background: url("/home/biscuit-photo.webp") center / cover;
   }
 
   .pack-photo::before {

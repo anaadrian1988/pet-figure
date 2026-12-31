@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · Action figure opens with its pictures
+
+- **The dog photo** beside the Superhero box has its own file, `public/home/biscuit-photo.webp` (4 KB). It was cut in CSS from `gift-shelf-two-rows.webp` (308 KB), which nothing uses any more. The file is still there.
+- **`FIRST_PICTURES` in `app/action-figure/page.tsx`:** Next reads the page when a link to it is in sight, and these pictures load then, before the tap. If the first packs or the Superhero picture change, change this list too.
+- Tested in Safari on the iPhone simulator and in Chrome. Not tested: real phones, a slow connection.
+
 ## 2026-12-31 · Claude · The logo is there with the page
 
 - **`BrandMark` (`SiteHeader.tsx`) draws the logo in the page** instead of loading `/brand/logo.svg`, which came a moment late on the first visit to a page. The file stays as the original: change both together.

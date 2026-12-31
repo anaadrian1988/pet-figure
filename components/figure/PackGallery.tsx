@@ -56,6 +56,9 @@ const SHELVES = [
   },
 ];
 
+/** How many packs of the row show on a phone before swiping, the last one in part. */
+const PACKS_IN_SIGHT = 4;
+
 type GalleryProps = { examples: PackExamples };
 
 function PackPicker({ examples }: GalleryProps) {
@@ -138,7 +141,7 @@ function PackPicker({ examples }: GalleryProps) {
               className={`pack-option collector-${boxes[item.id][1]}`}
               onClick={() => select(i)}
             >
-              <span className="pack-thumb"><CollectorCard pack={item} src={examples[item.id]?.box} /></span>
+              <span className="pack-thumb"><CollectorCard pack={item} src={examples[item.id]?.box} eager={i < PACKS_IN_SIGHT} /></span>
               <span>{item.label}</span>
             </button>
           ))}
