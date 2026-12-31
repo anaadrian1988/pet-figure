@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, X } from "lucide-react";
 import { GIFTS_LINK, SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
 import { useHoldPage } from "./useHoldPage";
-import "./figure/Biscuit.css";
 import "./NewDesignPicker.css";
 
 /** On the web's cards, and in the list on phones. */
@@ -22,11 +21,7 @@ function Choice({ id, label, tint }: { id: keyof typeof captions; label: string;
   return (
     <>
       <span className={`gift-picker-art ${tint}`}>
-        {id === "action-figure" ? (
-          <span className="collector-biscuit" aria-hidden />
-        ) : (
-          <Image src={`/home/product-${id}.webp`} alt="" fill loading="eager" sizes="(max-width: 767px) 100px, 350px" />
-        )}
+        <Image src={`/home/product-${id}.webp`} alt="" fill loading="eager" sizes="(max-width: 767px) 100px, 350px" />
       </span>
       <span className="gift-picker-copy">
         <strong>{label}</strong>
@@ -101,7 +96,7 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
             {choice(SHOP_PRODUCTS[0])}
             {/* The other way in: the gift first, then the photo. */}
             <Link className="gift-picker-choice" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
-              <Choice id="gifts" label={GIFTS_LINK.label} tint="bg-toy-peach" />
+              <Choice id="gifts" label={GIFTS_LINK.label} tint="bg-toy-sky" />
             </Link>
             {SHOP_PRODUCTS.slice(1).map(choice)}
           </div>
