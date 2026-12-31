@@ -170,7 +170,7 @@
   [data-reveal="in"] + .step-line {
     transition: opacity 300ms ease;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .step-line {
       clip-path: inset(0);
     }
