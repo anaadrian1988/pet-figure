@@ -6,20 +6,16 @@ import HomeHeader, { CreateGiftButton } from "@/components/home/HomeHeader";
 import GiftPhotos from "@/components/home/GiftPhotos";
 import PhoneToWall from "@/components/home/PhoneToWall";
 import Reveal from "@/components/home/Reveal";
-import { VectorStepIcon } from "@/components/home/RetroIcons";
+import StepIcon, { type StepIconKind } from "@/components/home/StepIcon";
 import SiteFooter from "@/components/SiteFooter";
 import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 import { visitorCountry } from "@/lib/region";
 
-const STEPS = [
-  { icon: "palette" as const, title: "Sniff out a gift", body: "Royal, superhero or astronaut? Dozens of themes for portraits, storybooks and action figures." },
-  { icon: "camera" as const, title: "Strike a pose", body: "Sit. Stay. Smile! One\u00a0clear\u00a0photo is all it takes." },
-  { icon: "gift" as const, title: "Take a free peek", body: "Your preview is ready in about 30 seconds. No sign-up, no card." },
-  {
-    icon: "truck" as const,
-    title: "Love it? Unbox it",
-    body: "Download it right away, or have it printed and sent to your door.",
-  },
+const STEPS: { icon: StepIconKind; title: string; body: string }[] = [
+  { icon: "cards", title: "Pick a gift", body: "A portrait in a style you love, or a mug, T\u2011shirt and more." },
+  { icon: "camera", title: "Add your photo", body: "One clear phone photo of your pet, you or the whole family." },
+  { icon: "sparkles", title: "See it for free", body: "Check it on screen before you pay. No sign\u2011up, no card." },
+  { icon: "truck", title: "Love it? Unbox it", body: "Download your portrait right away, or have your gift printed and sent to your door." },
 ];
 
 const title = "font-display text-[25px]/[1.08] sm:text-3xl md:text-4xl lg:text-[40px]/[1.08]";
@@ -63,23 +59,23 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 pb-11 sm:px-6 md:pb-20">
             <h2 id="how-title" className={title}>How it works</h2>
             <p className="mt-2 text-sm font-medium text-ink/75 md:text-base">Four quick steps. Easier than bath time.</p>
-            <ol className="mt-[22px] grid gap-2.5 md:mt-8 md:grid-cols-2 md:gap-5">
+            <ol className="mt-6 grid gap-5 md:mt-9 md:grid-cols-2 md:gap-x-8 md:gap-y-7 lg:grid-cols-4">
               {STEPS.map((s, i) => (
                 <li key={s.title}>
-                  <Reveal order={i} className="flex h-full gap-4 rounded-2xl bg-cream-soft px-4 py-[18px]">
-                    <div className="relative grid size-[52px] shrink-0 place-items-center rounded-[14px] border border-cream-line bg-white">
-                      <span className="absolute -top-[9px] -left-[9px] grid size-6 place-items-center rounded-full bg-create-yellow text-[13px] font-extrabold">{i + 1}</span>
-                      <VectorStepIcon kind={s.icon} />
+                  <Reveal order={i} className="flex gap-4 lg:flex-col">
+                    <div className={`relative grid size-11 shrink-0 place-items-center rounded-xl bg-cream-deep ${i % 2 ? "" : "text-toy-red"}`}>
+                      <span className="absolute -top-2 -left-2 grid size-[22px] place-items-center rounded-full bg-create-yellow text-xs font-extrabold text-ink">{i + 1}</span>
+                      <StepIcon kind={s.icon} />
                     </div>
                     <div>
-                      <h3 className="text-[17px]/[1.3] font-extrabold">{s.title}</h3>
-                      <p className="mt-[3px] text-sm/[1.45] font-medium text-pretty text-ink/75">{s.body}</p>
+                      <h3 className="text-[17px]/[1.3] font-bold">{s.title}</h3>
+                      <p className="mt-[3px] text-sm/[1.45] font-medium text-pretty text-ink/75 lg:text-[15px]/[1.45]">{s.body}</p>
                     </div>
                   </Reveal>
                 </li>
               ))}
             </ol>
-            <div className="mx-auto mt-[18px] md:mt-7 md:w-[280px]"><CreateGiftButton /></div>
+            <div className="mx-auto mt-7 md:mt-10 md:w-[280px]"><CreateGiftButton /></div>
           </div>
         </section>
 
