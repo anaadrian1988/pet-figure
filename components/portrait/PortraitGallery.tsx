@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useDragScroll, useSwipe } from "@/components/figure/packShared";
 import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
+import { useReadyWindow } from "@/components/useReadyWindow";
 import { PORTRAIT_SHELVES, scenesOf, type PortraitTheme } from "@/lib/portraits";
 import AllPortraits from "./AllPortraits";
 import { CloseUp } from "./PortraitDialog";
@@ -17,6 +18,8 @@ function Spotlight({ theme, position, count, onStep }: { theme: PortraitTheme; p
   const [selected, setSelected] = useState({ theme: theme.id, index: 0 });
   const example = selected.theme === theme.id ? selected.index : 0;
   const swipe = useSwipe(onStep);
+  // The other examples come shortly after the page, so a tap on one shows it at once.
+  const [ready, setReady] = useReadyWindow();
   const examples = theme.examples ?? [];
   const picture = examples[example];
   const pack = theme.kind === "pack";
@@ -27,8 +30,16 @@ function Spotlight({ theme, position, count, onStep }: { theme: PortraitTheme; p
     <div className="relative overflow-hidden rounded-[24px] bg-white shadow-[inset_0_0_0_1px_#14141409,0_6px_16px_#47330d0d] [--stage:clamp(150px,100svh-464px,100vw)] md:grid md:grid-cols-[55%_1fr] md:items-center md:[--stage:clamp(380px,100svh-270px,560px)]">
       <div className="relative">
         <div className="cursor-grab touch-pan-y touch-pinch-zoom select-none" {...swipe}>
-          <ThemeRoom theme={theme} view="wide" example={example} eager sizes="(max-width: 767px) 175vw, 1040px"
-            className={`h-(--stage) [--hang:46%] [&_.room-photo]:w-[20cqmin] ${pack ? "" : "max-md:[--larger:1.9]"}`} />
+          {/* The examples lie on top of each other. The new one fades in over the last one, its small photo included. */}
+          <div className="relative isolate h-(--stage)">
+            {(examples.length ? examples : [null]).map((_, i) => (i === example || ready) && (
+              <div key={`${theme.id}-${i}`} aria-hidden={i !== example} className={`absolute inset-0 ${i === example
+                ? "z-1 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out" : "opacity-0 motion-safe:transition-opacity motion-safe:delay-200 motion-safe:duration-0"}`}>
+                <ThemeRoom theme={theme} view="wide" example={i} eager sizes="(max-width: 767px) 175vw, 1040px"
+                  className={`h-full [--hang:46%] [&_.room-photo]:w-[20cqmin] ${pack ? "" : "max-md:[--larger:1.9]"}`} />
+              </div>
+            ))}
+          </div>
         </div>
         <CloseUp title={theme.name}>
           <div className={pack ? "grid grid-cols-2 gap-3" : "mx-auto max-w-[52dvh]"}>
@@ -62,7 +73,7 @@ function Spotlight({ theme, position, count, onStep }: { theme: PortraitTheme; p
             <span><span className="max-[350px]:hidden">See </span>examples</span>
             <div className="flex max-w-[60vw] shrink-0 gap-1 overflow-x-auto md:mt-1 md:max-w-full md:gap-1.5">
               {examples.map((item, i) => (
-                <button key={item.photo} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => setSelected({ theme: theme.id, index: i })} className="group shrink-0 rounded-xl p-1 focus-visible:-outline-offset-2">
+                <button key={item.photo} type="button" aria-label={item.label} aria-pressed={example === i} onClick={() => { setReady(); setSelected({ theme: theme.id, index: i }); }} className="group shrink-0 rounded-xl p-1 focus-visible:-outline-offset-2">
                   <Image src={item.photo} alt="" width={40} height={40} className="size-9 rounded-[10px] object-cover outline-offset-1 group-aria-pressed:outline-2 group-aria-pressed:outline-toy-red md:size-10" />
                 </button>
               ))}
