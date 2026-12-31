@@ -54,7 +54,7 @@ export default function PhoneToWall({ guess }: { guess: Promise<string | null> }
         </div>
         <div className="mt-[38px] flex items-center justify-between gap-3 md:row-start-3 md:mt-10 md:justify-start md:gap-7">
           <p>
-            <span className="block text-[17px]/[1.35] font-extrabold uppercase md:text-lg/[1.35]">Portraits</span>
+            <span className="block font-display text-[15px]/[23px] md:text-[17px]/6">Portraits</span>
             <span className="block min-h-[1lh] text-sm font-medium tabular-nums max-[350px]:text-[13px] md:text-[15px]"><Suspense><Price guess={guess} /></Suspense></span>
           </p>
           <Link href="/portrait" className="btn-tint grid h-[46px] shrink-0 place-items-center rounded-full bg-ink px-6 text-[13px] font-extrabold text-white uppercase hover:bg-[#333] max-[350px]:px-4 md:h-[50px] lg:px-8 lg:text-sm">Shop now</Link>

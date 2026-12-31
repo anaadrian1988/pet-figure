@@ -65,7 +65,7 @@ function Slides({ slides }: { slides: Slide[] }) {
               <Image src={src} alt={alt} fill preload={i === 0} quality={90} className={`object-cover ${at}`}
                 sizes="(min-width: 1152px) 580px, (min-width: 768px) 50vw, 90vw" />
               <span className="absolute bottom-3 left-3 flex h-[34px] items-center gap-2 rounded-full bg-white px-3.5 text-[13px] whitespace-nowrap lg:bottom-6 lg:left-6 lg:h-12 lg:gap-2.5 lg:px-5 lg:text-base">
-                <span className="font-extrabold uppercase">{name}</span>
+                <span className="font-display text-[13px] lg:text-[17px]">{name}</span>
                 {price && <span className="font-medium text-ink/75 tabular-nums">{price}</span>}
               </span>
             </Link>

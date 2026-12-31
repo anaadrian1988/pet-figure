@@ -47,7 +47,7 @@ function Gift({ kind, currency, count }: { kind: GiftKind; currency?: Currency; 
             className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]" />
         </span>
         <span className={`mt-2.5 flex gap-0.5 ${phone ? "items-baseline justify-between" : "flex-col"} ${web ? "md:flex-row md:items-baseline md:justify-between" : "md:flex-col md:items-start"}`}>
-          <span className="font-extrabold uppercase">{many}</span>
+          <span className="font-display text-[15px]/6 md:text-[17px]/6">{many}</span>
           <span className="min-h-[1lh] text-sm font-medium text-ink/75 tabular-nums md:text-[15px]">{currency && giftPriceFrom(kind, currency)}</span>
         </span>
       </Link>
