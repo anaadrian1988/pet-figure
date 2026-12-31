@@ -1,7 +1,7 @@
 import { getModel, GIFT_COLOURS, type GiftColour, type GiftKind, type GiftLook } from "@/lib/gifts";
 import GiftIcon from "@/components/portrait/GiftIcon";
 import GiftPhoto, { giftRatio } from "./GiftPhoto";
-import { Pill, pill, Row } from "./rows";
+import { Pill, pill, Row, swipeRow } from "./rows";
 
 /** Brings the chosen gift into sight when the row appears, without moving the page itself. A later choice moves nothing. */
 const showChosen = (row: HTMLElement | null) => {
@@ -16,7 +16,7 @@ export default function ProductChoices({ kinds, kind, look, onKind, onLook }: {
   const { colours, sizes } = getModel(kind, look.model);
   return (
     <>
-      <div role="group" aria-label="Gift" key={kinds.length} ref={showChosen} className="flex gap-1.5 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none] md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+      <div role="group" aria-label="Gift" key={kinds.length} ref={showChosen} className={`${swipeRow} flex gap-1.5 px-4 md:grid md:grid-cols-4 md:overflow-visible md:px-0`}>
         {kinds.map(({ id, name }) => (
           <button key={id} type="button" aria-pressed={id === kind.id} onClick={() => onKind(id)}
             className={`${pill} flex h-[clamp(54px,8.2svh,70px)] w-[clamp(56px,17vw,72px)] flex-none flex-col items-center justify-center gap-1 text-[12px]/[1.2] max-[350px]:text-[11px]/[1.2] md:h-[70px] md:w-auto md:text-[12.5px]/[1.2]`}>

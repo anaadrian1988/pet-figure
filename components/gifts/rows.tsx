@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+/** A row to swipe on phones. It holds still while the page fades in, or it blinks in Safari (markArrival in lib/fadeIn.ts). */
+export const swipeRow = "overflow-x-auto overscroll-x-contain [scrollbar-width:none] max-md:in-data-arriving:overflow-x-hidden";
+
 /**
  * One line of choices, with its name on the left. `swipe`: more of them than fit on a phone, so the row runs off the screen.
  * `wrap`: on the web they go on lines of three instead.
@@ -8,7 +11,7 @@ export function Row({ label, swipe, wrap, children }: { label: string; swipe?: b
   return (
     <div role="group" aria-label={label} className="flex items-center pl-4 md:pl-0">
       <p className="w-[58px] flex-none text-[13.5px] font-semibold text-ink/70 md:w-[66px] md:text-[14px]">{label}</p>
-      <div className={`flex min-w-0 flex-1 gap-1.5 pr-4 md:pr-0 ${swipe ? "overflow-x-auto overscroll-x-contain p-0.5 -my-0.5 [scrollbar-width:none]" : ""} ${wrap ? "md:grid md:grid-cols-3 md:overflow-visible" : ""}`}>{children}</div>
+      <div className={`flex min-w-0 flex-1 gap-1.5 pr-4 md:pr-0 ${swipe ? `${swipeRow} p-0.5 -my-0.5` : ""} ${wrap ? "md:grid md:grid-cols-3 md:overflow-visible" : ""}`}>{children}</div>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { fadeIn } from "@/lib/fadeIn";
+import { fadeIn, markArrival } from "@/lib/fadeIn";
 import { keepPlace, markReturn, returnToPlace } from "@/lib/pageReturn";
 
 /**
@@ -51,6 +51,7 @@ export default function PageFade() {
       returnToPlace(pathname);
     }
     if (!fromLink || pathname === "/") return;
+    markArrival();
     // Next keeps earlier pages hidden in the document, so look for the visible header. The page is what follows it.
     const header = [...document.querySelectorAll<HTMLElement>(".site-header")].find((item) => item.offsetParent);
     for (let item = header?.nextElementSibling; item; item = item.nextElementSibling) fadeIn(item);
