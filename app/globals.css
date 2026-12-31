@@ -6,6 +6,9 @@
   --color-cream: #fffaf0;
   /* The footer: a pale version of the logo yellow */
   --color-cream-deep: #ffefc2;
+  /* Quiet boxes on the page, and the thin line around them */
+  --color-cream-soft: #f5f0e6;
+  --color-cream-line: #e7e2d8;
   --color-ink: #141414;
   --color-toy-red: #e5262e;
   --color-toy-yellow: #ffd60a;
@@ -157,22 +160,7 @@
   /* Side by side from 640px, so they arrive one after another; stacked cards each arrive on their own. */
   @media (min-width: 640px) {
     [data-reveal="in"] {
-      transition-delay: calc(var(--reveal-order, 0) * var(--reveal-gap, 100ms));
-    }
-  }
-  /* "How it works" in one row: the line draws from left to right, reaching each of the four icons as it fades in. */
-  @media (min-width: 1024px) {
-    .how-steps {
-      --reveal-gap: 150ms;
-    }
-    .how-line {
-      clip-path: inset(0);
-    }
-    .how-steps:has([data-reveal="in"]) .how-line {
-      transition: clip-path 450ms linear;
-    }
-    .how-steps:has([data-reveal="wait"]) .how-line {
-      clip-path: inset(0 100% 0 0);
+      transition-delay: calc(var(--reveal-order, 0) * 100ms);
     }
   }
 }

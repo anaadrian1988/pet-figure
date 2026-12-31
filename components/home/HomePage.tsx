@@ -91,50 +91,27 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Light, airy retro "How it works" on the regular cream background */}
-        <section id="how" className="scroll-mt-12 section-line">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-            <div className="mx-auto max-w-xl text-center">
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">How it works</h2>
-              <p className="mt-2 text-sm font-medium text-ink/75 sm:text-base">
-                Four quick steps. Easier than bath time.
-              </p>
-            </div>
-
-            <ol className="how-steps relative mx-auto mt-8 grid w-full max-w-[480px] grid-cols-1 gap-5 md:mt-12 md:max-w-[640px] md:grid-cols-2 md:gap-x-8 md:gap-y-9 lg:max-w-none lg:grid-cols-4 lg:gap-8">
-              {/* The line behind the icons: it draws from left to right and each step arrives as it gets there. */}
-              <div
-                aria-hidden
-                className="how-line pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-[1.5px] border-dashed border-ink/20 lg:block"
-              />
-
+        <section id="how" aria-labelledby="how-title" className="scroll-mt-12">
+          <div className="mx-auto max-w-6xl px-4 pb-11 sm:px-6 md:pb-20">
+            <h2 id="how-title" className={title}>How it works</h2>
+            <p className="mt-2 text-sm font-medium text-ink/75 md:text-base">Four quick steps. Easier than bath time.</p>
+            <ol className="mt-[22px] grid gap-2.5 md:mt-8 md:grid-cols-2 md:gap-5">
               {STEPS.map((s, i) => (
-                <li key={s.title} className="group">
-                  <Reveal
-                    order={i}
-                    className="relative flex items-center gap-4 pl-2.5 text-left md:flex-col md:gap-0 md:pl-0 md:text-center"
-                  >
-                    {/* Phones and small tablets: icon beside the text, with a dashed line down to the next step. */}
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden md:hidden"
-                    />
-                    <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[0.5px] border-ink/15 bg-white">
-                      <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[0.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
-                        {i + 1}
-                      </span>
+                <li key={s.title}>
+                  <Reveal order={i} className="flex h-full gap-4 rounded-2xl bg-cream-soft px-4 py-[18px]">
+                    <div className="relative grid size-[52px] shrink-0 place-items-center rounded-[14px] border border-cream-line bg-white">
+                      <span className="absolute -top-[9px] -left-[9px] grid size-6 place-items-center rounded-full bg-create-yellow text-[13px] font-extrabold">{i + 1}</span>
                       <VectorStepIcon kind={s.icon} />
                     </div>
-                    <div className="min-w-0 flex-1 md:contents">
-                      <h3 className="font-display text-base md:mt-4 md:text-lg">{s.title}</h3>
-                      <p className="mt-1 w-full text-balance text-sm font-medium leading-snug text-ink/75 md:mt-1.5 md:max-w-[250px] md:leading-relaxed">
-                        {s.body}
-                      </p>
+                    <div>
+                      <h3 className="text-[17px]/[1.3] font-extrabold">{s.title}</h3>
+                      <p className="mt-[3px] text-sm/[1.45] font-medium text-pretty text-ink/75">{s.body}</p>
                     </div>
                   </Reveal>
                 </li>
               ))}
             </ol>
+            <div className="mx-auto mt-[18px] md:mt-7 md:w-[280px]"><CreateGiftButton /></div>
           </div>
         </section>
 
