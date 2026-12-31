@@ -37,7 +37,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **What it does:** a few words and "Make it" send the words, the gift's name and the name on it to Claude, which answers with six designs. They are made from the editor's own parts, so everything can still be changed. The photo is never sent.
 - **The owner's choice:** the cheapest model, Claude Haiku 5.5, for less than $0.001 per use. A flat picture from an image model was turned down, because a visitor couldn't change it.
-- **The key** (`ANTHROPIC_API_KEY`) is in the main folder's `.env.local` since 2026-12-30. Vercel needs it too before the gift page goes live. Without the key, or when Claude is slow, busy or declines, the free list in `lib/giftIdeas.ts` answers instead. A visitor never sees an error, so keep that list.
+- **The key** (`ANTHROPIC_API_KEY`) is in the main folder's `.env.local` since 2026-12-30. The gift page is live since 2026-12-31 (the owner's decision, to see it on the real site); Vercel needs the key too. Without the key, or when Claude is slow, busy or declines, the free list in `lib/giftIdeas.ts` answers instead. A visitor never sees an error, so keep that list.
 - **Where:** the request and the check of the answer are in `lib/giftIdeasAi.ts`, the address is `/api/ideas`, the call is `lib/guard/providers/claude.ts`. Nothing from the answer is used unchecked: length, letters, colours that can be read, and only shapes and pictures we have.
 - **Limits:** 20 per visitor per hour, and the day's budget and ceiling. It uses no free picture tries. The guard counts whole cents, so each use counts as 1 cent, about fifteen times what it costs. A test from one computer reaches the 20 quickly: the free list then shows until the next full hour.
 - **New little pictures** in `lib/giftShapes.ts` are offered to Claude by themselves.
@@ -106,7 +106,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 ## 2026-12-30 · Astra · Gift shopping research
 
 - Proposal only, awaiting the owner's choice. Keep Portrait and add a “Shop by product” link inside Create a gift. Start with a mug page, carry the selected gift and suggested style through upload, then show the visitor's portrait on that gift in Make it yours. Keep the homepage shelf removed.
-- Compared Wander Prints, PortraitAnimal, Retrouvelle and Crown & Paw. Tried a separate concept in chat with existing artwork and different layouts per product. No storefront changes, paid calls or deployment. Confirm print areas and options with each maker before building.
+- Compared a few other shops. Tried a separate concept in chat with existing artwork and different layouts per product. No storefront changes, paid calls or deployment. Confirm print areas and options with each maker before building.
 
 ## 2026-12-30 · Claude · Edit in the cart closes the cart again
 
