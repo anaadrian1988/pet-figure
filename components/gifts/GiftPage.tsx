@@ -35,8 +35,9 @@ import PictureChoices, { styleName } from "./PictureChoices";
 import ProductChoices from "./ProductChoices";
 import "@/components/figure/PackPage.css";
 
-/** The editor and its touch controls are only loaded when it opens. */
-const GiftEditor = dynamic(() => import("./editor/GiftEditor"), {
+/** The editor and its touch controls are only loaded once there is a picture to edit. */
+const loadEditor = () => import("./editor/GiftEditor");
+const GiftEditor = dynamic(loadEditor, {
   ssr: false, loading: () => <div className="grid h-dvh place-items-center md:h-[60dvh]"><LoaderCircle role="status" aria-label="Opening the editor" size={30} className="animate-spin text-ink/60" /></div>,
 });
 
@@ -130,6 +131,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   });
   const made = showing === "gift" && (people.length > 0 || !!saved);
   const ready = pieces.every(({ sources }) => sources);
+  const editable = made && ready;
+  useEffect(() => { if (editable) void loadEditor(); }, [editable]);
   const example: Piece = { id: ALL, sources: [EXAMPLE.src], gift: { kind: kind.id, ...lookOf(current ?? ALL), place, style: PENCIL, name: EXAMPLE.name } };
   const shown = made ? pieces : [example];
   const active = shown.find(({ id }) => id === current) ?? shown[0];
@@ -339,7 +342,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
               ))}
             </div>
           )}
-          {made && ready && (
+          {editable && (
             <PortraitDialog editor title="Edit picture" label={<><Pencil size={17} aria-hidden /><span>Edit<span className="sr-only"> picture</span></span></>}
               className="absolute bottom-3 left-3 flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-bold text-ink shadow-sm hover:bg-cream-deep">
               <GiftEditor gift={active.gift} sources={active.sources!} onDone={keepDesign} />
