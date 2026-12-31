@@ -126,6 +126,8 @@ const dark = (colour: GiftColour | "") => !!colour && "dark" in GIFT_COLOURS[col
 export const printsWhite = (photo: GiftPhotoId, colour: GiftColour | "") => !!PHOTOS[photo].white || (!PHOTOS[photo].coloured && dark(colour));
 
 const file = (name: string) => `/gifts/products/${name}.webp`;
+/** The files that show the front of a gift. */
+export const filesOf = (photo: GiftPhotoId) => [photo, PHOTOS[photo].coloured, PHOTOS[photo].hanger && `${photo}-hanger`].filter((name) => !!name).map((name) => file(name as string));
 const layer = "absolute inset-0 size-full";
 
 /** Beer in the glass, so the white drawing on it shows. */
@@ -149,7 +151,8 @@ export default function GiftPhoto({ photo, colour = "", name = "", back = false,
   const mask = cutTo(coloured ? file(coloured) : source);
   const plain = white || (colour && colour !== "White" && !coloured);
   const image = (src: string, more?: string, style?: CSSProperties) => (
-    <img src={src} alt="" width={width} height={height} loading={eager ? "eager" : "lazy"} className={`${layer} ${more ?? ""}`} style={style} />
+    // The key: another gift is a new picture, or the last one shows in its shape until the file is there.
+    <img key={src} src={src} alt="" width={width} height={height} loading={eager ? "eager" : "lazy"} className={`${layer} ${more ?? ""}`} style={style} />
   );
   return (
     <span className={`@container relative isolate block w-full ${wall && (children || design) ? "drop-shadow-[4px_8px_7px_#3a240c4d]" : ""}`} style={{ aspectRatio: ratio ?? width / height }}>

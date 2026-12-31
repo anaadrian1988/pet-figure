@@ -27,6 +27,8 @@ import { readPhoto } from "@/lib/portraitPictures";
 import { giftPrice, giftPriceText } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 import { fitted, placed, placeOf } from "./design/arrange";
+import { usePreload } from "@/components/usePreload";
+import { filesOf } from "./GiftPhoto";
 import GiftScene, { type Piece } from "./GiftScene";
 import PeoplePhoto from "./PeoplePhoto";
 import PictureChoices, { styleName } from "./PictureChoices";
@@ -107,6 +109,8 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   const here = kinds.find(({ id }) => id === kindId);
   const kind: GiftKind = here ?? getGift(kindId)!;
   const available = !!here;
+  // Every gift and model that one tap can show.
+  usePreload(kinds.flatMap(({ models }) => models.flatMap(({ photo, tile }) => [...filesOf(photo), ...(tile ? filesOf(tile) : [])])));
   const place = kind.places?.find((option) => option === places[kind.id]) ?? kind.places?.[0] ?? "";
   const people = faces.filter(({ id }) => chosen.includes(id));
   const separate = each && people.length > 1;
