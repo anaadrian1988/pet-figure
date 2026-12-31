@@ -159,7 +159,27 @@
   /* Side by side from 640px, so they arrive one after another; stacked cards each arrive on their own. */
   @media (min-width: 640px) {
     [data-reveal="in"] {
-      transition-delay: calc(var(--reveal-order, 0) * 100ms);
+      transition-delay: calc(var(--reveal-order, 0) * var(--reveal-gap, 100ms));
+    }
+  }
+  /* The dotted line after a step in "How it works" fades in with it. In one row it draws from left to right instead,
+     and reaches the next icon as that one fades in. */
+  [data-reveal="wait"] + .step-line {
+    opacity: 0;
+  }
+  [data-reveal="in"] + .step-line {
+    transition: opacity 300ms ease;
+  }
+  @media (min-width: 1024px) {
+    .step-line {
+      clip-path: inset(0);
+    }
+    [data-reveal="wait"] + .step-line {
+      opacity: 1;
+      clip-path: inset(0 100% 0 0);
+    }
+    [data-reveal="in"] + .step-line {
+      transition: clip-path var(--reveal-gap) linear calc(var(--reveal-order) * var(--reveal-gap));
     }
   }
 }

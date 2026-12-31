@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { headers } from "next/headers";
 import DeliveryRule from "@/components/DeliveryRule";
 import HomeFaq from "@/components/home/HomeFaq";
@@ -59,9 +60,9 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 pb-11 sm:px-6 md:pb-20">
             <h2 id="how-title" className={title}>How it works</h2>
             <p className="mt-2 text-sm font-medium text-ink/75 md:text-base">Four quick steps. Easier than bath time.</p>
-            <ol className="mt-6 grid gap-5 md:mt-9 md:grid-cols-2 md:gap-x-8 md:gap-y-7 lg:grid-cols-4">
+            <ol className="mt-6 grid gap-5 md:mt-9 md:grid-cols-2 md:gap-x-8 md:gap-y-7 lg:grid-cols-4 lg:[--reveal-gap:150ms]">
               {STEPS.map((s, i) => (
-                <li key={s.title}>
+                <li key={s.title} className="group relative">
                   <Reveal order={i} className="flex gap-4 lg:flex-col">
                     <div className={`relative grid size-11 shrink-0 place-items-center rounded-xl bg-cream-deep ${i % 2 ? "" : "text-toy-red"}`}>
                       <span className="absolute -top-2 -left-2 grid size-[22px] place-items-center rounded-full bg-create-yellow text-xs font-extrabold text-ink">{i + 1}</span>
@@ -72,6 +73,12 @@ export default function HomePage() {
                       <p className="mt-[3px] text-sm/[1.45] font-medium text-pretty text-ink/75 lg:text-[15px]/[1.45]">{s.body}</p>
                     </div>
                   </Reveal>
+                  {/* To the next step: down on phones, across in one row. None where the steps stand two by two. */}
+                  <span
+                    aria-hidden
+                    style={{ "--reveal-order": i } as CSSProperties}
+                    className="step-line absolute top-[50px] -bottom-3 left-[21px] border-l-[1.5px] border-dashed border-ink/25 group-last:hidden md:hidden lg:top-[21px] lg:-right-5 lg:bottom-auto lg:left-14 lg:block lg:border-t-[1.5px] lg:border-l-0"
+                  />
                 </li>
               ))}
             </ol>
