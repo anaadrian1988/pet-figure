@@ -9,6 +9,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 - **Portraits (`/portrait`) on phones** has the arrow and the small logo in the middle, like the gift page, so no menu button there. The picture got the 14 px the lower bar gave up (`--stage`).
 - **The arrow on a portrait style** goes back in the history (`BackLink`) instead of opening `/portrait` again, or the two arrows would send the visitor round in a loop. Use `BackTo` only for pages whose parent has no arrow.
+- **Gift page:** Gift and Picture are tabs of one page, not two steps in the browser's history (`#picture` is gone). The arrow and the phone's own Back leave the page from either tab. This is the owner's rule: Back goes to the previous page, never to another tab. Changing a gift from the cart still goes back to the cart.
 - Tested in Chrome, phone and web. Not tested: real phones, Android, Safari on a Mac.
 
 ## 2026-12-31 · Claude · Going back without a flicker, and a loading line

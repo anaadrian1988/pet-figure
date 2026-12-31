@@ -44,8 +44,6 @@ const GiftEditor = dynamic(loadEditor, {
 /** What was made in the editor. `model`: the one it was made on. `added`: the pictures that were added. */
 type Made = { design: Design; model: string; added: readonly string[] };
 
-/** The second step has its own place in the browser's history, so Back returns to the first. */
-const PICTURE = "#picture";
 /** Everyone on one gift. */
 const ALL = "all";
 const EXAMPLE = { name: "Biscuit", src: "/gifts/example.webp", photo: "/gifts/example-photo.webp" };
@@ -97,6 +95,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   const [designs, setDesigns] = useState<Readonly<Record<string, Made>>>(was?.design ? { [`${was.kind}/${ALL}`]: { design: was.design, model: was.model, added: saved!.preview!.sources.slice(1) } } : {});
   const [pictures, setPictures] = useState<Readonly<Record<string, string>>>({});
 
+  // Two tabs of one page, not two pages: Back leaves the page from either.
   const [step, setStep] = useState<"gift" | "picture">("gift");
   const [showing, setShowing] = useState<"photo" | "gift">("gift");
   /** With one each: the one being changed. Otherwise a change is for all of them. */
@@ -155,25 +154,6 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [missing]);
 
-  useEffect(() => {
-    if (saved) return;
-    // Refreshed on the second step: the photo is gone, so the page starts again.
-    if (window.location.hash === PICTURE) window.history.replaceState({ cart: window.history.state?.cart }, "", window.location.pathname);
-    const onBack = () => setStep(window.location.hash === PICTURE ? "picture" : "gift");
-    window.addEventListener("popstate", onBack);
-    return () => window.removeEventListener("popstate", onBack);
-  }, [saved]);
-
-  function goTo(next: typeof step) {
-    if (next === step) return;
-    if (saved) setStep(next);
-    else if (next === "gift") window.history.back();
-    else {
-      window.history.pushState(null, "", PICTURE);
-      setStep(next);
-    }
-  }
-
   function chooseKind(id: string) {
     setKind(id);
     // The address follows, so the page can be shared and comes back the same.
@@ -194,7 +174,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
     const mine = ++run.current;
     setProblem("");
     setFinding(true);
-    goTo("picture");
+    setStep("picture");
     try {
       const src = await readPhoto(file);
       const image = await openImage(src);
@@ -236,7 +216,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
   function makePicture() {
     setProblem("");
     setShowing("gift");
-    goTo("picture");
+    setStep("picture");
   }
 
   /** From the editor: for the one that is picked, or for all of them. */
@@ -306,7 +286,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
 
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <SiteHeader back={saved ? <BackToWall icon editing /> : step === "gift" ? <BackLink icon fallback="/gifts" /> : <BackToWall icon editing={false} />} />
+      <SiteHeader back={saved ? <BackToWall icon editing /> : <BackLink icon fallback="/gifts" />} />
       <section className="figure-page mx-auto flex max-w-6xl flex-col [--row:clamp(40px,5.8svh,48px)] max-md:min-h-[calc(100svh-58px)] max-md:pb-[calc(130px+env(safe-area-inset-bottom))] md:grid md:grid-cols-[1.35fr_minmax(368px,1fr)] md:gap-7 md:px-6 md:pt-2 md:pb-10 md:[--row:46px] lg:gap-11"
         onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}
@@ -354,7 +334,7 @@ function Flow({ kind: first, guess, retentionDays, saved }: PageProps & { saved?
           {saved && <div className="max-md:hidden"><BackToWall editing /></div>}
           <div role="group" aria-label="Steps" className="grid h-[clamp(52px,7.8svh,62px)] flex-none grid-cols-2 shadow-[inset_0_-1px_0_#1414141f] md:h-[62px]">
             {tabs.map(({ id, name, value }, i) => (
-              <button key={id} type="button" aria-pressed={id === step} onClick={() => goTo(id)}
+              <button key={id} type="button" aria-pressed={id === step} onClick={() => setStep(id)}
                 className="group flex min-w-0 items-center gap-2.5 px-4 text-left aria-pressed:shadow-[inset_0_-3px_0_var(--color-toy-red)] md:px-2">
                 <span className="grid size-[27px] flex-none place-items-center rounded-full bg-[#ece4d3] text-[14px] font-extrabold group-aria-pressed:bg-toy-yellow">{i + 1}</span>
                 <span className="min-w-0">
