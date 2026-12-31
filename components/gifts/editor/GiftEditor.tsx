@@ -31,7 +31,6 @@ type Props = {
 
 const icon = "grid size-11 shrink-0 place-items-center rounded-full enabled:hover:bg-cream-deep disabled:text-ink/35";
 const round = "grid size-11 place-items-center rounded-full bg-white shadow-sm hover:bg-white-hover";
-const closeWindow = (from: Element) => from.closest("dialog")?.close();
 
 /** The editor for every gift: Edit opens it over the page. It is loaded then, not before. */
 export default function GiftEditor(props: Props) {
@@ -54,7 +53,7 @@ export default function GiftEditor(props: Props) {
   if (pictures) return <Editor {...props} opened={pictures} />;
   return (
     <div className="gift-editor">
-      <div className="crop-bar"><button type="button" className={icon} aria-label="Close without saving" onClick={(event) => closeWindow(event.currentTarget)}><X size={23} aria-hidden /></button></div>
+      <div className="crop-bar"><button type="button" className={icon} aria-label="Close without saving" data-close><X size={23} aria-hidden /></button></div>
       <div className="editor-stage grid place-items-center">
         {failed ? <p role="alert" className="px-8 text-center font-semibold">Couldn’t open your picture. Close this and try again.</p> : <LoaderCircle role="status" aria-label="Opening the editor" size={30} className="animate-spin text-ink/60" />}
       </div>
@@ -309,7 +308,7 @@ function Editor({ gift, sources: given, opened, onDone }: Props & { opened: Pict
       onDone({ ...made, name: nameOf(made.design) });
     }}>
       <div className="crop-bar">
-        <button type="button" className={icon} aria-label="Close without saving" onClick={(event) => closeWindow(event.currentTarget)}><X size={23} aria-hidden /></button>
+        <button type="button" className={icon} aria-label="Close without saving" data-close><X size={23} aria-hidden /></button>
         <div className="flex justify-center gap-2.5">
           <button type="button" aria-label="Undo" title="Undo" className={icon} disabled={!editor.can.undo} onClick={editor.undo}><Undo2 size={21} aria-hidden /></button>
           <button type="button" aria-label="Redo" title="Redo" className={icon} disabled={!editor.can.redo} onClick={editor.redo}><Redo2 size={21} aria-hidden /></button>

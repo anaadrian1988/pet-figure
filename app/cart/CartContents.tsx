@@ -95,7 +95,7 @@ export default function CartContents({ products, guess, known = true, today }: {
   const add = (print: (typeof PRINTS)[number]) => {
     setAdding(print);
     setPicking(true);
-    picker.current?.showModal();
+    openWindow(picker.current);
     // Otherwise Safari puts a focus ring around the close button after a tap.
     picker.current?.querySelector("h2")?.focus();
   };

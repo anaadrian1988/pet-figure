@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useHoldPage } from "@/components/useHoldPage";
+import { closeOnEscape, closeWindow, openWindow } from "@/lib/giftWindow";
 import { LEGAL_PAGES, type LegalPath } from "@/lib/legal";
 import { clickedLegalPage } from "./clickedLegalPage";
 import LegalTexts from "./LegalTexts";
@@ -21,7 +22,7 @@ export default function LegalWindow({ retentionDays }: { retentionDays: number }
   useEffect(() => {
     const show = (href: LegalPath) => {
       setText(href);
-      if (!dialog.current?.open) dialog.current?.showModal();
+      openWindow(dialog.current);
       dialog.current?.scrollTo(0, 0);
     };
     // Before the page sees the click, so its link doesn't go anywhere.
@@ -37,7 +38,7 @@ export default function LegalWindow({ retentionDays }: { retentionDays: number }
     const followHistory = () => {
       const href = window.history.state?.legal;
       if (href) show(href);
-      else dialog.current?.close();
+      else closeWindow(dialog.current);
     };
 
     if (window.history.state?.legal) followHistory(); // the page was refreshed with a text open
@@ -49,12 +50,17 @@ export default function LegalWindow({ retentionDays }: { retentionDays: number }
     };
   }, []);
 
+  // Its step in the history goes first, so that it is gone when a text opens again.
+  const close = () => {
+    if (window.history.state?.legal) window.history.back();
+    closeWindow(dialog.current);
+  };
+
   return (
-    <dialog ref={dialog} className="legal-window" aria-label="Help and legal"
-      onClose={() => { if (window.history.state?.legal) window.history.back(); }}>
+    <dialog ref={dialog} className="legal-window" aria-label="Help and legal" onCancel={(event) => closeOnEscape(event, close)}>
       {text && (
         <LegalTexts open={text} retentionDays={retentionDays} close={(
-          <button type="button" aria-label="Close" onClick={() => dialog.current?.close()}
+          <button type="button" aria-label="Close" onClick={close}
             className="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full hover:bg-cream-deep">
             <X size={23} aria-hidden />
           </button>

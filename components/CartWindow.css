@@ -17,9 +17,9 @@
     background: var(--color-cream);
     color: var(--color-ink);
     overflow: hidden;
-    transform: translateY(100%);
+    --away: translateY(100%);
   }
-  .cart-window[open] { display: flex; transform: none; }
+  .cart-window[open] { display: flex; }
   .cart-window::backdrop { background: #25190959; backdrop-filter: blur(2px); }
   @media (max-width: 767px) {
     html:has(.cart-window[open]) { overflow: hidden; }
@@ -31,22 +31,15 @@
       width: 440px;
       height: 100dvh;
       border-radius: 34px 0 0 34px;
-      transform: translateX(100%);
+      --away: translateX(100%);
     }
     /* Darker instead of blurred, which the owner prefers on a large screen. */
     .cart-window::backdrop { background: #25190980; backdrop-filter: none; }
   }
+  /* lib/giftWindow.ts opens and closes it, and sets `data-opening` and `data-closing`. */
   @media (prefers-reduced-motion: no-preference) {
-    .cart-window, .cart-window::backdrop {
-      transition: transform 180ms ease-out, opacity 180ms ease-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
-    }
-    .cart-window:not([open])::backdrop { opacity: 0; }
-    @starting-style {
-      .cart-window[open] { transform: translateY(100%); }
-      .cart-window[open]::backdrop { opacity: 0; }
-      @media (min-width: 640px) {
-        .cart-window[open] { transform: translateX(100%); }
-      }
-    }
+    .cart-window, .cart-window::backdrop { transition: transform 180ms ease-out, opacity 180ms ease-out; }
+    .cart-window[data-opening], .cart-window[data-closing] { transform: var(--away); }
+    .cart-window[data-opening]::backdrop, .cart-window[data-closing]::backdrop { opacity: 0; }
   }
 }

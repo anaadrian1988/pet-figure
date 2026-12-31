@@ -77,7 +77,7 @@ function CropForm({ src, options, change, index, tile, cart, save }: Props) {
       change(selection());
     }}>
       <div className="crop-bar">
-        <button type="button" className={icon} aria-label="Close without saving" onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
+        <button type="button" className={icon} aria-label="Close without saving" data-close>
           <X size={23} aria-hidden />
         </button>
         <div className="flex justify-center gap-2.5">

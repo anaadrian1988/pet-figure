@@ -3,6 +3,7 @@
 import { useEffect, useId, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { COUNTRIES, COUNTRY_CODES, type Country } from "@/lib/countries";
+import { closeOnEscape, closeWindow, openWindow } from "@/lib/giftWindow";
 import { chooseCountry, useCountry } from "@/lib/useCountry";
 import Flag from "./Flag";
 import { useHoldPage } from "./useHoldPage";
@@ -25,7 +26,7 @@ export function CountryWindow({ ref, country }: { ref: Ref<CountryWindowHandle>;
     open() {
       setSearch("");
       setOpen(true);
-      dialog.current?.showModal();
+      openWindow(dialog.current);
       // On phones the keyboard would cover the list, so it only opens when the search is tapped.
       (window.matchMedia("(hover: hover)").matches ? field : title).current?.focus();
     },
@@ -55,11 +56,12 @@ export function CountryWindow({ ref, country }: { ref: Ref<CountryWindowHandle>;
   return (
     <dialog
       ref={dialog}
-      className="gift-picker overflow-hidden text-left text-base text-ink open:flex open:flex-col max-md:h-[88dvh] md:h-[560px] md:w-[420px]"
+      className="gift-picker gift-window overflow-hidden text-left text-base text-ink open:flex open:flex-col max-md:h-[88dvh] md:h-[560px] md:w-[420px]"
       aria-labelledby={titleId}
       onClose={() => setOpen(false)}
+      onCancel={(event) => closeOnEscape(event)}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (event.target === event.currentTarget) closeWindow(event.currentTarget);
       }}
     >
       <div className="border-b border-ink/10 px-5 pt-4 pb-3">
@@ -67,7 +69,7 @@ export function CountryWindow({ ref, country }: { ref: Ref<CountryWindowHandle>;
           <h2 ref={title} tabIndex={-1} id={titleId} className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none">
             Where to <span className="text-toy-red">send it?</span>
           </h2>
-          <button type="button" className="gift-picker-close md:static" aria-label="Close" onClick={() => dialog.current?.close()}>
+          <button type="button" className="gift-picker-close md:static" aria-label="Close" onClick={() => closeWindow(dialog.current)}>
             <X size={20} aria-hidden />
           </button>
         </div>
@@ -88,7 +90,7 @@ export function CountryWindow({ ref, country }: { ref: Ref<CountryWindowHandle>;
               className="flex h-[46px] w-full items-center gap-3 rounded-[12px] px-3 text-[15px] font-semibold hover:bg-white aria-pressed:bg-white aria-pressed:font-extrabold aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
               onClick={() => {
                 chooseCountry(code);
-                dialog.current?.close();
+                closeWindow(dialog.current);
               }}>
               <Flag country={code} width={24} /> {COUNTRIES[code]}
             </button>

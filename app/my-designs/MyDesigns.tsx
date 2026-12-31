@@ -11,7 +11,7 @@ import LinkProgress from "@/components/LinkProgress";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import { pageTitle } from "@/components/pageTitle";
 import { SavedProduct } from "@/components/portrait/ProductView";
-import { openWindow } from "@/lib/giftWindow";
+import { closeOnEscape, closeWindow, openWindow } from "@/lib/giftWindow";
 import { forgetFigures } from "@/lib/myFigures";
 import { editHref, usePortraits } from "@/lib/portraitCart";
 import { figureName, getPreset } from "@/lib/presets";
@@ -64,7 +64,7 @@ function Picture({ src, fill }: { src: string; fill?: boolean }) {
   );
 }
 
-const dialogBox = "m-auto rounded-[23px] bg-cream p-6 text-ink backdrop:bg-ink/50";
+const dialogBox = "gift-window m-auto rounded-[23px] bg-cream p-6 text-ink backdrop:bg-ink/50";
 const dialogTitle = "mr-11 mb-4 font-display text-[20px]/[1.25] wrap-anywhere";
 const dialogRow = "flex min-h-12 w-full items-center gap-2.5 rounded-xl px-3 text-[14.5px] font-bold hover:bg-white";
 
@@ -75,15 +75,15 @@ function CloseButton({ onClose }: { onClose: () => void }) {
 function Options({ id, name, isPaid }: { id: string; name: string; isPaid: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [confirming, setConfirming] = useState(false);
-  const close = () => dialog.current?.close();
+  const close = () => closeWindow(dialog.current);
   return (
     <>
       <button type="button" aria-label={`Options for ${name}`} aria-haspopup="dialog"
-        onClick={() => { setConfirming(false); dialog.current?.showModal(); }}
+        onClick={() => { setConfirming(false); openWindow(dialog.current); }}
         className="relative z-1 -my-3 -mr-2.5 grid size-11 shrink-0 place-items-center rounded-full hover:bg-cream-deep">
         <Ellipsis size={20} aria-hidden />
       </button>
-      <dialog ref={dialog} aria-label={`Options for ${name}`} className={`${dialogBox} w-[min(90vw,360px)]`}>
+      <dialog ref={dialog} onCancel={(event) => closeOnEscape(event)} aria-label={`Options for ${name}`} className={`${dialogBox} w-[min(90vw,360px)]`}>
         <CloseButton onClose={close} />
         <h3 className={dialogTitle}>{confirming ? "Remove from this browser?" : name}</h3>
         {confirming ? (
@@ -134,14 +134,14 @@ function SampleCard({ sample, daysLeft, onCreate }: { sample: Sample; daysLeft: 
   return (
     <Card {...look} paid={sample.paid} status={sample.paid ? "Purchased" : daysLeft === 1 ? "1 day left" : `${daysLeft} days left`}
       picture={<Picture src={sample.src} fill={drawn} />}
-      open={<button type="button" aria-haspopup="dialog" className={`text-left ${opens}`} onClick={() => viewer.current?.showModal()}>{sample.name}</button>}>
-      <dialog ref={viewer} aria-label={`Sample design · ${sample.name}`} className={`${dialogBox} w-[min(90vw,460px)] text-center`}>
-        <CloseButton onClose={() => viewer.current?.close()} />
+      open={<button type="button" aria-haspopup="dialog" className={`text-left ${opens}`} onClick={() => openWindow(viewer.current)}>{sample.name}</button>}>
+      <dialog ref={viewer} onCancel={(event) => closeOnEscape(event)} aria-label={`Sample design · ${sample.name}`} className={`${dialogBox} w-[min(90vw,460px)] text-center`}>
+        <CloseButton onClose={() => closeWindow(viewer.current)} />
         <h3 className={`${dialogTitle} ml-11`}>{sample.name}</h3>
         {/* eslint-disable-next-line @next/next/no-img-element -- the same picture as in the card */}
         <img src={sample.src} alt="" className="mx-auto max-h-[52dvh] rounded-xl" />
         <p className="my-3.5 text-[14px] text-ink/70">Sample design · {look.description}</p>
-        <button type="button" aria-haspopup="dialog" onClick={() => { viewer.current?.close(); onCreate(); }}
+        <button type="button" aria-haspopup="dialog" onClick={() => { closeWindow(viewer.current); onCreate(); }}
           className="btn-tint h-[52px] w-full rounded-full bg-toy-red font-display text-[15px] text-white">New design</button>
       </dialog>
     </Card>

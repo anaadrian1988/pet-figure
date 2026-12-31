@@ -6,6 +6,7 @@ import { Plus, X } from "lucide-react";
 import { useFigureSummaries } from "@/app/my-designs/useFigureSummaries";
 import { useHoldPage } from "@/components/useHoldPage";
 import { addToCart, type PrintFormat } from "@/lib/cart";
+import { closeOnEscape, closeWindow } from "@/lib/giftWindow";
 import { figureName } from "@/lib/presets";
 import "@/components/NewDesignPicker.css";
 
@@ -24,18 +25,19 @@ export default function AddDesign({ dialog, open, onClose, format, one }: {
   return (
     <dialog
       ref={dialog}
-      className="gift-picker md:w-[560px]"
+      className="gift-picker gift-window md:w-[560px]"
       aria-labelledby="add-design-title"
       onClose={onClose}
+      onCancel={(event) => closeOnEscape(event)}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (event.target === event.currentTarget) closeWindow(event.currentTarget);
       }}
     >
       <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-5 pt-4 pb-3">
         <h2 tabIndex={-1} id="add-design-title" className="font-display text-[20px]/[1.2] tracking-[-.02em] outline-none">
           Add a <span className="text-toy-red">{one}</span>
         </h2>
-        <button type="button" className="gift-picker-close md:static" aria-label="Close" onClick={() => dialog.current?.close()}>
+        <button type="button" className="gift-picker-close md:static" aria-label="Close" onClick={() => closeWindow(dialog.current)}>
           <X size={20} aria-hidden />
         </button>
       </div>
@@ -54,7 +56,7 @@ export default function AddDesign({ dialog, open, onClose, format, one }: {
             <li key={figure.id}>
               <button type="button" className={tile} onClick={() => {
                 addToCart({ id: figure.id, format, quantity: 1, name, previewUrl: figure.previewUrl });
-                dialog.current?.close();
+                closeWindow(dialog.current);
               }}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- the same hosted preview file as in My designs */}
                 <img src={figure.previewUrl} alt="" className="mb-1.5 aspect-7/9 w-full figure-corners bg-cream object-cover" />
@@ -64,7 +66,7 @@ export default function AddDesign({ dialog, open, onClose, format, one }: {
           );
         })}
         <li>
-          <Link href="/action-figure" className={`${tile} grid h-full min-h-[130px] content-center justify-items-center gap-1.5`} onNavigate={() => dialog.current?.close()}>
+          <Link href="/action-figure" className={`${tile} grid h-full min-h-[130px] content-center justify-items-center gap-1.5`} onNavigate={() => closeWindow(dialog.current)}>
             <Plus size={26} aria-hidden /> New figure
           </Link>
         </li>

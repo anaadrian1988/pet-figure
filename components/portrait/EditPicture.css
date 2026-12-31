@@ -6,6 +6,10 @@
     height: 100dvh;
     max-height: 100dvh;
   }
+  /* A full screen only fades, like the legal texts. */
+  @media (max-width: 767px) {
+    .gift-window.crop-dialog { --away: none; }
+  }
   .crop-form {
     height: 100%;
     min-height: 460px;
