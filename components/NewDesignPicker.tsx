@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, X } from "lucide-react";
 import { GIFTS_LINK, SHOP_PRODUCTS, type ShopProduct } from "@/lib/shop";
-import GiftPhoto from "./gifts/GiftPhoto";
-import { Ink } from "./gifts/GiftView";
 import { useHoldPage } from "./useHoldPage";
 import "./figure/Biscuit.css";
 import "./NewDesignPicker.css";
@@ -39,10 +37,6 @@ function Choice({ product }: { product: ShopProduct }) {
     </>
   );
 }
-
-const Example = ({ white = false }) => (
-  <Ink white={white}>{(filter) => <Image src="/gifts/example.webp" alt="" width={480} height={480} sizes="90px" className="size-full object-contain" style={{ filter }} />}</Ink>
-);
 
 export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
   const [example, setExample] = useState<ShopProduct>();
@@ -106,10 +100,9 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
             {choice(SHOP_PRODUCTS[0])}
             {/* The other way in: the gift first, then the photo. On the web it comes last, as wide as the three together. */}
             <Link className="gift-picker-choice gift-picker-more md:order-last" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
-              <span className="gift-picker-art bg-toy-peach" aria-hidden>
-                <span><GiftPhoto photo="mug-inside" colour="Blue"><Example /></GiftPhoto></span>
-                <span className="gift-wide"><GiftPhoto photo="tee-organic" colour="Black"><Example white /></GiftPhoto></span>
-                <span className="gift-wide"><GiftPhoto photo="bowl"><Example /></GiftPhoto></span>
+              <span className="gift-picker-art bg-[#f0d3ba]" aria-hidden>
+                <span><Image src="/home/gifts/mug.webp" alt="" fill loading="eager" sizes="180px" /></span>
+                <span className="gift-wide"><Image src="/home/gifts/tshirt.webp" alt="" fill loading="eager" sizes="150px" /></span>
               </span>
               <span className="gift-picker-copy">
                 <strong>{GIFTS_LINK.label}</strong>

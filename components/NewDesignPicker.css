@@ -95,9 +95,8 @@
     box-shadow: 0 3px 8px #50230017;
   }
   .gift-picker-choice:hover .gift-picker-arrow, .gift-picker-example button:hover { background: #ffe771; }
-  /* The fourth choice, a row below the others: its drawings, then its name. */
-  .gift-picker-more .gift-picker-art { padding: 11px; }
-  .gift-picker-more .gift-picker-art > span { width: 100%; }
+  /* The fourth choice, a row below the others: its photos, then its name. */
+  .gift-picker-more .gift-picker-art > span { position: relative; width: 100%; height: 100%; }
   @media (min-width: 768px) {
     .gift-picker-more { grid-column: 1 / -1; position: relative; flex-direction: row; align-items: center; }
     .gift-picker-more .gift-picker-art {
@@ -105,10 +104,7 @@
       width: calc((100% - 32px) / 3);
       aspect-ratio: 2.3;
       border-radius: 19px 0 0 19px;
-      grid-template-columns: 1fr .95fr 1.15fr;
-      align-items: end;
-      gap: 9px;
-      padding: 14px 16px;
+      grid-template-columns: 1.15fr 1fr;
     }
     .gift-picker-more .gift-picker-copy { padding: 14px 70px 14px 18px; }
     .gift-picker-more .gift-picker-arrow { top: calc(50% - 20px); right: 17px; }
@@ -162,6 +158,7 @@
     .gift-picker-choice:last-child { border-bottom: 1px solid #2417131a; }
     .gift-picker-art { flex: none; width: 84px; height: 84px; border-radius: 18px; }
     .gift-picker-art img { transform: scale(1.18); }
+    .gift-picker-more img { transform: none; }
     .gift-picker-copy { padding: 0; font-size: 14px; }
     .gift-picker-copy strong { font: 800 18px/1.2 var(--font-jakarta); margin-bottom: 4px; }
     .gift-picker-choice > svg { margin-left: auto; }
