@@ -9,9 +9,11 @@ import { closeOnEscape, closeWindow, openWindow } from "@/lib/giftWindow";
 import { useCountryOnce } from "@/lib/useCountry";
 import { clickedLegalPage } from "./legal/clickedLegalPage";
 import { useHoldPage } from "./useHoldPage";
+import { useReadyWindow } from "./useReadyWindow";
 import "./CartWindow.css";
 
-const CartContents = dynamic(() => import("@/app/cart/CartContents"));
+const loadContents = () => import("@/app/cart/CartContents");
+const CartContents = dynamic(loadContents);
 
 /**
  * The cart, over whatever page the visitor is on (see openCart). It has its own step in the browser's history,
@@ -25,6 +27,10 @@ export default function CartWindow({ products }: { products: Products }) {
   const [visit, setVisit] = useState(0);
   const { country, known } = useCountryOnce(open);
   useHoldPage(dialog);
+
+  // The code of the cart comes shortly after the page, so the window never opens empty.
+  const [ready] = useReadyWindow();
+  useEffect(() => { if (ready) void loadContents(); }, [ready]);
 
   useEffect(() => {
     const show = () => {
