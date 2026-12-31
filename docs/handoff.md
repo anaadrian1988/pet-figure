@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · Back always leaves the page
+
+- **Portraits (`/portrait`) on phones** has the arrow and the small logo in the middle, like the gift page, so no menu button there. The picture got the 14 px the lower bar gave up (`--stage`).
+- **The arrow on a portrait style** goes back in the history (`BackLink`) instead of opening `/portrait` again, or the two arrows would send the visitor round in a loop. Use `BackTo` only for pages whose parent has no arrow.
+- Tested in Chrome, phone and web. Not tested: real phones, Android, Safari on a Mac.
+
 ## 2026-12-31 · Claude · Going back without a flicker, and a loading line
 
 - **Back and forward:** Safari drew the earlier page from its top for a few frames, without its bar and floating button, and then jumped. `returnToPlace` (`lib/pageReturn.ts`, called by `PageFade`) now puts the page at the visitor's place before it is drawn. The top bar is always there on a return, also when it had slid away.

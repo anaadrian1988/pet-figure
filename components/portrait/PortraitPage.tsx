@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import AddPhoto, { onPictureButton } from "@/components/AddPhoto";
-import { BackTo } from "@/components/BackLink";
+import BackLink, { BackTo } from "@/components/BackLink";
 import SiteHeader from "@/components/SiteHeader";
 import { backToCart, openCart } from "@/lib/cartWindow";
 import { photoProblem } from "@/lib/photoFile";
@@ -207,7 +207,7 @@ function Flow({ themeId, guess, retentionDays, saved, sample }: PageProps & { sa
 
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <SiteHeader back={step === "photo" ? <BackTo icon href="/portrait" label="All portraits" /> : step === "choose" && theme.kind !== "pack" && <BackToWall icon editing={!!saved} />} />
+      <SiteHeader back={step === "photo" ? <BackLink icon fallback="/portrait" /> : step === "choose" && theme.kind !== "pack" && <BackToWall icon editing={!!saved} />} />
       {step === "photo" && <PhotoStep theme={theme} photo={photo} onPhoto={hang} />}
       {step === "wall" && <WallReady photo={photo} theme={theme} pictures={pictures.map((src, i) => options.edits[i]?.src ?? src)} total={scenes.length} onChoose={choose} onChangePhoto={() => setStep("photo")} />}
       {step === "choose" && (theme.kind === "pack"

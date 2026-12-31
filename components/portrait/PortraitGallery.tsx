@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import BackLink from "@/components/BackLink";
 import { useDragScroll, useSwipe } from "@/components/figure/packShared";
 import { pageTitle } from "@/components/pageTitle";
 import SiteHeader from "@/components/SiteHeader";
@@ -27,7 +28,7 @@ function Spotlight({ theme, position, count, onStep }: { theme: PortraitTheme; p
     : theme.id === "side-by-side" ? "Person + pet" : "Solo or group";
 
   return (
-    <div className="relative overflow-hidden rounded-[24px] bg-white shadow-[inset_0_0_0_1px_#14141409,0_6px_16px_#47330d0d] [--stage:clamp(150px,100svh-464px,100vw)] md:grid md:grid-cols-[55%_1fr] md:items-center md:[--stage:clamp(380px,100svh-270px,560px)]">
+    <div className="relative overflow-hidden rounded-[24px] bg-white shadow-[inset_0_0_0_1px_#14141409,0_6px_16px_#47330d0d] [--stage:clamp(150px,100svh-450px,100vw)] md:grid md:grid-cols-[55%_1fr] md:items-center md:[--stage:clamp(380px,100svh-270px,560px)]">
       <div className="relative">
         <div className="cursor-grab touch-pan-y touch-pinch-zoom select-none" {...swipe}>
           {/* The examples lie on top of each other. The new one fades in over the last one, its small photo included. */}
@@ -110,7 +111,7 @@ export default function PortraitGallery() {
 
   return (
     <main className="flex flex-1 flex-col *:w-full">
-      <SiteHeader />
+      <SiteHeader back={<BackLink icon fallback="/" />} />
       <div className="mx-auto max-w-[1032px] px-4 pt-3 pb-4">
         <div className="grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-1">
           <AllPortraits start={shelf.id} label={<><LayoutGrid size={17} className="max-[350px]:hidden" aria-hidden />View all</>}
