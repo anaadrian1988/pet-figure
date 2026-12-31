@@ -75,7 +75,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <div className="mx-auto mt-7 md:mt-10 md:w-[280px]"><CreateGiftButton /></div>
           </div>
         </section>
 
