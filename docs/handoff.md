@@ -7,7 +7,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-31 · Claude · Action figure opens with its pictures
 
-- **The dog photo** beside the Superhero box has its own file, `public/home/biscuit-photo.webp` (4 KB). It was cut in CSS from `gift-shelf-two-rows.webp` (308 KB), which nothing uses any more. The file is still there.
+- **The dog photo** beside the Superhero box has its own file, `public/home/biscuit-photo.webp` (4 KB). It was cut in CSS from `gift-shelf-two-rows.webp` (308 KB), which is deleted: nothing else used it.
 - **`FIRST_PICTURES` in `app/action-figure/page.tsx`:** Next reads the page when a link to it is in sight, and these pictures load then, before the tap. If the first packs or the Superhero picture change, change this list too.
 - Tested in Safari on the iPhone simulator and in Chrome. Not tested: real phones, a slow connection.
 
