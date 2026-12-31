@@ -120,7 +120,9 @@ function FigureCard({ figure, now, retentionDays }: { figure: FigureSummary; now
 }
 
 const SAMPLE_LOOKS = {
+  "action-figure": { description: "Superhero figure", theme: "collector-blue" },
   portrait: { description: "Royal Court portrait", theme: "collector-purple" },
+  gifts: { description: "Photo gifts", theme: "collector-blue" },
   storybook: { description: "Storybook", theme: "collector-green" },
 };
 
@@ -176,7 +178,7 @@ export default function MyDesigns({ retentionDays, examples }: { retentionDays: 
       {(count > 0 || samples) && (
         <ul className="grid grid-cols-2 gap-x-3 gap-y-[22px] sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-[22px] lg:gap-y-[34px]">
           {samples?.map((sample, index) => (
-            <SampleCard key={sample.name} sample={sample} daysLeft={retentionDays - index - 1} onCreate={openPicker} />
+            <SampleCard key={sample.name} sample={sample} daysLeft={Math.max(1, retentionDays - index - 1)} onCreate={openPicker} />
           ))}
           {portraits.map((portrait) => (
             <Card key={portrait.key} description={portrait.detail} status="In your cart" theme="[--tint:#efe3cd]"
