@@ -5,11 +5,20 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · Every window and picture swap is smooth, on all pages
+
+- **One way to open and close every window:** `openWindow`, `closeWindow` and `closeOnEscape` in `lib/giftWindow.ts`, never `showModal()` or `.close()`. This now covers Close-up, Compare, both editors, My designs, the country window, Add a sticker, the cart and the legal texts. Safari cuts a closing window off, so it moves first and closes after that. This replaces the notes below about the cart, the country window and Add a sticker.
+- **Times:** 200 ms in, 180 ms out, from `.gift-window` in `NewDesignPicker.css`. The cart keeps its 180 ms slide and the legal texts their 200 ms fade. An editor fills a phone's screen, so there it only fades.
+- **In a `PortraitDialog`**, a button with `data-close` closes the window.
+- **Pictures ready before the tap:** Close-up, the other Royal Court examples, every gift and model (`usePreload`, about 435 KB after the page has loaded) and the code of the cart. The gift editor loads once there is a picture to edit.
+- **Portrait examples** fade over each other in 200 ms, the small photo together with the painting. **Gifts** change at once: each gift photo has its own `key`, or the last gift shows stretched in the new one's shape.
+- **Flowstep** reviewed the motion and agreed. Its one idea not used: a fade for gifts, which would leave an empty moment now that the pictures are ready.
+
 ## 2026-12-31 · Claude · The three windows with pictures open and close smoothly
 
-- **Which:** Create a gift, all portraits (also "All styles" on the gift page) and Choose a pack. They share `.gift-window` in `NewDesignPicker.css`: open in 200 ms as before, close in 180 ms like the cart. The country window and Add a sticker use `.gift-picker` only and are unchanged.
+- **Which:** Create a gift, all portraits (also "All styles" on the gift page) and Choose a pack. They share `.gift-window` in `NewDesignPicker.css`: open in 200 ms as before, close in 180 ms like the cart.
 - **Pictures ready:** `useReadyWindow` draws the inside of a window shortly after the page has loaded, and only the pictures in sight at opening are loaded early (`eager`). The rest still load on scrolling. Don't go back to drawing them on opening: that is what made them pop in.
-- **Always `openWindow` and `closeWindow`** (`lib/giftWindow.ts`) for these three, never `showModal()` or `.close()`. Safari takes a closing window away at once, so it has to fade before it closes. The cart still closes with CSS alone, so on iPhones it goes at once.
+- **Always `openWindow` and `closeWindow`** (`lib/giftWindow.ts`) for these three, never `showModal()` or `.close()`. Safari takes a closing window away at once, so it has to fade before it closes.
 - **Flowstep** reviewed the whole design. Its other ideas, and ours, wait for the owner.
 
 ## 2026-12-31 · Claude · The new homepage (branch `feature/gift-page`, not on the live site)
