@@ -5,6 +5,19 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · The new homepage (branch `feature/gift-page`, not on the live site)
+
+- **Where it comes from:** the owner had the design reviewed in Google Stitch and chose that version, drawn on the canvas as "Homepage, from Stitch". Keep the title, the Create a gift font and our coloured step icons.
+- **From top to bottom:** title, Create a gift and pictures to swipe (`HeroGifts`), the yellow part with Dog, Cat, You and Family (`PhoneToWall`), every gift in a photo with its price (`GiftPhotos`), four steps, questions (`HomeFaq`). All in `components/home`.
+- **The swipe pictures stay,** although Stitch had one still picture: they are the only place on the first screen that shows more than portraits. They never move by themselves.
+- **Create a gift:** the button is in the page twice. The floating one shows only while neither of them, nor the footer, is in sight: mark such a button with `data-create`.
+- **Names:** "Mugs & more" is now "Photo gifts", second after Portrait in the bar, the footer and the create window. One list for that: `SHOP_LINKS` in `lib/shop.ts`.
+- **Gone:** the coloured price table, its Pricing links and the local `/pricing-preview`.
+- **Gift photos** are in `public/home/gifts`. The mug, pillow, bowl and jar are wide (1200 × 750), so the whole product shows. They show looks our tool can't make yet (watercolour, a crown, a repeated blanket): that must work before advertising.
+- **By country:** gifts that aren't sent there are left out, and `WIDE` in `GiftPhotos` keeps the rows full for 8, 7 and 4 gifts. A new gift needs a photo and a look at that table.
+- Next: the owner takes the other pages to Stitch. Don't restyle them before that.
+- Tested in Chrome from 320 to 1280 pixels wide, for Romania, the US and Canada, and the first screen in Safari on the iPhone simulator. Not tested: the rest of the page in Safari, Android and real phones.
+
 ## 2026-12-30 · Claude · Everything so far, for Astra to continue from (branch `feature/gift-page`, not on the live site)
 
 - **For Astra:** your folder is on the new branch `astra/site-design`, which starts from all of Claude's gift work and the live site. Your own gift version is untouched on `astra/gift-studio`. Run `npm install` after switching branches.
