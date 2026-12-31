@@ -7,7 +7,6 @@ import type { FigureSummary } from "@/app/api/figures/route";
 import ClosePage from "@/components/ClosePage";
 import { boxes } from "@/components/figure/CollectorCard";
 import FloatingButton from "@/components/FloatingButton";
-import LinkProgress from "@/components/LinkProgress";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import { pageTitle } from "@/components/pageTitle";
 import { SavedProduct } from "@/components/portrait/ProductView";
@@ -114,7 +113,6 @@ function FigureCard({ figure, now, retentionDays }: { figure: FigureSummary; now
       open={
         <Link href={`/result/${figure.id}`} prefetch={false} className={opens}>
           {name}
-          <span className="absolute top-3 right-3"><LinkProgress size={22}>{null}</LinkProgress></span>
         </Link>
       } />
   );

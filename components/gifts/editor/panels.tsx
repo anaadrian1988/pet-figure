@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpNarrowWide, FlipHorizontal2, ImagePlus, Move, PenLine, Rainbow, SlidersHorizontal, SquareDashedMousePointer, WandSparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { PhotoInput } from "@/components/AddPhoto";
-import { Waiting } from "@/components/LinkProgress";
+import { Waiting } from "@/components/Waiting";
 import { Adjustments } from "@/components/portrait/ColourTools";
 import { FADES, FONTS, LAYOUTS, layoutsFor, MAX_TEXT, widthOf, type Cut, type FontId, type Layer, type PictureLayer, type Side } from "@/lib/giftDesign";
 import { firstIdeas, ideasFor, MAX_WORDS, type Idea } from "@/lib/giftIdeas";

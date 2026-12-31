@@ -5,11 +5,13 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
-## 2026-12-31 · Claude · Going back without a flicker
+## 2026-12-31 · Claude · Going back without a flicker, and a loading line
 
 - **Back and forward:** Safari drew the earlier page from its top for a few frames, without its bar and floating button, and then jumped. `returnToPlace` (`lib/pageReturn.ts`, called by `PageFade`) now puts the page at the visitor's place before it is drawn. The top bar is always there on a return, also when it had slid away.
+- **Loading line** (`components/LoadingLine.tsx`): a page that takes longer than 180 ms shows a red line along the top, slow at first and fast to the end. Never on Back. It replaces the small spinner on My designs (`LinkProgress` is gone; `Waiting` stays for buttons).
+- **A link that opens a window instead of a page** needs `data-window`, like the cart, or the line starts and never finishes. The legal texts don't: they stop the click earlier.
 - **Known:** in Safari, the row of gifts blinks away for a few frames while the gift page fades in.
-- Tested in Chrome on phone and web sizes and in Safari on the iPhone simulator. Not tested: real phones, Android, Safari on a Mac.
+- Tested in Chrome on phone and web sizes and in Safari on the iPhone simulator. Not tested: real phones, Android, Safari on a Mac, and the line when opening a saved design.
 
 ## 2026-12-31 · Claude · Every window and picture swap is smooth, on all pages
 

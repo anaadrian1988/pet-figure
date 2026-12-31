@@ -23,7 +23,7 @@ import { figureName } from "@/lib/presets";
 import BoxNameEditor from "./BoxNameEditor";
 
 // Wait for the design instead of showing empty boxes first. It arrives in about 200ms, but React keeps a
-// placeholder on screen for at least 300ms. Links here show LinkProgress if it takes longer.
+// placeholder on screen for at least 300ms. LoadingLine shows if it takes longer.
 export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {

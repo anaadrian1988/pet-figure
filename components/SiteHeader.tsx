@@ -251,7 +251,7 @@ function useStillPage(open: boolean, panelId: string) {
 /** In the top bar on every screen, so it is never behind the menu. */
 function CartLink({ cart }: { cart: number }) {
   return (
-    <Link href="/cart" prefetch={false} className="grid size-11 shrink-0 place-items-center lg:-mr-2.5"
+    <Link href="/cart" prefetch={false} data-window className="grid size-11 shrink-0 place-items-center lg:-mr-2.5"
       onNavigate={(event) => {
         if (window.location.pathname === "/cart") return;
         event.preventDefault();
