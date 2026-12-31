@@ -51,7 +51,6 @@ const giftLooks: Partial<Record<string, [LucideIcon, string]>> = {
 /** The country the visitor seems to be in, known shortly after the page itself. */
 type Guess = Promise<string | null>;
 
-/** The same three as the buttons at the top of the homepage (GiftChoices.tsx). */
 const TABS = [
   ...SHOP_PRODUCTS.flatMap(({ id, label, blurb }) => (id === "action-figure" ? [] : [{ id, label, blurb }])),
   { id: "gifts" as const, label: GIFTS_LINK.label, blurb: "Your face on a mug, T-shirt or hoodie." },

@@ -1,19 +1,32 @@
 "use client";
 
-import { useRef } from "react";
+import { createContext, useContext, useRef } from "react";
 import NewDesignPicker from "@/components/NewDesignPicker";
 import SiteHeader from "@/components/SiteHeader";
 
-/** The top bar, the floating "Create a gift" and its window, with the page's first screen between them. */
+const OpenGifts = createContext(() => {});
+
+/** The homepage around its content: the top bar, the floating "Create a gift" and its window. */
 export default function HomeHeader({ children }: { children: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const open = () => dialog.current?.showModal();
 
   return (
-    <>
-      <SiteHeader onCreateGift={() => dialog.current?.showModal()} />
+    <OpenGifts value={open}>
+      <SiteHeader onCreateGift={open} />
       {children}
       {/* In its own box: the page stretches its direct children to the full width. */}
       <div><NewDesignPicker dialog={dialog} /></div>
-    </>
+    </OpenGifts>
+  );
+}
+
+/** "Create a gift" in the page itself. The floating one stays away while a `data-create` button is in sight (SiteHeader). */
+export function CreateGiftButton() {
+  return (
+    <button type="button" aria-haspopup="dialog" data-create onClick={useContext(OpenGifts)}
+      className="btn-tint flex h-[58px] w-full items-center justify-center rounded-full bg-toy-red font-display text-[17px] text-white">
+      Create a gift
+    </button>
   );
 }

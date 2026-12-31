@@ -125,12 +125,14 @@ function useBarPosition(home: boolean) {
   const [away, setAway] = useState(false);
   const [atTop, setAtTop] = useState(true);
   const [pastGifts, setPastGifts] = useState(false);
-  const [atFooter, setAtFooter] = useState(false);
+  // The floating Create a gift waits until no other one is in sight. Next keeps this while the page is hidden.
+  const [alone, setAlone] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const cards = home ? document.getElementById("gift-cards") : null;
-    const footer = bar.current?.closest("main")?.querySelector("footer");
+    // The footer too: the floating button would lie over its links.
+    const others = [...bar.current?.closest("main")?.querySelectorAll("[data-create], footer") ?? []];
     let pinned = false;
     // A direct jump to FAQ can skip the cards entirely. Check their position
     // even then, accounting for the visible header on the way back up.
@@ -141,7 +143,11 @@ function useBarPosition(home: boolean) {
         pinned = past;
         setPastGifts(past);
       }
-      if (footer) setAtFooter(footer.getBoundingClientRect().top < window.innerHeight);
+      const height = bar.current.offsetHeight;
+      setAlone(!others.some((other) => {
+        const { top, bottom } = other.getBoundingClientRect();
+        return bottom > height && top < window.innerHeight;
+      }));
     };
     let lastY = window.scrollY;
     const onScroll = () => {
@@ -172,7 +178,7 @@ function useBarPosition(home: boolean) {
   // the scroll check above sets it again when the page returns to a spot past the cards.
   useLayoutEffect(() => () => setPastGifts(false), []);
 
-  return { bar, away, atTop, pastGifts, atFooter };
+  return { bar, away, atTop, pastGifts, alone };
 }
 
 type Counts = { designs: number; cart: number };
@@ -337,7 +343,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
   back?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(initiallyOpen);
-  const { bar, away, atTop, pastGifts, atFooter } = useBarPosition(!!onCreateGift);
+  const { bar, away, atTop, pastGifts, alone } = useBarPosition(!!onCreateGift);
   useSectionEntrance(!!onCreateGift);
   useInterruptibleGlide(!!onCreateGift);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -424,8 +430,8 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
           </nav>
         </header>
       </div>
-      {/* The homepage's one Create a gift, from the first screen down to the footer. */}
-      {onCreateGift && <FloatingButton visible={!atFooter} onClick={onCreateGift}>Create a gift</FloatingButton>}
+      {/* The homepage's Create a gift, wherever the page shows no other one. */}
+      {onCreateGift && <FloatingButton visible={alone} onClick={onCreateGift}>Create a gift</FloatingButton>}
       {/* Outside the bar, so they stay open and in view when the menu goes away. */}
       {!onCreateGift && <NewDesignPicker dialog={gifts} />}
       <CountryWindow ref={countries} country={country.country} />

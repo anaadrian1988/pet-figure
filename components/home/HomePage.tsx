@@ -2,9 +2,8 @@ import { headers } from "next/headers";
 import Faq from "@/components/Faq";
 import DeliveryRule from "@/components/DeliveryRule";
 import GiftCards from "@/components/gifts/GiftCards";
-import GiftChoices from "@/components/home/GiftChoices";
-import HeroPhoto from "@/components/home/HeroPhoto";
-import HomeHeader from "@/components/home/HomeHeader";
+import HeroGifts from "@/components/home/HeroGifts";
+import HomeHeader, { CreateGiftButton } from "@/components/home/HomeHeader";
 import GiftPricing from "@/components/home/GiftPricing";
 import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
@@ -62,106 +61,101 @@ export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col overflow-x-clip *:w-full">
       <HomeHeader>
-        {/* Photo, title and the three gifts on one screen, above the button that stays at the bottom (SiteHeader).
-            The photo takes the height that is left, but at least 60% of its width: below that the frame or the photo
-            on the table would be cut off. From `md` it sits beside the title, and in short windows the three gifts
-            get lower too. */}
-        <div className="mx-auto max-w-6xl pb-10 md:px-6 md:pb-14 md:pt-3">
-          <div className="grid items-center gap-5 md:grid-cols-[1fr_1.1fr] md:gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
-            <HeroPhoto className="h-[clamp(60vw,100svh-440px,101vw)] sm:h-[clamp(60vw,100svh-600px,101vw)] md:order-1 md:aspect-square md:h-auto md:max-h-[clamp(360px,100svh-356px,500px)] md:w-full md:rounded-[34px]" />
-            <div className="px-4 md:px-0">
-              <h1 className="hero-rise text-balance font-display text-[clamp(25px,7.7vw,30px)] leading-[1.07] min-[500px]:text-[40px] md:text-[34px] lg:text-[42px] xl:text-[47px]">
-                Gifts worth unboxing <span className="text-toy-red">for pets &amp; their humans</span>
-              </h1>
-              <p className="hero-rise [--hero-order:1] mt-4 max-w-[420px] text-pretty font-medium leading-relaxed text-ink/75 max-sm:hidden lg:mt-5 lg:text-lg">
-                Portraits, pillows, mugs, T-shirts, storybooks and more, custom made from your favourite photos.
-              </p>
-              <p className="hero-rise [--hero-order:2] mt-4 text-[15px] font-semibold text-ink/70 max-sm:hidden lg:mt-5">Free preview · No sign-up</p>
+        {/* What it is, the button and the first picture on one phone screen. From `md` the pictures sit beside the text. */}
+        <div className="mx-auto max-w-6xl pt-2 pb-7 md:grid md:grid-cols-[1fr_1.1fr] md:items-center md:gap-8 md:px-6 md:pt-5 md:pb-16 lg:grid-cols-[468fr_580fr] lg:gap-14">
+          <div className="px-4 md:px-0">
+            <h1 className="hero-rise text-balance font-display text-[clamp(25px,7.45vw,29px)]/[1.1] min-[500px]:text-[40px]/[1.07] md:text-[34px]/[1.07] lg:text-[42px]/[1.07] xl:text-[46px]/[1.07]">
+              Gifts worth unboxing <span className="text-toy-red">for pets &amp; their humans</span>
+            </h1>
+            <p className="hero-rise [--hero-order:1] mt-2.5 text-pretty font-medium leading-[1.45] text-ink/75 md:mt-4 md:leading-relaxed lg:text-lg">
+              Portraits, pillows, mugs, T-shirts and more, custom made from your favourite photos.
+            </p>
+            <div className="hero-rise [--hero-order:2] mt-[18px] text-center md:mt-6 md:w-[280px] md:max-w-full">
+              <CreateGiftButton />
+              <p className="mt-2.5 text-sm font-medium text-ink/75">Free preview · No sign-up, no card</p>
             </div>
           </div>
-          <div className="hero-rise [--hero-order:3] mt-[18px] px-4 md:mt-[clamp(16px,100svh-650px,32px)] md:px-0">
-            <GiftChoices />
-          </div>
+          <div id="gift-cards" className="hero-rise [--hero-order:3] mt-[18px] min-w-0 md:mt-0"><HeroGifts guess={country} /></div>
         </div>
+
+        {/* The other way in: the gift first, then the photo */}
+        <section id="gifts" aria-labelledby="gifts-title" className="scroll-mt-12 section-line">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+            <h2 id="gifts-title" className="text-center font-display text-2xl text-balance sm:text-3xl md:text-4xl">Pick a gift, <span className="text-toy-red">add your photo</span></h2>
+            <DeliveryRule guess={country} className="mt-2 text-center text-sm text-ink/75 max-[350px]:text-[13px] sm:text-base" />
+            <div className="mt-7 sm:mt-10"><GiftCards guess={country} /></div>
+          </div>
+        </section>
+
+        {/* Light, airy retro "How it works" on the regular cream background */}
+        <section id="how" className="scroll-mt-12 section-line">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+            <div className="mx-auto max-w-xl text-center">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">How it works</h2>
+              <p className="mt-2 text-sm font-medium text-ink/75 sm:text-base">
+                Four quick steps. Easier than bath time.
+              </p>
+            </div>
+
+            <ol className="how-steps relative mx-auto mt-8 grid w-full max-w-[480px] grid-cols-1 gap-5 md:mt-12 md:max-w-[640px] md:grid-cols-2 md:gap-x-8 md:gap-y-9 lg:max-w-none lg:grid-cols-4 lg:gap-8">
+              {/* The line behind the icons: it draws from left to right and each step arrives as it gets there. */}
+              <div
+                aria-hidden
+                className="how-line pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-[1.5px] border-dashed border-ink/20 lg:block"
+              />
+
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="group">
+                  <Reveal
+                    order={i}
+                    className="relative flex items-center gap-4 pl-2.5 text-left md:flex-col md:gap-0 md:pl-0 md:text-center"
+                  >
+                    {/* Phones and small tablets: icon beside the text, with a dashed line down to the next step. */}
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden md:hidden"
+                    />
+                    <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[0.5px] border-ink/15 bg-white">
+                      <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[0.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
+                        {i + 1}
+                      </span>
+                      <VectorStepIcon kind={s.icon} />
+                    </div>
+                    <div className="min-w-0 flex-1 md:contents">
+                      <h3 className="font-display text-base md:mt-4 md:text-lg">{s.title}</h3>
+                      <p className="mt-1 w-full text-balance text-sm font-medium leading-snug text-ink/75 md:mt-1.5 md:max-w-[250px] md:leading-relaxed">
+                        {s.body}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="pricing" aria-labelledby="gift-pricing-title" className="scroll-mt-20 section-line">
+          <GiftPricing guess={country} />
+        </section>
+
+        {/* Home FAQ section on regular cream background */}
+        <section id="faq" className="scroll-mt-12 section-line">
+          <div className="mx-auto max-w-5xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
+            <div className="text-center">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Got questions?</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm font-medium text-ink/75 sm:text-base">
+                Quick answers before you start.
+              </p>
+            </div>
+
+            <div className="mt-8 sm:mt-10">
+              <Faq items={HOME_FAQ} columns />
+            </div>
+          </div>
+        </section>
+
+        <SiteFooter />
       </HomeHeader>
-
-      {/* The other way in: the gift first, then the photo */}
-      <section id="gifts" aria-labelledby="gifts-title" className="scroll-mt-12 section-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 id="gifts-title" className="text-center font-display text-2xl text-balance sm:text-3xl md:text-4xl">Pick a gift, <span className="text-toy-red">add your photo</span></h2>
-          <DeliveryRule guess={country} className="mt-2 text-center text-sm text-ink/75 max-[350px]:text-[13px] sm:text-base" />
-          <div className="mt-7 sm:mt-10"><GiftCards guess={country} /></div>
-        </div>
-      </section>
-
-      {/* Light, airy retro "How it works" on the regular cream background */}
-      <section id="how" className="scroll-mt-12 section-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">How it works</h2>
-            <p className="mt-2 text-sm font-medium text-ink/75 sm:text-base">
-              Four quick steps. Easier than bath time.
-            </p>
-          </div>
-
-          <ol className="how-steps relative mx-auto mt-8 grid w-full max-w-[480px] grid-cols-1 gap-5 md:mt-12 md:max-w-[640px] md:grid-cols-2 md:gap-x-8 md:gap-y-9 lg:max-w-none lg:grid-cols-4 lg:gap-8">
-            {/* The line behind the icons: it draws from left to right and each step arrives as it gets there. */}
-            <div
-              aria-hidden
-              className="how-line pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-[1.5px] border-dashed border-ink/20 lg:block"
-            />
-
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="group">
-                <Reveal
-                  order={i}
-                  className="relative flex items-center gap-4 pl-2.5 text-left md:flex-col md:gap-0 md:pl-0 md:text-center"
-                >
-                  {/* Phones and small tablets: icon beside the text, with a dashed line down to the next step. */}
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -bottom-5 left-[42px] top-1/2 border-l-[1.5px] border-dashed border-ink/20 group-last:hidden md:hidden"
-                  />
-                  <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border-[0.5px] border-ink/15 bg-white">
-                    <span className="absolute -left-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full border-[0.5px] border-ink bg-toy-yellow font-display text-xs text-ink">
-                      {i + 1}
-                    </span>
-                    <VectorStepIcon kind={s.icon} />
-                  </div>
-                  <div className="min-w-0 flex-1 md:contents">
-                    <h3 className="font-display text-base md:mt-4 md:text-lg">{s.title}</h3>
-                    <p className="mt-1 w-full text-balance text-sm font-medium leading-snug text-ink/75 md:mt-1.5 md:max-w-[250px] md:leading-relaxed">
-                      {s.body}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="pricing" aria-labelledby="gift-pricing-title" className="scroll-mt-20 section-line">
-        <GiftPricing guess={country} />
-      </section>
-
-      {/* Home FAQ section on regular cream background */}
-      <section id="faq" className="scroll-mt-12 section-line">
-        <div className="mx-auto max-w-5xl px-4 pb-8 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
-          <div className="text-center">
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Got questions?</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm font-medium text-ink/75 sm:text-base">
-              Quick answers before you start.
-            </p>
-          </div>
-
-          <div className="mt-8 sm:mt-10">
-            <Faq items={HOME_FAQ} columns />
-          </div>
-        </div>
-      </section>
-
-      <SiteFooter />
     </main>
   );
 }
