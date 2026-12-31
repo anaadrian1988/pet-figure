@@ -5,6 +5,12 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · Going back without a flicker
+
+- **Back and forward:** Safari drew the earlier page from its top for a few frames, without its bar and floating button, and then jumped. `returnToPlace` (`lib/pageReturn.ts`, called by `PageFade`) now puts the page at the visitor's place before it is drawn. The top bar is always there on a return, also when it had slid away.
+- **Known:** in Safari, the row of gifts blinks away for a few frames while the gift page fades in.
+- Tested in Chrome on phone and web sizes and in Safari on the iPhone simulator. Not tested: real phones, Android, Safari on a Mac.
+
 ## 2026-12-31 · Claude · Every window and picture swap is smooth, on all pages
 
 - **One way to open and close every window:** `openWindow`, `closeWindow` and `closeOnEscape` in `lib/giftWindow.ts`, never `showModal()` or `.close()`. This now covers Close-up, Compare, both editors, My designs, the country window, Add a sticker, the cart and the legal texts. Safari cuts a closing window off, so it moves first and closes after that. This replaces the notes below about the cart, the country window and Add a sticker.

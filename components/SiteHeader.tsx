@@ -135,10 +135,8 @@ function useBarPosition(home: boolean) {
     const checkGifts = () => {
       if (!cards || !bar.current) return;
       const past = cards.getBoundingClientRect().bottom <= (pinned ? bar.current.offsetHeight : 0);
-      if (past !== pinned) {
-        pinned = past;
-        setPastGifts(past);
-      }
+      pinned = past;
+      setPastGifts(past);
       const height = bar.current.offsetHeight;
       setAlone(!others.some((other) => {
         const { top, bottom } = other.getBoundingClientRect();
@@ -170,9 +168,9 @@ function useBarPosition(home: boolean) {
     };
   }, [home]);
 
-  // Next keeps a page's state while it is hidden. Start each visit with the bar as at the top;
-  // the scroll check above sets it again when the page returns to a spot past the cards.
-  useLayoutEffect(() => () => setPastGifts(false), []);
+  // Next keeps a page's state while it is hidden. The bar is there on every visit, also when it was away on leaving:
+  // the page before this one shows it too, so nothing at the top comes or goes.
+  useLayoutEffect(() => () => setAway(false), []);
 
   return { bar, away, atTop, pastGifts, alone };
 }
