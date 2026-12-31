@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Suspense, use, useRef, useState } from "react";
 import { giftsFor } from "@/lib/gifts";
 import { currencyOf, type Currency } from "@/lib/money";
-import { CATALOGUE_PRICES, giftPriceFrom, giftPriceText } from "@/lib/prices";
+import { giftPriceFrom, portraitPriceFrom } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 
 /** The pictures at the top of the homepage. `id` is a gift in lib/gifts.ts; portraits have their own page. */
@@ -25,10 +25,7 @@ type Slide = (typeof SLIDES)[number] & { name: string; href: string; price?: str
 function slidesFor(country: Parameters<typeof giftsFor>[0], currency?: Currency): Slide[] {
   const kinds = giftsFor(country);
   return SLIDES.flatMap((slide) => {
-    if (slide.id === "portrait") {
-      const amount = currency && CATALOGUE_PRICES["portrait-digital"]?.[currency];
-      return { ...slide, name: "Portraits", href: "/portrait", price: amount && currency ? `From ${giftPriceText(amount, currency)}` : undefined };
-    }
+    if (slide.id === "portrait") return { ...slide, name: "Portraits", href: "/portrait", price: currency && portraitPriceFrom(currency) };
     const kind = kinds.find(({ id }) => id === slide.id);
     return kind ? { ...slide, name: kind.many, href: `/gifts/${kind.id}`, price: currency && giftPriceFrom(kind, currency) } : [];
   });

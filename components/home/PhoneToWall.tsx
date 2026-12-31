@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, use, useState } from "react";
 import { currencyOf } from "@/lib/money";
-import { CATALOGUE_PRICES, giftPriceText } from "@/lib/prices";
+import { portraitPriceFrom } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 
 /** Who the portrait is of: the photo and the painting made from it, in public/portrait. */
@@ -16,8 +16,7 @@ const WHO = [
 ];
 
 function Price({ guess }: { guess: Promise<string | null> }) {
-  const currency = currencyOf(useCountry(use(guess)));
-  return <>From {giftPriceText(CATALOGUE_PRICES["portrait-digital"]?.[currency] ?? 0, currency)} · Digital or framed</>;
+  return <>{portraitPriceFrom(currencyOf(useCountry(use(guess))))} · Digital or framed</>;
 }
 
 /** The yellow part of the homepage: tap who it is for and see their photo become a painting. */

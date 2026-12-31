@@ -4,7 +4,6 @@ import DeliveryRule from "@/components/DeliveryRule";
 import HeroGifts from "@/components/home/HeroGifts";
 import HomeHeader, { CreateGiftButton } from "@/components/home/HomeHeader";
 import GiftPhotos from "@/components/home/GiftPhotos";
-import GiftPricing from "@/components/home/GiftPricing";
 import PhoneToWall from "@/components/home/PhoneToWall";
 import Reveal from "@/components/home/Reveal";
 import { VectorStepIcon } from "@/components/home/RetroIcons";
@@ -58,7 +57,7 @@ const HOME_FAQ = [
 const title = "font-display text-[25px]/[1.08] sm:text-3xl md:text-4xl lg:text-[40px]/[1.08]";
 
 export default function HomePage() {
-  // Not awaited: the page shows at once, and only the shipping line and the price list wait for the country.
+  // Not awaited: the page shows at once, and only the prices wait for the country.
   const country = headers().then((sent) => visitorCountry(sent));
 
   return (
@@ -137,10 +136,6 @@ export default function HomePage() {
               ))}
             </ol>
           </div>
-        </section>
-
-        <section id="pricing" aria-labelledby="gift-pricing-title" className="scroll-mt-20 section-line">
-          <GiftPricing guess={country} />
         </section>
 
         {/* Home FAQ section on regular cream background */}

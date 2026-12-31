@@ -1,4 +1,3 @@
-import type { CatalogueId } from "./catalogue";
 import type { GiftChoice, GiftKind } from "./gifts";
 import { formatPrice, GIFT_PRICE_PLACEHOLDER, type Currency, type Money } from "./money";
 import { PRINT_SIZES, PRODUCTS, type PortraitOptions } from "./portraitOptions";
@@ -126,13 +125,5 @@ export function giftPriceFrom(kind: GiftKind, currency: Currency) {
   return `${from ? "From " : ""}${giftPriceText(amount, currency)}`;
 }
 
-/** The homepage's price list: the lowest price of each product, with `from` where a bigger size costs more. Nothing yet for the storybooks. */
-export const CATALOGUE_PRICES: Partial<Record<CatalogueId, Money & { from?: true }>> = {
-  "portrait-digital": PORTRAITS.digital,
-  "portrait-tile": TILES[0],
-  "portrait-print": { ...FRAMED["30 × 40"], from: true },
-  "portrait-card": PORTRAITS.card,
-  "figure-digital": PRICES.digital,
-  "figure-sticker": PRICES.sticker,
-  "figure-card": PRICES.card,
-};
+/** The lowest price of a portrait: the digital one. */
+export const portraitPriceFrom = (currency: Currency) => `From ${formatPrice(PORTRAITS.digital[currency], currency, true)}`;

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
-import { ChevronRight, CircleHelp, CirclePlay, Images, Menu, MessageCircle, Plus, ShoppingBag, Tag, Truck, UserRound, X } from "lucide-react";
+import { ChevronRight, CircleHelp, CirclePlay, Images, Menu, MessageCircle, Plus, ShoppingBag, Truck, UserRound, X } from "lucide-react";
 import { fadeIn } from "@/lib/fadeIn";
 import { countItems, useCart } from "@/lib/cart";
 import { COUNTRIES } from "@/lib/countries";
@@ -20,16 +20,11 @@ import "./SiteHeader.css";
 
 const HELP_LINKS = [
   { label: "How it works", href: "/#how", Icon: CirclePlay },
-  { label: "Pricing", href: "/#pricing", Icon: Tag },
   { label: "FAQ", href: "/#faq", Icon: CircleHelp },
   { label: "Support", href: "/contact", Icon: MessageCircle },
 ];
 
 /** On the web these are in the top bar, and there is no menu. */
-const BAR_LINKS = [
-  ...SHOP_LINKS,
-  { label: "Pricing", href: "/#pricing" },
-];
 const barLink = "flex min-h-11 items-center whitespace-nowrap";
 
 // Only an explicit link from another page should animate the destination.
@@ -408,7 +403,7 @@ export function HeaderView({ counts, initiallyOpen = false, onCreateGift, back }
           </Link>
           <nav aria-label="Main" className="flex flex-1 items-center justify-end gap-1.5 text-[15px] font-bold tracking-[-.02em] sm:gap-4 lg:gap-6">
             <div className="mr-auto ml-6 flex gap-6 max-lg:hidden">
-              {BAR_LINKS.map(({ href, label }) => <SiteLink key={href} href={href} className={barLink}>{label}</SiteLink>)}
+              {SHOP_LINKS.map(({ href, label }) => <SiteLink key={href} href={href} className={barLink}>{label}</SiteLink>)}
             </div>
             <DesignsLink designs={counts.designs} className={`${barLink} max-lg:hidden`}>My designs</DesignsLink>
             <button type="button" className={`${barLink} pointer-events-none max-lg:hidden`} disabled>Sign in</button>
