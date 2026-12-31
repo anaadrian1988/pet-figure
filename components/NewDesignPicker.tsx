@@ -12,23 +12,24 @@ import "./NewDesignPicker.css";
 /** On the web's cards, and in the list on phones. */
 const captions = {
   portrait: ["Go solo or bring the family.", "Digital, wall tile, framed print, pillow, mug, clothes, card"],
+  gifts: ["Mugs, clothes and more.", GIFTS_LINK.blurb],
   storybook: ["Star in your own adventure.", "Digital book, printed book"],
   "action-figure": ["See yourself as a retro toy.", "Digital, sticker, card"],
 };
 
-function Choice({ product }: { product: ShopProduct }) {
-  const [story, formats] = captions[product.id];
+function Choice({ id, label, tint }: { id: keyof typeof captions; label: string; tint: string }) {
+  const [story, formats] = captions[id];
   return (
     <>
-      <span className={`gift-picker-art ${product.tint}`}>
-        {product.id === "action-figure" ? (
+      <span className={`gift-picker-art ${tint}`}>
+        {id === "action-figure" ? (
           <span className="collector-biscuit" aria-hidden />
         ) : (
-          <Image src={`/home/product-${product.id}.webp`} alt="" fill loading="eager" sizes="(max-width: 767px) 100px, 260px" />
+          <Image src={`/home/product-${id}.webp`} alt="" fill loading="eager" sizes="(max-width: 767px) 100px, 350px" />
         )}
       </span>
       <span className="gift-picker-copy">
-        <strong>{product.label}</strong>
+        <strong>{label}</strong>
         <span className="gift-wide">{story}</span>
         <span className="gift-small">{formats}</span>
         <span className="gift-picker-arrow gift-wide"><ArrowRight size={19} aria-hidden /></span>
@@ -47,12 +48,12 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
   const choice = (product: ShopProduct) => product.href ? (
     <Link key={product.id} className="gift-picker-choice" href={product.href}
       onNavigate={() => dialog.current?.close()}>
-      <Choice product={product} />
+      <Choice {...product} />
     </Link>
   ) : (
     <button type="button" className="gift-picker-choice" key={product.id} data-product={product.id}
       onClick={() => setExample(product)}>
-      <Choice product={product} />
+      <Choice {...product} />
     </button>
   );
 
@@ -98,18 +99,9 @@ export default function NewDesignPicker({ dialog }: { dialog: RefObject<HTMLDial
         ) : (
           <div className="gift-picker-choices">
             {choice(SHOP_PRODUCTS[0])}
-            {/* The other way in: the gift first, then the photo. On the web it comes last, as wide as the three together. */}
-            <Link className="gift-picker-choice gift-picker-more md:order-last" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
-              <span className="gift-picker-art bg-[#f0d3ba]" aria-hidden>
-                <span><Image src="/home/gifts/mug.webp" alt="" fill loading="eager" sizes="180px" /></span>
-                <span className="gift-wide"><Image src="/home/gifts/tshirt.webp" alt="" fill loading="eager" sizes="150px" /></span>
-              </span>
-              <span className="gift-picker-copy">
-                <strong>{GIFTS_LINK.label}</strong>
-                <span>{GIFTS_LINK.blurb}</span>
-              </span>
-              <span className="gift-picker-arrow gift-wide"><ArrowRight size={19} aria-hidden /></span>
-              <ChevronRight className="gift-small" size={20} aria-hidden />
+            {/* The other way in: the gift first, then the photo. */}
+            <Link className="gift-picker-choice" href={GIFTS_LINK.href} onNavigate={() => dialog.current?.close()}>
+              <Choice id="gifts" label={GIFTS_LINK.label} tint="bg-toy-peach" />
             </Link>
             {SHOP_PRODUCTS.slice(1).map(choice)}
           </div>
