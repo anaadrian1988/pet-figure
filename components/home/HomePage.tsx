@@ -1,9 +1,9 @@
 import { headers } from "next/headers";
 import Faq from "@/components/Faq";
 import DeliveryRule from "@/components/DeliveryRule";
-import GiftCards from "@/components/gifts/GiftCards";
 import HeroGifts from "@/components/home/HeroGifts";
 import HomeHeader, { CreateGiftButton } from "@/components/home/HomeHeader";
+import GiftPhotos from "@/components/home/GiftPhotos";
 import GiftPricing from "@/components/home/GiftPricing";
 import PhoneToWall from "@/components/home/PhoneToWall";
 import Reveal from "@/components/home/Reveal";
@@ -55,6 +55,8 @@ const HOME_FAQ = [
   },
 ];
 
+const title = "font-display text-[25px]/[1.08] sm:text-3xl md:text-4xl lg:text-[40px]/[1.08]";
+
 export default function HomePage() {
   // Not awaited: the page shows at once, and only the shipping line and the price list wait for the country.
   const country = headers().then((sent) => visitorCountry(sent));
@@ -82,11 +84,11 @@ export default function HomePage() {
         <PhoneToWall guess={country} />
 
         {/* The other way in: the gift first, then the photo */}
-        <section id="gifts" aria-labelledby="gifts-title" className="scroll-mt-12 section-line">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-            <h2 id="gifts-title" className="text-center font-display text-2xl text-balance sm:text-3xl md:text-4xl">Pick a gift, <span className="text-toy-red">add your photo</span></h2>
-            <DeliveryRule guess={country} className="mt-2 text-center text-sm text-ink/75 max-[350px]:text-[13px] sm:text-base" />
-            <div className="mt-7 sm:mt-10"><GiftCards guess={country} /></div>
+        <section id="gifts" aria-labelledby="gifts-title" className="scroll-mt-12">
+          <div className="mx-auto max-w-6xl px-4 py-11 sm:px-6 md:py-20">
+            <h2 id="gifts-title" className={title}>Pick a gift, <span className="text-toy-red max-sm:block">add your photo</span></h2>
+            <DeliveryRule guess={country} className="mt-2 text-sm text-ink/75 md:text-base" />
+            <div className="mt-5 md:mt-7"><GiftPhotos guess={country} /></div>
           </div>
         </section>
 
