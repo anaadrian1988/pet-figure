@@ -12,10 +12,10 @@ import { UNPAID_RETENTION_DAYS } from "@/lib/cleanup";
 import { visitorCountry } from "@/lib/region";
 
 const STEPS: { icon: StepIconKind; title: string; body: string }[] = [
-  { icon: "cards", title: "Pick a gift", body: "A portrait in a style you love, or a mug, T\u2011shirt and more." },
-  { icon: "camera", title: "Add your photo", body: "One clear phone photo of your pet, you or the whole family." },
-  { icon: "sparkles", title: "See it for free", body: "Check it on screen before you pay. No sign\u2011up, no card." },
-  { icon: "truck", title: "Love it? Unbox it", body: "Download your portrait right away, or have your gift printed and sent to your door." },
+  { icon: "cards", title: "Pick a gift", body: "A portrait in a style you love, or a mug, a T\u2011shirt or something cosy." },
+  { icon: "camera", title: "Add your photo", body: "One good phone photo is enough. Your pet, you or the whole family." },
+  { icon: "sparkles", title: "See it for free", body: "See how it looks before you pay. No sign\u2011up, no card." },
+  { icon: "truck", title: "Love it? Unbox it", body: "Download your portrait right away, or we'll print your gift and send it to your door." },
 ];
 
 const title = "font-display text-[25px]/[1.08] sm:text-3xl md:text-4xl lg:text-[40px]/[1.08]";

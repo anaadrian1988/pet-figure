@@ -2,39 +2,39 @@
 
 import { Suspense, use } from "react";
 import Faq from "@/components/Faq";
-import { currencyOf } from "@/lib/money";
-import { deliveryText, freeDeliveryFrom } from "@/lib/prices";
+import { currencyOf, formatPrice } from "@/lib/money";
+import { deliveryFee, freeDeliveryFrom } from "@/lib/prices";
 import { useCountry } from "@/lib/useCountry";
 
-/** Plain and exact about orders, photos and refunds (see components/legal). */
+/** Friendly, and exact about orders, photos and refunds: these must match components/legal and lib/delivery.ts. */
 const questions = (keptDays: number, delivery?: string) => [
   {
     q: "Who can be in the picture?",
-    a: "Pets, people, or the whole family together.",
+    a: "Pets, people, or both. Just you, you and the dog, or the whole family together.",
   },
   {
     q: "What kind of photo works best?",
-    a: "Bright, close and in focus, with the whole face showing. A phone photo is perfect.",
+    a: "A clear phone photo in good light, close enough to see the whole face. Daylight by a window works really well.",
   },
   {
     q: "Is the preview really free?",
-    a: "Yes. There's no sign-up and no card, and you only pay if you love it.",
+    a: "Yes, and there's no sign-up and no card. You only pay when you want to keep it or have it printed.",
   },
   {
     q: "Can I add a name or a message?",
-    a: "Yes. Add a name or a few words to your gift, pick the colours, and see it all before you pay.",
+    a: "Yes. Add a name, a few words or your own handwriting to your gift, and choose the colours. You see it on the gift as you go, so there are no surprises.",
   },
   {
-    q: "How does delivery work?",
-    a: `Downloads are ready as soon as you pay, and we email you a copy. Printed gifts are sent to your door${delivery ? `, with ${delivery}` : ""}.`,
+    q: "How long does delivery take?",
+    a: `Downloads are ready as soon as you pay, and we email you a copy too. Printed gifts are made just for you and usually arrive in one to two weeks.${delivery ? ` Delivery is ${delivery}.` : ""}`,
   },
   {
     q: "What happens to my photo?",
-    a: `We use it to make your design with AI, and we don't keep the photo. Designs you don't buy are deleted after ${keptDays} days. We never sell your data.`,
+    a: `We use it to make your design with AI, and we don't keep it. Designs you don't buy are deleted after ${keptDays} days, and we never sell your data.`,
   },
   {
-    q: "What if my order isn't right?",
-    a: "Tell us within 14 days of getting it, and we'll fix it or refund you.",
+    q: "What if I don't love it?",
+    a: "Then you don't pay. You see it first, and you can try another photo or style for free. And if your order arrives damaged or something's wrong with it, tell us within 14 days and we'll send you a new one or give you your money back.",
   },
 ];
 
@@ -42,7 +42,7 @@ type Props = { guess: Promise<string | null>; keptDays: number };
 
 function FaqHere({ guess, keptDays }: Props) {
   const currency = currencyOf(useCountry(use(guess)));
-  return <Faq columns items={questions(keptDays, `${deliveryText(0, currency)} per order, free from ${freeDeliveryFrom(currency)}`)} />;
+  return <Faq columns items={questions(keptDays, `${formatPrice(deliveryFee(0, currency), currency, true)} per order, free from ${freeDeliveryFrom(currency)}`)} />;
 }
 
 /** The homepage's questions, with the delivery price of the visitor's country. */
