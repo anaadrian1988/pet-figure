@@ -7,10 +7,10 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 
 ## 2026-12-31 · Claude · The new homepage (branch `feature/gift-page`, not on the live site)
 
-- **Where it comes from:** the owner had the design reviewed in Google Stitch and chose that version, drawn on the canvas as "Homepage, from Stitch". Keep the title, the Create a gift font and our coloured step icons.
-- **From top to bottom:** title, Create a gift and pictures to swipe (`HeroGifts`), the yellow part with Dog, Cat, You and Family (`PhoneToWall`), every gift in a photo with its price (`GiftPhotos`), four steps, questions (`HomeFaq`). All in `components/home`.
+- **Where it comes from:** the owner had the design reviewed in Google Stitch and chose that version, drawn on the canvas as "Homepage, from Stitch". Keep the title and the Create a gift font.
+- **From top to bottom:** title, Create a gift and pictures to swipe (`HeroGifts`), the yellow part with Dog, Cat, You and Family (`PhoneToWall`), every gift in a photo with its price (`GiftPhotos`), four steps, questions (`HomeFaq`). The steps and questions are Stitch's option A, chosen by the owner: no boxes, plain icons (`StepIcon`), thin lines. All in `components/home`.
 - **The swipe pictures stay,** although Stitch had one still picture: they are the only place on the first screen that shows more than portraits. They never move by themselves.
-- **Create a gift:** the button is in the page twice. The floating one shows only while neither of them, nor the footer, is in sight: mark such a button with `data-create`.
+- **Create a gift:** the button is in the page once, at the top. The floating one shows only while neither it nor the footer is in sight: mark any such button with `data-create`.
 - **Names:** "Mugs & more" is now "Photo gifts", second after Portrait in the bar, the footer and the create window. One list for that: `SHOP_LINKS` in `lib/shop.ts`.
 - **Gone:** the coloured price table, its Pricing links and the local `/pricing-preview`.
 - **Gift photos** are in `public/home/gifts`. The mug, pillow, bowl and jar are wide (1200 × 750), so the whole product shows. They show looks our tool can't make yet (watercolour, a crown, a repeated blanket): that must work before advertising.
