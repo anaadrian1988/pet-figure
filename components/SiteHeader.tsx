@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { ChevronRight, CircleHelp, CirclePlay, Images, Menu, MessageCircle, Plus, ShoppingBag, Truck, UserRound, X } from "lucide-react";
@@ -104,11 +103,17 @@ export function SiteLink({ href, children, className }: { href: string; children
   );
 }
 
-/** Little retro toy-box mark next to the Unboxd wordmark. */
+/** Little retro toy-box mark next to the Unboxd wordmark. Drawn here, because as a file it came a moment after the page. The original is public/brand/logo.svg. */
 export function BrandMark({ small }: { small?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <Image src="/brand/logo.svg" alt="Unboxd" width={44} height={44} className={`size-11 ${small ? "max-md:size-[30px]" : ""}`} />
+      <svg viewBox="0 0 120 120" fill="none" stroke="#111" strokeLinecap="round" aria-hidden className={`size-11 ${small ? "max-md:size-[30px]" : ""}`}>
+        <rect x="16.5" y="18" width="93" height="93" rx="31" fill="#111" stroke="none" />
+        <rect x="12.5" y="13.5" width="93" height="93" rx="31" fill="#fed000" strokeWidth="6.5" />
+        <path d="M59.5 31.5l28 14v32l-28 14-28-14v-32z" fill="#f8f3e7" strokeWidth="6.2" strokeLinejoin="round" />
+        <path d="M31.5 45.5l28 14M87.5 45.5l-28 14M59.5 31.5v60" strokeWidth="5.8" />
+        <path d="M44.5 38l30 14" stroke="#ea252c" strokeWidth="8.2" />
+      </svg>
       <span className={`font-display text-xl tracking-tight sm:text-[22px] ${small ? "max-md:text-[18px]" : ""}`}>
         Un<span className="text-toy-red">boxd</span>
       </span>

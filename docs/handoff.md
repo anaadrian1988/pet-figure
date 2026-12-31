@@ -5,6 +5,11 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 **When you start:** read the entries added since your last one, then run `git log --oneline -10`. Tell the owner in one or two lines what changed since your last turn.
 **When you finish:** add an entry at the top with the date, your name, what changed, and anything the other must not undo. Keep it to a few lines.
 
+## 2026-12-31 · Claude · The logo is there with the page
+
+- **`BrandMark` (`SiteHeader.tsx`) draws the logo in the page** instead of loading `/brand/logo.svg`, which came a moment late on the first visit to a page. The file stays as the original: change both together.
+- Tested in Safari on the iPhone simulator and in Chrome. Not tested: real phones.
+
 ## 2026-12-31 · Claude · The gift rows no longer blink in Safari
 
 - **Why:** just after a link, Safari on iPhone still thinks the new page is scrolled as far as the last one, and leaves out rows that can be swiped. `markArrival` (`lib/fadeIn.ts`) sets `data-arriving` during the page fade, and `swipeRow` (`components/gifts/rows.tsx`) holds a row still for that time. Use `swipeRow` for any new row on the gift page.
