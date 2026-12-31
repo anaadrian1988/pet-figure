@@ -24,8 +24,8 @@ export default function PhoneToWall({ guess }: { guess: Promise<string | null> }
   const [chosen, choose] = useState(0);
 
   return (
-    <section aria-labelledby="wall-title" className="bg-create-yellow">
-      <div className="mx-auto grid max-w-6xl px-4 pt-10 pb-9 sm:px-6 md:grid-cols-[1fr_clamp(290px,38vw,416px)] md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-16 md:py-[70px] lg:gap-x-28 lg:pr-20">
+    <section aria-labelledby="wall-title" className="overflow-clip bg-create-yellow">
+      <div className="mx-auto grid max-w-6xl px-4 pt-8 pb-[30px] sm:px-6 md:grid-cols-[1fr_clamp(240px,31vw,330px)] md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-16 md:py-[52px] lg:gap-x-28 lg:pr-32">
         <div className="md:row-start-2">
           <h2 id="wall-title" className="font-display text-[25px]/[1.08] sm:text-3xl lg:text-[40px]/[1.08]">From your phone<br />to your wall</h2>
           <p className="mt-2 font-medium md:mt-3.5 lg:text-lg">One photo is all it takes. Pick who it is for.</p>
@@ -39,20 +39,20 @@ export default function PhoneToWall({ guess }: { guess: Promise<string | null> }
           </div>
         </div>
         {/* All four lie on top of each other, so nothing moves when another one is picked. */}
-        <div className="relative mt-6 ml-8 aspect-[4/5] md:col-start-2 md:row-span-full md:mt-0 md:ml-0">
+        <div className="relative left-4 mx-auto mt-5 aspect-[4/5] w-[236px] md:left-0 md:col-start-2 md:row-span-full md:mt-0 md:w-full">
           {WHO.map(({ name, file, alt, at }, i) => (
             <div key={name} aria-hidden={i !== chosen} className={`absolute inset-0 transition-opacity duration-200 ease-out motion-reduce:transition-none ${i === chosen ? "" : "opacity-0"}`}>
-              <div className="relative size-full border-[11px] border-[#171412] shadow-[0_2px_4px_#6b4a0055,14px_26px_44px_#6b4a0066] lg:border-[14px]">
-                <Image src={`/portrait/royal-${file}.webp`} alt={alt} fill sizes="(min-width: 768px) 416px, 90vw" className={`object-cover ${at}`} />
+              <div className="relative size-full border-[9px] border-[#171412] shadow-[0_2px_4px_#6b4a0055,14px_26px_44px_#6b4a0066] lg:border-[12px]">
+                <Image src={`/portrait/royal-${file}.webp`} alt={alt} fill sizes="(min-width: 768px) 330px, 236px" className={`object-cover ${at}`} />
               </div>
-              <figure className="absolute -bottom-[22px] -left-[26px] w-[clamp(112px,35%,182px)] -rotate-6 bg-white px-2 pt-2 shadow-[0_10px_26px_#6b4a0070] md:-bottom-3.5 md:-left-[clamp(40px,6vw,76px)]">
+              <figure className="absolute -bottom-[22px] -left-[26px] w-[clamp(94px,35%,116px)] -rotate-6 bg-white px-2 pt-2 shadow-[0_10px_26px_#6b4a0070] md:-bottom-3.5 md:-left-[clamp(40px,6vw,76px)]">
                 <Image src={`/portrait/photo-${file}.webp`} alt="The photo it was made from" width={180} height={180} className="aspect-square w-full object-cover" />
                 <figcaption className="py-1.5 text-center text-sm font-extrabold lg:py-2 lg:text-base">Your photo</figcaption>
               </figure>
             </div>
           ))}
         </div>
-        <div className="mt-[46px] flex items-center justify-between gap-3 md:row-start-3 md:mt-10 md:justify-start md:gap-7">
+        <div className="mt-[38px] flex items-center justify-between gap-3 md:row-start-3 md:mt-10 md:justify-start md:gap-7">
           <p>
             <span className="block text-[17px]/[1.35] font-extrabold uppercase md:text-lg/[1.35]">Portraits</span>
             <span className="block min-h-[1lh] text-sm font-medium tabular-nums max-[350px]:text-[13px] md:text-[15px]"><Suspense><Price guess={guess} /></Suspense></span>
