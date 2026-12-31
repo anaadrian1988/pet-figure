@@ -14,6 +14,7 @@ Two AI assistants work on this project in turns: Claude in `pet-figure` (branch 
 - **If a new style doesn't show in `npm run dev`:** the server can keep an old stylesheet after a change to `globals.css`. Stop it, move `.next/dev` away and start again.
 - **Create a gift:** the button is in the page once, at the top. The floating one shows only while neither it nor the footer is in sight: mark any such button with `data-create`.
 - **Names:** "Mugs & more" is now "Photo gifts", second after Portrait in the bar, the footer and the create window. The bar shows only these two (`MAIN_LINKS` in `lib/shop.ts`), as the owner asked. Storybook and Action figure are in the footer (`SHOP_LINKS`) and the create window.
+- **Create a gift window:** Portrait and Photo gifts are the two large cards on the web, the other two are small rows. The Photo gifts drawing (`public/home/product-gifts.webp`) was drawn in code with Biscuit from the action figure picture, because the owner wants a cartoon like the other three there, not photos.
 - **Gone:** the coloured price table, its Pricing links and the local `/pricing-preview`.
 - **Gift photos** are in `public/home/gifts`. The mug, pillow, bowl and jar are wide (1200 × 750), so the whole product shows. They show looks our tool can't make yet (watercolour, a crown, a repeated blanket): that must work before advertising.
 - **By country:** gifts that aren't sent there are left out, and `WIDE` in `GiftPhotos` keeps the rows full for 8, 7 and 4 gifts. A new gift needs a photo and a look at that table.
