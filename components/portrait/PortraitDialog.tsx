@@ -1,17 +1,19 @@
 import { Maximize2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "@/components/useHoldPage";
+import { useReadyWindow } from "@/components/useReadyWindow";
 import { closeOnEscape, closeWindow, openWindow } from "@/lib/giftWindow";
 import "@/components/NewDesignPicker.css";
 import "./EditPicture.css";
 
-/** Keep the opener mounted for native focus restoration. Only render large previews when requested. */
+/** Keep the opener mounted for native focus restoration. A picture is loaded shortly after the page, an editor only when it opens. */
 export function PortraitDialog({ label, title, className, children, editor }: {
   editor?: boolean; label: ReactNode; title: string; className: string; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [open, setOpen] = useState(false);
+  const [ready] = useReadyWindow();
   /** Whether the window still has its own step in the browser's history. */
   const step = useRef(false);
   useHoldPage(ref);
@@ -67,7 +69,7 @@ export function PortraitDialog({ label, title, className, children, editor }: {
             <h2 id={titleId} className="font-display text-lg leading-tight sm:text-2xl">{title}</h2>
             <button type="button" aria-label="Close" data-close className="grid size-11 shrink-0 place-items-center rounded-full bg-white shadow-sm hover:bg-cream-deep"><X size={20} aria-hidden /></button>
           </div>
-          {open && children}
+          {(ready || open) && children}
         </div>
         )}
       </dialog>
